@@ -721,12 +721,79 @@ const ICON = {
 /* ---------------------------------------------------------------- DB */
 const DB_NAME = 'field_manager_v13_db';
 const DB_VER = 1;
-const DB = { db: null };
+const DB = { db: null, fallback: false, mem: new Map() };
+const LS_PREFIX = 'fm_v13_';
+
+function lsKeyPath(store) {
+  return store === 'sites' ? 'siteId' : (store === 'logs' ? 'logId' : 'key');
+}
+function lsStorageAvailable() {
+  try {
+    const k = '__fm_test__';
+    localStorage.setItem(k, '1');
+    localStorage.removeItem(k);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function lsPut(store, value) {
+  const kp = lsKeyPath(store);
+  const k = LS_PREFIX + store + ':' + String(value[kp]);
+  const json = JSON.stringify(value);
+  if (DB.fallback === 'ls') localStorage.setItem(k, json);
+  else DB.mem.set(k, json);
+  return Promise.resolve(true);
+}
+function lsDelete(store, key) {
+  const k = LS_PREFIX + store + ':' + String(key);
+  if (DB.fallback === 'ls') localStorage.removeItem(k);
+  else DB.mem.delete(k);
+  return Promise.resolve(true);
+}
+function lsGet(store, key) {
+  const k = LS_PREFIX + store + ':' + String(key);
+  const raw = DB.fallback === 'ls' ? localStorage.getItem(k) : DB.mem.get(k);
+  if (!raw) return Promise.resolve(null);
+  try { return Promise.resolve(JSON.parse(raw)); } catch (e) { return Promise.resolve(null); }
+}
+function lsAll(store) {
+  const prefix = LS_PREFIX + store + ':';
+  const out = [];
+  if (DB.fallback === 'ls') {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(prefix)) {
+        try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+      }
+    }
+  } else {
+    for (const [k, v] of DB.mem.entries()) {
+      if (k.startsWith(prefix)) {
+        try { out.push(JSON.parse(v)); } catch (e) {}
+      }
+    }
+  }
+  return Promise.resolve(out);
+}
 
 function openDB() {
   return new Promise((res, rej) => {
-    if (!('indexedDB' in window)) return rej(new Error('이 브라우저에서는 IndexedDB를 사용할 수 없습니다.'));
-    const req = indexedDB.open(DB_NAME, DB_VER);
+    const fallbackToLS = (err) => {
+      if (lsStorageAvailable()) {
+        DB.db = null;
+        DB.fallback = 'ls';
+        return res('ls');
+      }
+      return rej(err || new Error('이 브라우저에서는 IndexedDB와 localStorage를 사용할 수 없습니다.'));
+    };
+    if (!('indexedDB' in window)) return fallbackToLS(new Error('이 브라우저에서는 IndexedDB를 사용할 수 없습니다.'));
+    let req;
+    try {
+      req = indexedDB.open(DB_NAME, DB_VER);
+    } catch (e) {
+      return fallbackToLS(e);
+    }
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains('sites')) db.createObjectStore('sites', { keyPath: 'siteId' });
@@ -737,12 +804,13 @@ function openDB() {
       }
       if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
     };
-    req.onsuccess = () => { DB.db = req.result; res(DB.db); };
-    req.onerror = () => rej(req.error);
+    req.onsuccess = () => { DB.db = req.result; DB.fallback = false; res(DB.db); };
+    req.onerror = () => fallbackToLS(req.error);
     req.onblocked = () => rej(new Error('다른 탭에서 데이터베이스를 사용 중입니다.'));
   });
 }
 function idbPut(store, value) {
+  if (DB.fallback) return lsPut(store, value);
   return new Promise((res, rej) => {
     let t;
     try { t = DB.db.transaction(store, 'readwrite'); } catch (e) { return rej(e); }
@@ -753,6 +821,7 @@ function idbPut(store, value) {
   });
 }
 function idbDelete(store, key) {
+  if (DB.fallback) return lsDelete(store, key);
   return new Promise((res, rej) => {
     let t;
     try { t = DB.db.transaction(store, 'readwrite'); } catch (e) { return rej(e); }
@@ -763,6 +832,7 @@ function idbDelete(store, key) {
   });
 }
 function idbGet(store, key) {
+  if (DB.fallback) return lsGet(store, key);
   return new Promise((res, rej) => {
     const t = DB.db.transaction(store, 'readonly');
     const r = t.objectStore(store).get(key);
@@ -771,6 +841,7 @@ function idbGet(store, key) {
   });
 }
 function idbAll(store) {
+  if (DB.fallback) return lsAll(store);
   return new Promise((res, rej) => {
     const t = DB.db.transaction(store, 'readonly');
     const r = t.objectStore(store).getAll();
@@ -1121,7 +1192,7 @@ function go(screen, { push = true } = {}) {
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   const st = { key: 'lastScreen', value: screen };
   State.meta.lastScreen = screen;
-  if (DB.db) idbPut('meta', st).catch(() => {});
+  if (DB.db || DB.fallback) idbPut('meta', st).catch(() => {});
 }
 
 /* ---------------------------------------------------------------- home */
@@ -1713,7 +1784,7 @@ async function openSite(siteId, screen = 'calc') {
     __FM.setSiteMeta(site.siteName, site.siteId, site.status);
   }
   State.meta.activeSiteId = site.siteId;
-  if (DB.db) idbPut('meta', { key: 'activeSiteId', value: site.siteId }).catch(() => {});
+  if (DB.db || DB.fallback) idbPut('meta', { key: 'activeSiteId', value: site.siteId }).catch(() => {});
   go(screen);
 }
 
