@@ -298,7 +298,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 
 /* 계산기 메뉴: 스크롤해도 항상 보이는 탭 바 (아이폰 네이티브 select 제거) */
 #app.calc .tabbar{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
-  position:sticky;top:0;z-index:28;padding:8px 0 10px;margin:-2px 0 2px;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:28;padding:8px 0 10px;margin:-2px 0 2px;
   background:linear-gradient(#000 76%,rgba(0,0,0,.92) 100%)}
 #app.calc .tabbar::-webkit-scrollbar{display:none}
 #app.calc .tabbar button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:999px;font-size:13.5px;
