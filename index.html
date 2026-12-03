@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.6</title>
+<title>운동장 종합관리 V13.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -759,6 +759,117 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
   #app.calc .v136 .v136-trt tr.all td{font-size:22px}
 }
 
+/* ================= V13.7 ⑧ 입체면도 확장 · 현장 달력 · 작업일지 ================= */
+/* 상태 6종 칩 */
+.chip.st-plan{color:#cfe3ff;background:#101d2e;border-color:#24405f}
+.chip.st-run{color:#b8ffd9;background:#0f2d20;border-color:#1e5138}
+.chip.st-hold{color:#ffe3a8;background:#2a2110;border-color:#5a4520}
+.chip.st-delay{color:#e6d8ff;background:#211735;border-color:#4a3570}
+.chip.st-done{color:#dbe8ff;background:#0f1c3a;border-color:#26418a}
+.chip.st-cancel{color:#ffc9c9;background:#2b1212;border-color:#5f2424}
+
+/* 달력 셀 — 상태 점·일지 수 */
+.cal-cell .cal-d{font-size:13px;font-weight:700;line-height:1.1}
+.cal-cell .mark{display:flex;gap:2px;align-items:center;height:6px;margin-top:1px}
+.cal-cell .mark i{width:5px;height:5px;border-radius:50%;display:block}
+.cal-cell .cal-logn{position:absolute;right:2px;bottom:2px;font-size:9px;font-weight:800;color:#9fd8b8;background:#0d1a13;border:1px solid #1e5138;border-radius:6px;padding:0 3px;line-height:1.35}
+.cal-cell.sel .cal-logn{color:#04160d;background:#bff0d6;border-color:#8fd8b4}
+.cal-cell.sel .mark i{filter:saturate(.7) brightness(1.15)}
+
+/* 날짜 패널·빠른 메뉴 */
+.day-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+@media(min-width:560px){.day-sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.day-sum span{display:flex;justify-content:space-between;gap:6px;background:var(--input);border:1px solid var(--border);border-radius:9px;padding:6px 8px;font-size:11.5px;color:var(--muted)}
+.day-sum b{color:var(--ink);font-size:12.5px}
+.day-actions{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 4px}
+.day-actions .btn{flex:1 1 30%;min-width:96px;min-height:36px;font-size:11.5px}
+.day-sites{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+.day-site{display:block;text-align:left;width:100%;background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:8px 10px}
+.day-site .ds-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day-site .ds-top b{font-size:13px}
+.day-site .ds-meta{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.4}
+.day-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.day-menu .btn{min-height:42px;font-size:12px}
+.day-sheet-sum{margin-bottom:8px}
+
+/* 현장 선택 */
+.site-pick{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.site-pick-row{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.site-pick-row b{font-size:13px}
+.site-pick-row span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted)}
+.site-pick-row em{font-style:normal;color:#8fe0b4;font-weight:800}
+
+/* 상태 변경 */
+.status-big{font-size:24px;font-weight:900;letter-spacing:.02em;text-align:center;color:#04160d;background:var(--st,#60a5fa);border-radius:12px;padding:9px 8px;margin:2px 0 10px}
+.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.status-opt{min-height:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card2);color:#c9d6ce;font-size:12.5px;font-weight:800;padding:4px 2px;border-left:5px solid var(--st,#60a5fa)}
+.status-opt.on{background:#10251a;color:#eafff3;border-color:var(--st,#60a5fa);box-shadow:inset 0 0 0 1px var(--st,#60a5fa)}
+.hist-list{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.hist-row{background:var(--input);border-radius:8px;padding:6px 8px}
+.hist-row span{display:block;font-size:11.5px;font-weight:700}
+.hist-row small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.hist-empty{font-size:11px;color:var(--muted);padding:6px 2px}
+
+/* 작업일지 상단 */
+.log-head-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.log-head-actions .btn{flex:1 1 30%;min-width:96px;min-height:36px;font-size:11.5px}
+#logStatusBig{margin-top:8px}
+.log-status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--input);border:1px solid var(--border);border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--muted)}
+.lsb-status{font-size:15px;font-weight:900;color:#04160d;background:var(--st,#60a5fa);border-radius:999px;padding:2px 11px}
+.lsb-plan{color:#d8e8dd;font-weight:700}
+.lsb-upd{font-size:10.5px}
+.lsb-stage{font-size:10.5px;color:#8fe0b4;font-weight:800;margin-left:auto}
+.log-edit-status{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-left:5px solid var(--st,#60a5fa);background:#101813;border-radius:0 10px 10px 0;padding:7px 10px;margin:0 0 10px}
+.log-edit-status b{font-size:17px;font-weight:900;color:var(--st,#60a5fa)}
+.log-edit-status small{font-size:10.5px;color:var(--muted)}
+
+/* ⑧ 입체면도 확장 */
+.v137-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:4px 0 6px}
+.v137-modes .v137-hl.on{background:#3a2a05;border-color:#a97b16;color:#ffe3a8}
+.v137-cvwrap{position:relative}
+.v137-badge{position:absolute;z-index:5;pointer-events:none;background:#07120c;border:1px solid #2f8a5c;color:#c9ffdf;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.v137-scopebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;background:#0d1210;border:1px solid #26332b;border-radius:11px;padding:7px 9px}
+.v137-scopebar>span{font-size:10.5px;font-weight:800;color:#93a79b}
+.v137-scopebtns{display:flex;gap:4px;flex-wrap:wrap}
+.v137-scopebtns .v135-chip{min-height:32px;font-size:11px;padding:4px 9px}
+.v137-warn{background:#1c1206;border:1px solid #6b4a12;border-radius:11px;padding:8px 10px;margin:0 0 9px}
+.v137-warn.ok{background:#0d1a13;border-color:#1e5138;color:#9fd8b8;font-size:11.5px}
+.v137-wline{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:11px;line-height:1.45;color:#f0cf8a;border-bottom:1px solid #3a2a0d}
+.v137-wline:last-child{border-bottom:0}
+.v137-wline b{flex:0 0 auto;color:#ffd98a;font-size:10px;background:#3a2a0d;border-radius:6px;padding:1px 5px;margin-top:1px}
+.v137-sum{margin:9px 0}
+.v137-sum-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px}
+.v137-sum-h b{font-size:13.5px}
+.v137-sum-h small{font-size:10px;color:var(--muted)}
+.v137-sum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+@media(min-width:620px){.v137-sum-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v137-sumrow{background:var(--input);border:1px solid #232d27;border-radius:9px;padding:6px 8px}
+.v137-sumrow span{display:block;font-size:10px;color:var(--muted);line-height:1.3}
+.v137-sumrow b{display:block;margin-top:2px;font-size:14px;font-variant-numeric:tabular-nums}
+.v137-sumrow b small{font-size:10px;color:var(--muted);margin-left:2px}
+.v137-sec{margin:0 0 9px}
+.v137-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 5px}
+.v137-sec-h b{font-size:13.5px}
+.v137-sec-h small{font-size:10.5px;color:var(--muted)}
+.v137-secbtns .v135-chip{flex:1 1 30%}
+.v137-posrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.v137-posrow span{font-size:11px;color:var(--muted);font-weight:700;flex:0 0 auto}
+.v137-posrow input[type=range]{flex:1 1 auto;min-width:0;accent-color:#19a966}
+.v137-posrow b{font-size:11.5px;color:#c9ffdf;flex:0 0 auto}
+.v137-secsvg{display:block;width:100%;height:auto;background:#0b100d;border-radius:10px}
+.v137-secbg{fill:#0e1512}
+.v137-fill{fill:#19a966;fill-opacity:.14}
+.v137-line{stroke-width:2.4}
+.v137-dot{fill:#ffd21f;stroke:#231c00;stroke-width:.8}
+.v137-dlabel{fill:#ffe9a8;font-size:8.5px;font-weight:800}
+.v137-secnote{font-size:10.5px;color:#8fa096;line-height:1.45;margin-top:5px}
+.v137-heat{display:inline-flex;align-items:center;gap:5px}
+.v137-heatbar{width:34px;height:9px;border-radius:3px;display:inline-block;background:linear-gradient(90deg,#202c3a,#2c688a,#4cac8e,#e2d04e,#e08638)}
+.v137-arrow{width:16px;height:0;border-top:2px solid #38bdf8;display:inline-block;position:relative}
+.v137-slope{width:16px;height:0;border-top:2px dashed #7dd3fc;display:inline-block}
+.cal-cell .cal-siten{position:absolute;left:2px;bottom:2px;font-size:9px;font-weight:800;color:#9fb0a6;background:#0d1512;border:1px solid #26332b;border-radius:6px;padding:0 3px;line-height:1.35}
+.cal-cell.sel .cal-siten{color:#04160d;background:#c8f0da;border-color:#8fd8b4}
+
 </style>
 </head>
 <body>
@@ -770,7 +881,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.6</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.7</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -816,9 +927,11 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
       <select class="input" id="listStatus" aria-label="상태 필터">
         <option value="all">전체 상태</option>
         <option value="예정">예정</option>
-        <option value="진행">진행</option>
-        <option value="완료">완료</option>
+        <option value="진행중">진행중</option>
         <option value="보류">보류</option>
+        <option value="연기">연기</option>
+        <option value="완료">완료</option>
+        <option value="취소">취소</option>
       </select>
       <input class="input" id="listFrom" type="date" aria-label="기간 시작">
       <input class="input" id="listTo" type="date" aria-label="기간 끝">
@@ -886,8 +999,14 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
         <div class="section tight">
           <div class="grid2">
             <label class="field" style="margin:0"><span>날짜</span><input class="input" id="logDate" type="date"></label>
-            <label class="field" style="margin:0"><span>현장</span><select class="input" id="logSite"></select></label>
+            <label class="field" style="margin:0"><span>현장명 선택</span><select class="input" id="logSite"></select></label>
           </div>
+          <div class="log-head-actions">
+            <button class="btn sm" type="button" id="logNewSite">+ 새 현장 등록</button>
+            <button class="btn sm" type="button" id="logStatusBtn">상태 변경</button>
+            <button class="btn sm" type="button" id="logPlanBtn">예정일 수정</button>
+          </div>
+          <div id="logStatusBig"></div>
           <small class="muted" style="display:block;margin-top:6px">현장·날짜를 고르면 아래에 계산기 연동 요약이 바로 표시됩니다.</small>
         </div>
         <div id="logList"></div>
@@ -985,7 +1104,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.6", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.7", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -1086,7 +1205,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.6',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.7',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -4742,6 +4861,1230 @@ window.__FM136 = {
   },
 };
 
+/* ===================== V13.7 ⑧ 입체면도 확장 =====================
+   V13.5 ⑧ 화면 위에 다음을 더한다.
+   - 명암(빛 방향) 쉐이딩, 색상 높이맵, 등고선 강화, 구배 방향선
+   - 단면 미리보기(가로·세로·대각선) + 지점 높이(전) 표시
+   - 라벨 가독성(외곽선·반투명 배경·겹침 방지), 최고점·최저점 표시
+   - '구배 강조 시점'(자동 각도)과 '입체 강조 모드'(원터치)
+   - 사이드 폭·높이 드래그 핸들 + 실시간 배지 + 적용 범위 + 경고
+   - 물길 보기(전체/주요/배수로 강조) + 물 고임 지점 표시
+   - 자재층 분해도 + 최소 시각 두께 안내 + 하단 요약 카드
+   계산(v)과 저장 데이터는 건드리지 않는다. 드래그·토글은 미리보기(v135.draft)만 바꾼다. */
+
+const v137EditBase = v135EditHTML;
+const v137MarkBase = v135MarkButtons;
+function v137Toast(m) { try { if (typeof toast === 'function') toast(m); } catch (err) { /* ignore */ } }
+
+const V137_WATER = [['all', '전체 흐름'], ['main', '주요 흐름만'], ['drain', '배수로 방향 강조']];
+const V137_SCOPE = [['all', '전체 동일'], ['lr', '좌우 동일'], ['tb', '상하 동일'], ['one', '각 면 개별']];
+
+function v137Blank() {
+  return {
+    tg: { shade: true, hmap: false, slope: false, water: false, labels: true, explode: false, handles: true, minvis: true },
+    water: 'all', sec: { axis: 'long', pos: 0.5 }, scope: 'all', hl: false,
+  };
+}
+
+function v137Store() {
+  let s = v.v137;
+  if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+  const d = v137Blank();
+  if (!s.tg || typeof s.tg !== 'object') s.tg = {};
+  Object.keys(d.tg).forEach((k) => { if (typeof s.tg[k] !== 'boolean') s.tg[k] = d.tg[k]; });
+  if (!V137_WATER.some((x) => x[0] === s.water)) s.water = 'all';
+  if (!s.sec || typeof s.sec !== 'object') s.sec = { axis: 'long', pos: 0.5 };
+  if (!['long', 'short', 'diag'].includes(s.sec.axis)) s.sec.axis = 'long';
+  if (!Number.isFinite(Number(s.sec.pos))) s.sec.pos = 0.5;
+  s.sec.pos = v131Clamp(Number(s.sec.pos), 0, 1);
+  if (!V137_SCOPE.some((x) => x[0] === s.scope)) s.scope = 'all';
+  if (typeof s.hl !== 'boolean') s.hl = false;
+  v.v137 = s;
+  return s;
+}
+
+/* ---------------------------------------------------------- 색 */
+const V137_HEAT = [
+  [0.0, [32, 44, 58]], [0.32, [44, 104, 138]], [0.58, [76, 172, 142]], [0.8, [226, 208, 78]], [1.0, [224, 134, 56]],
+];
+function v137Heat(u) {
+  const t = v131Clamp(u, 0, 1);
+  let a = V137_HEAT[0], b = V137_HEAT[V137_HEAT.length - 1];
+  for (let i = 0; i < V137_HEAT.length - 1; i++) {
+    if (t >= V137_HEAT[i][0] && t <= V137_HEAT[i + 1][0]) { a = V137_HEAT[i]; b = V137_HEAT[i + 1]; break; }
+  }
+  const k = b[0] === a[0] ? 0 : (t - a[0]) / (b[0] - a[0]);
+  const c = a[1].map((x, i) => Math.round(x + (b[1][i] - x) * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+/* ---------------------------------------------------------- 범위·요약 값 */
+function v137Range(g, P) {
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) {
+    const h = v135Surface(i / 20, j / 20, g, P);
+    if (h === null) continue;
+    if (h < mn) mn = h;
+    if (h > mx) mx = h;
+  }
+  if (!isFinite(mn)) return { min: 0, max: 0 };
+  return { min: mn, max: mx };
+}
+
+function v137Summary(g, P) {
+  const layers = v135Stack(g, P);
+  const rg = v137Range(g, P);
+  const avg = v135AvgH(g, P);
+  const dust = layers.filter((l) => l.key === 'dust').reduce((a, l) => a + l.thick, 0);
+  const agg = layers.filter((l) => l.key !== 'dust' && l.key !== 'masa').reduce((a, l) => a + l.thick, 0);
+  const masa = layers.filter((l) => l.key === 'masa').reduce((a, l) => a + l.thick, 0);
+  return {
+    L: g.L, W: g.W, hmin: rg.min, hmax: rg.max, center: P.center, avg,
+    dust, agg, masa, layers: layers.length,
+  };
+}
+
+function v137SummaryHTML(g, P) {
+  const s = v137Summary(g, P);
+  const row = (k, v2, unit) => `<div class="v137-sumrow"><span>${k}</span><b>${v2}${unit ? `<small>${unit}</small>` : ''}</b></div>`;
+  return `<div class="panel v135 v137-sum" id="v137sumbox">
+    <div class="v137-sum-h"><b>입체면도 요약</b><small>과장 배율과 무관한 실제 값</small></div>
+    <div class="v137-sum-grid">
+      ${row('가로 × 세로', `${v135F(s.L, 1)} × ${v135F(s.W, 1)}`, 'm')}
+      ${row('최고 높이', v135F(s.hmax, 1), '전')}
+      ${row('최저 높이', v135F(s.hmin, 1), '전')}
+      ${row('센터 높이', v135F(s.center, 1), '전')}
+      ${row('평균 높이', v135F(s.avg, 1), '전')}
+      ${row('석분 평균 두께', v135F(s.dust, 1), '전')}
+      ${row('골재 평균 두께', v135F(s.agg, 1), '전')}
+      ${row('자재층 수', String(s.layers), '층')}
+    </div>
+  </div>`;
+}
+
+/* ---------------------------------------------------------- 경고 */
+function v137Warnings(g, P) {
+  const out = [];
+  const rise = g.rise === null || g.rise === undefined ? null : Number(g.rise);
+  if (rise !== null) {
+    if (P.center > rise + 0.05) out.push({ k: 'height', msg: `센터 ${v135F(P.center, 1)}전 > 현장 설계 최고 높이 ${v135F(rise, 1)}전 · 전체 설계 높이 초과` });
+    V135_DIRS.forEach((d) => {
+      const p = P.dirs[d.k];
+      if (p.h > rise + 0.05) out.push({ k: 'height', msg: `${d.name} 사이드 ${v135F(p.h, 1)}전 > 설계 최고 ${v135F(rise, 1)}전 · 전체 설계 높이 초과` });
+    });
+  }
+  V135_DIRS.forEach((d) => {
+    const p = P.dirs[d.k];
+    if (p.h > P.center + 0.05) out.push({ k: 'twist', msg: `${d.name} 사이드 ${v135F(p.h, 1)}전 > 센터 ${v135F(P.center, 1)}전 · 배수 방향이 뒤집힙니다(물이 센터로 고임)` });
+  });
+  const thick = v135ThickDefault(g, P);
+  const rg = v137Range(g, P);
+  if (rg.min > 0.5 && thick > rg.min + 0.05) out.push({ k: 'thick', msg: `포설 두께 ${v135F(thick, 1)}전 > 최저 지점 ${v135F(rg.min, 1)}전 · 최소 마감 두께 확보 불가(자재가 바닥 아래로 내려감)` });
+  if (thick > rg.max + 0.05) out.push({ k: 'thick', msg: `포설 두께 ${v135F(thick, 1)}전 > 최고 높이 ${v135F(rg.max, 1)}전 · 전체 설계 높이 초과` });
+  return out;
+}
+
+function v137WarnHTML(g, P) {
+  const w = v137Warnings(g, P);
+  if (!w.length) return '<div class="v137-warn ok">현재 설정에 경고가 없습니다.</div>';
+  return `<div class="v137-warn">${w.map((x) => `<div class="v137-wline"><b>${x.k === 'twist' ? '배수 방향' : x.k === 'thick' ? '마감 두께' : '설계 높이'}</b><span>${esc(x.msg)}</span></div>`).join('')}</div>`;
+}
+
+/* ---------------------------------------------------------- 물 흐름 */
+function v137WaterData(g, P, n) {
+  const N = n || 12;
+  const H2 = [];
+  for (let j = 0; j <= N; j++) {
+    const row = [];
+    for (let i = 0; i <= N; i++) {
+      const h = v135Surface(i / N, j / N, g, P);
+      row.push(h === null ? (g.side || 0) : h);
+    }
+    H2.push(row);
+  }
+  const arrows = [];
+  for (let j = 1; j < N; j++) {
+    for (let i = 1; i < N; i++) {
+      const dx = H2[j][i + 1] - H2[j][i - 1];
+      const dy = H2[j + 1][i] - H2[j - 1][i];
+      const mag = Math.hypot(dx, dy);
+      if (mag < 1e-4) continue;
+      arrows.push({ x: i / N, y: j / N, dx: -dx / mag, dy: -dy / mag, mag });
+    }
+  }
+  const pools = [];
+  for (let j = 1; j < N; j++) {
+    for (let i = 1; i < N; i++) {
+      const h = H2[j][i];
+      let low = true;
+      for (let a = -1; a <= 1 && low; a++) for (let b = -1; b <= 1; b++) {
+        if (!a && !b) continue;
+        if (H2[j + a][i + b] < h - 1e-6) { low = false; break; }
+      }
+      if (low) pools.push({ x: i / N, y: j / N, h });
+    }
+  }
+  return { arrows, pools, grid: H2, N };
+}
+
+function v137WaterFiltered(g, P, mode) {
+  const d = v137WaterData(g, P, 12);
+  let arrows = d.arrows;
+  if (mode === 'main') {
+    const mags = arrows.map((a) => a.mag).sort((a, b) => a - b);
+    const cut = mags.length ? mags[Math.floor(mags.length * 0.55)] : 0;
+    arrows = arrows.filter((a) => a.mag >= cut);
+  } else if (mode === 'drain') {
+    arrows = arrows.filter((a) => a.x <= 0.2 || a.x >= 0.8 || a.y <= 0.2 || a.y >= 0.8);
+  }
+  return { arrows, pools: d.pools, mode: mode || 'all' };
+}
+
+/* ---------------------------------------------------------- 단면 미리보기 */
+function v137SectionPts(g, P, axis, pos, N, G) {
+  const n = N || 40;
+  const gg = G || g;
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    let x, y;
+    if (axis === 'short') { x = pos; y = t; }
+    else if (axis === 'diag') { x = t; y = t + (pos - 0.5); }
+    else { x = t; y = pos; }
+    if (x < -1e-9 || x > 1 + 1e-9 || y < -1e-9 || y > 1 + 1e-9) continue;
+    const h = v135Surface(v131Clamp(x, 0, 1), v131Clamp(y, 0, 1), gg, P);
+    out.push({ t, x, y, h });
+  }
+  return out;
+}
+
+function v137Section(g, P) {
+  const st = v137Store();
+  const axis = st.sec.axis, pos = st.sec.pos;
+  const pts = v137SectionPts(g, P, axis, pos, 40);
+  const hs = pts.map((p) => p.h).filter((h) => h !== null);
+  return {
+    axis, pos, pts,
+    min: hs.length ? Math.min(...hs) : 0,
+    max: hs.length ? Math.max(...hs) : 0,
+    length: axis === 'short' ? g.W : (axis === 'diag' ? Math.hypot(g.L || 0, g.W || 0) * (1 - Math.abs(pos - 0.5) * 2 * 0 + 0) : g.L),
+  };
+}
+
+function v137SecHTML(g, P) {
+  const st = v137Store();
+  const S = v137Section(g, P);
+  const bx = 34, bw = 272, by = 18, bh = 84;
+  const lo = Math.min(S.min, P.center, 0) - 2, hi = Math.max(S.max, P.center, 0) + 2;
+  const X = (i, total) => bx + (i / Math.max(1, total)) * bw;
+  const Y = (v2) => by + bh - ((v2 - lo) / Math.max(1e-6, hi - lo)) * bh;
+  const real = v137SectionPts(g, P, S.axis, S.pos, 40, { ...g, edgeMode: 'common', ref: null });
+  let path = '';
+  real.forEach((p, i) => { if (p.h === null) return; path += `${path ? 'L' : 'M'}${X(i, real.length - 1).toFixed(1)} ${Y(p.h).toFixed(1)}`; });
+  const dots = [];
+  const step = Math.max(1, Math.floor(real.length / 6));
+  for (let i = 0; i < real.length; i += step) if (real[i].h !== null) dots.push({ i, h: real[i].h });
+  const zeroY = Y(0), cY = Y(P.center);
+  const axisName = S.axis === 'long' ? '가로 단면(긴쪽)' : S.axis === 'short' ? '세로 단면(짧은쪽)' : '대각선 단면';
+  const posName = S.axis === 'long' ? `세로 위치 ${Math.round(S.pos * 100)}%` : S.axis === 'short' ? `가로 위치 ${Math.round(S.pos * 100)}%` : `대각선 위치 ${Math.round(S.pos * 100)}%`;
+  const btns = [['long', '가로'], ['short', '세로'], ['diag', '대각선']].map(([k, l]) => `<button type="button" class="v135-chip${S.axis === k ? ' on' : ''}" data-action="v137-sec-axis" data-arg="${k}" aria-pressed="${S.axis === k}">${l}</button>`).join('');
+  return `<div class="panel v135 v137-sec" id="v137secbox">
+    <div class="v137-sec-h"><b>단면 미리보기</b><small>${axisName} · ${posName}</small></div>
+    <div class="v135-row v137-secbtns">${btns}</div>
+    <label class="v137-posrow"><span>단면 위치</span><input type="range" min="0" max="1" step="0.05" value="${S.pos}" data-v137sec="pos" aria-label="단면 위치"><b>${Math.round(S.pos * 100)}%</b></label>
+    <svg viewBox="0 0 340 150" class="v137-secsvg" aria-label="${axisName}">
+      <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" class="v137-secbg"/>
+      <line x1="${bx}" y1="${zeroY.toFixed(1)}" x2="${bx + bw}" y2="${zeroY.toFixed(1)}" class="v135-zero"/>
+      <path d="${path}" class="v135-fill v137-fill"/>
+      <path d="${path}" class="v135-line v137-line"/>
+      ${dots.map((d) => `<circle cx="${X(d.i, real.length - 1).toFixed(1)}" cy="${Y(d.h).toFixed(1)}" r="2.6" class="v137-dot"/><text x="${X(d.i, real.length - 1).toFixed(1)}" y="${(Y(d.h) - 6).toFixed(1)}" text-anchor="middle" class="v137-dlabel">${v135F(d.h, 1)}</text>`).join('')}
+      <text x="${bx}" y="${by + bh + 15}" class="v135-ax">0</text>
+      <text x="${bx + bw}" y="${by + bh + 15}" text-anchor="end" class="v135-ax">${S.axis === 'short' ? '짧은쪽' : '긴쪽'} 끝</text>
+      <text x="${bx + 3}" y="${by + 9}" class="v135-ax">최고 ${v135F(S.max, 1)}전 · 최저 ${v135F(S.min, 1)}전</text>
+    </svg>
+    <div class="v137-secnote">표시 수치는 모두 실제 높이(전)입니다. 단면 위치를 옮기면 그 지점의 높이를 7개 지점에서 읽을 수 있습니다.</div>
+  </div>`;
+}
+
+/* ---------------------------------------------------------- 3D 그리기 */
+let v137Last = { handles: [], shade: null, minVis: false, flow: null, labels: 0, ratio: '' };
+
+function v137RoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+
+function v137Paint() {
+  if (tab !== 'view3d') return;
+  const cv = document.getElementById('v135canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const cssW = Math.max(160, cv.clientWidth || 320);
+  const cssH = Math.max(160, cv.clientHeight || 300);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const pw = Math.round(cssW * dpr), ph = Math.round(cssH * dpr);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  ctx.textBaseline = 'middle';
+
+  const g = geo();
+  if (g.L === null || g.W === null) {
+    ctx.fillStyle = '#8fa89a';
+    ctx.textAlign = 'center';
+    ctx.font = '12px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+    ctx.fillText('가로·세로 규격을 입력하면 입체면도가 표시됩니다', cssW / 2, cssH / 2);
+    v137Last = { handles: [], shade: null, minVis: false, flow: null, labels: 0, ratio: '' };
+    return;
+  }
+  const st = v135Store(), C = st.view, R = v137Store();
+  const P = v135Params(g, 'draft');
+  const L = g.L, W = g.W;
+  const exag = C.exag;
+
+  const N = 30;
+  const nx = Math.max(8, Math.round(L >= W ? N : N * L / W));
+  const ny = Math.max(8, Math.round(L >= W ? N * W / L : N));
+  const Hm = [];
+  let hmin = Infinity, hmax = -Infinity;
+  for (let j = 0; j <= ny; j++) {
+    const row = [];
+    for (let i = 0; i <= nx; i++) {
+      const hh = v135Surface(i / nx, j / ny, g, P);
+      const val = hh === null ? (g.side || 0) : hh;
+      row.push(val);
+      if (val < hmin) hmin = val;
+      if (val > hmax) hmax = val;
+    }
+    Hm.push(row);
+  }
+  if (!isFinite(hmin)) { hmin = 0; hmax = 0; }
+  const spread = Math.max(1e-6, hmax - hmin);
+  const layers = v135Stack(g, P);
+  const thickTotal = layers.reduce((a, r) => a + r.thick, 0);
+  const topMat = layers.length ? layers[layers.length - 1].mat : V135_MAT.dust;
+
+  const cyaw = Math.cos(C.yaw), syaw = Math.sin(C.yaw), cp = Math.cos(C.pitch), sp = Math.sin(C.pitch);
+  const Zof = (h) => (h / 100) * exag;
+  const raw = (X, Y, Z) => {
+    const xr = X * cyaw - Y * syaw;
+    const yr = X * syaw + Y * cyaw;
+    return { x: xr, y: -(yr * sp + Z * cp), d: yr * cp - Z * sp };
+  };
+  const gapU = R.tg.explode && layers.length > 1 ? Math.max(0.6, spread * 0.05, thickTotal * 0.18) : 0;
+  const stackBottom = thickTotal + gapU * Math.max(0, layers.length - 1);
+  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+  const zLo = Zof(hmin - stackBottom), zHi = Zof(hmax);
+  for (const X of [-L / 2, L / 2]) for (const Y of [-W / 2, W / 2]) for (const Z of [zLo, zHi, 0]) {
+    const p = raw(X, Y, Z);
+    if (p.x < bx0) bx0 = p.x;
+    if (p.x > bx1) bx1 = p.x;
+    if (p.y < by0) by0 = p.y;
+    if (p.y > by1) by1 = p.y;
+  }
+  const fit = Math.min((cssW - 18) / Math.max(1e-6, bx1 - bx0), (cssH - 18) / Math.max(1e-6, by1 - by0));
+  const sc = Math.max(1, fit) * C.zoom;
+  const ox = cssW / 2 - ((bx0 + bx1) / 2) * sc + C.px * cssW;
+  const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH - cssH * 0.03;
+  const proj = (X, Y, Z) => { const p = raw(X, Y, Z); return { x: ox + p.x * sc, y: oy + p.y * sc, d: p.d }; };
+  v135LastScale = { xy: sc, z: sc * exag, exag, cssW, cssH };
+  v135Dbg = { nx, ny, hmin, hmax, spread };
+
+  const PX = (i) => (i / nx - 0.5) * L;
+  const PY = (j) => (j / ny - 0.5) * W;
+
+  /* 최소 시각 두께(화면 2.5px 이상) — 실제 수치는 그대로, 그리기만 보정 */
+  const minVisT = R.tg.minvis ? Math.min(Math.max(0.4, thickTotal * 0.35), 250 / Math.max(1e-6, sc * exag)) : 0;
+  let minVisApplied = false;
+  const drawLayers = layers.map((r) => {
+    const t = Math.max(r.thick, minVisT);
+    if (t > r.thick + 1e-9) minVisApplied = true;
+    return { ...r, draw: t };
+  });
+  const drawTotal = drawLayers.reduce((a, r) => a + r.draw, 0) + gapU * Math.max(0, drawLayers.length - 1);
+
+  /* 명암(빛 방향) */
+  const lightAngle = C.yaw - 0.9;
+  const LX = Math.cos(lightAngle) * 0.55, LY = Math.sin(lightAngle) * 0.55, LZ = 0.62;
+  const shadeAt = (i, j) => {
+    if (!R.tg.shade) return 1;
+    const i0 = Math.max(0, i - 1), i1 = Math.min(nx, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(ny, j + 1);
+    const gx = (Hm[j][i1] - Hm[j][i0]) / Math.max(1e-6, (i1 - i0) * spread);
+    const gy = (Hm[j1][i] - Hm[j0][i]) / Math.max(1e-6, (j1 - j0) * spread);
+    const nxv = -gx * 6, nyv = -gy * 6;
+    const len = Math.hypot(nxv, nyv, 1);
+    const dot = Math.max(0, (nxv * LX + nyv * LY + LZ) / len);
+    return 0.58 + 0.62 * dot;
+  };
+  let shMin = Infinity, shMax = -Infinity;
+
+  const quads = [];
+  const addQuad = (pts, fill, stroke, dep) => { quads.push({ pts, fill, stroke, dep }); };
+
+  /* 바닥 */
+  const basePts = [proj(-L / 2, -W / 2, zLo), proj(L / 2, -W / 2, zLo), proj(L / 2, W / 2, zLo), proj(-L / 2, W / 2, zLo)];
+  basePts.forEach((p) => { /* depth ignored */ });
+
+  /* 표면 격자 */
+  const surf = [];
+  for (let j = 0; j <= ny; j++) {
+    const sRow = [];
+    for (let i = 0; i <= nx; i++) sRow.push(proj(PX(i), PY(j), Zof(Hm[j][i])));
+    surf.push(sRow);
+  }
+
+  /* 각 층 판(plate) 그리기 — 분해도는 층 사이 간격 */
+  for (let k = drawLayers.length - 1; k >= 0; k--) {
+    const r = drawLayers[k];
+    let above = 0;
+    for (let m = k + 1; m < drawLayers.length; m++) above += drawLayers[m].draw;
+    const gapOff = gapU * (drawLayers.length - 1 - k);
+    const topZ = (i, j) => Zof(Hm[j][i] - above - gapOff);
+    const botZ = (i, j) => Zof(Hm[j][i] - above - gapOff - r.draw);
+    if (R.tg.explode) {
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const a = proj(PX(i), PY(j), topZ(i, j));
+          const b = proj(PX(i + 1), PY(j), topZ(i + 1, j));
+          const c = proj(PX(i + 1), PY(j + 1), topZ(i + 1, j + 1));
+          const d = proj(PX(i), PY(j + 1), topZ(i, j + 1));
+          const h2 = (Hm[j][i] + Hm[j][i + 1] + Hm[j + 1][i + 1] + Hm[j + 1][i]) / 4;
+          const u = (h2 - hmin) / spread;
+          const f = shadeAt(i, j);
+          const fill = R.tg.hmap ? v137Heat(u) : v135Shade(r.mat.color, 0.86 + 0.24 * u);
+          addQuad([a, b, c, d], v135Shade(fill.startsWith('#') ? fill : hexOf(fill), f), null, (a.d + b.d + c.d + d.d) / 4);
+        }
+      }
+      /* 판 옆면 */
+      const edges = [
+        { n: nx, at: (i) => [i, 0] }, { n: nx, at: (i) => [i, ny] },
+        { n: ny, at: (j) => [0, j] }, { n: ny, at: (j) => [nx, j] },
+      ];
+      edges.forEach((ed) => {
+        for (let i = 0; i < ed.n; i++) {
+          const q0 = ed.at(i), q1 = ed.at(i + 1);
+          const p0 = proj(PX(q0[0]), PY(q0[1]), topZ(q0[0], q0[1]));
+          const p1 = proj(PX(q1[0]), PY(q1[1]), topZ(q1[0], q1[1]));
+          const p2 = proj(PX(q1[0]), PY(q1[1]), botZ(q1[0], q1[1]));
+          const p3 = proj(PX(q0[0]), PY(q0[1]), botZ(q0[0], q0[1]));
+          addQuad([p0, p1, p2, p3], v135Shade(r.mat.color, 0.78), r.mat.color, (p0.d + p1.d + p2.d + p3.d) / 4);
+        }
+      });
+    }
+  }
+
+  /* 최상층 윗면(기본 모드) */
+  if (!R.tg.explode) {
+    for (let j = 0; j < ny; j++) {
+      for (let i = 0; i < nx; i++) {
+        const a = surf[j][i], b = surf[j][i + 1], c = surf[j + 1][i + 1], d = surf[j + 1][i];
+        const zavg = (Hm[j][i] + Hm[j][i + 1] + Hm[j + 1][i + 1] + Hm[j + 1][i]) / 4;
+        const u = (zavg - hmin) / spread;
+        const f = shadeAt(i, j);
+        if (f < shMin) shMin = f;
+        if (f > shMax) shMax = f;
+        const baseCol = R.tg.hmap ? v137Heat(u) : v135Shade(topMat.color, 0.86 + 0.24 * u);
+        addQuad([a, b, c, d], v135Shade(hexOf(baseCol), f), null, (a.d + b.d + c.d + d.d) / 4);
+      }
+    }
+    /* 옆면 자재 밴드 */
+    if (C.tg.layer) {
+      const edges = [
+        { n: nx, at: (i) => [i, 0] }, { n: nx, at: (i) => [i, ny] },
+        { n: ny, at: (j) => [0, j] }, { n: ny, at: (j) => [nx, j] },
+      ];
+      edges.forEach((ed) => {
+        for (let i = 0; i < ed.n; i++) {
+          const q0 = ed.at(i), q1 = ed.at(i + 1);
+          const h0 = Hm[q0[1]][q0[0]], h1 = Hm[q1[1]][q1[0]];
+          const X0 = PX(q0[0]), Y0 = PY(q0[1]), X1 = PX(q1[0]), Y1 = PY(q1[1]);
+          let above = 0;
+          drawLayers.forEach((r) => { above += r.draw; });
+          drawLayers.forEach((r) => {
+            above -= r.draw;
+            const zt0 = h0 - above, zt1 = h1 - above;
+            const p0 = proj(X0, Y0, Zof(zt0)), p1 = proj(X1, Y1, Zof(zt1));
+            const p2 = proj(X1, Y1, Zof(zt1 - r.draw)), p3 = proj(X0, Y0, Zof(zt0 - r.draw));
+            addQuad([p0, p1, p2, p3], v135Shade(r.mat.color, 0.9), r.mat.color, (p0.d + p1.d + p2.d + p3.d) / 4);
+          });
+        }
+      });
+    }
+  } else if (R.tg.shade) {
+    const f = 1;
+    if (f < shMin) shMin = f;
+    if (f > shMax) shMax = f;
+  }
+
+  /* 그리기: 먼 것부터 */
+  ctx.fillStyle = V135_MAT.base.color;
+  ctx.strokeStyle = V135_MAT.base.edge;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(basePts[0].x, basePts[0].y);
+  for (let i = 1; i < 4; i++) ctx.lineTo(basePts[i].x, basePts[i].y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  if (C.tg.drain) {
+    const ring = [[0, 0], [L, 0], [L, W], [0, W]].map(([x, y]) => proj(x - L / 2, y - W / 2, Zof(0)));
+    for (let i = 0; i < 4; i++) {
+      const a = ring[i], b = ring[(i + 1) % 4];
+      quads.push({ pts: [a, b], fill: null, stroke: V135_MAT.drain.color, width: 3, dep: (a.d + b.d) / 2 });
+    }
+  }
+
+  quads.sort((p, q) => q.dep - p.dep);
+  for (const q of quads) {
+    if (q.pts.length === 2) {
+      ctx.beginPath();
+      ctx.moveTo(q.pts[0].x, q.pts[0].y);
+      ctx.lineTo(q.pts[1].x, q.pts[1].y);
+      ctx.strokeStyle = q.stroke;
+      ctx.lineWidth = q.width || 3;
+      ctx.stroke();
+      continue;
+    }
+    ctx.beginPath();
+    ctx.moveTo(q.pts[0].x, q.pts[0].y);
+    for (let i = 1; i < q.pts.length; i++) ctx.lineTo(q.pts[i].x, q.pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = q.fill;
+    ctx.fill();
+    ctx.strokeStyle = q.stroke || q.fill;
+    ctx.lineWidth = q.stroke ? 0.6 : 0.8;
+    ctx.stroke();
+  }
+
+  /* 등고선 (강화) */
+  if (C.tg.contour && spread > 1e-6) {
+    const dark = v135Lum(topMat.color) > 0.55;
+    ctx.setLineDash([]);
+    ctx.strokeStyle = dark ? 'rgba(12,16,12,0.46)' : 'rgba(226,255,240,0.4)';
+    ctx.lineWidth = 1.15;
+    const levels = 7;
+    for (let n2 = 1; n2 <= levels; n2++) {
+      const lev = hmin + spread * n2 / (levels + 1);
+      ctx.beginPath();
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const A = Hm[j][i], B2 = Hm[j][i + 1], Cc = Hm[j + 1][i + 1], D = Hm[j + 1][i];
+          const ins = (x) => x < lev;
+          const idx = (ins(A) ? 1 : 0) | (ins(B2) ? 2 : 0) | (ins(Cc) ? 4 : 0) | (ins(D) ? 8 : 0);
+          if (idx === 0 || idx === 15) continue;
+          const cut = (v1, v2, p1, p2) => {
+            const dd = v2 - v1;
+            const t = Math.abs(dd) < 1e-9 ? 0.5 : v131Clamp((lev - v1) / dd, 0, 1);
+            return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };
+          };
+          const T = () => cut(A, B2, surf[j][i], surf[j][i + 1]);
+          const Rr = () => cut(B2, Cc, surf[j][i + 1], surf[j + 1][i + 1]);
+          const Bo = () => cut(Cc, D, surf[j + 1][i + 1], surf[j + 1][i]);
+          const Le = () => cut(D, A, surf[j + 1][i], surf[j][i]);
+          const seg = (p, q) => { ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); };
+          switch (idx) {
+            case 1: case 13: seg(Le(), T()); break;
+            case 2: case 14: seg(T(), Rr()); break;
+            case 3: case 12: seg(Le(), Rr()); break;
+            case 4: case 11: seg(Rr(), Bo()); break;
+            case 6: case 9: seg(T(), Bo()); break;
+            case 7: case 8: seg(Le(), Bo()); break;
+            case 5: seg(Le(), T()); seg(Bo(), Rr()); break;
+            case 10: seg(Le(), Bo()); seg(T(), Rr()); break;
+            default: break;
+          }
+        }
+      }
+      ctx.stroke();
+    }
+  }
+
+  /* 석분 포설 시작 경계 */
+  const insL = Math.min(P.dirs.left.off, L / 2), insR = Math.min(P.dirs.right.off, L / 2);
+  const insB = Math.min(P.dirs.bottom.off, W / 2), insT = Math.min(P.dirs.top.off, W / 2);
+  if (insL + insR > 0.01 || insB + insT > 0.01) {
+    const pts = [
+      [insL - L / 2, insB - W / 2], [L / 2 - insR, insB - W / 2], [L / 2 - insR, W / 2 - insT], [insL - L / 2, W / 2 - insT],
+    ].map(([X, Y]) => {
+      const tx = (X + L / 2) / L, ty = (Y + W / 2) / W;
+      const hh = v135Surface(tx, ty, g, P);
+      return proj(X, Y, Zof(hh === null ? (g.side || 0) : hh));
+    });
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(240,190,60,0.95)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 구배 방향선 */
+  if (R.tg.slope) {
+    ctx.save();
+    V135_DIRS.forEach((d) => {
+      const p = P.dirs[d.k];
+      const c = d.axis === 'long' ? (g.cx ?? 0.5) : (g.cy ?? 0.5);
+      const edgeT = d.a === 0 ? 0 : 1;
+      const p0 = d.axis === 'long'
+        ? proj((c - 0.5) * L, (edgeT - 0.5) * W, Zof(P.center))
+        : proj((edgeT - 0.5) * L, (c - 0.5) * W, Zof(P.center));
+      const endT = d.a === 0 ? Math.min(p.off / (d.axis === 'long' ? L : W), 0.5) : 1 - Math.min(p.off / (d.axis === 'long' ? L : W), 0.5);
+      const p1 = d.axis === 'long'
+        ? proj((endT - 0.5) * L, (c - 0.5) * W, Zof(p.h))
+        : proj((c - 0.5) * L, (endT - 0.5) * W, Zof(p.h));
+      ctx.strokeStyle = 'rgba(125,211,252,0.9)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p1.x - 8 * Math.cos(ang - 0.42), p1.y - 8 * Math.sin(ang - 0.42));
+      ctx.lineTo(p1.x - 8 * Math.cos(ang + 0.42), p1.y - 8 * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(125,211,252,0.95)';
+      ctx.fill();
+      const gr = p.grade;
+      const mid = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+      if (gr !== null) {
+        ctx.font = '800 10px system-ui,-apple-system,sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+        const lx = mid.x + (p1.x - p0.x) * 0.18;
+        const ly = mid.y - 9;
+        ctx.strokeText(`${Math.abs(gr).toFixed(2)}%`, lx, ly);
+        ctx.fillStyle = '#bfe6ff';
+        ctx.fillText(`${Math.abs(gr).toFixed(2)}%`, lx, ly);
+      }
+    });
+    ctx.restore();
+  }
+
+  /* 물 흐름 + 고임 지점 */
+  const flow = R.tg.water ? v137WaterFiltered(g, P, R.water) : { arrows: [], pools: [] };
+  if (R.tg.water) {
+    const hyp = v137WaterData(g, P, 12);
+    const maxMag = Math.max(1e-6, ...hyp.arrows.map((a) => a.mag));
+    ctx.save();
+    flow.arrows.forEach((a) => {
+      const h0 = v135Surface(a.x, a.y, g, P);
+      if (h0 === null) return;
+      const s0 = proj((a.x - 0.5) * L, (a.y - 0.5) * W, Zof(h0));
+      const len = 7 + 9 * Math.min(1, a.mag / maxMag);
+      const ex = s0.x + a.dx * len, ey = s0.y + a.dy * len;
+      ctx.strokeStyle = 'rgba(56,189,248,0.92)';
+      ctx.lineWidth = R.water === 'drain' ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(s0.x, s0.y);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      const ang = Math.atan2(ey - s0.y, ex - s0.x);
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - 5 * Math.cos(ang - 0.45), ey - 5 * Math.sin(ang - 0.45));
+      ctx.lineTo(ex - 5 * Math.cos(ang + 0.45), ey - 5 * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56,189,248,0.92)';
+      ctx.fill();
+    });
+    if (R.water === 'drain') {
+      const ring = [[0, 0], [L, 0], [L, W], [0, W]].map(([x, y]) => proj(x - L / 2, y - W / 2, Zof(0)));
+      ctx.strokeStyle = 'rgba(56,189,248,0.95)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(ring[0].x, ring[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(ring[i].x, ring[i].y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    flow.pools.forEach((p2) => {
+      const q = proj((p2.x - 0.5) * L, (p2.y - 0.5) * W, Zof(p2.h));
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(239,68,68,0.9)';
+      ctx.fill();
+      ctx.strokeStyle = '#2a0606';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.font = '800 9.5px system-ui,-apple-system,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd5d5';
+      ctx.fillText('물고임', q.x, q.y - 11);
+    });
+    ctx.restore();
+  }
+
+  /* 철근 */
+  if (C.tg.rebar) {
+    for (const p of g.rods) {
+      const rh = v135Surface(p.x, p.y, g, P);
+      if (rh === null) continue;
+      const q = proj((p.x - 0.5) * L, (p.y - 0.5) * W, Zof(rh));
+      const big = eq(p.x, 0.5) || eq(p.y, 0.5);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, big ? 2.6 : 1.9, 0, Math.PI * 2);
+      ctx.fillStyle = V135_MAT.rebar.color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(20,18,4,0.8)';
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+    }
+  }
+
+  /* 센터 기준점 */
+  const cxp = v131Clamp(g.cx ?? 0.5, 0, 1), cyp = v131Clamp(g.cy ?? 0.5, 0, 1);
+  const cTop = proj((cxp - 0.5) * L, (cyp - 0.5) * W, Zof(P.center));
+  const cBot = proj((cxp - 0.5) * L, (cyp - 0.5) * W, Zof(0));
+  ctx.strokeStyle = 'rgba(255,150,150,0.75)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cBot.x, cBot.y);
+  ctx.lineTo(cTop.x, cTop.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cTop.x, cTop.y, 4.6, 0, Math.PI * 2);
+  ctx.fillStyle = V135_MAT.center.color;
+  ctx.fill();
+  ctx.strokeStyle = '#2a0606';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  /* 라벨 (외곽선 + 반투명 배경 + 겹침 방지) */
+  const labels = [];
+  const addLabel = (text, x, y, color, size, bold) => labels.push({
+    text, x: v131Clamp(x, 6, cssW - 6), y: v131Clamp(y, 10, cssH - 8), color: color || '#e9fff3', size: size || 11, bold: !!bold,
+  });
+  const handles = [];
+  V135_DIRS.forEach((d) => {
+    const p = P.dirs[d.k];
+    const L2 = d.axis === 'long' ? L : W;
+    const c = d.axis === 'long' ? (g.cx ?? 0.5) : (g.cy ?? 0.5);
+    const mm = d.a === 0 ? p.off : L2 - p.off;
+    const nm = d.a === 0 ? c : 1 - c;
+    const X = d.axis === 'long' ? (mm - L / 2) : ((nm * L) - L / 2);
+    const Y = d.axis === 'long' ? ((nm * W) - W / 2) : (mm - W / 2);
+    const tx = d.axis === 'long' ? mm / L : nm;
+    const ty = d.axis === 'long' ? nm : mm / W;
+    const hh = v135Surface(v131Clamp(tx, 0, 1), v131Clamp(ty, 0, 1), g, P);
+    const q = proj(X, Y, Zof(hh === null ? p.h : hh));
+    if (R.tg.labels) addLabel(`${d.name} ${F(p.off, 2)}m · ${v135F(p.h, 1)}전`, q.x, q.y + (d.k === 'top' ? -16 : 16), '#ffe9a8', 11.5, true);
+    /* 드래그 핸들 */
+    const edgeX = d.axis === 'long' ? (d.a === 0 ? -L / 2 : L / 2) : X;
+    const edgeY = d.axis === 'long' ? Y : (d.a === 0 ? -W / 2 : W / 2);
+    const e0 = proj(edgeX, edgeY, Zof(0));
+    const c0 = proj(0, 0, Zof(0));
+    const vx = c0.x - e0.x, vy = c0.y - e0.y;
+    const vlen = Math.max(1e-6, Math.hypot(vx, vy));
+    const distM = d.axis === 'long' ? Math.abs((d.a === 0 ? c : 1 - c) * L) : Math.abs((d.a === 0 ? c : 1 - c) * W);
+    handles.push({
+      k: d.k, type: 'h', x: q.x, y: q.y - 26, name: d.name,
+      wx: vx / vlen, wy: vy / vlen, mperpx: distM / vlen, hperpx: Math.min(100 / Math.max(1e-6, sc * exag), Math.max(0.15, spread / 200)),
+    });
+    handles.push({
+      k: d.k, type: 'w', x: q.x, y: q.y, name: d.name,
+      wx: vx / vlen, wy: vy / vlen, mperpx: distM / vlen, hperpx: Math.min(100 / Math.max(1e-6, sc * exag), Math.max(0.15, spread / 200)),
+    });
+  });
+  addLabel(`센터 ${v135F(P.center, 1)}전`, cTop.x, cTop.y - 14, '#ffc9c9', 12, true);
+
+  /* 최고·최저점 */
+  let hi = { h: -Infinity, i: 0, j: 0 }, lo2 = { h: Infinity, i: 0, j: 0 };
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    const hh = Hm[j][i];
+    if (hh > hi.h) hi = { h: hh, i, j };
+    if (hh < lo2.h) lo2 = { h: hh, i, j };
+  }
+  if (R.tg.labels && hi.h > lo2.h + 0.05) {
+    const a = surf[hi.j][hi.i], b = surf[lo2.j][lo2.i];
+    addLabel(`최고 ${v135F(hi.h, 1)}전`, a.x, a.y - 22, '#ffd0a8', 11);
+    addLabel(`최저 ${v135F(lo2.h, 1)}전`, b.x, b.y + 14, '#a8d8ff', 11);
+  }
+  /* 배수로 라벨 */
+  if (C.tg.drain && R.tg.labels) {
+    const mids = [
+      { x: 0, y: W / 2, t: '배수로' }, { x: L, y: W / 2, t: '배수로' },
+      { x: L / 2, y: 0, t: '배수로' }, { x: L / 2, y: W, t: '배수로' },
+    ];
+    mids.forEach((m) => {
+      const q = proj(m.x - L / 2, m.y - W / 2, Zof(0));
+      addLabel(m.t, q.x, q.y + 9, '#c9d2d8', 10);
+    });
+  }
+
+  /* 겹침 방지: y가 가까우면 아래로 밀기 */
+  labels.sort((a, b) => a.y - b.y);
+  const placed = [];
+  labels.forEach((l) => {
+    let guard = 0;
+    while (guard++ < 12) {
+      const clash = placed.some((p) => Math.abs(p.y - l.y) < 13 && Math.abs(p.x - l.x) < 96);
+      if (!clash) break;
+      l.y += 13;
+    }
+    placed.push(l);
+  });
+  ctx.textAlign = 'center';
+  placed.forEach((l) => {
+    ctx.font = `${l.bold ? 800 : 700} ${l.size}px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif`;
+    const w = ctx.measureText(l.text).width + 10;
+    l.x = v131Clamp(l.x, w / 2 + 4, cssW - w / 2 - 4);
+    v137RoundRect(ctx, l.x - w / 2, l.y - 8, w, 16, 6);
+    ctx.fillStyle = 'rgba(6,12,9,0.78)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.fillStyle = l.color;
+    ctx.fillText(l.text, l.x, l.y);
+  });
+
+  /* 드래그 핸들 그리기 */
+  if (R.tg.handles && C.tg.layer) {
+    handles.forEach((hd) => {
+      ctx.beginPath();
+      if (hd.type === 'w') {
+        ctx.rect(hd.x - 4.5, hd.y - 4.5, 9, 9);
+        ctx.fillStyle = 'rgba(255,210,31,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(20,18,4,0.9)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      } else {
+        ctx.arc(hd.x, hd.y, 5.4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(25,169,102,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(4,23,14,0.9)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(hd.x, hd.y);
+        ctx.lineTo(hd.x, hd.y + 20);
+        ctx.strokeStyle = 'rgba(25,169,102,0.5)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      void hd;
+    });
+  }
+
+  /* 하단 상태 */
+  const ratio = Math.abs(exag - 1) < 1e-9 ? '실제비율 ×1' : `높이 과장 ×${v135F(exag, exag < 10 ? 1 : 0)}`;
+  v137Last = {
+    handles: R.tg.handles ? handles : [], shade: R.tg.shade && isFinite(shMin) ? { min: shMin, max: shMax } : null,
+    minVis: minVisApplied, flow: { arrows: flow.arrows.length, pools: flow.pools.length, mode: R.water },
+    labels: placed.length, ratio, layers: drawLayers.length, exploded: !!R.tg.explode,
+    labelList: placed.map((l) => ({ text: l.text, x: Math.round(l.x), y: Math.round(l.y), size: l.size })),
+  };
+  ctx.textAlign = 'left';
+  ctx.font = '700 10.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+  ctx.fillStyle = '#8fbfa5';
+  ctx.fillText(`${ratio} · 가로 ${F(L, 1)}m × 세로 ${F(W, 1)}m`, 8, cssH - 26);
+  ctx.fillStyle = '#7f9488';
+  const extra = R.tg.explode ? ` · 분해도 ${drawLayers.length}층` : ` · 자재 ${layers.length}층`;
+  ctx.fillText(`최고 ${v135F(hmax, 1)}전 · 최저 ${v135F(hmin, 1)}전${extra}`, 8, cssH - 11);
+  if (minVisApplied) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f0cf8a';
+    ctx.fillText('최소 시각 두께 적용(실제 수치와 별도)', cssW - 8, cssH - 11);
+  }
+}
+
+function hexOf(col) {
+  if (typeof col !== 'string') return '#b7b0a6';
+  if (col[0] === '#') return col;
+  const m = col.match(/\d+/g);
+  if (!m || m.length < 3) return '#b7b0a6';
+  return `#${m.slice(0, 3).map((x) => Number(x).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/* ---------------------------------------------------------- 적용 범위 */
+function v137ScopeKeys(k) {
+  const s = v137Store();
+  if (s.scope === 'all') return V135_DIRS.map((d) => d.k);
+  if (s.scope === 'lr') return ['left', 'right'];
+  if (s.scope === 'tb') return ['bottom', 'top'];
+  return [k];
+}
+
+function v137SetDir(k, type, val) {
+  const st = v135Store();
+  const d = st.draft;
+  const v2 = v135Num(type === 'h' ? (Number(val) || 0) : Math.max(0, Number(val) || 0), 2);
+  v137ScopeKeys(k).forEach((kk) => {
+    if (!d.dirs[kk]) d.dirs[kk] = { off: '', base: '', h: '', grade: '' };
+    d.dirs[kk][type] = v2;
+  });
+  return v2;
+}
+
+/* ---------------------------------------------------------- 화면 HTML */
+function v137ViewHTML(g, P) {
+  const C = v135Store().view, R = v137Store();
+  const exagBtns = [1, 2, 5, 10, 20, 50].map((x) => `<button type="button" class="v135-b${Math.abs(C.exag - x) < 1e-9 ? ' on' : ''}" data-action="v135-exag" data-arg="${x}">×${x}</button>`).join('');
+  const viewBtns = [
+    ['diag', '대각선'], ['top', '위에서'], ['long', '긴쪽측면'], ['short', '짧은쪽측면'], ['real', '실제비율 1:1'], ['exag', '과장보기'],
+  ].map(([k, lab]) => `<button type="button" class="v135-b${C.view === k ? ' on' : ''}" data-action="v135-view" data-arg="${k}">${lab}</button>`).join('');
+  const baseToggles = [
+    ['layer', '자재층'], ['rebar', '철근'], ['contour', '등고선'], ['drain', '배수로'],
+  ].map(([k, lab]) => `<button type="button" class="v135-chip${C.tg[k] ? ' on' : ''}" data-action="v135-toggle" data-arg="${k}" aria-pressed="${C.tg[k]}">${lab}</button>`).join('');
+  const newToggles = [
+    ['shade', '명암'], ['hmap', '높이맵'], ['slope', '구배선'], ['water', '물길'], ['labels', '라벨'], ['explode', '분해도'], ['handles', '핸들'], ['minvis', '최소두께'],
+  ].map(([k, lab]) => `<button type="button" class="v135-chip" data-action="v137-toggle" data-arg="${k}" aria-pressed="${R.tg[k]}">${lab}</button>`).join('');
+  const waterBtns = V137_WATER.map(([k, lab]) => `<button type="button" class="v135-b${R.water === k ? ' on' : ''}" data-action="v137-water" data-arg="${k}">${lab}</button>`).join('');
+  return `<div class="panel v135 v137-main" id="v135main">
+    <div class="v135-top">
+      <div class="v135-title"><b>3D 입체면도</b><span class="v135-badge" id="v135ratio"></span></div>
+      <small id="v135viewName"></small>
+    </div>
+    <div class="v137-modes">
+      <button type="button" class="v135-btn v137-hl${R.hl ? ' on' : ''}" data-action="v137-hl">입체 강조 모드 ${R.hl ? 'ON' : ''}</button>
+      <button type="button" class="v135-btn" data-action="v137-best">구배 강조 시점</button>
+    </div>
+    <div class="v137-cvwrap">
+      <canvas id="v135canvas" class="v135-canvas" aria-label="운동장 3D 입체면도 · 끌어서 회전, 두 손가락으로 확대·이동, 핸들로 폭·높이 조절"></canvas>
+      <div class="v137-badge" id="v137badge" hidden></div>
+    </div>
+    <div class="v135-hint">한 손가락: 회전 · 두 손가락: 확대·이동 · 노란 사각형(폭)/초록 원(높이)을 끌면 사이드 조절. 화면 조작은 덴바 값에 영향을 주지 않습니다.</div>
+    <div class="v135-group"><span class="v135-glabel">시점</span><div class="v135-row v135-views">${viewBtns}</div></div>
+    <div class="v135-group"><span class="v135-glabel">높이 배율 <small>Z축만 · 화면 전용</small></span><div class="v135-row">${exagBtns}</div>
+      <div class="v135-row v135-custom"><label>사용자 지정</label><input id="v135exagInput" data-v135exag type="number" inputmode="decimal" step="any" min="0.1" max="500" value="${esc(C.custom)}" aria-label="사용자 지정 과장 배율"><span>×</span><button type="button" class="v135-b" data-action="v135-exag-custom">적용</button></div>
+    </div>
+    <div class="v135-group"><span class="v135-glabel">화면</span><div class="v135-row">
+      <button type="button" class="v135-b" data-action="v135-zoom" data-arg="out">− 축소</button>
+      <button type="button" class="v135-b" data-action="v135-zoom" data-arg="in">＋ 확대</button>
+      <button type="button" class="v135-b${C.move ? ' on' : ''}" data-action="v135-move">이동 모드</button>
+      <button type="button" class="v135-b" data-action="v135-vreset">화면 시점 초기화</button>
+    </div></div>
+    <div class="v135-chips">${baseToggles}${newToggles}</div>
+    <div class="v135-group"><span class="v135-glabel">물길 보기 <small>낮은 방향으로 자동</small></span><div class="v135-row">${waterBtns}</div></div>
+    <div class="v135-legend" id="v135legend"></div>
+  </div>`;
+}
+
+function v137ScopeHTML() {
+  const R = v137Store();
+  return `<div class="v137-scopebar"><span>드래그 적용 범위</span><div class="v137-scopebtns">${V137_SCOPE.map(([k, l]) => `<button type="button" class="v135-chip${R.scope === k ? ' on' : ''}" data-action="v137-scope" data-arg="${k}" aria-pressed="${R.scope === k}">${l}</button>`).join('')}</div></div>`;
+}
+
+function v137EditHTML(g, P) {
+  return `${v137ScopeHTML()}<div id="v137warn">${v137WarnHTML(g, P)}</div>${v137EditBase(g, P)}`;
+}
+
+function v137LegendHTML(g, P) {
+  const layers = v135Stack(g, P);
+  const R = v137Store();
+  const items = layers.map((r) => `<span><i style="background:${r.mat.color}"></i>${esc(r.name)} ${v135F(r.thick, 1)}전</span>`).join('');
+  const heat = R.tg.hmap ? '<span class="v137-heat"><i class="v137-heatbar"></i>낮음→높음</span>' : '';
+  const water = R.tg.water ? '<span><i class="v137-arrow"></i>물 흐름</span><span><i class="dot" style="background:#ef4444"></i>물 고임</span>' : '';
+  const slope = R.tg.slope ? '<span><i class="v137-slope"></i>구배 방향</span>' : '';
+  return `${items}
+    <span><i style="background:${V135_MAT.base.color}"></i>베스판·바탕면</span>
+    <span><i style="background:${V135_MAT.drain.color}"></i>콘크리트 배수로</span>
+    <span><i class="dot" style="background:${V135_MAT.rebar.color}"></i>철근·덴바</span>
+    <span><i class="dot" style="background:${V135_MAT.center.color}"></i>센터</span>
+    <span><i class="dash"></i>석분 포설 시작 경계</span>
+    ${heat}${water}${slope}`;
+}
+
+/* ---------------------------------------------------------- 새로고침 */
+function v137Mark() {
+  v137MarkBase();
+  const R = v137Store();
+  document.querySelectorAll('[data-action="v137-toggle"]').forEach((b) => {
+    const on = !!R.tg[b.dataset.arg];
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('[data-action="v137-water"]').forEach((b) => b.classList.toggle('on', b.dataset.arg === R.water));
+  document.querySelectorAll('[data-action="v137-scope"]').forEach((b) => {
+    const on = b.dataset.arg === R.scope;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const hl = document.querySelector('[data-action="v137-hl"]');
+  if (hl) { hl.classList.toggle('on', R.hl); hl.textContent = `입체 강조 모드 ${R.hl ? 'ON' : ''}`; }
+}
+
+function v137RefreshLive() {
+  if (tab !== 'view3d') return;
+  const g = geo();
+  const P = v135Params(g, 'draft');
+  const host = document.getElementById('v135sections');
+  if (host) {
+    host.innerHTML = `<h2>4방향 단면도</h2>
+      <div class="v135-secs">${V135_DIRS.map((d) => v135SecCard(g, P, d.k)).join('')}</div>
+      <div class="panel v135"><h3>긴쪽 중심선 철근</h3>${v135RodTable(g, P, 'long')}</div>
+      <div class="panel v135"><h3>짧은쪽 중심선 철근</h3>${v135RodTable(g, P, 'short')}</div>
+      <p class="v131-src">단면 높이는 자동 축척입니다. 수치는 모두 실제 계산값(전·cm·%)이고, 과장 배율은 3D 화면에만 적용됩니다.</p>`;
+  }
+  const sec = document.getElementById('v137sec');
+  if (sec) sec.innerHTML = v137SecHTML(g, P);
+  const sum = document.getElementById('v137summary');
+  if (sum) sum.innerHTML = v137SummaryHTML(g, P);
+  const warn = document.getElementById('v137warn');
+  if (warn) warn.innerHTML = v137WarnHTML(g, P);
+  const lg = document.getElementById('v135legend');
+  if (lg) lg.innerHTML = v137LegendHTML(g, P);
+  v135SyncInputs(g, P);
+  v137Mark();
+  v137Paint();
+}
+
+function v137View() {
+  const g = geo();
+  const P = v135Params(g, 'draft');
+  if (accOpen.v135h === undefined) accOpen.v135h = true;
+  main.innerHTML = `<h2>⑧ 입체면도</h2>${v137ViewHTML(g, P)}<div id="v137sec" class="v137"></div><div id="v135edit" class="v135"></div><div id="v137summary" class="v137"></div><div id="v135sections"></div><div id="v135cmp" class="v135"></div>`;
+  const edit = document.getElementById('v135edit');
+  if (edit) edit.innerHTML = v137EditHTML(g, P);
+  v137RefreshLive();
+  try { requestAnimationFrame(() => { v137Paint(); v135Watch(); }); } catch (err) { /* ignore */ }
+}
+
+/* ---------------------------------------------------------- 시점·모드 */
+function v137BestAngle() {
+  const g = geo();
+  const P = v135Params(g, 'draft');
+  const C = v135Store().view;
+  const lr = Math.abs(P.center - P.dirs.left.h) + Math.abs(P.center - P.dirs.right.h);
+  const tb = Math.abs(P.center - P.dirs.bottom.h) + Math.abs(P.center - P.dirs.top.h);
+  const axis = lr >= tb ? 'lr' : 'tb';
+  C.yaw = axis === 'lr' ? -0.45 : Math.PI / 2 - 0.45;
+  C.pitch = 0.52;
+  C.zoom = 1; C.px = 0; C.py = 0; C.view = '';
+  C.exag = v131Clamp(v135AutoExag(g, P), 1, 500);
+  C.custom = v135Num(C.exag, 1);
+  return { axis, exag: C.exag };
+}
+
+function v137Highlight(force) {
+  const R = v137Store();
+  const C = v135Store().view;
+  const on = force === undefined ? !R.hl : !!force;
+  R.hl = on;
+  if (on) {
+    R.tg.shade = true; R.tg.hmap = true; R.tg.water = true; R.tg.labels = true; R.tg.minvis = true;
+    R.tg.slope = false; R.tg.explode = false;
+    C.tg.contour = true; C.tg.layer = true;
+    const b = v137BestAngle();
+    C.yaw = b.axis === 'lr' ? -0.55 : Math.PI / 2 - 0.55;
+    C.pitch = 0.5;
+  } else {
+    R.tg.hmap = false; R.tg.slope = false; R.tg.water = false; R.tg.explode = false;
+    R.tg.shade = true; R.tg.labels = true; R.tg.minvis = true;
+    C.exag = 1; C.custom = ''; C.yaw = -0.72; C.pitch = 0.62; C.zoom = 1; C.px = 0; C.py = 0; C.view = 'diag';
+  }
+  v137RefreshLive();
+  persist();
+  return on;
+}
+
+/* ---------------------------------------------------------- 드래그 핸들 */
+let v137Drag = null;
+function v137Hit(e) {
+  const cv = document.getElementById('v135canvas');
+  if (!cv) return null;
+  const r = cv.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  let best = null, bd = 24;
+  (v137Last.handles || []).forEach((h) => {
+    const dd = Math.hypot(h.x - px, h.y - py);
+    if (dd < bd) { bd = dd; best = h; }
+  });
+  return best;
+}
+
+function v137ShowBadge(h, x, y) {
+  const b = document.getElementById('v137badge');
+  if (!b) return;
+  const cv = document.getElementById('v135canvas');
+  const r = cv ? cv.getBoundingClientRect() : { left: 0, top: 0 };
+  b.hidden = false;
+  b.textContent = h;
+  b.style.left = Math.max(8, Math.min((r.width || 300) - 96, x)) + 'px';
+  b.style.top = Math.max(6, y - 34) + 'px';
+}
+function v137HideBadge() {
+  const b = document.getElementById('v137badge');
+  if (b) b.hidden = true;
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (tab !== 'view3d') return;
+  const cv = e.target && e.target.closest ? e.target.closest('#v135canvas') : null;
+  if (!cv) return;
+  const R = v137Store();
+  if (!R.tg.handles || v135Store().view.move) return;
+  const h = v137Hit(e);
+  if (!h) return;
+  const r = cv.getBoundingClientRect();
+  v137Drag = {
+    ...h, id: e.pointerId,
+    sx: e.clientX, sy: e.clientY,
+    off0: v135Params(geo(), 'draft').dirs[h.k].off,
+    h0: v135Params(geo(), 'draft').dirs[h.k].h,
+    rx: e.clientX - r.left, ry: e.clientY - r.top,
+  };
+  try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  v137ShowBadge(`${h.name} ${h.type === 'w' ? '폭' : '높이'} 조절 중`, v137Drag.rx, v137Drag.ry);
+  e.preventDefault();
+  e.stopPropagation();
+}, { capture: true });
+
+document.addEventListener('pointermove', (e) => {
+  if (!v137Drag || e.pointerId !== v137Drag.id) return;
+  const dx = e.clientX - v137Drag.sx, dy = e.clientY - v137Drag.sy;
+  const g = geo();
+  const P = v135Params(g, 'draft');
+  const p = P.dirs[v137Drag.k];
+  let val;
+  if (v137Drag.type === 'w') {
+    const dm = (dx * v137Drag.wx + dy * v137Drag.wy) * v137Drag.mperpx;
+    val = Math.max(0, v137Drag.off0 + dm);
+    v137SetDir(v137Drag.k, 'off', val);
+  } else {
+    const dh = -dy * v137Drag.hperpx;
+    val = v137Drag.h0 + dh;
+    v137SetDir(v137Drag.k, 'h', val);
+  }
+  const now = v135Params(geo(), 'draft').dirs[v137Drag.k];
+  v137ShowBadge(`${v137Drag.name} ${v137Drag.type === 'w' ? `폭 ${F(now.off, 2)}m` : `높이 ${v135F(now.h, 1)}전`}`, v137Drag.rx + dx, v137Drag.ry + dy);
+  v137RefreshLive();
+  e.preventDefault();
+  e.stopPropagation();
+}, { capture: true });
+
+function v137EndDrag(e) {
+  if (!v137Drag || (e && e.pointerId !== v137Drag.id)) return;
+  v137Drag = null;
+  v137HideBadge();
+  persist();
+}
+document.addEventListener('pointerup', v137EndDrag, { capture: true });
+document.addEventListener('pointercancel', v137EndDrag, { capture: true });
+
+/* ---------------------------------------------------------- 입력·클릭 */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t && t.dataset && t.dataset.v137sec) {
+    const R = v137Store();
+    R.sec.pos = v131Clamp(Number(t.value) || 0, 0, 1);
+    v137RefreshLive();
+    persist();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!b) return;
+  const a = b.dataset.action, arg = b.dataset.arg;
+  if (!a || a.indexOf('v137-') !== 0) return;
+  const R = v137Store();
+  if (a === 'v137-toggle') {
+    if (R.tg[arg] !== undefined) R.tg[arg] = !R.tg[arg];
+    if (arg === 'water' && R.tg.water) R.water = R.water || 'all';
+    v137Mark();
+    v137Paint();
+    const lg = document.getElementById('v135legend');
+    if (lg) lg.innerHTML = v137LegendHTML(geo(), v135Params(geo(), 'draft'));
+    persist();
+    return;
+  }
+  if (a === 'v137-water') {
+    R.water = arg;
+    if (!R.tg.water) R.tg.water = true;
+    v137Mark();
+    v137Paint();
+    persist();
+    return;
+  }
+  if (a === 'v137-sec-axis') {
+    R.sec.axis = arg;
+    v137RefreshLive();
+    persist();
+    return;
+  }
+  if (a === 'v137-scope') {
+    R.scope = arg;
+    v137Mark();
+    persist();
+    return;
+  }
+  if (a === 'v137-best') {
+    const r = v137BestAngle();
+    v137Mark();
+    v137Paint();
+    persist();
+    v137Toast(`구배가 잘 보이는 ${r.axis === 'lr' ? '긴쪽' : '짧은쪽'} 방향에서 봅니다 · 높이 과장 ×${v135F(r.exag, 1)}`);
+    return;
+  }
+  if (a === 'v137-hl') {
+    const on = v137Highlight();
+    v137Toast(on ? '입체 강조 모드: 명암·높이맵·등고선·물길을 한 번에 켰습니다.' : '입체 강조 모드를 껐습니다.');
+    return;
+  }
+});
+
+/* ---------------------------------------------------------- 연결 */
+v135Paint = v137Paint;
+v135View = v137View;
+v135RefreshLive = v137RefreshLive;
+v135EditHTML = v137EditHTML;
+v135LegendHTML = v137LegendHTML;
+v135MarkButtons = v137Mark;
+v133View = v137View;
+v133Refresh = function () { try { v137RefreshLive(); } catch (err) { console.error('[FM] v137', err); } };
+
+/* 테스트용 노출 */
+window.__FM137 = {
+  state() { return clone(v137Store()); },
+  set(o) {
+    const R = v137Store();
+    if (o && o.tg) Object.assign(R.tg, o.tg);
+    if (o && o.sec) Object.assign(R.sec, o.sec);
+    if (o && o.scope) R.scope = o.scope;
+    if (o && o.water) R.water = o.water;
+    v137RefreshLive();
+  },
+  paint() { v137Paint(); },
+  last() { return clone(v137Last); },
+  summary() { const g = geo(); return v137Summary(g, v135Params(g, 'draft')); },
+  warnings() { const g = geo(); return v137Warnings(g, v135Params(g, 'draft')); },
+  water() { const g = geo(); return v137WaterFiltered(g, v135Params(g, 'draft'), v137Store().water); },
+  section() {
+    const g = geo();
+    const S = v137Section(g, v135Params(g, 'draft'));
+    return { axis: S.axis, pos: S.pos, min: S.min, max: S.max, pts: S.pts.map((p) => ({ t: p.t, h: p.h })) };
+  },
+  best() { const r = v137BestAngle(); v137Mark(); v137Paint(); return { ...r, cam: clone(v135Store().view) }; },
+  hl(on) { const r = v137Highlight(on); return { on: r, tg: clone(v137Store().tg), cam: clone(v135Store().view) }; },
+  handles() { return clone(v137Last.handles); },
+  drag(k, type, val) { const v2 = v137SetDir(k, type, val); v137RefreshLive(); return v2; },
+  scope() { return v137Store().scope; },
+  heat(u) { return v137Heat(u); },
+};
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -4764,7 +6107,20 @@ const nowISO = () => new Date().toISOString();
 const uid = (p = 'id') => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 const pad2 = (n) => String(n).padStart(2, '0');
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-const STATUSES = ['예정', '진행', '완료', '보류'];
+const STATUS6 = [
+  { k: '예정', color: '#60a5fa', tone: 'plan' },
+  { k: '진행중', color: '#22c55e', tone: 'run' },
+  { k: '보류', color: '#f59e0b', tone: 'hold' },
+  { k: '연기', color: '#a78bfa', tone: 'delay' },
+  { k: '완료', color: '#2563eb', tone: 'done' },
+  { k: '취소', color: '#ef4444', tone: 'cancel' },
+];
+const STATUSES = STATUS6.map((x) => x.k);
+const LEGACY_STATUS = { 진행: '진행중', 진행중: '진행중', 예정: '예정', 보류: '보류', 연기: '연기', 완료: '완료', 취소: '취소' };
+function normStatus(s) { const x = String(s || '').trim(); return LEGACY_STATUS[x] || '예정'; }
+function statusMeta(s) { const k = normStatus(s); return STATUS6.find((x) => x.k === k) || STATUS6[0]; }
+function statusColor(s) { return statusMeta(s).color; }
+function statusChip(s) { const m = statusMeta(s); return `<span class="chip st-${m.tone}">${m.k === '완료' ? '✓ ' : ''}${esc(m.k)}</span>`; }
 
 const kstToday = () => {
   const p = new Intl.DateTimeFormat('en-CA', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -4798,6 +6154,53 @@ function newSiteId() {
   const d = kstToday().replace(/-/g, '');
   const r = Math.random().toString(36).slice(2, 6).toUpperCase();
   return `S${d}-${r}`;
+}
+
+/* 예정 시작·종료일은 planStart/planEnd 를 쓰고, 예전 데이터(startDate/planDate/endDate)를 읽어 준다. */
+function sitePlanRange(s) {
+  if (!s) return { start: '', end: '' };
+  const start = s.planStart || s.startDate || '';
+  const end = s.planEnd || s.planDate || s.endDate || start;
+  return { start, end };
+}
+function inPlanRange(s, iso) {
+  const r = sitePlanRange(s);
+  return !!(r.start && r.start <= iso && r.end && r.end >= iso);
+}
+function siteHistory(site) { return Array.isArray(site.history) ? site.history : []; }
+function pushHistory(site, rec) {
+  site.history = siteHistory(site).slice(-39);
+  site.history.push({ at: nowISO(), ...rec });
+}
+function setSiteStatus(site, to, note, opts = {}) {
+  const from = normStatus(site.status);
+  const next = normStatus(to);
+  if (next === from && !opts.force) return false;
+  site.status = next;
+  if (next === '완료' && !site.endDate) site.endDate = kstToday();
+  pushHistory(site, { type: 'status', from, to: next, note: note || '' });
+  site.updatedAt = nowISO();
+  return true;
+}
+function setSitePlan(site, start, end, note, kind) {
+  const before = sitePlanRange(site);
+  site.planStart = start || '';
+  site.planEnd = end || '';
+  if (start) site.startDate = start;
+  site.planDate = end || '';
+  site.endDate = end || '';
+  if (kind === 'delay') { site.delayFrom = before; site.delayNote = note || ''; }
+  pushHistory(site, { type: kind || 'plan', from: { start: before.start, end: before.end }, to: { start: site.planStart, end: site.planEnd }, note: note || '' });
+  site.updatedAt = nowISO();
+  return before;
+}
+function historyHTML(site, limit = 6) {
+  const h = siteHistory(site).slice(-limit).reverse();
+  if (!h.length) return '<div class="hist-empty">변경 이력이 없습니다.</div>';
+  return `<div class="hist-list">${h.map((x) => {
+    const label = x.type === 'status' ? `${x.from || '—'} → ${x.to || '—'}` : `예정 ${(x.from && x.from.start) || '—'}~${(x.from && x.from.end) || '—'} → ${(x.to && x.to.start) || '—'}~${(x.to && x.to.end) || '—'}`;
+    return `<div class="hist-row"><span>${esc(label)}</span><small>${esc(fmtStamp(x.at))}${x.note ? ' · ' + esc(x.note) : ''}</small></div>`;
+  }).join('')}</div>`;
 }
 
 /* ---------------------------------------------------------------- icons */
@@ -5164,7 +6567,7 @@ function readLegacySnapshots() {
 function statusFromLegacy(snap) {
   const s = String(snap.status || '');
   if (s.includes('완료')) return '완료';
-  if (s.includes('진행')) return '진행';
+  if (s.includes('진행')) return '진행중';
   return snap.siteName ? '보류' : '예정';
 }
 
@@ -5261,7 +6664,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.6</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.7</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -5285,6 +6688,7 @@ function go(screen, { push = true } = {}) {
     toast('먼저 현장을 등록하거나 선택해 주세요.', true);
     screen = 'list';
   }
+  if (sheetStack.length) closeAllSheets();
   State.screen = screen;
   SCREENS.forEach((s) => { const el = document.getElementById('screen-' + s); if (el) el.hidden = s !== screen; });
   if (screen === 'home') renderHome();
@@ -5342,22 +6746,28 @@ function calcAreaText(s) {
 }
 
 /* ---------------------------------------------------------------- site create / edit */
-function openSiteForm() {
+function openSiteForm(opts = {}) {
+  const startDef = opts.planStart || kstToday();
+  const endDef = opts.planEnd || '';
+  const stDef = normStatus(opts.status || '예정');
   openSheet({
     title: '새 현장 등록',
     body: `
       <label class="field"><span>현장명 (필수)</span><input class="input" id="fName" placeholder="예: 장호원 중학교 운동장" autofocus></label>
+      <label class="field"><span>현장 코드 <small class="muted">(자동 생성 가능)</small></span>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><input class="input" id="fCode" value="${newSiteId()}" placeholder="예: S20261204-AB12" style="flex:1 1 auto"><button class="btn sm" type="button" id="fCodeAuto">자동</button></div>
+      </label>
       <div class="grid2">
         <label class="field"><span>발주처</span><input class="input" id="fClient" placeholder="선택"></label>
         <label class="field"><span>주소</span><input class="input" id="fAddress" placeholder="선택"></label>
       </div>
       <div class="grid2">
-        <label class="field"><span>시작일</span><input class="input" id="fStart" type="date" value="${kstToday()}"></label>
-        <label class="field"><span>예정일</span><input class="input" id="fPlan" type="date"></label>
+        <label class="field"><span>시작 예정일</span><input class="input" id="fStart" type="date" value="${esc(startDef)}"></label>
+        <label class="field"><span>종료 예정일</span><input class="input" id="fEnd" type="date" value="${esc(endDef)}"></label>
       </div>
       <div class="grid2">
-        <label class="field"><span>완료일</span><input class="input" id="fEnd" type="date"></label>
-        <label class="field"><span>상태</span><select class="input" id="fStatus">${STATUSES.map((s) => `<option value="${s}"${s === '진행' ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+        <label class="field"><span>상태</span><select class="input" id="fStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === stDef ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
+        <label class="field"><span>현장 메모</span><input class="input" id="fMemo" placeholder="간단 메모"></label>
       </div>
       <p class="muted" style="margin:2px 0 8px">규격은 선택 입력입니다. 비워 두면 빈 실측으로 시작합니다.</p>
       <div class="grid3">
@@ -5372,18 +6782,24 @@ function openSiteForm() {
       {
         label: '등록', kind: 'primary', onClick: async (close, sheet) => {
           const name = sheet.querySelector('#fName').value.trim();
+          const code = sheet.querySelector('#fCode').value.trim();
           if (!name) { const e = sheet.querySelector('#formErr'); e.textContent = '현장명은 필수입니다.'; e.hidden = false; return true; }
+          if (!code) { const e = sheet.querySelector('#formErr'); e.textContent = '현장 코드를 입력하거나 자동 버튼을 눌러 주세요.'; e.hidden = false; return true; }
+          if (State.sites.has(code)) { const e = sheet.querySelector('#formErr'); e.textContent = '이미 사용 중인 현장 코드입니다.'; e.hidden = false; return true; }
           const site = {
-            siteId: newSiteId(), siteName: name,
+            siteId: code, siteName: name,
             client: sheet.querySelector('#fClient').value.trim(),
             address: sheet.querySelector('#fAddress').value.trim(),
             contact: '',
-            startDate: sheet.querySelector('#fStart').value || kstToday(),
-            planDate: sheet.querySelector('#fPlan').value || '',
-            endDate: sheet.querySelector('#fEnd').value || '',
-            status: sheet.querySelector('#fStatus').value,
+            planStart: sheet.querySelector('#fStart').value || '',
+            planEnd: sheet.querySelector('#fEnd').value || '',
+            startDate: sheet.querySelector('#fStart').value || '',
+            planDate: sheet.querySelector('#fEnd').value || '',
+            endDate: '',
+            status: normStatus(sheet.querySelector('#fStatus').value),
             archived: false,
-            note: sheet.querySelector('#fNote').value.trim(),
+            note: sheet.querySelector('#fNote').value.trim() || sheet.querySelector('#fMemo').value.trim(),
+            history: [{ at: nowISO(), type: 'status', from: '', to: normStatus(sheet.querySelector('#fStatus').value), note: '현장 등록' }],
             createdAt: nowISO(), updatedAt: nowISO(),
             dims: { l: sheet.querySelector('#fL').value.trim(), w: sheet.querySelector('#fW').value.trim(), total: sheet.querySelector('#fTotal').value.trim() },
           };
@@ -5398,27 +6814,32 @@ function openSiteForm() {
           markSaved();
           close();
           toast('현장을 등록했습니다. 빈 실측으로 시작합니다.');
+          if (State.screen === 'calendar') renderCalendar();
           await openSite(site.siteId, 'calc');
         },
       },
     ],
-    onMount: (sheet) => { setTimeout(() => sheet.querySelector('#fName')?.focus(), 80); },
+    onMount: (sheet) => {
+      const auto = sheet.querySelector('#fCodeAuto');
+      if (auto) auto.addEventListener('click', () => { sheet.querySelector('#fCode').value = newSiteId(); });
+      setTimeout(() => sheet.querySelector('#fName')?.focus(), 80);
+    },
   });
 }
-
 function openSiteDetail(siteId) {
   const site = State.sites.get(String(siteId));
   if (!site) return;
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   const area = calcAreaText(site);
+  const plan = sitePlanRange(site);
   openSheet({
     title: '현장 정보',
     body: `
-      <h3 style="margin-bottom:6px">${esc(site.siteName)}</h3>
+      <h3 style="margin-bottom:6px">${esc(site.siteName)} ${statusChip(site.status)}</h3>
       <div class="note" style="margin-bottom:10px">
         <div class="kv"><span>현장 ID</span><b>${esc(site.siteId)}</b></div>
-        <div class="kv"><span>상태</span><b>${esc(site.status || '—')}${site.archived ? ' · 보관됨' : ''}</b></div>
-        <div class="kv"><span>기간</span><b>${esc(site.startDate || '—')} ~ ${esc(site.endDate || site.planDate || '—')}</b></div>
+        <div class="kv"><span>상태</span><b>${esc(normStatus(site.status))}${site.archived ? ' · 보관됨' : ''}</b></div>
+        <div class="kv"><span>예정 기간</span><b>${esc(plan.start || '—')} ~ ${esc(plan.end || '—')}</b></div>
         <div class="kv"><span>규격</span><b>${esc(site.dims && site.dims.l ? `${site.dims.l} × ${site.dims.w}m · 철근 ${site.dims.total || '—'}개` : '미입력')}</b></div>
         <div class="kv"><span>면적</span><b>${esc(areaValue(site))}</b></div>
         <div class="kv"><span>작업일지</span><b>${logs.length}건</b></div>
@@ -5427,13 +6848,19 @@ function openSiteDetail(siteId) {
       <label class="field"><span>발주처 / 주소</span><input class="input" id="dClient" value="${esc(site.client || '')}" placeholder="발주처"><input class="input" id="dAddress" value="${esc(site.address || '')}" placeholder="주소" style="margin-top:6px"></label>
       <label class="field"><span>일반 특이사항 (현장 전체)</span><textarea class="input" id="dNote" placeholder="현장 전체 특이사항. 날짜별 일지는 작업일지 화면에서 기록합니다.">${esc(site.note || '')}</textarea></label>
       <div class="grid2">
-        <label class="field"><span>상태</span><select class="input" id="dStatus">${STATUSES.map((s) => `<option value="${s}"${s === site.status ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+        <label class="field"><span>예정 시작일</span><input class="input" id="dPlanStart" type="date" value="${esc(plan.start || '')}"></label>
+        <label class="field"><span>예정 종료일</span><input class="input" id="dPlanEnd" type="date" value="${esc(plan.end || '')}"></label>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>상태</span><select class="input" id="dStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === normStatus(site.status) ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
         <label class="field"><span>완료일</span><input class="input" id="dEnd" type="date" value="${esc(site.endDate || '')}"></label>
       </div>
+      <div class="field"><span>상태·예정일 변경 이력</span>${historyHTML(site)}</div>
       <div class="sheet-actions" style="margin-top:2px">
         <button class="btn" type="button" id="dCalc">계산기 열기</button>
         <button class="btn" type="button" id="dLogs">작업일지</button>
         <button class="btn" type="button" id="dRename">이름 변경</button>
+        <button class="btn" type="button" id="dStatusBtn">상태 변경</button>
       </div>`,
     actions: [
       { label: site.archived ? '보관 해제' : '완료·보관', kind: 'ghost', onClick: async (close) => { await toggleArchive(site.siteId); close(); } },
@@ -5443,18 +6870,23 @@ function openSiteDetail(siteId) {
           site.client = sheet.querySelector('#dClient').value.trim();
           site.address = sheet.querySelector('#dAddress').value.trim();
           site.note = sheet.querySelector('#dNote').value;
-          site.status = sheet.querySelector('#dStatus').value;
+          const ps = sheet.querySelector('#dPlanStart').value || '';
+          const pe = sheet.querySelector('#dPlanEnd').value || '';
+          if (ps !== plan.start || pe !== plan.end) setSitePlan(site, ps, pe, '현장 정보에서 수정', 'plan');
+          const nextStatus = normStatus(sheet.querySelector('#dStatus').value);
+          if (nextStatus !== normStatus(site.status)) setSiteStatus(site, nextStatus, '현장 정보에서 변경');
           site.endDate = sheet.querySelector('#dEnd').value || '';
           site.updatedAt = nowISO();
           try { await idbPut('sites', site); } catch (e) { toast('저장에 실패했습니다.', true); return true; }
           if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
-          close(); toast('현장 정보를 저장했습니다.'); renderHome(); if (State.screen === 'list') renderList();
+          close(); toast('현장 정보를 저장했습니다.'); renderHome(); if (State.screen === 'list') renderList(); if (State.screen === 'calendar') renderCalendar(); if (State.screen === 'logs') renderLogs();
         },
       },
     ],
     onMount: (sheet, close) => {
       sheet.querySelector('#dCalc').addEventListener('click', () => { close(); openSite(site.siteId, 'calc'); });
       sheet.querySelector('#dLogs').addEventListener('click', () => { close(); State.logsUI.siteId = site.siteId; State.logsUI.date = State.logsUI.date || kstToday(); go('logs'); });
+      sheet.querySelector('#dStatusBtn').addEventListener('click', () => { close(); openStatusSheet(site.siteId); });
       sheet.querySelector('#dRename').addEventListener('click', async () => {
         const name = await promptSheet({ title: '현장명 변경', label: '새 현장명', value: site.siteName, okLabel: '변경' });
         if (!name) return;
@@ -5468,7 +6900,6 @@ function openSiteDetail(siteId) {
     },
   });
 }
-
 async function toggleArchive(siteId) {
   const site = State.sites.get(String(siteId));
   if (!site) return;
@@ -5512,9 +6943,9 @@ function renderList() {
   const q = L.q.trim().toLowerCase();
   let arr = Array.from(State.sites.values()).filter((s) => (L.archived ? s.archived : !s.archived));
   if (q) arr = arr.filter((s) => (s.siteName || '').toLowerCase().includes(q) || String(s.siteId).toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q) || (s.client || '').toLowerCase().includes(q));
-  if (L.status !== 'all') arr = arr.filter((s) => s.status === L.status);
-  if (L.from) arr = arr.filter((s) => !s.startDate || s.startDate >= L.from);
-  if (L.to) arr = arr.filter((s) => !s.startDate || s.startDate <= L.to);
+  if (L.status !== 'all') arr = arr.filter((s) => normStatus(s.status) === L.status);
+  if (L.from) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start >= L.from);
+  if (L.to) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start <= L.to);
   arr.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
   const countEl = $('#listCount');
   if (countEl) countEl.textContent = `${arr.length}개 ${L.archived ? '보관 현장' : '현장'}`;
@@ -5527,11 +6958,11 @@ function renderList() {
     return `<article class="site-card" data-site="${esc(s.siteId)}">
       <h3>${esc(s.siteName)}</h3>
       <div class="meta">
-        <span class="chip ${esc(s.status || '')}">${esc(s.status || '상태 없음')}</span>
+        ${statusChip(s.status)}
         <span class="sid">${esc(s.siteId)}</span>
       </div>
       <div class="meta" style="margin-top:6px">
-        <span>${esc(s.startDate || '시작일 —')} ~ ${esc(s.endDate || s.planDate || '—')}</span>
+        <span>${esc(sitePlanRange(s).start || '예정일 —')} ~ ${esc(sitePlanRange(s).end || '—')}</span>
         <span>${esc(calcAreaText(s))}</span>
         <span>일지 ${logs}건</span>
         <span>수정 ${esc(fmtStamp(s.updatedAt))}</span>
@@ -5558,11 +6989,12 @@ function calendarCells() {
   for (let d = 1; d <= daysInMonth; d++) {
     const iso = `${y}-${pad2(m)}-${pad2(d)}`;
     const logs = State.logs.filter((l) => l.date === iso);
-    const sitesInRange = Array.from(State.sites.values()).filter((s) => {
-      const end = s.endDate || s.planDate || s.startDate;
-      return s.startDate && s.startDate <= iso && end && end >= iso;
-    });
-    cells.push({ d, iso, dow: (startDow + d - 1) % 7, logs, sitesInRange });
+    const logSites = new Set(logs.map((l) => l.siteId));
+    const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
+    const byStatus = {};
+    sites.forEach((s) => { const k = normStatus(s.status); byStatus[k] = (byStatus[k] || 0) + 1; });
+    const marks = STATUS6.filter((x) => byStatus[x.k]).map((x) => ({ k: x.k, color: x.color, n: byStatus[x.k] }));
+    cells.push({ d, iso, dow: (startDow + d - 1) % 7, logs, sites, marks, hasNote: sites.some((s) => s.note) });
   }
   while (cells.length % 7) cells.push({ blank: true });
   return cells;
@@ -5570,14 +7002,18 @@ function calendarCells() {
 
 function renderCalendar() {
   const { y, m, date } = State.cal;
-  $('#calTitle').textContent = `${y}년 ${m}월`;
+  const titleEl = $('#calTitle');
+  if (titleEl) titleEl.textContent = `${y}년 ${m}월`;
   const cells = calendarCells();
   const html = ['<div class="cal-dow sun">일</div>', '<div class="cal-dow">월</div>', '<div class="cal-dow">화</div>', '<div class="cal-dow">수</div>', '<div class="cal-dow">목</div>', '<div class="cal-dow">금</div>', '<div class="cal-dow sat">토</div>']
-    .concat(cells.map((c, i) => {
-      if (c.blank) return `<div class="cal-cell empty-slot" aria-hidden="true"></div>`;
+    .concat(cells.map((c) => {
+      if (c.blank) return '<div class="cal-cell empty-slot" aria-hidden="true"></div>';
       const cls = ['cal-cell', c.dow === 0 ? 'sun' : '', c.dow === 6 ? 'sat' : '', c.iso === kstToday() ? 'today' : '', c.iso === date ? 'sel' : ''].filter(Boolean).join(' ');
-      const marks = c.logs.length ? `<span class="mark">${'<i></i>'.repeat(Math.min(3, c.logs.length))}</span>` : (c.sitesInRange.length ? '<span class="mark"><i class="site-dot"></i></span>' : '<span class="mark"></span>');
-      return `<button type="button" class="${cls}" data-cal="${c.iso}" aria-label="${c.iso}${c.logs.length ? ', 일지 ' + c.logs.length + '건' : ''}"><span>${c.d}</span>${marks}</button>`;
+      const dots = c.marks.slice(0, 3).map((x) => `<i style="background:${x.color}" title="${x.k} ${x.n}곳"></i>`).join('');
+      const mark = dots ? `<span class="mark">${dots}</span>` : '<span class="mark"></span>';
+      const badge = c.logs.length ? `<span class="cal-logn">일지 ${c.logs.length}</span>` : '';
+      const siteN = c.sites.length > 1 ? `<span class="cal-siten">${c.sites.length}곳</span>` : '';
+      return `<button type="button" class="${cls}" data-cal="${c.iso}" aria-label="${c.iso}${c.sites.length ? ', 현장 ' + c.sites.length + '곳' : ''}${c.logs.length ? ', 일지 ' + c.logs.length + '건' : ''}"><span class="cal-d">${c.d}</span>${siteN}${mark}${badge}</button>`;
     })).join('');
   $('#calGrid').innerHTML = html;
   renderDayPanel();
@@ -5586,29 +7022,256 @@ function renderCalendar() {
 function renderDayPanel() {
   const iso = State.cal.date;
   const host = $('#dayPanel');
+  if (!host) return;
   const logs = State.logs.filter((l) => l.date === iso).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
-  const sitesInRange = Array.from(State.sites.values()).filter((s) => {
-    const end = s.endDate || s.planDate || s.startDate;
-    return s.startDate && s.startDate <= iso && end && end >= iso;
-  });
-  const logSiteIds = new Set(logs.map((l) => l.siteId));
+  const logSites = new Set(logs.map((l) => l.siteId));
+  const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
   const siteName = (id) => State.sites.get(String(id))?.siteName || '삭제된 현장';
+  const states = sites.map((s) => normStatus(s.status)).filter((x, i, a) => a.indexOf(x) === i);
   host.innerHTML = `
-    <div class="sec-head"><h2>${esc(dateLong(iso))} 작업일지</h2><span class="muted">${logs.length}건</span></div>
-    ${logs.length ? logs.map((l) => `
+    <div class="day-head">
+      <div class="sec-head"><h2>${esc(dateLong(iso))}</h2><span class="muted">현장 ${sites.length}곳 · 일지 ${logs.length}건</span></div>
+      <div class="day-sum">
+        <span>현장 일정 <b>${sites.length}</b></span>
+        <span>작업일지 <b>${logs.length}</b></span>
+        <span>상태 <b>${states.length ? esc(states.join('·')) : '—'}</b></span>
+        <span>메모 <b>${sites.some((s) => s.note) ? '있음' : '없음'}</b></span>
+      </div>
+      <div class="day-actions">
+        <button class="btn sm primary" type="button" data-dayact="log" data-date="${iso}">이 날짜 일지 쓰기</button>
+        <button class="btn sm" type="button" data-dayact="schedule" data-date="${iso}">새 일정 등록</button>
+        <button class="btn sm" type="button" data-dayact="pick" data-date="${iso}">현장 선택</button>
+        <button class="btn sm" type="button" data-dayact="status" data-date="${iso}">상태 변경</button>
+        <button class="btn sm ghost" type="button" data-dayact="plan" data-date="${iso}">예정일 수정</button>
+        <button class="btn sm ghost" type="button" data-dayact="newsite" data-date="${iso}">새 현장 등록</button>
+      </div>
+    </div>
+    ${sites.length ? `<div class="day-sites">${sites.map((s) => {
+      const n = logs.filter((l) => l.siteId === s.siteId).length;
+      const r = sitePlanRange(s);
+      return `<button type="button" class="day-site" data-sitedetail="${esc(s.siteId)}">
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
+      </button>`;
+    }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장 일정이 없습니다. 새 일정을 등록하거나 현장을 선택하세요.</div>'}
+    ${logs.length ? `<div class="sec-head" style="margin-top:12px"><h3>이 날짜 작업일지</h3></div>` + logs.map((l) => `
       <article class="log-item" data-openlog="${esc(l.logId)}">
         <div class="li-head"><b>${esc(siteName(l.siteId))}</b><small class="muted">${esc(fmtStamp(l.updatedAt || l.createdAt))}</small></div>
         <p>${esc(logSummary(l))}</p>
-      </article>`).join('') : '<div class="empty">이 날짜의 작업일지가 없습니다.</div>'}
-    ${sitesInRange.length ? `<div class="sec-head" style="margin-top:16px"><h3>이 날 진행 중인 현장</h3></div>
-      <div class="row">${sitesInRange.map((s) => `<button type="button" class="site-pill" data-sitedetail="${esc(s.siteId)}">${esc(s.siteName)}${logSiteIds.has(s.siteId) ? ' · 일지 있음' : ''}</button>`).join('')}</div>
-      ${sitesInRange.filter((s) => s.note).map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.siteName)}</b><br>${esc(s.note)}</div>`).join('')}` : ''}
-    <div class="row" style="margin-top:14px">
-      <button class="btn primary" type="button" data-act="newlog" data-date="${iso}">이 날짜 일지 쓰기</button>
-      <button class="btn ghost" type="button" data-act="openlogdate" data-date="${iso}">작업일지·메모 열기</button>
-    </div>`;
+      </article>`).join('') : ''}
+    ${sites.filter((s) => s.note).map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.siteName)} 메모</b><br>${esc(s.note)}</div>`).join('')}`;
 }
 
+/* ---------------------------------------------------------------- 날짜 빠른 메뉴 */
+function openDaySheet(iso) {
+  State.cal.date = iso;
+  renderCalendar();
+  const logs = State.logs.filter((l) => l.date === iso);
+  const logSites = new Set(logs.map((l) => l.siteId));
+  const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
+  const states = sites.map((s) => normStatus(s.status)).filter((x, i, a) => a.indexOf(x) === i);
+  const body = `
+    <div class="note day-sheet-sum">
+      <div class="kv"><span>현장 일정</span><b>${sites.length}곳</b></div>
+      <div class="kv"><span>작업일지</span><b>${logs.length}건</b></div>
+      <div class="kv"><span>상태</span><b>${states.length ? esc(states.join(' · ')) : '—'}</b></div>
+      <div class="kv"><span>메모</span><b>${sites.some((s) => s.note) ? '있음' : '없음'}</b></div>
+    </div>
+    ${sites.length ? `<div class="day-sites">${sites.map((s) => {
+      const n = logs.filter((l) => l.siteId === s.siteId).length;
+      const r = sitePlanRange(s);
+      return `<button type="button" class="day-site" data-daysite="${esc(s.siteId)}">
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
+      </button>`;
+    }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장이 없습니다.</div>'}
+    <div class="day-menu">
+      <button class="btn" type="button" data-dayact="pick">기존 현장 선택</button>
+      <button class="btn" type="button" data-dayact="newsite">새 현장 등록</button>
+      <button class="btn" type="button" data-dayact="schedule">일정 등록</button>
+      <button class="btn" type="button" data-dayact="log">작업일지 작성</button>
+      <button class="btn" type="button" data-dayact="status">상태 변경</button>
+      <button class="btn" type="button" data-dayact="plan">예정일 수정</button>
+    </div>`;
+  openSheet({
+    title: `${dateLong(iso)} 빠른 메뉴`,
+    body,
+    actions: [{ label: '닫기', kind: 'ghost' }],
+    onMount: (sheet, close) => {
+      sheet.querySelectorAll('[data-dayact]').forEach((b) => b.addEventListener('click', () => { close(); openDayAction(b.dataset.dayact, iso); }));
+      sheet.querySelectorAll('[data-daysite]').forEach((b) => b.addEventListener('click', () => { close(); openSiteDetail(b.dataset.daysite); }));
+    },
+  });
+}
+
+function openDayAction(act, iso) {
+  if (act === 'newsite') return openSiteForm({ planStart: iso, planEnd: iso });
+  if (act === 'pick') return openSitePicker(iso);
+  if (act === 'log') {
+    State.logsUI.date = iso;
+    const first = State.logs.filter((l) => l.date === iso)[0];
+    const sid = first ? first.siteId : (State.sites.get(String(State.activeSiteId)) ? State.activeSiteId : (Array.from(State.sites.keys())[0] || ''));
+    State.logsUI.siteId = sid || '';
+    State.logsUI.draft = emptyLog(sid || '', iso);
+    if (sid) syncFromCalc(State.logsUI.draft);
+    go('logs');
+    return;
+  }
+  if (act === 'schedule') return openScheduleSheet(iso);
+  if (act === 'status') return openSitePicker(iso, { title: '상태를 바꿀 현장 선택', then: (id) => openStatusSheet(id) });
+  if (act === 'plan') return openSitePicker(iso, { title: '예정일을 바꿀 현장 선택', then: (id) => openPlanSheet(id, iso) });
+}
+
+function openSitePicker(iso, opts = {}) {
+  const list = Array.from(State.sites.values()).filter((s) => !s.archived)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  openSheet({
+    title: opts.title || '현장 선택',
+    body: list.length
+      ? `<div class="site-pick">${list.map((s) => `<button type="button" class="site-pick-row" data-pick="${esc(s.siteId)}"><b>${esc(s.siteName)}</b><span>${statusChip(s.status)}${iso && inPlanRange(s, iso) ? ' <em>이 날짜</em>' : ''}</span></button>`).join('')}</div>`
+      : '<div class="empty">등록된 현장이 없습니다.<br>새 현장을 먼저 등록해 주세요.</div>',
+    actions: [{ label: '취소', kind: 'ghost' }],
+    onMount: (sheet, close) => {
+      sheet.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+        const id = b.dataset.pick;
+        close();
+        if (opts.then) opts.then(id);
+        else openSiteDetail(id);
+      }));
+    },
+  });
+}
+
+function openScheduleSheet(iso) {
+  const list = Array.from(State.sites.values()).filter((s) => !s.archived)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  if (!list.length) { toast('먼저 현장을 등록해 주세요.', true); return openSiteForm({ planStart: iso, planEnd: iso }); }
+  openSheet({
+    title: '일정 등록',
+    body: `
+      <label class="field"><span>현장</span><select class="input" id="scSite">${list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === State.activeSiteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('')}</select></label>
+      <div class="grid2">
+        <label class="field"><span>시작 예정일</span><input class="input" id="scStart" type="date" value="${esc(iso)}"></label>
+        <label class="field"><span>종료 예정일</span><input class="input" id="scEnd" type="date" value="${esc(iso)}"></label>
+      </div>
+      <label class="field"><span>일정 메모</span><input class="input" id="scNote" placeholder="예: 석분 반입 5차, 배수로 검측"></label>
+      <div class="note">등록하면 그 현장의 예정 시작·종료일이 바뀌고 달력·작업일지에 바로 반영됩니다.</div>`,
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      {
+        label: '등록', kind: 'primary', onClick: async (close, sheet) => {
+          const site = State.sites.get(String(sheet.querySelector('#scSite').value));
+          const start = sheet.querySelector('#scStart').value;
+          const end = sheet.querySelector('#scEnd').value || start;
+          if (!site || !start) { toast('현장과 시작 예정일을 확인해 주세요.', true); return true; }
+          if (end < start) { toast('종료 예정일은 시작일보다 빠를 수 없습니다.', true); return true; }
+          setSitePlan(site, start, end, sheet.querySelector('#scNote').value.trim() || '일정 등록', 'plan');
+          try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
+          close();
+          toast(`${site.siteName} 일정을 ${start} ~ ${end}로 등록했습니다.`);
+          renderCalendar(); renderHome();
+          if (State.screen === 'logs') renderLogs();
+        },
+      },
+    ],
+  });
+}
+
+function openStatusSheet(siteId) {
+  const site = State.sites.get(String(siteId));
+  if (!site) return;
+  const cur = normStatus(site.status);
+  const plan = sitePlanRange(site);
+  const base = plan.start || kstToday();
+  openSheet({
+    title: `${site.siteName} 상태 변경`,
+    body: `
+      <div class="status-big" id="stBig" style="--st:${statusColor(cur)}">${cur}</div>
+      <div class="status-grid">${STATUS6.map((x) => `<button type="button" class="status-opt${x.k === cur ? ' on' : ''}" data-stopt="${x.k}" style="--st:${x.color}">${x.k === '완료' ? '✓ ' : ''}${x.k}</button>`).join('')}</div>
+      <div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
+        연기로 바꾸면 새 예정일을 입력합니다. 원래 예정 ${esc(plan.start || '—')} ~ ${esc(plan.end || '—')} 은(는) 이력에 남습니다.
+        <div class="grid2" style="margin-top:8px">
+          <label class="field"><span>새 예정 시작일</span><input class="input" id="stStart" type="date" value="${esc(addDaysISO(base, 7))}"></label>
+          <label class="field"><span>새 예정 종료일</span><input class="input" id="stEnd" type="date" value="${esc(addDaysISO(plan.end || base, 7))}"></label>
+        </div>
+      </div>
+      <label class="field"><span>메모</span><input class="input" id="stNote" placeholder="상태 변경 사유 (예: 우천으로 순연)"></label>
+      <div class="field"><span>변경 이력</span>${historyHTML(site)}</div>`,
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      {
+        label: '저장', kind: 'primary', onClick: async (close, sheet) => {
+          const pick = sheet.querySelector('.status-opt.on');
+          const next = pick ? pick.dataset.stopt : cur;
+          const note = sheet.querySelector('#stNote').value.trim();
+          if (next === '연기') {
+            const s1 = sheet.querySelector('#stStart').value;
+            const e1 = sheet.querySelector('#stEnd').value || s1;
+            if (!s1) { toast('새 예정 시작일을 입력해 주세요.', true); return true; }
+            if (e1 < s1) { toast('종료 예정일은 시작일보다 빠를 수 없습니다.', true); return true; }
+            setSiteStatus(site, '연기', note || '일정 연기');
+            setSitePlan(site, s1, e1, note || '일정 연기', 'delay');
+          } else {
+            if (next === cur && !note) { close(); return; }
+            setSiteStatus(site, next, note);
+          }
+          try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
+          if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+          close();
+          toast(`${site.siteName} 상태를 ${normStatus(site.status)}로 저장했습니다.`);
+          renderCalendar(); renderHome();
+          if (State.screen === 'list') renderList();
+          if (State.screen === 'logs') renderLogs();
+        },
+      },
+    ],
+    onMount: (sheet) => {
+      sheet.querySelectorAll('[data-stopt]').forEach((b) => b.addEventListener('click', () => {
+        sheet.querySelectorAll('[data-stopt]').forEach((x) => x.classList.toggle('on', x === b));
+        sheet.querySelector('#stBig').textContent = b.dataset.stopt;
+        sheet.querySelector('#stBig').style.setProperty('--st', statusColor(b.dataset.stopt));
+        const dl = sheet.querySelector('#stDelay');
+        if (dl) dl.hidden = b.dataset.stopt !== '연기';
+      }));
+    },
+  });
+}
+
+function openPlanSheet(siteId, iso) {
+  const site = State.sites.get(String(siteId));
+  if (!site) return;
+  const plan = sitePlanRange(site);
+  const startDef = iso || plan.start || kstToday();
+  const endDef = plan.end || startDef;
+  openSheet({
+    title: `${site.siteName} 예정일 수정`,
+    body: `
+      <div class="note">현재 예정 ${esc(plan.start || '—')} ~ ${esc(plan.end || '—')} · 최근 수정 ${esc(fmtStamp(site.updatedAt))}</div>
+      <div class="grid2">
+        <label class="field"><span>예정 시작일</span><input class="input" id="plStart" type="date" value="${esc(startDef)}"></label>
+        <label class="field"><span>예정 종료일</span><input class="input" id="plEnd" type="date" value="${esc(endDef)}"></label>
+      </div>
+      <label class="field"><span>메모</span><input class="input" id="plNote" placeholder="예: 발주처 요청으로 1주 연기"></label>
+      <div class="field"><span>변경 이력</span>${historyHTML(site)}</div>`,
+    actions: [
+      { label: '취소', kind: 'ghost' },
+      {
+        label: '저장', kind: 'primary', onClick: async (close, sheet) => {
+          const s1 = sheet.querySelector('#plStart').value;
+          const e1 = sheet.querySelector('#plEnd').value || s1;
+          if (!s1) { toast('예정 시작일을 입력해 주세요.', true); return true; }
+          if (e1 < s1) { toast('종료 예정일은 시작일보다 빠를 수 없습니다.', true); return true; }
+          setSitePlan(site, s1, e1, sheet.querySelector('#plNote').value.trim(), 'plan');
+          try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
+          close();
+          toast(`예정일을 ${s1} ~ ${e1}로 바꿨습니다.`);
+          renderCalendar(); renderHome();
+          if (State.screen === 'logs') renderLogs();
+        },
+      },
+    ],
+  });
+}
 function logSummary(l) {
   const parts = [];
   if (l.work) parts.push(String(l.work).split('\n')[0]);
@@ -5687,6 +7350,24 @@ function siteDayInfo(siteId, date) {
   return { idx: date ? uniq.indexOf(date) + 1 : 0, cumulative: uniq.length };
 }
 
+function siteStage(site) {
+  if (!site) return '—';
+  const st = normStatus(site.status);
+  if (st === '완료' || st === '취소' || st === '보류' || st === '연기' || st === '예정') return st === '예정' ? '시작 예정' : st;
+  const logs = State.logs.filter((l) => l.siteId === site.siteId);
+  if (!logs.length) return '착수 전';
+  const plan = planForSite(site.siteId);
+  const dust = dustInLogs(logs).m3;
+  if (!dust) return '배수로·바탕 정리';
+  if (plan && plan.dq > 0) {
+    const r = dust / plan.dq;
+    if (r < 0.6) return '자재 반입·포설';
+    if (r < 0.999) return '고르기·다짐';
+    return '마감·검측';
+  }
+  return '자재 반입·포설';
+}
+
 function logSummaryHTML(d) {
   if (!d) return '';
   const site = State.sites.get(String(d.siteId));
@@ -5706,6 +7387,11 @@ function logSummaryHTML(d) {
     <div class="row between"><h4>실시간 연동 요약</h4><small class="muted">입력하면 바로 갱신</small></div>
     <div class="ls-row"><span>현장</span><b>${site ? esc(site.siteName) : '<span class="muted">현장을 선택하세요</span>'}</b></div>
     <div class="ls-row"><span>날짜·근무</span><b>${d.date ? esc(dateLong(d.date)) : '—'}${info.idx ? ` · <em>${info.idx}일차</em> / 누적 ${info.cumulative}일` : ''}</b></div>
+    <div class="ls-row"><span>현장 상태</span><b>${site ? statusChip(site.status) : '—'}</b></div>
+    <div class="ls-row"><span>예정 시작일</span><b>${site ? esc(sitePlanRange(site).start || '—') : '—'}</b></div>
+    <div class="ls-row"><span>예정 종료일</span><b>${site ? esc(sitePlanRange(site).end || '—') : '—'}</b></div>
+    <div class="ls-row"><span>누적 작업일수</span><b>${site ? `${info.cumulative}일` : '—'}</b></div>
+    <div class="ls-row"><span>현재 진행 단계</span><b>${site ? esc(siteStage(site)) : '—'}</b></div>
     <div class="ls-row"><span>헤베</span><b>${A != null ? `${fmtNum(A, 1)}㎡${l && w ? ` <small>(${fmtNum(l, 1)}×${fmtNum(w, 1)}m)</small>` : ''}` : '미입력'}</b></div>
     <div class="ls-row"><span>석분 계획</span><b>${plan ? `${fmtNum(plan.dq)}루베 · ${dustCars}차(${fmtNum(load, 0)}루베)` : '<span class="muted">계산기에서 물량을 계산하면 표시</span>'}</b></div>
     <div class="ls-row"><span>석분 반입</span><b>현장 누적 ${fmtNum(siteDust.m3)}루베 · 이 일지 ${fmtNum(dayDust.m3)}루베</b></div>
@@ -5776,6 +7462,7 @@ function renderLogs() {
     const list = Array.from(State.sites.values()).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
     siteSel.innerHTML = '<option value="">현장 선택</option>' + list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === U.siteId ? ' selected' : ''}>${esc(s.siteName)}${s.archived ? ' (보관)' : ''}</option>`).join('');
   }
+  renderLogStatus();
   refreshLogList();
   renderSiteNoteBox();
   if (!U.draft && U.siteId && State.screen === 'logs') {
@@ -5783,6 +7470,21 @@ function renderLogs() {
     syncFromCalc(U.draft);
   }
   renderLogEditor();
+}
+
+function renderLogStatus() {
+  const box = $('#logStatusBig');
+  if (!box) return;
+  const id = State.logsUI.siteId || State.activeSiteId || '';
+  const site = State.sites.get(String(id));
+  if (!site) { box.innerHTML = '<div class="log-status-bar"><span class="muted">현장을 선택하면 상태와 예정일이 표시됩니다.</span></div>'; return; }
+  const r = sitePlanRange(site);
+  box.innerHTML = `<div class="log-status-bar">
+    <span class="lsb-status" style="--st:${statusColor(site.status)}">${normStatus(site.status)}</span>
+    <span class="lsb-plan">예정 ${esc(r.start || '—')} ~ ${esc(r.end || '—')}</span>
+    <span class="lsb-upd">수정 ${esc(fmtStamp(site.updatedAt))}</span>
+    <span class="lsb-stage">${esc(siteStage(site))}</span>
+  </div>`;
 }
 
 function refreshLogList() {
@@ -5796,7 +7498,11 @@ function refreshLogList() {
         <div class="li-head"><b>${esc(siteName(l.siteId))}</b><small class="muted">수정 ${esc(fmtStamp(l.updatedAt))}</small></div>
         <p>${esc(logSummary(l))}</p>
       </article>`).join('') : '<div class="empty">이 날짜의 일지가 없습니다. 아래에서 새 일지를 만들 수 있습니다.</div>'}
-    <div class="row" style="margin-top:10px"><button class="btn block" type="button" id="logNew">+ 이 날짜에 새 일지</button></div>`;
+    <div class="row" style="margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm primary" type="button" id="logNew">+ 새 일지 작성</button>
+      <button class="btn sm" type="button" data-dayact="schedule" data-date="${U.date}">일정 등록</button>
+      <button class="btn sm" type="button" data-dayact="status" data-date="${U.date}">상태 설정</button>
+    </div>`;
 }
 
 function renderSiteNoteBox() {
@@ -5844,6 +7550,7 @@ function renderLogEditor() {
   const isNew = !State.logs.some((l) => l.logId === d.logId);
   host.innerHTML = `
     ${logSummaryHTML(d)}
+    <div class="log-edit-status" style="--st:${statusColor(siteOfD(d).status)}">${siteOfD(d) ? `<b>${normStatus(siteOfD(d).status)}</b><small>${esc(siteOfD(d).siteName)} · 예정 ${esc(sitePlanRange(siteOfD(d)).start || '—')} ~ ${esc(sitePlanRange(siteOfD(d)).end || '—')}</small>` : '<b>현장 미선택</b>'}</div>
     <div class="sec-head"><h3>${isNew ? '새 작업일지' : '작업일지 수정'}</h3><span class="muted">${isNew ? '입력하면 자동 저장됩니다' : '수정 ' + esc(fmtStamp(d.updatedAt))}</span></div>
     <div class="grid2">
       <label class="field"><span>대상 날짜</span><input class="input" type="date" data-field="date" value="${esc(d.date)}"></label>
@@ -5884,6 +7591,11 @@ function renderLogEditor() {
         <button class="btn sm primary" type="button" id="logSave">저장</button>
       </div>
     </div>`;
+}
+
+function siteOfD(d) {
+  const id = (d && d.siteId) || State.logsUI.siteId || State.activeSiteId;
+  return State.sites.get(String(id || '')) || null;
 }
 
 function photoSize(photos) {
@@ -6268,7 +7980,7 @@ function renderCalcChrome() {
   const site = State.sites.get(String(State.activeSiteId));
   const nameEl = $('#calcSiteName'), idEl = $('#calcSiteId');
   if (nameEl) nameEl.textContent = site ? site.siteName : '현장 없음';
-  if (idEl) idEl.textContent = site ? site.siteId + (site.status ? ' · ' + site.status : '') : '';
+  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + normStatus(site.status) : '';
   paintTabs(window.__FM && __FM.getTab ? __FM.getTab() : 'level');
   paintSave();
 }
@@ -6306,20 +8018,20 @@ function syncCalcHeader(name, id) {
   const nameEl = $('#calcSiteName'), idEl = $('#calcSiteId');
   const site = State.sites.get(String(id));
   if (nameEl) nameEl.textContent = site ? site.siteName : name;
-  if (idEl) idEl.textContent = site ? site.siteId + (site.status ? ' · ' + site.status : '') : id;
+  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + normStatus(site.status) : id;
 }
 
 /* ---------------------------------------------------------------- backup */
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.6', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.7', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.6', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.7', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays) },
@@ -6517,7 +8229,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.6 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.7 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -6717,7 +8429,22 @@ function bindGlobal() {
       if (act === 'openlogdate') { State.logsUI.date = siteAct.dataset.date || State.cal.date; go('logs'); return; }
     }
     const cal = t.closest('[data-cal]');
-    if (cal) { State.cal.date = cal.dataset.cal; renderCalendar(); return; }
+    if (cal) { openDaySheet(cal.dataset.cal); return; }
+    const dayAct = t.closest('[data-dayact]');
+    if (dayAct && !dayAct.closest('.sheet-wrap')) { openDayAction(dayAct.dataset.dayact, dayAct.dataset.date || State.cal.date); return; }
+    if (t.closest('#logNewSite')) { openSiteForm({ planStart: State.logsUI.date }); return; }
+    if (t.closest('#logStatusBtn')) {
+      const id = State.logsUI.siteId || State.activeSiteId;
+      if (id && State.sites.has(String(id))) openStatusSheet(id);
+      else openSitePicker(State.logsUI.date, { title: '상태를 바꿀 현장 선택', then: (x) => openStatusSheet(x) });
+      return;
+    }
+    if (t.closest('#logPlanBtn')) {
+      const id = State.logsUI.siteId || State.activeSiteId;
+      if (id && State.sites.has(String(id))) openPlanSheet(id, State.logsUI.date);
+      else openSitePicker(State.logsUI.date, { title: '예정일을 바꿀 현장 선택', then: (x) => openPlanSheet(x, State.logsUI.date) });
+      return;
+    }
     const openLog = t.closest('[data-openlog]');
     if (openLog) {
       const l = State.logs.find((x) => x.logId === openLog.dataset.openlog);
@@ -6801,6 +8528,7 @@ function bindGlobal() {
     if (t.id === 'logDate') { State.logsUI.date = t.value; State.logsUI.draft = null; renderLogs(); }
     if (t.id === 'logSite') {
       State.logsUI.siteId = t.value;
+      renderLogStatus();
       renderSiteNoteBox();
       const d = State.logsUI.draft;
       if (d && !State.logs.some((l) => l.logId === d.logId)) {
