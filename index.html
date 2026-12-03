@@ -4387,7 +4387,7 @@ function v136WarnHTML(c, s) {
     w.push(`<b>최소 석분 마감 두께 확보 불가</b> — ${F(P.lowA, 0)}㎡(전체의 ${F(P.area > 0 ? P.lowA / P.area * 100 : null, 1)}%)는 설계 높이가 최소 석분 두께(${F(P.dustMin, 1)}전)보다 낮아 골재를 포설할 수 없습니다.`);
   }
   if (P.n > 0 && c.mode === 'thickness' && P.clamped > 0) {
-    w.push(`<b>설계 높이·최대 두께 초과</b> — 일부 지점은 요청 ${F(P.t0, 1)}전보다 얇게(최대 ${F(P.capMax, 1)}전)까지만 포설됩니다. 평균 실포설 ${F(c.avgAggT, 2)}전.`);
+    w.push(`<b>설계 높이·최대 두께 초과</b> — 요청 ${F(P.t0, 1)}전을 그대로 넣을 수 없는 지점이 있습니다(허용되는 최대 ${F(P.capMax, 1)}전). 평균 실포설 ${F(c.avgAggT, 2)}전.`);
   }
   if (P.n > 0 && c.mode === 'cars' && P.over) {
     w.push(`<b>포설 가능 체적 초과</b> — 요청 ${F(P.req, 1)}루베 > 포설 가능 ${F(P.capVol, 1)}루베. 가능한 만큼만 계산했습니다.`);
@@ -4418,7 +4418,7 @@ function v136Results(c) {
     ${v136ItemHTML('aggVol', 2, '골재 필요 물량', Fn(c.aq) + '루베', `다짐 후 ${Fn(c.aq !== null ? c.aq * rate.agg : null)}루베 · 골재 다짐률 ${F(rate.agg * 100, 1)}%`)}
     ${v136ItemHTML('dustVol', 3, '석분 필요 물량', Fn(c.dq) + '루베', `다짐 후 ${Fn(c.dq !== null ? c.dq * rate.dust : null)}루베 · 석분 다짐률 ${F(rate.dust * 100, 1)}%`)}
     <div class="v136-grp">두께</div>
-    ${v136ItemHTML('aggT', 4, '골재 평균 두께', Fn(c.avgAggT) + '전', c.mode === 'cars' ? `${F(num(c.grid.req), 1)}루베를 설계면에 배분` : `설계면 범위에서 평균`)}
+    ${v136ItemHTML('aggT', 4, '골재 평균 두께', Fn(c.avgAggT) + '전', c.grid.n > 0 ? `포설 면적 ${Fn(c.grid.area, 0)}㎡ · 전체 면적 환산` : '설계면 범위에서 평균')}
     ${v136ItemHTML('dustT', 5, '석분 평균 두께', Fn(c.dustT) + '전', c.grid.n > 0 ? `대상 면적 ${Fn(c.grid.area, 0)}㎡` : '')}
     ${v136ItemHTML('allT', 6, '전체 평균 두께', Fn(c.h) + '전', '설계 평균 높이 유지')}
     <div class="v136-grp">차량</div>
@@ -4508,9 +4508,9 @@ function v136SrcLine(s, c) {
   /* 입력값이 설계면 안에서 어떻게 포설되는지의 미리보기 — 골재 OFF여도 설정을 미리 확인할 수 있게 한다. */
   const P = c.grid;
   if (s.mode === 'cars') {
-    return `${F(num(s.cars) ?? 0, 2)}대 × ${F(c.loadAgg, 2)}루베 = <b>${F(P.req, 1)}루베</b>를 설계면에 배분 → 평균 <b>${F(P.avgT)}전</b>`;
+    return `${F(num(s.cars) ?? 0, 2)}대 × ${F(c.loadAgg, 2)}루베 = <b>${F(P.req, 1)}루베</b>를 설계면에 배분 → 평균 실포설 <b>${F(c.avgAggT)}전</b> (전체 면적 환산)`;
   }
-  return `입력한 두께를 전 면적에 그대로 넣지 않고, 3D 설계면에서 최소 석분 두께를 뺀 범위 안에서만 포설합니다. → 평균 실포설 <b>${F(P.avgT)}전</b> (${F(P.aq, 1)}루베)`;
+  return `입력한 두께를 전 면적에 그대로 넣지 않고, 3D 설계면에서 최소 석분 두께를 뺀 범위 안에서만 포설합니다. → 평균 실포설 <b>${F(c.avgAggT)}전</b> (${F(P.aq, 1)}루베 · 전체 면적 환산)`;
 }
 
 function v136CapLine(c) {
