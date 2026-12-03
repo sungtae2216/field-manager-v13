@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.5</title>
+<title>운동장 종합관리 V13.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -689,6 +689,76 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 .v135-cdot{fill:#e23b3b;stroke:#2a0606;stroke-width:1.2}
 .v135-drainbar{fill:#9aa0a6;opacity:.9}
 
+/* ================= V13.6 ② 물량·차량 (골재 대체·포설 범위·13항목·적용) ================= */
+#app.calc .v136{padding:12px;border-color:#24402f;background:linear-gradient(180deg,#101713,#0d1210)}
+.v136 .v136-head{align-items:center}
+.v136 .v136-head h3{font-size:15px;margin:0;flex:1;min-width:0}
+.v136 .v136-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid #2c4a3a;background:#10231a;color:#8fe0b4}
+.v136 .v136-chip.dirty{background:#241b06;border-color:#6b5316;color:#ffcf87}
+.v136 .v136-block{border-top:1px solid #1e2a24;padding-top:9px;margin-top:9px}
+.v136 .v136-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v136 .v136-row b{font-size:13.5px}
+.v136 .v136-row small{font-size:11px;color:var(--muted)}
+#app.calc .v136 .v136-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+#app.calc .v136 .v136-modes button{min-height:52px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.25;padding:5px 4px}
+.v136 .v136-modes button small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:2px}
+#app.calc .v136 .v136-modes button.on{background:#10281d;border-color:var(--green);color:#a9f0c8}
+.v136 .v136-modes button.on small{color:#7fbf9c}
+.v136 .v136-src{font-size:11.5px;line-height:1.55;color:#9fb0a6;margin:7px 0 0}
+.v136 .v136-src b{color:#c9f5da}
+#app.calc .v136 .v136-det{margin:9px 0 0;border-top:1px solid #1e2a24;padding-top:7px}
+.v136 .v136-det summary{font-size:12px;font-weight:700;color:#bcd0c4;cursor:pointer;padding:3px 0}
+.v136 .v136-det summary small{font-weight:600;color:var(--muted);margin-left:4px}
+.v136 .v136-det .two{margin-top:6px}
+.v136 .v136-det small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+#app.calc .v136 .v136-range{margin:11px 0 0;background:#0c1512;border:1px solid #1d3327;border-radius:12px;padding:9px}
+#app.calc .v136 .v136-range .three{margin-top:6px}
+.v136 .v136-cap{font-size:11.5px;line-height:1.5;color:#9fb0a6;margin:7px 0 0}
+.v136 .v136-cap b{color:#8fe0b4}
+.v136 .v136-livebox{margin:10px 0 0}
+.v136 .v136-warn2{font-size:12px;line-height:1.55;border-radius:10px;padding:7px 9px;margin:6px 0;background:#241b06;color:#ffd9a3}
+.v136 .v136-warn2 b{color:#ffe6ae}
+.v136 .v136-warn2.ok{background:#0f1f17;color:#9fd8b9}
+.v136 .v136-sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 4px}
+.v136 .v136-sum-head b{font-size:14px}
+.v136 .v136-sum-head small{font-size:11px;color:var(--muted)}
+.v136 .v136-list{display:flex;flex-direction:column;gap:4px}
+.v136 .v136-grp{font-size:11px;font-weight:800;color:#7fd8a8;margin:8px 0 1px}
+.v136 .v136-it{display:flex;align-items:flex-start;gap:8px;background:var(--input);border-radius:10px;padding:7px 9px}
+.v136 .v136-no{width:20px;height:20px;border-radius:6px;background:#16352a;color:#8fe0b4;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+.v136 .v136-ib{flex:1;min-width:0}
+.v136 .v136-ib small{display:block;font-size:11.5px;color:#a9b8b0;line-height:1.3}
+.v136 .v136-ib b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;color:#eaf4ee;line-height:1.25}
+.v136 .v136-ib em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+#app.calc .v136 .v136-trucks{margin:11px 0 2px;background:#0c1512;border:1px solid #1f3a2d;border-radius:12px;padding:9px}
+.v136 .v136-tr-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.v136 .v136-tr-h b{font-size:14px}
+.v136 .v136-tr-h small{font-size:10.5px;color:var(--muted)}
+#app.calc .v136 .v136-trt{table-layout:fixed;width:100%}
+#app.calc .v136 .v136-trt th,#app.calc .v136 .v136-trt td{text-align:center;border-bottom:1px solid #1d2b24;padding:4px 2px;white-space:nowrap}
+#app.calc .v136 .v136-trt thead th{font-size:10.5px;color:var(--muted);font-weight:700}
+#app.calc .v136 .v136-trt tbody th{width:30%;font-size:12.5px;text-align:left;padding-left:5px;color:#bcd0c4}
+#app.calc .v136 .v136-trt td{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;color:#e8f3ec;letter-spacing:-0.01em}
+#app.calc .v136 .v136-trt tr.agg td{color:#cfd9de}
+#app.calc .v136 .v136-trt tr.dust td{color:#e7dcc9}
+#app.calc .v136 .v136-trt tr.all th{color:#7fe3ae;border-bottom:0}
+#app.calc .v136 .v136-trt tr.all td{color:#7fe3ae;font-size:26px;border-bottom:0}
+.v136 .v136-tr-note{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+#app.calc .v136 .v136-cmp{margin:11px 0 0;border-top:1px solid #1e2a24;padding-top:9px}
+#app.calc .v136 .v136-cmpt{margin-top:6px;font-size:12px}
+#app.calc .v136 .v136-cmpt th{font-size:11.5px;color:#a9b8b0;font-weight:700;white-space:nowrap}
+#app.calc .v136 .v136-cmpt td{text-align:right;font-variant-numeric:tabular-nums;color:#d6e2da;padding:5px 4px}
+#app.calc .v136 .v136-cmpt td.chg{color:#ffd68a;font-weight:800}
+#app.calc .v136 .v136-applybar{display:grid;grid-template-columns:1fr;gap:6px;margin:11px 0 3px}
+@media(min-width:620px){#app.calc .v136 .v136-applybar{grid-template-columns:1.4fr 1fr}}
+#app.calc .v136 .v136-btn{min-height:46px;border-radius:12px;font-weight:800;font-size:14px;padding:8px}
+#app.calc .v136 .v136-btn.primary{background:var(--green);border-color:var(--green);color:#04160d}
+.v136 .v136-msg{font-size:11.5px;color:#8fe0b4;min-height:0;margin:2px 0 8px;line-height:1.45}
+@media(max-width:359px){
+  #app.calc .v136 .v136-trt td{font-size:20px}
+  #app.calc .v136 .v136-trt tr.all td{font-size:22px}
+}
+
 </style>
 </head>
 <body>
@@ -700,7 +770,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.5</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.6</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -915,7 +985,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.5", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.6", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -1016,7 +1086,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.5',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.6',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -2367,9 +2437,9 @@ function v134Calc(loadStone, loadAgg) {
   if (stoneVol === null || aggVol === null) return null;
   const stoneCars = stoneVol / ls;
   const aggCars = aggVol / la;
-  /* ②가 '골재 추가 ON'이면 골재는 석분을 대체한 것이 아니므로 기본 절감은 0이다. */
+  /* V13.6부터 ②의 골재는 ON/OFF 모두 석분을 대체한다(기본 절감 = 골재 대체 물량). */
   const addOn = !simulated && v131ADD();
-  const baseSavedVol = addOn ? 0 : aggVol;
+  const baseSavedVol = aggVol;
   const originalVol = stoneVol + baseSavedVol;
   const rate = v134Rate(st);
   /* 추가 절감은 골재 대체 '루베'를 기준으로 낸 뒤, 각 적재량으로 환산한다. */
@@ -2412,8 +2482,8 @@ function v134BasisHTML() {
   if (p.A === null) return '<p class="v134-warn2">① 면적(헤베)을 입력하면 ② 물량·차량 값과 자동으로 연동됩니다.</p>';
   if (p.h === null) return '<p class="v134-warn2">② 물량·차량의 평균 높이가 정해지면 자동으로 연동됩니다.</p>';
   const add = v131ADD();
-  return `<p class="v134-basis">② 물량·차량 연동 · 석분 <b>${F(p.cur.dq, 1)}루베</b> / 골재 대체 <b>${F(p.cur.aq, 1)}루베</b> · 골재 추가 <b>${add ? 'ON (기본 절감 0)' : 'OFF (석분에서 대체 차감)'}</b></p>`
-    + (p.cur.aq > 0 ? '' : '<p class="v134-warn2">②의 <b>골재 포설(전)</b>을 입력하면 골재 대체 물량이 잡힙니다.</p>');
+  return `<p class="v134-basis">② 물량·차량 연동 · 석분 <b>${F(p.cur.dq, 1)}루베</b> / 골재 대체 <b>${F(p.cur.aq, 1)}루베</b> · 골재 <b>${add ? 'ON (석분에서 대체 차감)' : 'OFF (골재 없음)'}</b></p>`
+    + (p.cur.aq > 0 ? '' : '<p class="v134-warn2">②의 <b>골재 설정</b>을 켜고 두께·차량을 입력하면 골재 대체 물량이 잡힙니다.</p>');
 }
 
 function v134Card(load, tag, aggLoad) {
@@ -4055,6 +4125,623 @@ window.__FM135 = {
   tabs() { return tab; },
 };
 
+/* ===================== V13.6 ② 물량·차량 =====================
+   골재는 기존 석분을 '대체'하는 기층 자재다.
+   - 전체 설계 필요 물량(면적 × 평균 성토 높이)은 설계값 그대로 두고, 골재가 늘어난 만큼 석분이 줄어든다.
+   - 골재와 석분의 다짐률이 다르므로 '다짐 후 체적' 기준으로 환산한다.
+   - 포설은 3D 설계면(지점별 성토 높이)에서 최소 석분 마감 두께를 뺀 범위 안에서만 가능하다.
+   - 입력은 두께 ↔ 차량 양방향, 결과는 13개 항목, [적용하기]에서 ③⑥⑦⑧·자동저장에 반영.
+   다른 탭·계산·저장 구조는 건드리지 않는다. */
+
+const V136_KEYS = ['add', 'mode', 'agg', 'cars', 'aggLoad', 'dustRate', 'aggRate', 'gap', 'maxThick', 'dustMin', 'unitDust', 'unitAgg'];
+const V136_DEF = {
+  add: 'no', mode: 'thickness', agg: '', cars: '', aggLoad: '',
+  dustRate: '', aggRate: '', gap: '', maxThick: '', dustMin: '', unitDust: '', unitAgg: '',
+};
+const v136Copy = (x) => JSON.parse(JSON.stringify(x));
+const v136T = (x) => (x === undefined || x === null ? '' : String(x));
+const V136_NX = 24;
+const V136_NY = 24;
+
+function v136Norm(src) {
+  const o = {};
+  V136_KEYS.forEach((k) => { o[k] = v136T(src ? src[k] : V136_DEF[k]); });
+  o.add = o.add === 'yes' ? 'yes' : 'no';
+  o.mode = o.mode === 'cars' ? 'cars' : 'thickness';
+  return o;
+}
+
+function v136State() {
+  let s = v.v136;
+  if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+  if (!s.cfg || typeof s.cfg !== 'object' || Array.isArray(s.cfg)) {
+    /* V13.5 이하 저장분: 기존 v.addAgg·v.agg 를 그대로 이어받는다. */
+    s.cfg = v136Norm({ add: v.addAgg === 'yes' ? 'yes' : 'no', agg: v131Empty(v.agg) ? '' : v.agg });
+  } else {
+    s.cfg = v136Norm(s.cfg);
+  }
+  s.draft = (s.draft && typeof s.draft === 'object' && !Array.isArray(s.draft)) ? v136Norm(s.draft) : v136Copy(s.cfg);
+  s.appliedAt = typeof s.appliedAt === 'string' ? s.appliedAt : '';
+  s.applied = (s.applied && typeof s.applied === 'object' && !Array.isArray(s.applied)) ? s.applied : null;
+  v.v136 = s;
+  return s;
+}
+
+const v136Cfg = () => v136State().cfg;
+const v136Draft = () => v136State().draft;
+const v136Dirty = (st) => V136_KEYS.some((k) => String(st.cfg[k]) !== String(st.draft[k]));
+const v136Time = (iso) => {
+  const t = new Date(iso);
+  if (!iso || isNaN(t.getTime())) return '';
+  return t.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+};
+
+/* ---------------------------------------------------------- 다짐률
+   직접 입력 → ③ 다짐 계산(골재) → 자재층 값 → 같음(1:1) 순서로 정한다.
+   석분은 ③에 항목이 없으므로 자재층 석분 값에서 가져온다. */
+function v136Rates(s) {
+  const out = { agg: 1, dust: 1, aggSrc: '동일 기준(미입력)', dustSrc: '동일 기준(미입력)', aggAuto: true, dustAuto: true };
+  const aIn = num(s.aggRate);
+  if (aIn !== null && aIn > 0) {
+    out.agg = v131Clamp(aIn, 1, 100) / 100;
+    out.aggSrc = '직접 입력';
+    out.aggAuto = false;
+  } else {
+    const st3 = num(v.stone), sl3 = num(v.sl);
+    if (st3 !== null && st3 > 0 && sl3 !== null && sl3 >= 0 && sl3 < st3) {
+      out.agg = (st3 - sl3) / st3;
+      out.aggSrc = '③ 다짐 계산';
+    } else {
+      const row = (v.layers || []).find((r) => r.type !== 'dust');
+      const val = row ? num(row.value) : null, loss = row ? num(row.loss) : null;
+      if (val !== null && val > 0 && loss !== null && loss >= 0 && loss < val) {
+        out.agg = (val - loss) / val;
+        out.aggSrc = '자재층 골재 값';
+      }
+    }
+  }
+  const dIn = num(s.dustRate);
+  if (dIn !== null && dIn > 0) {
+    out.dust = v131Clamp(dIn, 1, 100) / 100;
+    out.dustSrc = '직접 입력';
+    out.dustAuto = false;
+  } else {
+    const row = (v.layers || []).find((r) => r.type === 'dust');
+    const val = row ? num(row.value) : null, loss = row ? num(row.loss) : null;
+    if (val !== null && val > 0 && loss !== null && loss >= 0 && loss < val) {
+      out.dust = (val - loss) / val;
+      out.dustSrc = '자재층 석분 값';
+    }
+  }
+  return out;
+}
+
+const v136LoadStone = () => { const l = n('load'); return l !== null && l > 0 ? l : 17; };
+const v136LoadAgg = (s) => { const l = num(s.aggLoad); return l !== null && l > 0 ? l : v136LoadStone(); };
+
+/* 단가: 직접 입력 → ⑦ 자재층 단가(원/루베) */
+function v136Units(s) {
+  const rows = v.layers || [];
+  const dustRow = rows.find((r) => r.type === 'dust');
+  const aggRow = rows.find((r) => r.type !== 'dust');
+  const dIn = num(s.unitDust), aIn = num(s.unitAgg);
+  const dRow = dustRow ? num(dustRow.price) : null;
+  const aRow = aggRow ? num(aggRow.price) : null;
+  const d = dIn !== null && dIn > 0 ? dIn : (dRow !== null && dRow > 0 ? dRow : null);
+  const a = aIn !== null && aIn > 0 ? aIn : (aRow !== null && aRow > 0 ? aRow : null);
+  return {
+    dust: d, agg: a,
+    dustSrc: dIn !== null && dIn > 0 ? '직접 입력' : (dRow !== null && dRow > 0 ? '⑦ 자재층 석분 단가' : '미입력'),
+    aggSrc: aIn !== null && aIn > 0 ? '직접 입력' : (aRow !== null && aRow > 0 ? '⑦ 자재층 골재 단가' : '미입력'),
+  };
+}
+
+/* ---------------------------------------------------------- 포설 가능 범위 (3D 설계면) */
+function v136Grid(s) {
+  const g = geo();
+  const A = v131Area();
+  const L = g.L, W = g.W;
+  const gap = Math.max(0, num(s.gap) ?? 0);
+  const dustMin = Math.max(0, num(s.dustMin) ?? 0);
+  const mt = num(s.maxThick);
+  const cap = mt !== null && mt > 0 ? mt : Infinity;
+  const hi = v131HeightInfo();
+  const fallback = hi.h;
+  const cellA = A !== null ? A / (V136_NX * V136_NY) : 0;
+  const cells = [];
+  let low = 0, lowA = 0;
+  for (let i = 0; i < V136_NX; i++) {
+    for (let j = 0; j < V136_NY; j++) {
+      const x = (i + 0.5) / V136_NX, y = (j + 0.5) / V136_NY;
+      if (L && W && gap > 0) {
+        const d = Math.min(x * L, (1 - x) * L, y * W, (1 - y) * W);
+        if (d < gap - 1e-9) continue;
+      }
+      let Hh = H(x, y, g);
+      if (Hh === null) Hh = fallback;
+      if (Hh === null) continue;
+      let allow = Hh - dustMin;
+      if (allow < -1e-9) { low++; lowA += cellA; allow = 0; }
+      cells.push({ x, y, H: Hh, cap: Math.min(cap, Math.max(0, allow)) });
+    }
+  }
+  const n = cells.length;
+  const area = n * cellA;
+  let capVol = 0, designVol = 0, capMax = 0;
+  cells.forEach((c) => {
+    capVol += c.cap * cellA / 100;
+    designVol += Math.max(0, c.H) * cellA / 100;
+    if (c.cap > capMax) capMax = c.cap;
+  });
+  return { g, A, L, W, gap, dustMin, cap, cells, n, cellA, area, capVol, designVol, capMax, low, lowA, fullArea: A };
+}
+
+/* 수위(level)까지 채우는 방식으로 차량 기준 물량을 지점별 두께로 나눈다. */
+function v136Place(s) {
+  const G = v136Grid(s);
+  const out = { ...G, aq: null, avgT: null, req: null, over: false, level: null, t0: null, clamped: 0 };
+  if (!G.n || !(G.cellA > 0)) {
+    out.req = s.mode === 'cars' ? Math.max(0, num(s.cars) ?? 0) * v136LoadAgg(s) : null;
+    return out;
+  }
+  let aq = 0;
+  if (s.mode === 'cars') {
+    const cars = Math.max(0, num(s.cars) ?? 0);
+    const req = cars * v136LoadAgg(s);
+    out.req = req;
+    if (req <= 0) {
+      G.cells.forEach((c) => { c.t = 0; });
+    } else if (req >= G.capVol) {
+      out.over = true;
+      G.cells.forEach((c) => { c.t = c.cap; });
+      aq = G.capVol;
+    } else {
+      let lo = 0, hiL = G.capMax;
+      for (let k = 0; k < 48; k++) {
+        const mid = (lo + hiL) / 2;
+        let v2 = 0;
+        for (const c of G.cells) v2 += Math.min(mid, c.cap);
+        if (v2 * G.cellA / 100 < req) lo = mid; else hiL = mid;
+      }
+      out.level = (lo + hiL) / 2;
+      G.cells.forEach((c) => { c.t = Math.min(out.level, c.cap); });
+      for (const c of G.cells) aq += c.t * G.cellA / 100;
+    }
+  } else {
+    out.t0 = Math.max(0, num(s.agg) ?? 0);
+    for (const c of G.cells) {
+      c.t = Math.min(out.t0, c.cap);
+      if (out.t0 - c.t > 1e-6) out.clamped++;
+      aq += c.t * G.cellA / 100;
+    }
+  }
+  out.aq = aq;
+  out.avgT = G.area > 0 ? aq * 100 / G.area : null;
+  return out;
+}
+
+/* ---------------------------------------------------------- 계산 */
+function v136Compute(s) {
+  const A = v131Area();
+  const hi = v131HeightInfo();
+  const h = hi.h;
+  const R = v136Rates(s);
+  const k = R.dust > 0 ? R.agg / R.dust : 1;
+  const T = (A !== null && h !== null) ? A * h / 100 : null;
+  const P = v136Place(s);
+  const add = s.add === 'yes';
+  const loadD = v136LoadStone();
+  const loadA = v136LoadAgg(s);
+
+  let aq = null;
+  if (P.n > 0) aq = add ? P.aq : 0;
+  else if (add) aq = s.mode === 'cars' ? P.req : null;
+
+  const replaced = aq === null ? null : aq * k;
+  const dq = T === null ? null : Math.max(0, T - (replaced ?? 0));
+  const overDesign = T !== null && replaced !== null && replaced > T + 0.005;
+  const savedVol = (T !== null && replaced !== null) ? Math.min(T, replaced) : null;
+
+  /* 자재층·③에 넘기는 골재 두께는 '설계면 안에서 실제로 깔리는 평균 두께'다(포설 가능 범위에서 깎인 양 반영). */
+  const agThick = (add && aq !== null && A !== null && A > 0) ? aq * 100 / A : 0;
+  const avgAggT = aq !== null && A !== null && A > 0 ? aq * 100 / A : null;
+  const dustT = dq !== null && A !== null && A > 0 ? dq * 100 / A : null;
+
+  const cars = (vol, load) => (vol === null || !(load > 0) ? null : Math.ceil(vol / load));
+  const sum = (x, y) => (x === null || y === null ? null : x + y);
+  const agg17 = cars(aq, 17), agg15 = cars(aq, 15), aggSet = cars(aq, loadA);
+  const dust17 = cars(dq, 17), dust15 = cars(dq, 15), dustSet = cars(dq, loadD);
+  const all17 = sum(agg17, dust17), all15 = sum(agg15, dust15), allSet = sum(aggSet, dustSet);
+  const baseDustCars = cars(T, loadD);
+  const savedCars = (baseDustCars !== null && dustSet !== null) ? baseDustCars - dustSet : null;
+  const savedRate = (T !== null && T > 0 && savedVol !== null) ? savedVol / T * 100 : null;
+
+  const U = v136Units(s);
+  const costSaved = (savedVol !== null && U.dust !== null) ? savedVol * U.dust : null;
+  const costAgg = (aq !== null && U.agg !== null) ? aq * U.agg : null;
+  const netWon = (costSaved !== null && costAgg !== null) ? costSaved - costAgg : null;
+
+  const cur = { tt: h, dt: dustT, tq: T, dq, aq };
+  const alt = { tt: h, dt: T !== null && A ? T * 100 / A : null, tq: T, dq: T, aq: 0 };
+  return {
+    A, h, src: hi.src, actual: hi.actual, design: hi.design, add, mode: s.mode,
+    ag: agThick, rates: R, k, T, aq, replaced, dq, overDesign, savedVol,
+    avgAggT, dustT, grid: P, load: loadD, loadAgg: loadA,
+    cars: { agg17, agg15, aggSet, dust17, dust15, dustSet, all17, all15, allSet, baseDustCars, savedCars },
+    saved: { vol: savedVol, cars: savedCars, rate: savedRate },
+    units: U, costSaved, costAgg, netWon,
+    cur, alt, level: P.level,
+  };
+}
+
+/* ---------------------------------------------------------- 13개 항목 */
+function v136WarnHTML(c, s) {
+  const w = [];
+  if (c.T === null) w.push('① 면적(헤베)과 평균 성토 높이가 정해지면 전체 설계 물량이 계산됩니다.');
+  if (!c.add) {
+    w.push('골재 OFF — 골재를 쓰지 않고 기존 석분 물량으로 계산합니다.');
+    return w.map((x) => `<p class="v136-warn2">${x}</p>`).join('');
+  }
+  const P = c.grid;
+  if (P.n > 0 && P.low > 0) {
+    w.push(`<b>최소 석분 마감 두께 확보 불가</b> — ${F(P.lowA, 0)}㎡(전체의 ${F(P.area > 0 ? P.lowA / P.area * 100 : null, 1)}%)는 설계 높이가 최소 석분 두께(${F(P.dustMin, 1)}전)보다 낮아 골재를 포설할 수 없습니다.`);
+  }
+  if (P.n > 0 && c.mode === 'thickness' && P.clamped > 0) {
+    w.push(`<b>설계 높이·최대 두께 초과</b> — 일부 지점은 요청 ${F(P.t0, 1)}전보다 얇게(최대 ${F(P.capMax, 1)}전)까지만 포설됩니다. 평균 실포설 ${F(c.avgAggT, 2)}전.`);
+  }
+  if (P.n > 0 && c.mode === 'cars' && P.over) {
+    w.push(`<b>포설 가능 체적 초과</b> — 요청 ${F(P.req, 1)}루베 > 포설 가능 ${F(P.capVol, 1)}루베. 가능한 만큼만 계산했습니다.`);
+  }
+  if (P.n === 0 && c.mode === 'thickness') w.push('규격(가로·세로)을 입력해야 포설 가능 범위를 계산할 수 있습니다.');
+  if (c.overDesign) w.push('<b>골재 대체 물량이 전체 설계 물량을 넘습니다.</b> 석분 필요 물량은 0루베입니다.');
+  if (layersOn() && (v.layers || []).every((r) => r.type === 'dust')) {
+    w.push('자재층에 골재층이 없어 ⑧ 입체면도에는 석분만 그려집니다. 계산 방식 · 자재층 설정에서 골재층을 추가하세요.');
+  }
+  if (!w.length) w.push('설계면 안에서만 포설 — 설계 높이를 넘지 않고 최소 석분 두께를 남깁니다.');
+  const cls = w.length === 1 && w[0].startsWith('설계면 안에서만') ? 'ok' : 'warn';
+  return w.map((x) => `<p class="v136-warn2 ${cls}">${cls === 'ok' ? '✓ ' : '⚠ '}${x}</p>`).join('');
+}
+
+function v136ItemHTML(k, no, label, value, sub) {
+  return `<div class="v136-it" data-v136-k="${k}"><span class="v136-no">${no}</span><div class="v136-ib"><small>${label}</small><b>${value}</b>${sub ? `<em>${sub}</em>` : ''}</div></div>`;
+}
+
+function v136Results(c) {
+  const Fn = (x, d = 2) => F(x, d);
+  const truck = (x) => (x === null ? '—' : F(x, 0) + '대');
+  const rate = c.rates;
+  return `<p class="v136-src" data-v136-src2>근거 <b>${c.src === '실측' ? '⑥ 덴바 실측 평균' : '④ 구배·센터 설계 평균 (배수로 레벨 기준)'}</b> · 실측 ${Fn(c.actual)}전 / 설계 ${Fn(c.design)}전 · 평균 성토 높이 <b>${Fn(c.h)}전</b> · 전체 헤베 ${Fn(c.A)}㎡</p>
+  <div class="v136-sum-head"><b>물량·차량 결과</b><small>${c.add ? '골재 대체 반영' : '석분 단독'}</small></div>
+  <div class="v136-list">
+    <div class="v136-grp">물량</div>
+    ${v136ItemHTML('total', 1, '전체 설계 필요 물량', Fn(c.T) + '루베', `${Fn(c.A)}㎡ × 평균 ${Fn(c.h)}전 (설계값 고정)`)}
+    ${v136ItemHTML('aggVol', 2, '골재 필요 물량', Fn(c.aq) + '루베', `다짐 후 ${Fn(c.aq !== null ? c.aq * rate.agg : null)}루베 · 골재 다짐률 ${F(rate.agg * 100, 1)}%`)}
+    ${v136ItemHTML('dustVol', 3, '석분 필요 물량', Fn(c.dq) + '루베', `다짐 후 ${Fn(c.dq !== null ? c.dq * rate.dust : null)}루베 · 석분 다짐률 ${F(rate.dust * 100, 1)}%`)}
+    <div class="v136-grp">두께</div>
+    ${v136ItemHTML('aggT', 4, '골재 평균 두께', Fn(c.avgAggT) + '전', c.mode === 'cars' ? `${F(num(c.grid.req), 1)}루베를 설계면에 배분` : `설계면 범위에서 평균`)}
+    ${v136ItemHTML('dustT', 5, '석분 평균 두께', Fn(c.dustT) + '전', c.grid.n > 0 ? `대상 면적 ${Fn(c.grid.area, 0)}㎡` : '')}
+    ${v136ItemHTML('allT', 6, '전체 평균 두께', Fn(c.h) + '전', '설계 평균 높이 유지')}
+    <div class="v136-grp">차량</div>
+    ${v136ItemHTML('aggCars', 7, '골재 필요 차량', truck(c.cars.aggSet), `지정 ${F(c.loadAgg, 2)}루베 기준`)}
+    ${v136ItemHTML('dustCars', 8, '석분 필요 차량', truck(c.cars.dustSet), `지정 ${F(c.load, 2)}루베 기준`)}
+    ${v136ItemHTML('allCars', 9, '전체 필요 차량', truck(c.cars.allSet), '골재 + 석분')}
+    <div class="v136-grp">절감</div>
+    ${v136ItemHTML('savedVol', 10, '석분 절감 물량', Fn(c.saved.vol) + '루베', `골재 대체 환산(×${F(c.k, 3)})`)}
+    ${v136ItemHTML('savedCars', 11, '석분 절감 차량', truck(c.saved.cars), `석분 ${F(c.cars.baseDustCars)}대 → ${F(c.cars.dustSet)}대`)}
+    ${v136ItemHTML('savedRate', 12, '석분 절감률', F(c.saved.rate, 1) + '%', `전체 석분 ${Fn(c.T)}루베 기준`)}
+    ${v136ItemHTML('savedCost', 13, '실제 자재비 절감액', c.netWon === null ? '—' : F(c.netWon / 10000, 1) + '만원', `석분 ${c.units.dustSrc}${c.units.dust !== null ? ' ' + F(c.units.dust, 0) + '원/루베' : ''} · 골재 ${c.units.aggSrc}${c.units.agg !== null ? ' ' + F(c.units.agg, 0) + '원/루베' : ''}`)}
+  </div>
+  ${v136Trucks(c)}`;
+}
+
+function v136Trucks(c) {
+  const cell = (x) => (x === null ? '—' : F(x, 0));
+  const head = c.loadAgg === c.load ? `지정 ${F(c.load, 2)}` : '지정';
+  return `<div class="v136-trucks" data-v136-trucks>
+    <div class="v136-tr-h"><b>차량 대수</b><small>올림 기준 · 17루베 기본 / 15루베 비교 / 지정 적재량</small></div>
+    <table class="v136-trt">
+      <thead><tr><th>구분</th><th>17루베</th><th>15루베</th><th>${head}</th></tr></thead>
+      <tbody>
+        <tr class="agg"><th>골재</th><td>${cell(c.cars.agg17)}</td><td>${cell(c.cars.agg15)}</td><td>${cell(c.cars.aggSet)}</td></tr>
+        <tr class="dust"><th>석분</th><td>${cell(c.cars.dust17)}</td><td>${cell(c.cars.dust15)}</td><td>${cell(c.cars.dustSet)}</td></tr>
+        <tr class="all"><th>전체</th><td>${cell(c.cars.all17)}</td><td>${cell(c.cars.all15)}</td><td>${cell(c.cars.allSet)}</td></tr>
+      </tbody>
+    </table>
+    <small class="v136-tr-note">${c.loadAgg === c.load ? `골재·석분 같은 적재량 ${F(c.load, 2)}루베` : `골재 ${F(c.loadAgg, 2)}루베 · 석분 ${F(c.load, 2)}루베`} · 설계 물량은 골재를 넣어도 늘지 않습니다.</small>
+  </div>`;
+}
+
+/* ---------------------------------------------------------- 패널 */
+function v136Chip(st) {
+  if (!v136Dirty(st)) {
+    const t = v136Time(st.appliedAt);
+    return `<span class="v136-chip ok" data-v136-chip>적용됨${t ? ' · ' + t : ''}</span>`;
+  }
+  return '<span class="v136-chip dirty" data-v136-chip>미적용 편집 중</span>';
+}
+
+function v136Inputs(s, c) {
+  const R = c.rates;
+  const modeTh = s.mode !== 'cars';
+  const num2 = (x, d = 2) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '' : String(v131Round(Number(x), d)));
+  return `<div class="v136-block">
+    <div class="v136-row"><b>석분 전 골재 추가</b>
+      <span class="v131-seg">
+        <button type="button" data-action="v136-add" data-arg="yes" class="${s.add === 'yes' ? 'on' : ''}">골재 ON</button>
+        <button type="button" data-action="v136-add" data-arg="no" class="${s.add === 'yes' ? '' : 'on'}">OFF</button>
+      </span>
+    </div>
+    <div class="v136-modes">
+      <button type="button" data-action="v136-mode" data-arg="thickness" class="${modeTh ? 'on' : ''}">두께 기준<small>포설 두께 → 물량·차량</small></button>
+      <button type="button" data-action="v136-mode" data-arg="cars" class="${modeTh ? '' : 'on'}">차량 기준<small>투입 대수 → 물량·두께</small></button>
+    </div>
+    <div class="two">
+      ${modeTh
+      ? `<div><label>골재 포설 두께(전)</label><input aria-label="골재 포설 두께(전)" data-v136="agg" type="number" inputmode="decimal" step="any" value="${esc(s.agg)}"></div>`
+      : `<div><label>골재 투입 차량 대수</label><input aria-label="골재 투입 차량 대수" data-v136="cars" type="number" inputmode="decimal" step="any" value="${esc(s.cars)}"></div>`}
+      <div><label>골재 적재량(루베)</label><input aria-label="골재 적재량(루베)" data-v136="aggLoad" type="number" inputmode="decimal" step="any" value="${esc(s.aggLoad)}" placeholder="${esc(num2(v136LoadStone()))}"></div>
+    </div>
+    <p class="v136-src" data-v136-src>${v136SrcLine(s, c)}</p>
+  </div>
+  <details class="v136-det">
+    <summary>다짐률 · 단가 <small>③·⑦ 연동</small></summary>
+    <div class="two">
+      <div><label>골재 다짐률(%)</label><input aria-label="골재 다짐률(%)" data-v136="aggRate" type="number" inputmode="decimal" step="any" value="${esc(s.aggRate)}" placeholder="${esc(F(R.agg * 100, 1))}"><small>${esc(R.aggSrc)}${R.aggAuto ? ' · 자동' : ''}</small></div>
+      <div><label>석분 다짐률(%)</label><input aria-label="석분 다짐률(%)" data-v136="dustRate" type="number" inputmode="decimal" step="any" value="${esc(s.dustRate)}" placeholder="${esc(F(R.dust * 100, 1))}"><small>${esc(R.dustSrc)}${R.dustAuto ? ' · 자동' : ''}</small></div>
+      <div><label>석분 단가(원/루베)</label><input aria-label="석분 단가(원/루베)" data-v136="unitDust" type="number" inputmode="decimal" step="any" value="${esc(s.unitDust)}" placeholder="자재층 단가"><small>${esc(c.units.dustSrc)}</small></div>
+      <div><label>골재 단가(원/루베)</label><input aria-label="골재 단가(원/루베)" data-v136="unitAgg" type="number" inputmode="decimal" step="any" value="${esc(s.unitAgg)}" placeholder="자재층 단가"><small>${esc(c.units.aggSrc)}</small></div>
+    </div>
+    <small>비우면 ③ 다짐 계산·자재층 값에서 자동으로 가져옵니다. 둘 다 없으면 같은 다짐률(1:1)로 계산합니다.</small>
+  </details>
+  <div class="v136-range">
+    <div class="v136-row"><b>골재 포설 가능 범위</b><small>3D 설계면 연동</small></div>
+    <div class="three">
+      <div><label>사이드 이격(m)</label><input aria-label="사이드 이격 거리(m)" data-v136="gap" type="number" inputmode="decimal" step="any" value="${esc(s.gap)}" placeholder="0"></div>
+      <div><label>골재 최대 두께(전)</label><input aria-label="골재 최대 두께(전)" data-v136="maxThick" type="number" inputmode="decimal" step="any" value="${esc(s.maxThick)}" placeholder="제한 없음"></div>
+      <div><label>최소 석분 마감(전)</label><input aria-label="최소 석분 마감 두께(전)" data-v136="dustMin" type="number" inputmode="decimal" step="any" value="${esc(s.dustMin)}" placeholder="0"></div>
+    </div>
+    <div class="v136-cap" data-v136-cap>${v136CapLine(c)}</div>
+  </div>`;
+}
+
+function v136SrcLine(s, c) {
+  /* 입력값이 설계면 안에서 어떻게 포설되는지의 미리보기 — 골재 OFF여도 설정을 미리 확인할 수 있게 한다. */
+  const P = c.grid;
+  if (s.mode === 'cars') {
+    return `${F(num(s.cars) ?? 0, 2)}대 × ${F(c.loadAgg, 2)}루베 = <b>${F(P.req, 1)}루베</b>를 설계면에 배분 → 평균 <b>${F(P.avgT)}전</b>`;
+  }
+  return `입력한 두께를 전 면적에 그대로 넣지 않고, 3D 설계면에서 최소 석분 두께를 뺀 범위 안에서만 포설합니다. → 평균 실포설 <b>${F(P.avgT)}전</b> (${F(P.aq, 1)}루베)`;
+}
+
+function v136CapLine(c) {
+  const P = c.grid;
+  if (!P.n) return '규격과 설계면이 정해지면 포설 가능 체적이 계산됩니다.';
+  return `포설 가능 체적 <b>${F(P.capVol, 1)}루베</b> · 대상 면적 ${F(P.area, 0)}㎡ · 최대 ${F(P.capMax, 1)}전 · 설계 물량 대비 ${F(P.designVol > 0 ? P.capVol / P.designVol * 100 : null, 1)}%`;
+}
+
+function v136Compare(st) {
+  const a = v136Compute(st.cfg), b = v136Compute(st.draft);
+  const row = (label, av, bv) => `<tr><th>${label}</th><td>${av}</td><td class="${String(av) === String(bv) ? '' : 'chg'}">${bv}</td></tr>`;
+  return `<div class="v136-cmp">
+    <div class="v136-row"><b>적용 전 / 후</b><small>${v136Dirty(st) ? '적용하면 오른쪽 값으로 ③⑥⑦⑧·자동저장에 반영됩니다.' : '적용된 값과 같습니다.'}</small></div>
+    <table class="v136-cmpt">
+      <thead><tr><th></th><th>적용값</th><th>편집값</th></tr></thead>
+      <tbody>
+        ${row('골재', a.add ? 'ON' : 'OFF', b.add ? 'ON' : 'OFF')}
+        ${row('골재 물량', F(a.aq, 1) + '루베', F(b.aq, 1) + '루베')}
+        ${row('석분 물량', F(a.dq, 1) + '루베', F(b.dq, 1) + '루베')}
+        ${row('골재 차량', a.cars.aggSet === null ? '—' : F(a.cars.aggSet, 0) + '대', b.cars.aggSet === null ? '—' : F(b.cars.aggSet, 0) + '대')}
+        ${row('석분 차량', a.cars.dustSet === null ? '—' : F(a.cars.dustSet, 0) + '대', b.cars.dustSet === null ? '—' : F(b.cars.dustSet, 0) + '대')}
+        ${row('전체 차량', a.cars.allSet === null ? '—' : F(a.cars.allSet, 0) + '대', b.cars.allSet === null ? '—' : F(b.cars.allSet, 0) + '대')}
+        ${row('자재비 절감', a.netWon === null ? '—' : F(a.netWon / 10000, 1) + '만원', b.netWon === null ? '—' : F(b.netWon / 10000, 1) + '만원')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function v136Inner() {
+  const st = v136State();
+  const s = st.draft;
+  const c = v136Compute(s);
+  return `<div class="row v136-head"><h3>골재 대체 물량 · 포설 범위</h3>${v136Chip(st)}</div>
+    ${v136Inputs(s, c)}
+    <div class="two" style="margin-top:9px">${select('평균 높이 기준', 'hMode', [['auto', '자동 (실측 우선)'], ['actual', '⑥ 덴바 실측 평균'], ['design', '④ 구배·센터 설계 평균']], v.hMode || 'auto')}</div>
+    <div class="v136-livebox" data-v136-live>${v136WarnHTML(c, s)}${v136Results(c)}</div>
+    <div data-v136-compare>${v136Compare(st)}</div>
+    <div class="v136-applybar">
+      <button type="button" class="v136-btn primary" data-action="v136-apply">적용하기 · ③⑥⑦⑧ 반영</button>
+      <button type="button" class="v136-btn" data-action="v136-reset">적용값으로 되돌리기</button>
+    </div>
+    <p class="v136-msg" data-v136-msg></p>
+    <div data-v136-auto>${v131AutoLine()}</div>`;
+}
+
+function v136RenderPanel() {
+  const host = $('#v131vol');
+  if (!host) return;
+  host.innerHTML = v136Inner();
+}
+
+function v136RefreshLive() {
+  const host = $('#v131vol');
+  if (!host) return;
+  const st = v136State();
+  const c = v136Compute(st.draft);
+  const live = host.querySelector('[data-v136-live]');
+  if (live) live.innerHTML = v136WarnHTML(c, st.draft) + v136Results(c);
+  const cmp = host.querySelector('[data-v136-compare]');
+  if (cmp) cmp.innerHTML = v136Compare(st);
+  const cap = host.querySelector('[data-v136-cap]');
+  if (cap) cap.innerHTML = v136CapLine(c);
+  const src = host.querySelector('[data-v136-src]');
+  if (src) src.innerHTML = v136SrcLine(st.draft, c);
+  const auto = host.querySelector('[data-v136-auto]');
+  if (auto) auto.innerHTML = v131AutoLine();
+  const chip = host.querySelector('[data-v136-chip]');
+  if (chip) {
+    const dirty = v136Dirty(st);
+    chip.className = 'v136-chip ' + (dirty ? 'dirty' : 'ok');
+    chip.textContent = dirty ? '미적용 편집 중' : `적용됨${st.appliedAt ? ' · ' + v136Time(st.appliedAt) : ''}`;
+  }
+  const msg = host.querySelector('[data-v136-msg]');
+  if (msg && !msg.textContent) msg.textContent = '';
+}
+
+/* ---------------------------------------------------------- 적용 */
+function v136SyncLayers(c) {
+  if (!layersOn()) return;
+  const rows = v.layers || [];
+  const ai = rows.findIndex((r) => r.type !== 'dust');
+  if (ai < 0) return;
+  const r = rows[ai];
+  if (r.vauto !== true) return;
+  if (!(c.ag > 0)) {
+    r.mode = 'loose';
+    r.value = '0';
+    if (v131Empty(r.loss)) r.loss = '0';
+  }
+}
+
+function v136Msg(text) {
+  const el = $('#v131vol [data-v136-msg]');
+  if (el) el.textContent = text || '';
+}
+
+function v136Apply() {
+  const st = v136State();
+  const d = st.draft;
+  const c = v136Compute(d);
+  if (c.T === null) {
+    v136Msg('면적(헤베)과 평균 성토 높이를 먼저 입력하세요.');
+    return;
+  }
+  st.cfg = v136Copy(d);
+  v.addAgg = d.add === 'yes' ? 'yes' : 'no';
+  v.agg = String(v131Round(Math.max(0, c.ag ?? 0), 2));
+  st.appliedAt = new Date().toISOString();
+  st.applied = { at: st.appliedAt, mode: d.mode, aq: c.aq, dq: c.dq, tq: c.T, aggT: c.ag, cars: c.cars.allSet };
+  try {
+    v131Apply();
+    v136SyncLayers(c);
+    layerRefresh();
+  } catch (err) { console.error('[FM] v136 apply', err); }
+  persist();
+  v136RenderPanel();
+  v136Msg('적용 완료 · ③ 다짐 · ⑥ 덴바/자재층 · ⑦ 견적 · ⑧ 입체면도에 반영하고 자동저장했습니다.');
+}
+
+/* ---------------------------------------------------------- 기존 훅 대체 */
+v131PanelVolume = function () {
+  return `<div class="panel v131 v136" id="v131vol" data-v131-panel>${v136Inner()}</div>`;
+};
+v131LiveVolume = function () {
+  const c = v136Compute(v136Draft());
+  return v136WarnHTML(c, v136Draft()) + v136Results(c);
+};
+
+const v136PanelRefreshBase = v131PanelRefresh;
+v131PanelRefresh = function () {
+  if (tab !== 'volume') { v136PanelRefreshBase(); return; }
+  try { v136RefreshLive(); } catch (err) { console.error('[FM] v136 refresh', err); }
+};
+
+const v136MountBase = v131Mount;
+v131Mount = function () {
+  v136MountBase();
+  if (tab !== 'volume') return;
+  const panel = $('#v131vol'), simple = $('#simple');
+  if (panel && simple && simple.parentNode) simple.parentNode.insertBefore(panel, simple);
+};
+
+/* V13.4 참고용 영역은 ② 내용 하단(자재층 설정 위)에 독립 유지한다. */
+const v136V134MountBase = v134Mount;
+v134Mount = function () {
+  v136V134MountBase();
+  if (tab !== 'volume') return;
+  const el = $('#v134agg'), acc = layerAccordion();
+  if (el && acc && acc.parentNode) acc.parentNode.insertBefore(el, acc);
+};
+
+const v136PlanBase = v131Plan;
+v131Plan = function () {
+  try { return v136Compute(v136Cfg()); } catch (err) { console.error('[FM] v136 plan', err); return v136PlanBase(); }
+};
+
+/* ---------------------------------------------------------- 이벤트 */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.v136) return;
+  const k = t.dataset.v136;
+  if (V136_KEYS.indexOf(k) < 0) return;
+  const st = v136State();
+  st.draft[k] = t.value;
+  v136RefreshLive();
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!b) return;
+  const a = b.dataset.action, arg = b.dataset.arg;
+  if (!a || a.indexOf('v136-') !== 0) return;
+  const st = v136State();
+  if (a === 'v136-add') {
+    st.draft.add = arg === 'yes' ? 'yes' : 'no';
+    v136RenderPanel();
+    return;
+  }
+  if (a === 'v136-mode') {
+    const m = arg === 'cars' ? 'cars' : 'thickness';
+    if (m !== st.draft.mode) {
+      const c = v136Compute(st.draft);
+      if (m === 'cars') {
+        st.draft.cars = c.aq !== null && c.loadAgg > 0 ? String(Math.ceil(c.aq / c.loadAgg)) : '';
+      } else {
+        /* 차량 → 두께: 같은 물량이 되는 균일 포설 두께(수위)로 되돌린다. */
+        const lv = c.grid.level;
+        st.draft.agg = lv !== null && lv !== undefined ? String(v131Round(lv, 2))
+          : (c.avgAggT !== null ? String(v131Round(c.avgAggT, 2)) : st.draft.agg);
+      }
+      st.draft.mode = m;
+    }
+    v136RenderPanel();
+    return;
+  }
+  if (a === 'v136-apply') { v136Apply(); return; }
+  if (a === 'v136-reset') {
+    st.draft = v136Copy(st.cfg);
+    v136RenderPanel();
+    v136Msg('마지막 적용값으로 되돌렸습니다.');
+  }
+});
+
+/* 테스트·확인용 */
+window.__FM136 = {
+  state() {
+    const st = v136State();
+    return { cfg: v136Copy(st.cfg), draft: v136Copy(st.draft), appliedAt: st.appliedAt, applied: st.applied, dirty: v136Dirty(st) };
+  },
+  compute(s) { return v136Compute(s ? v136Norm({ ...v136Draft(), ...s }) : v136Draft()); },
+  set(obj) {
+    const st = v136State();
+    st.draft = v136Norm({ ...st.draft, ...obj });
+    v136RenderPanel();
+  },
+  apply() { v136Apply(); },
+  reset() { const st = v136State(); st.draft = v136Copy(st.cfg); v136RenderPanel(); },
+  plan() { return v131Plan(); },
+  rates() { return v136Rates(v136Draft()); },
+  grid(s) { return v136Grid(s ? v136Norm({ ...v136Draft(), ...s }) : v136Draft()); },
+  items(s) {
+    const c = v136Compute(s ? v136Norm({ ...v136Draft(), ...s }) : v136Draft());
+    return {
+      total: c.T, aggVol: c.aq, dustVol: c.dq, aggT: c.avgAggT, dustT: c.dustT, allT: c.h,
+      aggCars: c.cars.aggSet, dustCars: c.cars.dustSet, allCars: c.cars.allSet,
+      savedVol: c.saved.vol, savedCars: c.saved.cars, savedRate: c.saved.rate, netWon: c.netWon,
+      capVol: c.grid.capVol, area: c.grid.area, low: c.grid.low, over: c.grid.over,
+    };
+  },
+};
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -4574,7 +5261,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.5</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.6</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -4965,6 +5652,12 @@ function planForSite(siteId) {
     }
   } catch (e) { /* ignore */ }
   const calc = siteCalc(siteId);
+  /* V13.6: ②에서 적용한 골재 대체 결과가 저장돼 있으면 그 값을 그대로 쓴다. */
+  const ap = calc?.v?.v136?.applied;
+  if (ap && Number.isFinite(Number(ap.dq)) && Number.isFinite(Number(ap.tq))) {
+    const loadAp = Number(calc?.v?.load) || 17;
+    return { dq: Number(ap.dq), tq: Number(ap.tq), load: loadAp, live: false };
+  }
   const cars = Number(calc?.v?.cars), load = Number(calc?.v?.load) || 17;
   if (cars > 0 && load > 0) {
     const A = calcAreaOf(calc);
@@ -5620,13 +6313,13 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.5', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.6', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.5', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.6', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays) },
@@ -5824,7 +6517,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.5 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.6 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
