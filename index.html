@@ -6855,6 +6855,7 @@ function openSiteDetail(siteId) {
         <label class="field"><span>상태</span><select class="input" id="dStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === normStatus(site.status) ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
         <label class="field"><span>완료일</span><input class="input" id="dEnd" type="date" value="${esc(site.endDate || '')}"></label>
       </div>
+      <div class="note" id="dDelayHint" hidden style="margin-top:2px">연기로 바꾸면 위 <b>예정 시작·종료일</b>을 새 날짜로 고쳐 주세요. 저장하면 변경 이력에 남습니다.</div>
       <div class="field"><span>상태·예정일 변경 이력</span>${historyHTML(site)}</div>
       <div class="sheet-actions" style="margin-top:2px">
         <button class="btn" type="button" id="dCalc">계산기 열기</button>
@@ -6887,6 +6888,11 @@ function openSiteDetail(siteId) {
       sheet.querySelector('#dCalc').addEventListener('click', () => { close(); openSite(site.siteId, 'calc'); });
       sheet.querySelector('#dLogs').addEventListener('click', () => { close(); State.logsUI.siteId = site.siteId; State.logsUI.date = State.logsUI.date || kstToday(); go('logs'); });
       sheet.querySelector('#dStatusBtn').addEventListener('click', () => { close(); openStatusSheet(site.siteId); });
+      const stSel = sheet.querySelector('#dStatus');
+      if (stSel) stSel.addEventListener('change', () => {
+        const hint = sheet.querySelector('#dDelayHint');
+        if (hint) hint.hidden = stSel.value !== '연기';
+      });
       sheet.querySelector('#dRename').addEventListener('click', async () => {
         const name = await promptSheet({ title: '현장명 변경', label: '새 현장명', value: site.siteName, okLabel: '변경' });
         if (!name) return;
