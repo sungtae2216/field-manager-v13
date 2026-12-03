@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.1.1</title>
+<title>운동장 종합관리 V13.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -394,6 +394,60 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
   #app.calc .v131 .v131-truck{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* ================= V13.2 근무일수 · 일지 실시간 연동 ================= */
+.menu-card .menu-txt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.menu-card.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:16px;min-height:84px;padding:16px 20px}
+.menu-card.wide .menu-txt{align-items:flex-start;text-align:left}
+.card-sub{font-size:12px;color:var(--muted);font-weight:600;display:block}
+@media(min-width:620px){.menu-card.wide{min-height:96px}}
+
+.wd-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin:0 0 12px}
+.wd-toggle-txt{min-width:0}
+.wd-toggle-txt b{display:block;font-size:14.5px}
+.wd-toggle-txt small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+.switch{width:52px;height:30px;border-radius:999px;border:1px solid var(--border-strong);background:#202622;position:relative;flex:0 0 auto;padding:0;transition:background .15s}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8a978f;transition:transform .15s,background .15s;display:block}
+.switch[aria-checked="true"]{background:#123c28;border-color:#1e5138}
+.switch[aria-checked="true"] i{transform:translateX(22px);background:var(--green)}
+
+.wd-cell{position:relative;min-height:54px;border:1px solid #1c2320;background:#080b09;border-radius:10px;padding:5px 4px 3px;display:flex;flex-direction:column;gap:1px;color:var(--ink);overflow:hidden;appearance:none;text-align:left}
+.wd-cell .wd-d{font-size:12px;font-weight:700;color:var(--muted);line-height:1.1}
+.wd-cell.sun .wd-d{color:#ff8a8a}
+.wd-cell.sat .wd-d{color:#8fc0ff}
+.wd-cell.today{outline:1.5px solid #2e5c45;outline-offset:-1px}
+.wd-cell.has{border-color:#245139;background:#0b1711}
+.wd-cell.manual{border-color:#2f6b8a;background:#08131a}
+.wd-cell.off{background:#121212;border-color:#2a2a2a}
+.wd-cell .wd-badge{font-size:13px;font-weight:800;color:#c9ffdf;margin-top:auto;line-height:1.1}
+.wd-cell.manual .wd-badge{color:#a8dcff}
+.wd-cell.off .wd-badge{color:#9a9a9a;font-size:10.5px;font-weight:600}
+.wd-cell .wd-site{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;min-height:10px}
+.wd-cell.blank{background:transparent;border-color:transparent;pointer-events:none}
+
+.wd-sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #1c2320;font-size:14px}
+.wd-sum-row:last-child{border-bottom:0}
+.wd-sum-row b{font-variant-numeric:tabular-nums;text-align:right}
+.wd-sum-row.sub{padding:5px 0 5px 12px;font-size:12.5px;color:var(--muted);border-bottom:0}
+.wd-sum-row.sub b{color:#d8c7a8;font-weight:650}
+.wd-sum-total{border-top:1px solid var(--border-strong);margin-top:4px;padding-top:12px}
+.wd-sum-total b{color:var(--green);font-size:18px}
+
+.wd-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.wd-seg button{border:1px solid var(--border);background:var(--card2);border-radius:12px;padding:11px 6px;font-size:14px;font-weight:700;color:var(--ink)}
+.wd-seg button.on{background:#123c28;border-color:#2f8a5c;color:#c9ffdf}
+
+.log-sum{background:linear-gradient(180deg,#0e1a13,#0b1210);border:1px solid #1e3a2b;border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.log-sum h4{font-size:14px}
+.log-sum .ls-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:4px 0;font-size:13px;border-bottom:1px solid #16241c;flex-wrap:wrap}
+.log-sum .ls-row:last-child{border-bottom:0}
+.log-sum .ls-row>span{color:var(--muted);flex:0 0 auto}
+.log-sum .ls-row>b{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;min-width:0}
+.log-sum .ls-row em{font-style:normal;color:#8fe0b4;font-weight:800}
+.log-sum .chip-row{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.log-sum .chip2{display:inline-block;font-size:11.5px;font-weight:650;color:#c9ffdf;background:#10251a;border:1px solid #1e5138;border-radius:999px;padding:1px 7px}
+
+.dyn-row.plan input{border-color:#2f6b8a;background:#0a141a}
+
 </style>
 </head>
 <body>
@@ -405,7 +459,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.1.1</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.2</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -483,6 +537,33 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
     <div class="day-panel" id="dayPanel"></div>
   </section>
 
+  <!-- ================= WORKDAYS ================= -->
+  <section id="screen-workdays" class="screen" hidden>
+    <div class="screen-head">
+      <button class="back" type="button" data-go="home">← 메인</button>
+      <h2>근무일수</h2>
+      <button class="icon-btn" type="button" id="wdSettingsBtn" aria-label="일당·공제 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg></button>
+    </div>
+    <div class="wd-toggle-row">
+      <div class="wd-toggle-txt"><b>작업일지 자동 연동</b><small>일지가 있는 날은 1.0일로 자동 계산합니다</small></div>
+      <button class="switch" id="wdAutoToggle" type="button" role="switch" aria-checked="true" aria-label="작업일지 자동 연동"><i></i></button>
+    </div>
+    <div class="cal-card">
+      <div class="cal-head">
+        <button class="cal-nav" type="button" id="wdPrev" aria-label="이전 달">‹</button>
+        <b id="wdTitle">2026년 12월</b>
+        <button class="cal-nav" type="button" id="wdNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-grid" id="wdGrid"></div>
+      <div class="row between" style="margin-top:10px">
+        <small class="muted">날짜를 누르면 공수를 바꿀 수 있습니다</small>
+        <button class="btn sm ghost" type="button" id="wdToday">오늘</button>
+      </div>
+    </div>
+    <div class="section" id="wdSummary"></div>
+    <div class="section" id="wdPayBox"></div>
+  </section>
+
   <!-- ================= LOGS ================= -->
   <section id="screen-logs" class="screen" hidden>
     <div class="screen-head">
@@ -496,6 +577,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
             <label class="field" style="margin:0"><span>날짜</span><input class="input" id="logDate" type="date"></label>
             <label class="field" style="margin:0"><span>현장</span><select class="input" id="logSite"></select></label>
           </div>
+          <small class="muted" style="display:block;margin-top:6px">현장·날짜를 고르면 아래에 계산기 연동 요약이 바로 표시됩니다.</small>
         </div>
         <div id="logList"></div>
         <div id="siteNoteBox"></div>
@@ -590,7 +672,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.1.1", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.2", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -691,7 +773,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.1.1',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.2',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -1448,7 +1530,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,setTab(t){tab=['level','area','volume','compact','slope','pit','cost'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
+window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,setTab(t){tab=['level','area','volume','compact','slope','pit','cost'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -1515,6 +1597,7 @@ const ICON = {
   clipboard: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5H9.5A2.5 2.5 0 0 0 7 9v16.5A2.5 2.5 0 0 0 9.5 28h13a2.5 2.5 0 0 0 2.5-2.5V9a2.5 2.5 0 0 0-2.5-2.5H20"/><rect x="12" y="3.5" width="8" height="5.5" rx="2"/><path d="M11.5 14h9M11.5 18.4h9M11.5 22.8h5.5"/></svg>`,
   calc: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="20" height="25" rx="3.5"/><path d="M10 9.5h12"/><rect x="10" y="14" width="3.6" height="3.2" rx="1"/><rect x="14.2" y="14" width="3.6" height="3.2" rx="1"/><rect x="18.4" y="14" width="3.6" height="3.2" rx="1"/><rect x="10" y="19.4" width="3.6" height="3.2" rx="1"/><rect x="14.2" y="19.4" width="3.6" height="3.2" rx="1"/><rect x="18.4" y="19.4" width="3.6" height="3.2" rx="1"/></svg>`,
   backup: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="25" height="19" rx="3"/><path d="M3.5 13h25"/><path d="M16 16.5v6.5M13 20l3 3 3-3"/></svg>`,
+  pay: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6.5" width="24" height="21" rx="3"/><path d="M4 12.5h24M10.5 4v4M21.5 4v4"/><path d="M10 17.4l1.6 5.6 2.4-4.4 2.4 4.4 1.6-5.6"/><path d="M10.6 20.4h6.8"/></svg>`,
   gear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>`,
   chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`,
   file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>`,
@@ -1662,6 +1745,9 @@ const State = {
   booted: false,
   storageError: null,
   cal: { y: 0, m: 0, date: kstToday() },
+  work: { y: 0, m: 0, date: kstToday() },
+  workDays: {},
+  workSettings: { daily: '', deduct: 'none', auto: true },
   list: { q: '', status: 'all', from: '', to: '', archived: false },
   logsUI: { date: kstToday(), siteId: '', draft: null, dirty: false, timer: 0 },
   save: { mode: 'idle', at: null, timer: 0, pending: null, inflight: null },
@@ -1929,6 +2015,8 @@ async function boot() {
     const sites = await idbAll('sites');
     sites.forEach((s) => State.sites.set(String(s.siteId), s));
     State.logs = await idbAll('logs');
+    State.workDays = State.meta.workDays && typeof State.meta.workDays === 'object' ? State.meta.workDays : {};
+    State.workSettings = Object.assign({ daily: '', deduct: 'none', auto: true }, State.meta.workSettings || {});
     if (!State.meta.migration_v1217) {
       await runMigration();
     }
@@ -1947,6 +2035,9 @@ async function boot() {
   State.cal.y = Number(today.slice(0, 4));
   State.cal.m = Number(today.slice(5, 7));
   State.logsUI.date = today;
+  State.work.date = today;
+  State.work.y = Number(today.slice(0, 4));
+  State.work.m = Number(today.slice(5, 7));
   if (State.activeSiteId) {
     try { activateSite(State.activeSiteId, false); } catch (e) { /* 계산기 복원 실패는 메인에서 안내 */ }
   }
@@ -1958,7 +2049,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.1.1</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.2</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -1974,7 +2065,7 @@ function latestSite() {
 function refreshSites() { /* Map is the live source */ }
 
 /* ---------------------------------------------------------------- navigation */
-const SCREENS = ['home', 'list', 'calendar', 'logs', 'calc', 'backup'];
+const SCREENS = ['home', 'list', 'calendar', 'workdays', 'logs', 'calc', 'backup'];
 function go(screen, { push = true } = {}) {
   if (!SCREENS.includes(screen)) screen = 'home';
   if (State.screen === 'calc' && screen !== 'calc' && (State.save.pending || State.save.timer)) Store.flush();
@@ -1987,6 +2078,7 @@ function go(screen, { push = true } = {}) {
   if (screen === 'home') renderHome();
   if (screen === 'list') renderList();
   if (screen === 'calendar') renderCalendar();
+  if (screen === 'workdays') renderWorkdays();
   if (screen === 'logs') renderLogs();
   if (screen === 'calc') renderCalcChrome();
   if (screen === 'backup') renderBackup();
@@ -2018,6 +2110,8 @@ function renderHome() {
   const count = State.sites.size;
   const cntEl = $('#homeSiteCount');
   if (cntEl) cntEl.textContent = count ? `${count}개 현장 저장됨` : '등록된 현장 없음';
+  const hw = $('#homeWorkSub');
+  if (hw) { const s = workMonthStats(); hw.textContent = s.days ? `이번 달 ${fmtDays(s.days)}일 · 일지 ${fmtDays(s.auto)}일` : '이번 달 기록 없음'; }
   paintSave();
   paintOffline();
 }
@@ -2314,6 +2408,137 @@ function logSummary(l) {
   return parts.join(' · ') || '(내용 없음)';
 }
 
+/* ---------------------------------------------------------------- calculator link (V13.2) */
+function siteCalc(siteId) {
+  const site = State.sites.get(String(siteId));
+  return site && site.calc ? site.calc : null;
+}
+function calcAreaOf(calc) {
+  const a = Number(calc?.v?.area);
+  if (a > 0) return a;
+  const l = Number(calc?.v?.l), w = Number(calc?.v?.w);
+  if (l > 0 && w > 0) return l * w;
+  return null;
+}
+function fmtNum(v, d = 2) {
+  if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
+  return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: d });
+}
+function fmtDays(v) { return String(Math.round((Number(v) || 0) * 100) / 100); }
+function fmtWon(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+function shortSiteName(name) {
+  const s = String(name || '').trim();
+  return s.length > 7 ? s.slice(0, 6) + '…' : s;
+}
+
+/* 계산기 계획값 — 화면이 열려 있으면 실시간 plan, 아니면 저장된 계산값에서 복원 */
+function planForSite(siteId) {
+  try {
+    if (window.__FM && __FM.plan && String(State.activeSiteId) === String(siteId)) {
+      const live = __FM.plan();
+      if (live && live.cur && live.cur.dq != null) return { dq: live.cur.dq, tq: live.cur.tq, load: live.load || 17, live: true };
+    }
+  } catch (e) { /* ignore */ }
+  const calc = siteCalc(siteId);
+  const cars = Number(calc?.v?.cars), load = Number(calc?.v?.load) || 17;
+  if (cars > 0 && load > 0) {
+    const A = calcAreaOf(calc);
+    const agg = Number(calc?.v?.agg) || 0;
+    const tq = cars * load;
+    const dq = A != null ? Math.max(0, tq - (A * agg) / 100) : tq;
+    return { dq, tq, load, live: false };
+  }
+  return null;
+}
+
+function dustInLogs(logs, { planned = false } = {}) {
+  let m3 = 0, cars = 0;
+  (logs || []).forEach((l) => (l.materials || []).forEach((m) => {
+    if (!m || !String(m.name || '').includes('석분')) return;
+    if (!planned && m.plan === true) return;
+    m3 += Number(m.m3) || 0;
+    cars += Number(m.cars) || 0;
+  }));
+  return { m3, cars };
+}
+
+function siteDayInfo(siteId, date) {
+  const dates = State.logs.filter((l) => l.siteId === String(siteId) && l.date).map((l) => l.date);
+  if (date) dates.push(date);
+  const uniq = Array.from(new Set(dates)).sort();
+  return { idx: date ? uniq.indexOf(date) + 1 : 0, cumulative: uniq.length };
+}
+
+function logSummaryHTML(d) {
+  if (!d) return '';
+  const site = State.sites.get(String(d.siteId));
+  const calc = siteCalc(d.siteId);
+  const info = siteDayInfo(d.siteId, d.date);
+  const A = calcAreaOf(calc);
+  const l = calc?.v?.l, w = calc?.v?.w;
+  const plan = planForSite(d.siteId);
+  const load = plan ? plan.load : (Number(calc?.v?.load) || 17);
+  const dustCars = plan ? Math.ceil(plan.dq / load) : null;
+  const siteDust = dustInLogs(State.logs.filter((x) => x.siteId === d.siteId));
+  const dayDust = dustInLogs([d]);
+  const eqNames = (d.equip || []).map((e) => String(e.name || '').trim()).filter(Boolean);
+  const machineNames = (calc?.machines || []).map((m) => String(m.name || '').trim()).filter(Boolean);
+  const chips = (arr) => arr.length ? arr.slice(0, 10).map((n) => `<span class="chip2">${esc(n)}</span>`).join('') : '<span class="muted">없음</span>';
+  return `<div class="log-sum" id="logSummary">
+    <div class="row between"><h4>실시간 연동 요약</h4><small class="muted">입력하면 바로 갱신</small></div>
+    <div class="ls-row"><span>현장</span><b>${site ? esc(site.siteName) : '<span class="muted">현장을 선택하세요</span>'}</b></div>
+    <div class="ls-row"><span>날짜·근무</span><b>${d.date ? esc(dateLong(d.date)) : '—'}${info.idx ? ` · <em>${info.idx}일차</em> / 누적 ${info.cumulative}일` : ''}</b></div>
+    <div class="ls-row"><span>헤베</span><b>${A != null ? `${fmtNum(A, 1)}㎡${l && w ? ` <small>(${fmtNum(l, 1)}×${fmtNum(w, 1)}m)</small>` : ''}` : '미입력'}</b></div>
+    <div class="ls-row"><span>석분 계획</span><b>${plan ? `${fmtNum(plan.dq)}루베 · ${dustCars}차(${fmtNum(load, 0)}루베)` : '<span class="muted">계산기에서 물량을 계산하면 표시</span>'}</b></div>
+    <div class="ls-row"><span>석분 반입</span><b>현장 누적 ${fmtNum(siteDust.m3)}루베 · 이 일지 ${fmtNum(dayDust.m3)}루베</b></div>
+    <div class="ls-row"><span>일지 장비</span><div class="chip-row">${chips(eqNames)}</div></div>
+    <div class="ls-row"><span>계산기 장비</span><div class="chip-row">${chips(machineNames)}</div></div>
+  </div>`;
+}
+
+function updateLogSummary() {
+  const host = $('#logSummary');
+  const d = State.logsUI.draft;
+  if (!host || !d) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = logSummaryHTML(d);
+  const fresh = tmp.firstElementChild;
+  if (fresh) host.replaceWith(fresh);
+}
+
+/* 빈 칸만 자동으로 채운다. 사용자가 입력한 값은 건드리지 않는다. */
+function syncFromCalc(d, { force = false } = {}) {
+  if (!d || !d.siteId) return false;
+  const site = State.sites.get(String(d.siteId));
+  if (!site || !site.calc) return false;
+  let changed = false;
+  const plan = planForSite(d.siteId);
+  d.materials = d.materials || [];
+  if (plan && plan.dq != null) {
+    const q = String(Math.round(plan.dq * 100) / 100);
+    const cars = String(Math.ceil(plan.dq / (plan.load || 17)));
+    const dust = d.materials.find((m) => String(m.name || '').includes('석분'));
+    if (dust) {
+      if (!dust.m3 && !dust.cars) { dust.m3 = q; dust.cars = cars; dust.plan = true; changed = true; }
+    } else if (!d.materials.some((m) => m.name || m.m3 || m.cars)) {
+      d.materials.push({ name: '석분', cars, m3: q, plan: true });
+      changed = true;
+    }
+  }
+  d.equip = d.equip || [];
+  const have = new Set(d.equip.map((e) => String(e.name || '').trim()).filter(Boolean));
+  const machines = (site.calc.machines || []).filter((m) => m && m.name);
+  for (const m of machines) {
+    if (have.has(m.name)) continue;
+    if (force || Number(m.days) > 0) {
+      d.equip.push({ name: m.name, hours: '', days: '' });
+      have.add(m.name);
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 /* ---------------------------------------------------------------- logs */
 function emptyLog(siteId, date) {
   return {
@@ -2335,6 +2560,10 @@ function renderLogs() {
   }
   refreshLogList();
   renderSiteNoteBox();
+  if (!U.draft && U.siteId && State.screen === 'logs') {
+    ensureDraft();
+    syncFromCalc(U.draft);
+  }
   renderLogEditor();
 }
 
@@ -2381,6 +2610,7 @@ function ensureDraft(logId) {
     if (l) { U.draft = clone(l); return U.draft; }
   }
   U.draft = emptyLog(U.siteId || State.activeSiteId || '', U.date);
+  syncFromCalc(U.draft);
   return U.draft;
 }
 
@@ -2395,6 +2625,7 @@ function renderLogEditor() {
   const issueTypes = ['물고임', '스펀지', '지반불량', '함수율', '골재 밀림', '차량 침하', '기타'];
   const isNew = !State.logs.some((l) => l.logId === d.logId);
   host.innerHTML = `
+    ${logSummaryHTML(d)}
     <div class="sec-head"><h3>${isNew ? '새 작업일지' : '작업일지 수정'}</h3><span class="muted">${isNew ? '입력하면 자동 저장됩니다' : '수정 ' + esc(fmtStamp(d.updatedAt))}</span></div>
     <div class="grid2">
       <label class="field"><span>대상 날짜</span><input class="input" type="date" data-field="date" value="${esc(d.date)}"></label>
@@ -2410,9 +2641,10 @@ function renderLogEditor() {
       <button class="btn sm" type="button" data-addrow="equip">+ 장비 추가</button>
     </div>
     <div class="field"><span>자재별 반입 차량 · 루베</span>
-      ${(d.materials || []).map((m, i) => `<div class="dyn-row mat"><input class="input" data-dyn="materials" data-idx="${i}" data-key="name" value="${esc(m.name || '')}" placeholder="자재명"><input class="input" data-dyn="materials" data-idx="${i}" data-key="cars" value="${esc(m.cars || '')}" placeholder="차량" inputmode="decimal"><input class="input" data-dyn="materials" data-idx="${i}" data-key="m3" value="${esc(m.m3 || '')}" placeholder="루베" inputmode="decimal"><button class="icon-x" type="button" data-delrow="materials" data-idx="${i}" aria-label="자재 삭제">✕</button></div>`).join('')}
+      ${(d.materials || []).map((m, i) => `<div class="dyn-row mat${m.plan ? ' plan' : ''}"><input class="input" data-dyn="materials" data-idx="${i}" data-key="name" value="${esc(m.name || '')}" placeholder="자재명"><input class="input" data-dyn="materials" data-idx="${i}" data-key="cars" value="${esc(m.cars || '')}" placeholder="차량" inputmode="decimal"><input class="input" data-dyn="materials" data-idx="${i}" data-key="m3" value="${esc(m.m3 || '')}" placeholder="루베" inputmode="decimal"><button class="icon-x" type="button" data-delrow="materials" data-idx="${i}" aria-label="자재 삭제">✕</button></div>`).join('')}
       <button class="btn sm" type="button" data-addrow="materials">+ 자재 추가</button>
       <small class="muted" style="display:block;margin-top:6px">일지 물량은 실제 반입 기록입니다. 계산기 계획값과 중복 합산하지 않습니다.</small>
+      ${(d.materials || []).some((m) => m.plan) ? '<small class="muted" style="display:block;margin-top:4px;color:#8fc7ff">석분 행은 계산기 계획값입니다. 실제 반입과 다르면 고치거나 지우세요.</small>' : ''}
     </div>
     <label class="field"><span>다짐 · 실측 메모</span><textarea class="input" data-field="surveyNote" placeholder="다짐 횟수, 하락량, 실측값 메모">${esc(d.surveyNote)}</textarea></label>
     <div class="field"><span>문제점</span>
@@ -2429,6 +2661,7 @@ function renderLogEditor() {
     <label class="field"><span>자유 메모</span><textarea class="input" data-field="memo" placeholder="자유롭게 기록">${esc(d.memo)}</textarea></label>
     <div class="row between"><small class="muted" id="logSaveState">${isNew ? '아직 저장되지 않음' : '수정 ' + esc(fmtStamp(d.updatedAt))}</small>
       <div class="row">
+        <button class="btn sm" type="button" id="logSync">계산기 값 불러오기</button>
         ${isNew ? '' : '<button class="btn sm danger" type="button" id="logDelete">삭제</button>'}
         <button class="btn sm primary" type="button" id="logSave">저장</button>
       </div>
@@ -2451,14 +2684,20 @@ function onLogInput(e) {
     const d = State.logsUI.draft; if (!d) return;
     d[t.dataset.field] = t.value;
     if (t.dataset.field === 'date') { State.logsUI.date = t.value; paintLogDate(); }
-    if (t.dataset.field === 'siteId') { State.logsUI.siteId = t.value; renderSiteNoteBox(); }
+    if (t.dataset.field === 'siteId') {
+      State.logsUI.siteId = t.value;
+      renderSiteNoteBox();
+      if (syncFromCalc(d)) { renderLogEditor(); return; }
+    }
   } else if (t.dataset.dyn) {
     const d = State.logsUI.draft; if (!d) return;
     const arr = d[t.dataset.dyn] || (d[t.dataset.dyn] = []);
     const row = arr[Number(t.dataset.idx)] || (arr[Number(t.dataset.idx)] = {});
     row[t.dataset.key] = t.value;
+    if (row.plan) delete row.plan;
   } else return;
   scheduleLogSave();
+  updateLogSummary();
 }
 
 function paintLogDate() {
@@ -2470,6 +2709,13 @@ async function onLogClick(e) {
   const t = e.target;
   const d = State.logsUI.draft;
   if (t.id === 'logSave') { await saveDraftLog(true); return; }
+  if (t.id === 'logSync') {
+    if (!d) return;
+    const ok = syncFromCalc(d, { force: true });
+    renderLogEditor();
+    toast(ok ? '계산기 값에서 빈 칸을 채웠습니다.' : '채울 계산기 값이 없습니다.', !ok);
+    return;
+  }
   if (t.id === 'logDelete' && d) {
     const ok = await confirmSheet('일지 삭제', '이 작업일지를 삭제할까요? 현장 정보는 유지됩니다.', { okLabel: '삭제', danger: true });
     if (!ok) return;
@@ -2553,6 +2799,216 @@ async function compressImage(file) {
   const ctx = c.getContext('2d');
   ctx.drawImage(img, 0, 0, w, h);
   return c.toDataURL('image/jpeg', 0.72);
+}
+
+/* ---------------------------------------------------------------- workdays (V13.2) */
+const DEDUCTIONS = {
+  none: { label: '미적용(0%)', items: [] },
+  '3.3': { label: '3.3% 적용(프리랜서·사업소득)', items: [['소득세', 3.0], ['지방소득세', 0.3]] },
+  '4ins': { label: '4대보험 적용(근로자 부담분)', items: [['국민연금', 4.5], ['건강보험', 3.545], ['장기요양보험', 0.459], ['고용보험', 0.9]] },
+};
+
+function deductInfo(gross) {
+  const d = DEDUCTIONS[State.workSettings.deduct] || DEDUCTIONS.none;
+  const items = d.items.map(([name, rate]) => ({ name, rate, amount: Math.round((gross * rate) / 100) }));
+  return { label: d.label, items, total: items.reduce((s, x) => s + x.amount, 0) };
+}
+
+function paySummary(days) {
+  const daily = Number(State.workSettings.daily) || 0;
+  const gross = Math.round((Number(days) || 0) * daily);
+  const ded = deductInfo(gross);
+  return { daily, gross, ded, net: gross - ded.total };
+}
+
+/* 그 날짜의 공수: 수동 설정 > 일지 자동(1.0일) */
+function workEntry(iso) {
+  const rec = State.workDays[iso];
+  const logs = State.logs.filter((l) => l.date === iso);
+  if (rec && rec.manual) {
+    const off = !!rec.off;
+    return { iso, days: off ? 0 : (Number(rec.days) || 0), off, source: 'manual', logs, siteId: rec.siteId || (logs[0] && logs[0].siteId) || '', memo: rec.memo || '' };
+  }
+  if (State.workSettings.auto !== false && logs.length) {
+    return { iso, days: 1, off: false, source: 'log', logs, siteId: logs[0].siteId || '', memo: '' };
+  }
+  return { iso, days: 0, off: false, source: 'none', logs, siteId: '', memo: '' };
+}
+
+function workMonthStats() {
+  const today = kstToday();
+  const y = State.work.y || Number(today.slice(0, 4));
+  const m = State.work.m || Number(today.slice(5, 7));
+  const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let days = 0, auto = 0, manual = 0, workDates = 0;
+  for (let d = 1; d <= n; d++) {
+    const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+    const e = workEntry(iso);
+    days += e.days;
+    if (e.days > 0) workDates++;
+    if (e.source === 'log') auto += e.days;
+    if (e.source === 'manual') manual += e.days;
+  }
+  return { y, m, days: Math.round(days * 100) / 100, auto: Math.round(auto * 100) / 100, manual: Math.round(manual * 100) / 100, workDates };
+}
+
+async function saveWorkDays() {
+  State.meta.workDays = State.workDays;
+  try { await idbPut('meta', { key: 'workDays', value: State.workDays }); markSaved(); }
+  catch (e) { toast('근무일수 저장에 실패했습니다. 저장 공간을 확인해 주세요.', true); }
+}
+async function saveWorkSettings() {
+  State.meta.workSettings = State.workSettings;
+  try { await idbPut('meta', { key: 'workSettings', value: State.workSettings }); markSaved(); }
+  catch (e) { toast('일당·공제 설정 저장에 실패했습니다.', true); }
+}
+
+function renderWorkdays() {
+  const W = State.work;
+  const today = kstToday();
+  if (!W.y) { W.y = Number(today.slice(0, 4)); W.m = Number(today.slice(5, 7)); }
+  const title = $('#wdTitle');
+  if (title) title.textContent = `${W.y}년 ${W.m}월`;
+  const tg = $('#wdAutoToggle');
+  if (tg) tg.setAttribute('aria-checked', String(State.workSettings.auto !== false));
+  renderWorkGrid();
+  renderWorkSummary();
+  renderWorkPayBox();
+}
+
+function renderWorkGrid() {
+  const host = $('#wdGrid');
+  if (!host) return;
+  const { y, m } = State.work;
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const startDow = first.getUTCDay();
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const cells = [];
+  for (let i = 0; i < startDow; i++) cells.push('<div class="wd-cell blank"></div>');
+  for (let d = 1; d <= days; d++) {
+    const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+    const e = workEntry(iso);
+    const dow = (startDow + d - 1) % 7;
+    const cls = ['wd-cell', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', iso === kstToday() ? 'today' : '',
+      e.days > 0 ? 'has' : '', e.source === 'manual' ? 'manual' : '', e.off ? 'off' : ''].filter(Boolean).join(' ');
+    const siteName = e.siteId ? (State.sites.get(String(e.siteId))?.siteName || '') : '';
+    const badge = e.off ? '휴무' : (e.days > 0 ? `${fmtDays(e.days)}일` : '');
+    cells.push(`<button type="button" class="${cls}" data-wd="${iso}" aria-label="${iso}${e.days ? ', ' + fmtDays(e.days) + '일' : (e.off ? ', 휴무' : '')}"><span class="wd-d">${d}</span><span class="wd-badge">${badge}</span><span class="wd-site">${esc(shortSiteName(siteName))}</span></button>`);
+  }
+  while (cells.length % 7) cells.push('<div class="wd-cell blank"></div>');
+  host.innerHTML = ['<div class="cal-dow sun">일</div>', '<div class="cal-dow">월</div>', '<div class="cal-dow">화</div>', '<div class="cal-dow">수</div>', '<div class="cal-dow">목</div>', '<div class="cal-dow">금</div>', '<div class="cal-dow sat">토</div>']
+    .concat(cells).join('');
+}
+
+function renderWorkSummary() {
+  const host = $('#wdSummary');
+  if (!host) return;
+  const s = workMonthStats();
+  const p = paySummary(s.days);
+  const rows = p.ded.items.map((x) => `<div class="wd-sum-row sub"><span>${esc(x.name)} ${x.rate}%</span><b>-${fmtWon(x.amount)}</b></div>`).join('');
+  host.innerHTML = `
+    <div class="sec-head"><h2>${s.y}년 ${s.m}월 정산</h2><span class="muted">일지 ${fmtDays(s.auto)}일 · 수동 ${fmtDays(s.manual)}일</span></div>
+    <div class="wd-sum-row"><span>총 근무일수</span><b>${fmtDays(s.days)}일 <small class="muted">(${s.workDates}일 작업)</small></b></div>
+    <div class="wd-sum-row"><span>일당</span><b>${p.daily ? fmtWon(p.daily) : '<span class="muted">설정에서 입력</span>'}</b></div>
+    <div class="wd-sum-row"><span>세전 금액</span><b>${fmtWon(p.gross)}</b></div>
+    <div class="wd-sum-row"><span>공제 (${esc(p.ded.label)})</span><b>${p.ded.total ? '-' + fmtWon(p.ded.total) : '0원'}</b></div>
+    ${rows}
+    <div class="wd-sum-row wd-sum-total"><span>예상 실수령액</span><b>${fmtWon(p.net)}</b></div>`;
+}
+
+function renderWorkPayBox() {
+  const box = $('#wdPayBox');
+  if (!box) return;
+  const d = DEDUCTIONS[State.workSettings.deduct] || DEDUCTIONS.none;
+  box.innerHTML = `
+    <div class="sec-head"><h3>일당·공제 설정</h3><span class="muted">⚙ 아이콘에서도 변경</span></div>
+    <div class="kv"><span>일당</span><b>${State.workSettings.daily ? fmtWon(State.workSettings.daily) : '미입력'}</b></div>
+    <div class="kv"><span>공제 방식</span><b>${esc(d.label)}</b></div>
+    <p class="muted" style="margin:8px 0 0">3.3% = 소득세 3.0% + 지방소득세 0.3% · 4대보험 = 국민연금 4.5% + 건강보험 3.545% + 장기요양 0.459% + 고용보험 0.9% (합 9.404%)</p>
+    <div class="row" style="margin-top:10px"><button class="btn block" type="button" id="wdEditPay">일당·공제 설정 열기</button></div>`;
+  const b = box.querySelector('#wdEditPay');
+  if (b) b.addEventListener('click', () => openSettings('pay'));
+}
+
+function openWorkDaySheet(iso) {
+  const rec = State.workDays[iso];
+  const eff = workEntry(iso);
+  const manual = !!(rec && rec.manual);
+  const mode = !manual ? 'full' : (rec.off ? 'off' : (Number(rec.days) === 1 ? 'full' : Number(rec.days) === 0.5 ? 'half' : 'custom'));
+  const days = manual && !rec.off ? String(rec.days) : '1';
+  const sites = Array.from(State.sites.values()).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  const siteOptions = '<option value="">현장 선택 안 함</option>' + sites.map((s) => {
+    const sel = (rec && rec.siteId === s.siteId) || (!manual && eff.siteId === s.siteId);
+    return `<option value="${esc(s.siteId)}"${sel ? ' selected' : ''}>${esc(s.siteName)}</option>`;
+  }).join('');
+  const dayLogs = State.logs.filter((l) => l.date === iso);
+  const logNames = Array.from(new Set(dayLogs.map((l) => State.sites.get(String(l.siteId))?.siteName || '삭제된 현장')));
+  openSheet({
+    title: `${dateLong(iso)} 근무`,
+    body: `
+      <div class="note" style="margin-bottom:10px">${dayLogs.length ? `작업일지 ${dayLogs.length}건 (${esc(logNames.join(', '))}) · 자동 연동 1.0일` : '이 날짜에는 작업일지가 없습니다.'}${manual ? '<br><b>수동 설정이 우선 적용 중입니다.</b>' : ''}</div>
+      <div class="wd-seg" id="wdSeg">
+        <button type="button" data-wdmode="full" class="${mode === 'full' ? 'on' : ''}">종일 1.0일</button>
+        <button type="button" data-wdmode="half" class="${mode === 'half' ? 'on' : ''}">반일 0.5일</button>
+        <button type="button" data-wdmode="custom" class="${mode === 'custom' ? 'on' : ''}">직접 입력</button>
+        <button type="button" data-wdmode="off" class="${mode === 'off' ? 'on' : ''}">휴무(제외)</button>
+      </div>
+      <label class="field"><span>공수(일)</span><input class="input" id="wdDays" inputmode="decimal" value="${esc(days)}"${mode === 'off' ? ' disabled' : ''}></label>
+      <label class="field"><span>연결 현장</span><select class="input" id="wdSite">${siteOptions}</select></label>
+      <label class="field"><span>메모</span><input class="input" id="wdMemo" value="${esc(rec?.memo || '')}" placeholder="예: 오전 반일, 오후 장비 이동"></label>`,
+    actions: [
+      ...(manual ? [{ label: '일지 기본값으로 복원', kind: 'ghost', onClick: (close) => { delete State.workDays[iso]; saveWorkDays(); close(); renderWorkdays(); toast('일지 자동 연동으로 되돌렸습니다.'); } }] : []),
+      { label: '취소', kind: 'ghost' },
+      {
+        label: '저장', kind: 'primary', onClick: (close, sheet) => {
+          const m2 = sheet.querySelector('#wdSeg .on')?.dataset.wdmode || 'full';
+          let n = 1;
+          if (m2 === 'half') n = 0.5;
+          if (m2 === 'custom') n = Number(String(sheet.querySelector('#wdDays').value).replace(',', '.'));
+          if (m2 !== 'off' && (!(n >= 0) || n > 5)) { toast('공수는 0~5일 사이로 입력해 주세요.', true); return true; }
+          State.workDays[iso] = {
+            manual: true, off: m2 === 'off', days: m2 === 'off' ? 0 : Math.round(n * 100) / 100,
+            siteId: sheet.querySelector('#wdSite').value || '', memo: sheet.querySelector('#wdMemo').value.trim(), updatedAt: nowISO(),
+          };
+          saveWorkDays();
+          close();
+          renderWorkdays();
+          toast('근무일수를 저장했습니다.');
+        },
+      },
+    ],
+    onMount: (sheet) => {
+      sheet.querySelectorAll('#wdSeg button').forEach((b) => {
+        b.addEventListener('click', () => {
+          sheet.querySelectorAll('#wdSeg button').forEach((x) => x.classList.toggle('on', x === b));
+          const inp = sheet.querySelector('#wdDays');
+          const m2 = b.dataset.wdmode;
+          inp.disabled = m2 === 'off';
+          if (m2 === 'full') inp.value = '1';
+          if (m2 === 'half') inp.value = '0.5';
+          if (m2 === 'custom') { inp.disabled = false; inp.focus(); }
+        });
+      });
+    },
+  });
+}
+
+function shiftWorkMonth(n) {
+  let { y, m } = State.work;
+  if (!y) { const t = kstToday(); y = Number(t.slice(0, 4)); m = Number(t.slice(5, 7)); }
+  m += n;
+  if (m < 1) { m = 12; y--; }
+  if (m > 12) { m = 1; y++; }
+  State.work.y = y; State.work.m = m;
+  renderWorkdays();
+}
+
+async function toggleWorkAuto() {
+  State.workSettings.auto = State.workSettings.auto === false;
+  await saveWorkSettings();
+  renderWorkdays();
+  if (State.screen === 'home') renderHome();
+  toast(State.workSettings.auto ? '작업일지 자동 연동을 켰습니다.' : '자동 연동을 껐습니다. 수동 입력만 계산합니다.');
 }
 
 /* ---------------------------------------------------------------- calculator */
@@ -2639,15 +3095,16 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.1.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.2', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.1.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.2', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
+    work: { settings: clone(State.workSettings), days: clone(State.workDays) },
   };
 }
 
@@ -2722,6 +3179,20 @@ async function handleImport(file) {
         const logs = (data.logs || []).filter((l) => l.siteId === s.siteId);
         const r = await importSiteRecord(s, logs);
         if (r === 'added' || r === 'copy') added++; else if (r === 'replace') replaced++; else skipped++;
+      }
+      if (data.work && typeof data.work === 'object') {
+        const days = data.work.days || data.work.workDays || {};
+        let n = 0;
+        for (const [k, v] of Object.entries(days)) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+          State.workDays[k] = v; n++;
+        }
+        if (data.work.settings && typeof data.work.settings === 'object') {
+          State.workSettings = Object.assign({ daily: '', deduct: 'none', auto: true }, data.work.settings);
+        }
+        await saveWorkDays();
+        await saveWorkSettings();
+        if (n) toast(`근무일수 ${n}일도 함께 복원했습니다.`);
       }
       toast(`가져오기 완료 · 추가 ${added} / 교체 ${replaced} / 취소 ${skipped}`);
     } else if (data && data.format === 'field-manager-v13-site' && data.site) {
@@ -2822,17 +3293,24 @@ async function putImported(site, logs) {
 }
 
 /* ---------------------------------------------------------------- settings */
-function openSettings() {
+function openSettings(section) {
   openSheet({
     title: '설정 및 안내',
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.1.1 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.2 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
       </div>
+      <h3 style="margin:14px 0 6px" id="paySection">일당·공제 (근무일수)</h3>
+      <div class="grid2">
+        <label class="field"><span>일당(원)</span><input class="input" id="setDaily" inputmode="numeric" value="${esc(State.workSettings.daily || '')}" placeholder="예: 180000"></label>
+        <label class="field"><span>공제 방식</span><select class="input" id="setDeduct">${Object.entries(DEDUCTIONS).map(([k, v]) => `<option value="${k}"${State.workSettings.deduct === k ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
+      </div>
+      <p class="muted" id="setPayPreview" style="margin:4px 0 8px"></p>
+      <button class="btn block" type="button" id="btnWorkdays">근무일수 달력 열기</button>
       <h3 style="margin:14px 0 6px">앱 업데이트</h3>
       <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
       <button class="btn block" type="button" id="btnUpdateCheck">새 버전 확인·적용</button>
@@ -2845,7 +3323,7 @@ function openSettings() {
       { label: '닫기', kind: 'primary' },
       { label: '백업·불러오기', kind: 'ghost', onClick: (close) => { close(); go('backup'); } },
     ],
-    onMount: (sheet) => {
+    onMount: (sheet, close) => {
       const up = sheet.querySelector('#btnUpdateCheck');
       if (up) {
         up.addEventListener('click', async () => {
@@ -2853,6 +3331,38 @@ function openSettings() {
           up.textContent = '새 버전 확인 중…';
           await applyUpdate();
         });
+      }
+      const daily = sheet.querySelector('#setDaily');
+      const ded = sheet.querySelector('#setDeduct');
+      const preview = sheet.querySelector('#setPayPreview');
+      const paintPay = () => {
+        if (!preview) return;
+        const s = workMonthStats();
+        const p = paySummary(s.days);
+        preview.innerHTML = `이번 달 <b>${fmtDays(s.days)}일</b> × ${p.daily ? fmtWon(p.daily) : '일당 미입력'} = 세전 ${fmtWon(p.gross)}<br>공제 ${p.ded.total ? '-' + fmtWon(p.ded.total) : '0원'} (${esc(p.ded.label)}) · 예상 실수령 <b>${fmtWon(p.net)}</b>`;
+      };
+      paintPay();
+      let t = 0;
+      if (daily) {
+        daily.addEventListener('input', () => {
+          State.workSettings.daily = daily.value.replace(/[^0-9.]/g, '');
+          paintPay();
+          clearTimeout(t);
+          t = setTimeout(() => { saveWorkSettings(); if (State.screen === 'workdays') { renderWorkdays(); } }, 500);
+        });
+      }
+      if (ded) {
+        ded.addEventListener('change', () => {
+          State.workSettings.deduct = DEDUCTIONS[ded.value] ? ded.value : 'none';
+          paintPay();
+          saveWorkSettings();
+          if (State.screen === 'workdays') renderWorkdays();
+        });
+      }
+      const wb = sheet.querySelector('#btnWorkdays');
+      if (wb) wb.addEventListener('click', () => { close(); go('workdays'); });
+      if (section === 'pay' && sheet.querySelector('#paySection')) {
+        setTimeout(() => { try { sheet.querySelector('#paySection').scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } }, 80);
       }
       if (State.deferredInstall) {
         const b = document.createElement('button');
@@ -3005,6 +3515,17 @@ function bindGlobal() {
       State.cal.date = today; State.cal.y = Number(today.slice(0, 4)); State.cal.m = Number(today.slice(5, 7));
       renderCalendar(); return;
     }
+    if (t.closest('#wdPrev')) { shiftWorkMonth(-1); return; }
+    if (t.closest('#wdNext')) { shiftWorkMonth(1); return; }
+    if (t.closest('#wdToday')) {
+      const today = kstToday();
+      State.work.date = today; State.work.y = Number(today.slice(0, 4)); State.work.m = Number(today.slice(5, 7));
+      renderWorkdays(); return;
+    }
+    if (t.closest('#wdAutoToggle')) { toggleWorkAuto(); return; }
+    if (t.closest('#wdSettingsBtn')) { openSettings('pay'); return; }
+    const wdCell = t.closest('[data-wd]');
+    if (wdCell) { openWorkDaySheet(wdCell.dataset.wd); return; }
     if (t.closest('#btnNewSite')) { openSiteForm(); return; }
     if (t.closest('#exportCurrent')) {
       const site = State.sites.get(String(State.activeSiteId));
@@ -3060,7 +3581,18 @@ function bindGlobal() {
     const t = e.target;
     if (t.id === 'listStatus') { State.list.status = t.value; renderList(); }
     if (t.id === 'logDate') { State.logsUI.date = t.value; State.logsUI.draft = null; renderLogs(); }
-    if (t.id === 'logSite') { State.logsUI.siteId = t.value; renderSiteNoteBox(); }
+    if (t.id === 'logSite') {
+      State.logsUI.siteId = t.value;
+      renderSiteNoteBox();
+      const d = State.logsUI.draft;
+      if (d && !State.logs.some((l) => l.logId === d.logId)) {
+        d.siteId = t.value;
+        if (syncFromCalc(d)) renderLogEditor(); else updateLogSummary();
+      } else if (!d && t.value) {
+        ensureDraft();
+        renderLogEditor();
+      }
+    }
   });
 
   // 새 일지 / 날짜 변경 버튼은 위임으로 처리
@@ -3117,12 +3649,13 @@ function paintHomeGrid() {
     ['calendar', '현장 달력', ICON.calendar, false],
     ['logs', '작업일지·메모', ICON.clipboard, false],
     ['calc', '종합계산기', ICON.calc, false],
+    ['workdays', '근무일수', ICON.pay, false],
     ['backup', '백업·불러오기', ICON.backup, false],
   ];
   const host = $('#homeGrid');
   if (!host) return;
-  host.innerHTML = cards.map(([go, label, icon, accent]) =>
-    `<button type="button" class="menu-card${accent ? ' accent' : ''}" data-go="${go}" aria-label="${esc(label)}">${icon}<span class="label">${esc(label)}</span></button>`).join('');
+  host.innerHTML = cards.map(([g, label, icon, accent]) =>
+    `<button type="button" class="menu-card${accent ? ' accent' : ''}${g === 'backup' ? ' wide' : ''}" data-go="${g}" aria-label="${esc(label)}">${icon}<span class="menu-txt"><span class="label">${esc(label)}</span>${g === 'workdays' ? '<small class="card-sub" id="homeWorkSub"></small>' : ''}${g === 'backup' ? '<small class="card-sub">JSON 내보내기·불러오기</small>' : ''}</span></button>`).join('');
 }
 
 /* ---------------------------------------------------------------- start */
