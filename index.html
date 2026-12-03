@@ -3340,7 +3340,7 @@ function v135SecCard(g, P, key) {
       <text x="${bx}" y="${by + bh + 15}" class="v135-ax">${from}</text>
       <text x="${bx + bw}" y="${by + bh + 15}" text-anchor="end" class="v135-ax">센터</text>
       <text x="${bx + 3}" y="${zeroLy.toFixed(1)}" class="v135-ax">0레벨</text>
-      <text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">띄움 ${F(p.off, 2)}m · ${v135F(p.h, 1)}전</text>
+      ${p.off > 0.001 ? `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">띄움 ${F(p.off, 2)}m · ${v135F(p.h, 1)}전</text>` : `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">사이드 ${v135F(p.h, 1)}전</text>`}
       <text x="${bx + bw - 2}" y="${(topY - 10).toFixed(1)}" text-anchor="end" class="v135-ax">센터 ${v135F(P.center, 1)}전</text>
       <text x="${bx + 3}" y="${by + 8}" class="v135-ax">배수로 ${v135F(p.base, 1)}전</text>
     </svg>
