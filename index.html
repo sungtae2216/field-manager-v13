@@ -1154,6 +1154,7 @@ function v131PanelSlope() {
       <button type="button" class="tiny" data-action="v131-inset0">인셋 0</button>
       <button type="button" class="tiny" data-action="v131-reset">구배 초기화</button>
     </div>
+    ${slope === 'one' ? '<p class="v131-warn">한쪽 구배에서는 설계면이 한 방향 직선이라 <b>센터 위치·사이드 인셋 이동은 적용되지 않습니다.</b> 센터 높이·사이드 높이는 그대로 적용됩니다. (양구배로 바꾸면 위치 이동이 적용됩니다.)</p>' : ''}
     <small>● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 인셋 위치, 왼쪽 막대를 끌면 사이드 높이가 바뀝니다. 바꾼 값은 ⑥ 평면도·단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.${(L && W) ? '' : ' (규격을 입력하면 미터 단위로 표시됩니다.)'}</small>
   </div>`;
 }
