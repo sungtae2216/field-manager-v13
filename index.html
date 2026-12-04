@@ -9449,6 +9449,8 @@ window.__FM139 = {
   h(x, y) { const g = geo(); return H(x, y, g); },
   profile(n = 20) { const g = geo(); const out = []; for (let i = 0; i <= n; i++) { const t = i / n; out.push([t, H(t, 0.5, g)]); } return out; },
   agg() { return Number(v.agg) || 0; },
+  setLayers(active, rows) { v.layerActive = active ? 'yes' : 'no'; if (rows) v.layers = rows; try { layerRefresh(); } catch (err) { /* ignore */ } try { persist(); } catch (err) { /* ignore */ } return { active: v.layerActive, rows: (v.layers || []).length }; },
+  layers() { return (v.layers || []).map((r) => ({ type: r.type, value: r.value, vauto: r.vauto })); },
   inset(x) { v.inset = String(x); try { v139SetInset(String(x)); } catch (err) { /* ignore */ } try { persist(); } catch (err) { /* ignore */ } return v.inset; },
   measure() { return v139MeasureRows().map((r) => ({ id: r.p.id, kind: r.kind, tie: r.tie, board: r.board, design: r.design, side: r.side })); },
   stack() { const g = geo(); return v135Stack(g, v135Params(g, 'draft')); },
