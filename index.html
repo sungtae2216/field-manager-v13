@@ -10222,6 +10222,7 @@ function v1310CenterCardHTML() {
       <label>센터 위치 Y(%)<input type="number" inputmode="decimal" step="any" data-v1310in="cy" value="${v1310RoundStr((g.cy ?? 0.5) * 100)}" placeholder="50"></label>
     </div>
     <p class="v1310-src">센터 T = 기준 배수판 스태프 − 배수판 기준 센터 높이. 센터 T를 넣으면 ④·⑧·단면은 <b>${d.centerDesign === null ? '—' : v139HLabel(d.centerDesign, drop)}</b>로 표시됩니다.</p>
+    ${!d.hasBasis && d.rows.length ? '<p class="v1310-warn2">기준 배수판 스태프가 없어서 성토 높이를 배수판 기준으로 바꾸지 못했습니다. 이 상태에서는 ④·⑧이 성토 높이를 그대로 설계 높이로 보여 줄 수 있습니다.</p>' : ''}
   </div>`;
 }
 const v1310RoundStr = (x, d2 = 2) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '' : String(Math.round(Number(x) * 10 ** d2) / 10 ** d2));
