@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.7.1</title>
+<title>운동장 종합관리 V13.7.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -449,6 +449,24 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 .wd-seg button{border:1px solid var(--border);background:var(--card2);border-radius:12px;padding:11px 6px;font-size:14px;font-weight:700;color:var(--ink)}
 .wd-seg button.on{background:#123c28;border-color:#2f8a5c;color:#c9ffdf}
 
+/* V13.7.2 — 예정 근무 구분 · 연동 제외 표시 · 삭제/복원 버튼 */
+.wd-cell.future{border-color:#2a4a63;background:#081018}
+.wd-cell.future .wd-badge{color:#a8dcff}
+.wd-cell .wd-plan{position:absolute;top:4px;right:4px;background:#8fc0ff;color:#06121b;border-radius:5px;padding:1px 3px;font-size:8.5px;font-weight:800;line-height:1.25;letter-spacing:.01em}
+.wd-cell.excluded{border-style:dashed;border-color:#333b36;background:#0a0b0a}
+.wd-cell.excluded .wd-site{color:#8a978f;font-size:8.5px}
+.wd-sum-block{margin-top:10px;padding:8px 0 2px;border-top:1px solid var(--border)}
+.wd-sum-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0 6px;font-size:13.5px}
+.wd-sum-head small{font-size:11.5px;text-align:right}
+.wd-sum-block .wd-sum-row{border-bottom:1px solid #161d19}
+.wd-restore-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed #4a3a1f;background:#1a150d;border-radius:12px;padding:10px 12px;margin:8px 0 10px}
+.wd-restore-txt{min-width:0;flex:1 1 auto}
+.wd-restore-txt b{display:block;font-size:13.5px;color:#f0d9a8}
+.wd-restore-txt small{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+.wd-restore-row .btn{flex:0 0 auto;min-width:104px}
+.wd-sheet-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.sheet .note.wd-excl-note{border:1px dashed #4a3a1f;background:#1a150d;color:#f0d9a8}
+
 .log-sum{background:linear-gradient(180deg,#0e1a13,#0b1210);border:1px solid #1e3a2b;border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
 .log-sum h4{font-size:14px}
 .log-sum .ls-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:4px 0;font-size:13px;border-bottom:1px solid #16241c;flex-wrap:wrap}
@@ -881,7 +899,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.7.1</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.7.2</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -1104,7 +1122,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.7.1", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.7.2", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -1205,7 +1223,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.7.1',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.7.2',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -6472,6 +6490,7 @@ const State = {
   cal: { y: 0, m: 0, date: kstToday() },
   work: { y: 0, m: 0, date: kstToday() },
   workDays: {},
+  workExcl: {},          // V13.7.2 자동 연동 제외: { 'YYYY-MM-DD': { at, logIds } }
   workSettings: { daily: '', deduct: 'none', auto: true },
   list: { q: '', status: 'all', from: '', to: '', archived: false },
   logsUI: { date: kstToday(), siteId: '', draft: null, dirty: false, timer: 0 },
@@ -6741,6 +6760,7 @@ async function boot() {
     sites.forEach((s) => State.sites.set(String(s.siteId), s));
     State.logs = await idbAll('logs');
     State.workDays = State.meta.workDays && typeof State.meta.workDays === 'object' ? State.meta.workDays : {};
+    State.workExcl = State.meta.workExcl && typeof State.meta.workExcl === 'object' && !Array.isArray(State.meta.workExcl) ? State.meta.workExcl : {};
     State.workSettings = Object.assign({ daily: '', deduct: 'none', auto: true }, State.meta.workSettings || {});
     if (!State.meta.migration_v1217) {
       await runMigration();
@@ -6774,7 +6794,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.7.1</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.7.2</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -6837,7 +6857,12 @@ function renderHome() {
   const cntEl = $('#homeSiteCount');
   if (cntEl) cntEl.textContent = count ? `${count}개 현장 저장됨` : '등록된 현장 없음';
   const hw = $('#homeWorkSub');
-  if (hw) { const s = workMonthStats(); hw.textContent = s.days ? `이번 달 ${fmtDays(s.days)}일 · 일지 ${fmtDays(s.auto)}일` : '이번 달 기록 없음'; }
+  if (hw) {
+    const s = workMonthStats();
+    hw.textContent = s.days
+      ? `이번 달 ${fmtDays(s.days)}일 · 실제 ${fmtDays(s.actualDays)}일${s.plannedDays ? ' · 예정 ' + fmtDays(s.plannedDays) + '일' : ''}`
+      : '이번 달 기록 없음';
+  }
   paintSave();
   paintOffline();
 }
@@ -7768,6 +7793,11 @@ async function onLogClick(e) {
     try {
       await idbDelete('logs', d.logId);
       State.logs = State.logs.filter((l) => l.logId !== d.logId);
+      // 그 날짜의 작업일지가 모두 사라지면 연동 제외 표시도 정리한다(새 일지를 쓰면 다시 잡히게).
+      if (!State.logs.some((l) => l.date === d.date) && State.workExcl[d.date]) {
+        delete State.workExcl[d.date];
+        await saveWorkDays();
+      }
       State.logsUI.draft = null;
       toast('일지를 삭제했습니다.');
       renderLogs();
@@ -7867,18 +7897,30 @@ function paySummary(days) {
   return { daily, gross, ded, net: gross - ded.total };
 }
 
-/* 그 날짜의 공수: 수동 설정 > 일지 자동(1.0일) */
+/* 그 날짜의 공수: 수동 설정 > 일지 자동(1.0일) — 자동 연동 제외된 날은 0일 */
+const round2 = (v) => Math.round((Number(v) || 0) * 100) / 100;
+const isFutureDate = (iso) => String(iso) > kstToday();
+function workExclusion(iso) {
+  const x = State.workExcl && State.workExcl[iso];
+  return x && typeof x === 'object' ? x : null;
+}
+
+/* future = 아직 도래하지 않은 날(예정 근무). 달력과 정산에서 실제/예정을 나눈다. */
 function workEntry(iso) {
   const rec = State.workDays[iso];
   const logs = State.logs.filter((l) => l.date === iso);
+  const future = isFutureDate(iso);
   if (rec && rec.manual) {
     const off = !!rec.off;
-    return { iso, days: off ? 0 : (Number(rec.days) || 0), off, source: 'manual', logs, siteId: rec.siteId || (logs[0] && logs[0].siteId) || '', memo: rec.memo || '' };
+    return { iso, days: off ? 0 : (Number(rec.days) || 0), off, future, plan: future && !off, source: 'manual', excluded: false, logs, siteId: rec.siteId || (logs[0] && logs[0].siteId) || '', memo: rec.memo || '' };
+  }
+  if (logs.length && workExclusion(iso)) {
+    return { iso, days: 0, off: false, future, plan: false, source: 'excluded', excluded: true, logs, siteId: '', memo: '' };
   }
   if (State.workSettings.auto !== false && logs.length) {
-    return { iso, days: 1, off: false, source: 'log', logs, siteId: logs[0].siteId || '', memo: '' };
+    return { iso, days: 1, off: false, future, plan: future, source: 'log', excluded: false, logs, siteId: logs[0].siteId || '', memo: '' };
   }
-  return { iso, days: 0, off: false, source: 'none', logs, siteId: '', memo: '' };
+  return { iso, days: 0, off: false, future, plan: false, source: 'none', excluded: false, logs, siteId: '', memo: '' };
 }
 
 function workMonthStats() {
@@ -7886,21 +7928,47 @@ function workMonthStats() {
   const y = State.work.y || Number(today.slice(0, 4));
   const m = State.work.m || Number(today.slice(5, 7));
   const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  let days = 0, auto = 0, manual = 0, workDates = 0;
+  let days = 0, actualDays = 0, plannedDays = 0;
+  let auto = 0, manual = 0, autoActual = 0, autoPlanned = 0, manualActual = 0, manualPlanned = 0;
+  let workDates = 0, actualWorkDates = 0, plannedWorkDates = 0;
+  const excludedDates = [];
   for (let d = 1; d <= n; d++) {
     const iso = `${y}-${pad2(m)}-${pad2(d)}`;
     const e = workEntry(iso);
     days += e.days;
-    if (e.days > 0) workDates++;
-    if (e.source === 'log') auto += e.days;
-    if (e.source === 'manual') manual += e.days;
+    if (e.future) plannedDays += e.days; else actualDays += e.days;
+    if (e.source === 'log') {
+      auto += e.days;
+      if (e.future) autoPlanned += e.days; else autoActual += e.days;
+    }
+    if (e.source === 'manual') {
+      manual += e.days;
+      if (e.future) manualPlanned += e.days; else manualActual += e.days;
+    }
+    if (e.excluded) excludedDates.push(iso);
+    if (e.days > 0) {
+      workDates++;
+      if (e.future) plannedWorkDates++; else actualWorkDates++;
+    }
   }
-  return { y, m, days: Math.round(days * 100) / 100, auto: Math.round(auto * 100) / 100, manual: Math.round(manual * 100) / 100, workDates };
+  return {
+    y, m, today,
+    days: round2(days), actualDays: round2(actualDays), plannedDays: round2(plannedDays),
+    auto: round2(auto), manual: round2(manual),
+    autoActual: round2(autoActual), autoPlanned: round2(autoPlanned),
+    manualActual: round2(manualActual), manualPlanned: round2(manualPlanned),
+    workDates, actualWorkDates, plannedWorkDates, excludedDates,
+  };
 }
 
 async function saveWorkDays() {
   State.meta.workDays = State.workDays;
-  try { await idbPut('meta', { key: 'workDays', value: State.workDays }); markSaved(); }
+  State.meta.workExcl = State.workExcl;
+  try {
+    await idbPut('meta', { key: 'workDays', value: State.workDays });
+    await idbPut('meta', { key: 'workExcl', value: State.workExcl });
+    markSaved();
+  }
   catch (e) { toast('근무일수 저장에 실패했습니다. 저장 공간을 확인해 주세요.', true); }
 }
 async function saveWorkSettings() {
@@ -7929,17 +7997,23 @@ function renderWorkGrid() {
   const first = new Date(Date.UTC(y, m - 1, 1));
   const startDow = first.getUTCDay();
   const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const today = kstToday();
   const cells = [];
   for (let i = 0; i < startDow; i++) cells.push('<div class="wd-cell blank"></div>');
   for (let d = 1; d <= days; d++) {
     const iso = `${y}-${pad2(m)}-${pad2(d)}`;
     const e = workEntry(iso);
     const dow = (startDow + d - 1) % 7;
-    const cls = ['wd-cell', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', iso === kstToday() ? 'today' : '',
-      e.days > 0 ? 'has' : '', e.source === 'manual' ? 'manual' : '', e.off ? 'off' : ''].filter(Boolean).join(' ');
+    const plan = !!(e.plan && e.days > 0);
+    const cls = ['wd-cell', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', iso === today ? 'today' : '',
+      e.days > 0 ? 'has' : '', e.source === 'manual' ? 'manual' : '', e.off ? 'off' : '',
+      plan ? 'future' : '', e.excluded ? 'excluded' : ''].filter(Boolean).join(' ');
     const siteName = e.siteId ? (State.sites.get(String(e.siteId))?.siteName || '') : '';
     const badge = e.off ? '휴무' : (e.days > 0 ? `${fmtDays(e.days)}일` : '');
-    cells.push(`<button type="button" class="${cls}" data-wd="${iso}" aria-label="${iso}${e.days ? ', ' + fmtDays(e.days) + '일' : (e.off ? ', 휴무' : '')}"><span class="wd-d">${d}</span><span class="wd-badge">${badge}</span><span class="wd-site">${esc(shortSiteName(siteName))}</span></button>`);
+    const planTag = plan ? '<span class="wd-plan">예정</span>' : '';
+    const siteText = e.excluded ? '연동제외' : esc(shortSiteName(siteName));
+    const aria = `${iso}${e.days ? ', ' + fmtDays(e.days) + '일' : (e.off ? ', 휴무' : '')}${plan ? ', 예정' : ''}${e.excluded ? ', 자동 연동 제외' : ''}`;
+    cells.push(`<button type="button" class="${cls}" data-wd="${iso}" data-plan="${plan ? 1 : 0}" data-excl="${e.excluded ? 1 : 0}" aria-label="${aria}"><span class="wd-d">${d}</span>${planTag}<span class="wd-badge">${badge}</span><span class="wd-site">${siteText}</span></button>`);
   }
   while (cells.length % 7) cells.push('<div class="wd-cell blank"></div>');
   host.innerHTML = ['<div class="cal-dow sun">일</div>', '<div class="cal-dow">월</div>', '<div class="cal-dow">화</div>', '<div class="cal-dow">수</div>', '<div class="cal-dow">목</div>', '<div class="cal-dow">금</div>', '<div class="cal-dow sat">토</div>']
@@ -7950,16 +8024,32 @@ function renderWorkSummary() {
   const host = $('#wdSummary');
   if (!host) return;
   const s = workMonthStats();
-  const p = paySummary(s.days);
-  const rows = p.ded.items.map((x) => `<div class="wd-sum-row sub"><span>${esc(x.name)} ${x.rate}%</span><b>-${fmtWon(x.amount)}</b></div>`).join('');
+  const now = paySummary(s.actualDays);
+  const all = paySummary(s.days);
+  const dedRows = (p) => p.ded.items.map((x) => `<div class="wd-sum-row sub"><span>${esc(x.name)} ${x.rate}%</span><b>-${fmtWon(x.amount)}</b></div>`).join('');
+  const block = (p, title, note, ids) => `
+    <div class="wd-sum-block">
+      <div class="wd-sum-head"><b>${title}</b><small class="muted">${note}</small></div>
+      <div class="wd-sum-row"><span>세전 금액</span><b id="${ids.gross}">${fmtWon(p.gross)}</b></div>
+      <div class="wd-sum-row"><span>세금·공제 (${esc(p.ded.label)})</span><b id="${ids.ded}">${p.ded.total ? '-' + fmtWon(p.ded.total) : '0원'}</b></div>
+      ${dedRows(p)}
+      <div class="wd-sum-row wd-sum-total"><span>${ids.totalLabel || '실수령액'}</span><b id="${ids.net}">${fmtWon(p.net)}</b></div>
+    </div>`;
+  const excl = s.excludedDates.length ? `
+    <div class="wd-restore-row" id="wdRestoreRow">
+      <div class="wd-restore-txt"><b>자동 연동 제외 ${s.excludedDates.length}일</b><small>${esc(s.excludedDates.map((x) => `${Number(x.slice(5, 7))}/${Number(x.slice(8, 10))}`).join(', '))}</small></div>
+      <button class="btn sm" type="button" id="wdRestoreAll">자동 연동 복원</button>
+    </div>` : '';
   host.innerHTML = `
     <div class="sec-head"><h2>${s.y}년 ${s.m}월 정산</h2><span class="muted">일지 ${fmtDays(s.auto)}일 · 수동 ${fmtDays(s.manual)}일</span></div>
-    <div class="wd-sum-row"><span>총 근무일수</span><b>${fmtDays(s.days)}일 <small class="muted">(${s.workDates}일 작업)</small></b></div>
-    <div class="wd-sum-row"><span>일당</span><b>${p.daily ? fmtWon(p.daily) : '<span class="muted">설정에서 입력</span>'}</b></div>
-    <div class="wd-sum-row"><span>세전 금액</span><b>${fmtWon(p.gross)}</b></div>
-    <div class="wd-sum-row"><span>공제 (${esc(p.ded.label)})</span><b>${p.ded.total ? '-' + fmtWon(p.ded.total) : '0원'}</b></div>
-    ${rows}
-    <div class="wd-sum-row wd-sum-total"><span>예상 실수령액</span><b>${fmtWon(p.net)}</b></div>`;
+    ${excl}
+    <div class="wd-sum-row"><span>총 근무일수</span><b><span id="wdSumDays">${fmtDays(s.days)}</span>일 <small class="muted">(실제 ${fmtDays(s.actualDays)}일 · 예정 ${fmtDays(s.plannedDays)}일)</small></b></div>
+    <div class="wd-sum-row"><span>실제 작업일수</span><b><span id="wdSumActualDates">${s.actualWorkDates}</span>일 <small class="muted">(예정 ${s.plannedWorkDates}일)</small></b></div>
+    <div class="wd-sum-row"><span>자동 연동 / 수동</span><b>일지 <span id="wdSumAuto">${fmtDays(s.auto)}</span>일 · 수동 <span id="wdSumManual">${fmtDays(s.manual)}</span>일</b></div>
+    <div class="wd-sum-row"><span>일당</span><b>${now.daily ? fmtWon(now.daily) : '<span class="muted">설정에서 입력</span>'}</b></div>
+    ${block(now, '현재 정산금액', `오늘까지 실제 ${fmtDays(s.actualDays)}일 기준`, { gross: 'wdGrossNow', ded: 'wdDeductNow', net: 'wdNetNow' })}
+    ${block(all, '예상 정산금액', `실제+예정 ${fmtDays(s.days)}일 기준`, { gross: 'wdGrossAll', ded: 'wdDeductAll', net: 'wdNetAll', totalLabel: '예상 실수령액' })}
+    <p class="muted" style="margin:8px 0 0">오늘(${s.today}) 이후 날짜의 근무는 <b>예정</b>으로 보고 현재 정산에서 빼고 예상 정산에 더합니다.</p>`;
 }
 
 function renderWorkPayBox() {
@@ -7980,6 +8070,8 @@ function openWorkDaySheet(iso) {
   const rec = State.workDays[iso];
   const eff = workEntry(iso);
   const manual = !!(rec && rec.manual);
+  const canDelete = manual || eff.source === 'log';
+  const plan = !!(eff.plan && eff.days > 0);
   const mode = !manual ? 'full' : (rec.off ? 'off' : (Number(rec.days) === 1 ? 'full' : Number(rec.days) === 0.5 ? 'half' : 'custom'));
   const days = manual && !rec.off ? String(rec.days) : '1';
   const sites = Array.from(State.sites.values()).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
@@ -7989,10 +8081,14 @@ function openWorkDaySheet(iso) {
   }).join('');
   const dayLogs = State.logs.filter((l) => l.date === iso);
   const logNames = Array.from(new Set(dayLogs.map((l) => State.sites.get(String(l.siteId))?.siteName || '삭제된 현장')));
+  const logNote = dayLogs.length
+    ? `작업일지 ${dayLogs.length}건 (${esc(logNames.join(', '))})${eff.source === 'log' ? ' · 자동 연동 1.0일' : ''}`
+    : '이 날짜에는 작업일지가 없습니다.';
   openSheet({
     title: `${dateLong(iso)} 근무`,
     body: `
-      <div class="note" style="margin-bottom:10px">${dayLogs.length ? `작업일지 ${dayLogs.length}건 (${esc(logNames.join(', '))}) · 자동 연동 1.0일` : '이 날짜에는 작업일지가 없습니다.'}${manual ? '<br><b>수동 설정이 우선 적용 중입니다.</b>' : ''}</div>
+      <div class="note" style="margin-bottom:10px">${logNote}${manual ? '<br><b>수동 설정이 우선 적용 중입니다.</b>' : ''}${plan ? '<br><b>아직 도래하지 않은 날짜 — 예정 근무로 계산합니다.</b>' : ''}</div>
+      ${eff.excluded ? '<div class="note wd-excl-note" id="wdExclNote">자동 연동에서 <b>제외</b>된 날짜입니다. 근무일수에 잡히지 않으며, 작업일지·현장 데이터는 그대로 남아 있습니다.</div>' : ''}
       <div class="wd-seg" id="wdSeg">
         <button type="button" data-wdmode="full" class="${mode === 'full' ? 'on' : ''}">종일 1.0일</button>
         <button type="button" data-wdmode="half" class="${mode === 'half' ? 'on' : ''}">반일 0.5일</button>
@@ -8001,9 +8097,14 @@ function openWorkDaySheet(iso) {
       </div>
       <label class="field"><span>공수(일)</span><input class="input" id="wdDays" inputmode="decimal" value="${esc(days)}"${mode === 'off' ? ' disabled' : ''}></label>
       <label class="field"><span>연결 현장</span><select class="input" id="wdSite">${siteOptions}</select></label>
-      <label class="field"><span>메모</span><input class="input" id="wdMemo" value="${esc(rec?.memo || '')}" placeholder="예: 오전 반일, 오후 장비 이동"></label>`,
+      <label class="field"><span>메모</span><input class="input" id="wdMemo" value="${esc(rec?.memo || '')}" placeholder="예: 오전 반일, 오후 장비 이동"></label>
+      <div class="wd-sheet-foot">
+        ${canDelete ? '<button class="btn danger block" type="button" id="wdDelete">근무 기록 삭제</button>' : ''}
+        ${eff.excluded ? '<button class="btn block" type="button" id="wdRestore">자동 연동 복원</button>' : ''}
+        ${!canDelete && !eff.excluded ? '<p class="muted" id="wdNoRecord" style="margin:8px 0 0">등록된 근무 기록이 없는 날짜입니다.</p>' : ''}
+      </div>`,
     actions: [
-      ...(manual ? [{ label: '일지 기본값으로 복원', kind: 'ghost', onClick: (close) => { delete State.workDays[iso]; saveWorkDays(); close(); renderWorkdays(); toast('일지 자동 연동으로 되돌렸습니다.'); } }] : []),
+      ...(manual ? [{ label: '일지 기본값으로 복원', kind: 'ghost', onClick: (close) => { delete State.workDays[iso]; delete State.workExcl[iso]; saveWorkDays(); close(); renderWorkdays(); toast('일지 자동 연동으로 되돌렸습니다.'); } }] : []),
       { label: '취소', kind: 'ghost' },
       {
         label: '저장', kind: 'primary', onClick: (close, sheet) => {
@@ -8016,6 +8117,7 @@ function openWorkDaySheet(iso) {
             manual: true, off: m2 === 'off', days: m2 === 'off' ? 0 : Math.round(n * 100) / 100,
             siteId: sheet.querySelector('#wdSite').value || '', memo: sheet.querySelector('#wdMemo').value.trim(), updatedAt: nowISO(),
           };
+          delete State.workExcl[iso];
           saveWorkDays();
           close();
           renderWorkdays();
@@ -8023,7 +8125,7 @@ function openWorkDaySheet(iso) {
         },
       },
     ],
-    onMount: (sheet) => {
+    onMount: (sheet, close) => {
       sheet.querySelectorAll('#wdSeg button').forEach((b) => {
         b.addEventListener('click', () => {
           sheet.querySelectorAll('#wdSeg button').forEach((x) => x.classList.toggle('on', x === b));
@@ -8035,8 +8137,60 @@ function openWorkDaySheet(iso) {
           if (m2 === 'custom') { inp.disabled = false; inp.focus(); }
         });
       });
+      const del = sheet.querySelector('#wdDelete');
+      if (del) {
+        del.addEventListener('click', async () => {
+          const ok = await confirmSheet('근무 기록 삭제', '해당 날짜의 근무 기록을 삭제하시겠습니까?', { okLabel: '삭제', cancelLabel: '취소', danger: true });
+          if (!ok) return;
+          await deleteWorkRecord(iso);
+          close();
+          renderWorkdays();
+          if (State.screen === 'home') renderHome();
+          toast('근무 기록을 삭제했습니다. 작업일지·현장 데이터는 그대로입니다.');
+        });
+      }
+      const rs = sheet.querySelector('#wdRestore');
+      if (rs) rs.addEventListener('click', async () => { close(); await restoreWorkLink(iso); });
     },
   });
+}
+
+/* V13.7.2 삭제·복원: 기록은 지우고, 작업일지 자동 연동은 '제외' 상태로 따로 저장한다.
+   작업일지·현장 데이터는 절대 지우지 않는다. */
+async function deleteWorkRecord(iso) {
+  const before = workEntry(iso);
+  delete State.workDays[iso];
+  if (before.logs.length) {
+    State.workExcl[iso] = {
+      at: nowISO(),
+      logIds: before.logs.map((l) => String(l.logId || '')),
+      prevSource: before.source, prevDays: before.days,
+    };
+  } else {
+    delete State.workExcl[iso];
+  }
+  await saveWorkDays();
+  return before;
+}
+
+async function restoreWorkLink(iso) {
+  if (!workExclusion(iso)) { renderWorkdays(); return false; }
+  delete State.workExcl[iso];
+  await saveWorkDays();
+  renderWorkdays();
+  if (State.screen === 'home') renderHome();
+  toast('자동 연동을 복원했습니다. 작업일지대로 근무일수가 다시 잡힙니다.');
+  return true;
+}
+
+async function restoreAllExcluded() {
+  const s = workMonthStats();
+  if (!s.excludedDates.length) { toast('복원할 연동 제외 기록이 없습니다.'); return; }
+  s.excludedDates.forEach((d) => { delete State.workExcl[d]; });
+  await saveWorkDays();
+  renderWorkdays();
+  if (State.screen === 'home') renderHome();
+  toast(`자동 연동 ${s.excludedDates.length}일을 복원했습니다.`);
 }
 
 function shiftWorkMonth(n) {
@@ -8141,16 +8295,16 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.7.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.7.2', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.7.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.7.2', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
-    work: { settings: clone(State.workSettings), days: clone(State.workDays) },
+    work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
   };
 }
 
@@ -8233,12 +8387,19 @@ async function handleImport(file) {
           if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
           State.workDays[k] = v; n++;
         }
+        const excl = data.work.excl || data.work.excluded || {};
+        let nex = 0;
+        for (const [k, v] of Object.entries(excl && typeof excl === 'object' ? excl : {})) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+          State.workExcl[k] = { at: v.at || nowISO(), logIds: Array.isArray(v.logIds) ? v.logIds.map(String) : [] };
+          nex++;
+        }
         if (data.work.settings && typeof data.work.settings === 'object') {
           State.workSettings = Object.assign({ daily: '', deduct: 'none', auto: true }, data.work.settings);
         }
         await saveWorkDays();
         await saveWorkSettings();
-        if (n) toast(`근무일수 ${n}일도 함께 복원했습니다.`);
+        if (n || nex) toast(`근무일수 ${n}일${nex ? ` · 연동 제외 ${nex}일` : ''}을 함께 복원했습니다.`);
       }
       toast(`가져오기 완료 · 추가 ${added} / 교체 ${replaced} / 취소 ${skipped}`);
     } else if (data && data.format === 'field-manager-v13-site' && data.site) {
@@ -8345,7 +8506,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.7.1 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.7.2 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -8384,8 +8545,11 @@ function openSettings(section) {
       const paintPay = () => {
         if (!preview) return;
         const s = workMonthStats();
-        const p = paySummary(s.days);
-        preview.innerHTML = `이번 달 <b>${fmtDays(s.days)}일</b> × ${p.daily ? fmtWon(p.daily) : '일당 미입력'} = 세전 ${fmtWon(p.gross)}<br>공제 ${p.ded.total ? '-' + fmtWon(p.ded.total) : '0원'} (${esc(p.ded.label)}) · 예상 실수령 <b>${fmtWon(p.net)}</b>`;
+        const now = paySummary(s.actualDays);
+        const all = paySummary(s.days);
+        preview.innerHTML = `이번 달 총 <b>${fmtDays(s.days)}일</b> (실제 ${fmtDays(s.actualDays)} · 예정 ${fmtDays(s.plannedDays)})<br>`
+          + `현재 정산 ${fmtDays(s.actualDays)}일: 세전 ${fmtWon(now.gross)} · 공제 ${now.ded.total ? '-' + fmtWon(now.ded.total) : '0원'} · 실수령 ${fmtWon(now.net)}<br>`
+          + `예상 정산 ${fmtDays(s.days)}일: 세전 ${fmtWon(all.gross)} · 공제 ${all.ded.total ? '-' + fmtWon(all.ded.total) : '0원'} · 예상 실수령 <b>${fmtWon(all.net)}</b>`;
       };
       paintPay();
       let t = 0;
@@ -8585,6 +8749,7 @@ function bindGlobal() {
     }
     if (t.closest('#wdAutoToggle')) { toggleWorkAuto(); return; }
     if (t.closest('#wdSettingsBtn')) { openSettings('pay'); return; }
+    if (t.closest('#wdRestoreAll')) { await restoreAllExcluded(); return; }
     const wdCell = t.closest('[data-wd]');
     if (wdCell) { openWorkDaySheet(wdCell.dataset.wd); return; }
     if (t.closest('#btnNewSite')) { openSiteForm(); return; }
