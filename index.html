@@ -943,6 +943,7 @@ body.v138-lock{overflow:hidden!important}
 .v138-hudrow small{display:block;color:#7f8f86;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v138-mapin{position:relative}
 .v138-svg{width:100%;height:min(31vh,272px)}
+@media(min-width:760px){.v138-svg{height:min(46vh,430px)}}
 .v138-zbtns{position:absolute;right:8px;top:8px;z-index:2;display:flex;flex-direction:column;gap:6px}
 .v138-zbtns button{width:38px;height:38px;border-radius:11px;border:1px solid #2d3c34;background:#0d1511e6;color:#cfe6d9;font-size:18px;font-weight:800}
 .v138-maphint{padding:4px 2px 3px;font-size:10.5px;color:#7f8f86;text-align:center}
@@ -6962,6 +6963,11 @@ function v138MapSVG() {
   </svg>`;
 }
 
+function v138Coord(x) {
+  const q = Math.round((Number(x) || 0) * 10) / 10;
+  return Number.isInteger(q) ? String(q) : q.toFixed(1);
+}
+
 function v138RodLines(g) {
   const xs = [...new Set((g.rods || []).map((p) => Math.round(p.x * 1e6) / 1e6))].sort((a, b) => a - b);
   const ys = [...new Set((g.rods || []).map((p) => Math.round(p.y * 1e6) / 1e6))].sort((a, b) => a - b);
@@ -7020,7 +7026,7 @@ function v138MapInner() {
       <rect x="${x0}" y="${y0}" width="${Math.max(1, x1 - x0)}" height="${Math.max(1, y1 - y0)}" rx="2" class="v138-zfill ${on ? 'on' : ''}"/>
       <rect x="${x0}" y="${y0}" width="${Math.max(1, x1 - x0)}" height="${Math.max(1, y1 - y0)}" rx="2" class="v138-zbody" data-v138h="zone" data-v138zoneid="${z.id}"/>
       <text x="${(x0 + x1) / 2}" y="${y0 + 13}" text-anchor="middle" class="v138-zlab">${z.id}${z.on === 'no' ? ' (끔)' : ''} ${F(q.tAfter, 1)}전 · ${F(q.q, 0)}루베</text>
-      ${on ? `<text x="${x0 + 3}" y="${y1 + 12}" class="v138-zlab2">(${F(Math.min(z.x, z.x + z.w) * L, 1)}, ${F(Math.min(z.y, z.y + z.h) * W, 1)})m</text>` : ''}`;
+      ${on ? `<text x="${x0 + 4}" y="${y1 - 5}" class="v138-zlab2">${v138Coord(Math.min(z.x, z.x + z.w) * L)} , ${v138Coord(Math.min(z.y, z.y + z.h) * W)} m</text>` : ''}`;
     if (on) {
       const hx = [x0, x1, x0, x1], hy = [y0, y0, y1, y1], hk = ['nw', 'ne', 'sw', 'se'];
       hk.forEach((k, j) => {
@@ -7037,7 +7043,7 @@ function v138MapInner() {
   out += `<text x="${B.x0 + B.w}" y="${B.y0 + B.h + 13}" text-anchor="end" class="v138-ax">${F(L, 1)}m</text>`;
   out += `<text x="${B.x0 - 5}" y="${B.y0 + B.h + 3}" text-anchor="end" class="v138-ax">0</text>`;
   out += `<text x="${B.x0 - 5}" y="${B.y0 + 3}" text-anchor="end" class="v138-ax">${F(W, 1)}m</text>`;
-  out += `<text x="${B.x0 + B.w / 2}" y="${B.y0 + B.h + 25}" text-anchor="middle" class="v138-ax">가로 ${F(L, 1)}m · 세로 ${F(W, 1)}m · 누적 눈금은 배수로 0m 기준</text>`;
+  out += `<text x="${B.x0 + B.w / 2}" y="${B.y0 + B.h + 25}" text-anchor="middle" class="v138-ax">가로 ${F(L, 1)}m · 세로 ${F(W, 1)}m · 철근 간격 ${F(g.dx, 2)}×${F(g.dy, 2)}m · 눈금은 배수로 0m 기준</text>`;
   return out;
 }
 
