@@ -6796,7 +6796,7 @@ function v138MainInner() {
     <div class="v138-main" data-v138-main>
       <div class="v138-metrics">
         <div><small>전체 면적</small><b>${F(M.A, 2)}<em>㎡</em></b></div>
-        <div><small>석분 포설 두께 · 평균 성토 높이</small><b>${F(M.h, 2)}<em>전</em></b></div>
+        <div><small>석분 두께 · 평균높이</small><b>${F(M.h, 2)}<em>전</em></b></div>
       </div>
       <div class="v138-metrics">
         <div><small>석분 필요 물량</small><b>${F(dq, 2)}<em>루베</em></b></div>
@@ -7740,8 +7740,10 @@ function v138SyncLegacy(st, on) {
     const s6 = v136State();
     const d = st.draft || v138SettingsNorm({});
     if (on) {
+      /* V13.6의 다짐률은 '다짐 후/전 유지율(%)'이다. V13.8은 '감소율(%)'이므로 100−r 로 넘긴다. */
+      const keep = (x) => { const q = v138Num(x); return q === null ? '' : String(v131Round(100 - v138Clamp(q, 0, 100), 2)); };
       s6.cfg = v136Norm({
-        add: 'yes', mode: 'thickness', agg: String(v.agg ?? ''), aggRate: d.rate, dustRate: d.dustRate,
+        add: 'yes', mode: 'thickness', agg: String(v.agg ?? ''), aggRate: keep(d.rate), dustRate: keep(d.dustRate),
         gap: d.gap, maxThick: d.maxThick, dustMin: d.dustMin, unitDust: d.dustUnit, unitAgg: d.aggUnit,
       });
       s6.appliedAt = st.appliedAt || '';
@@ -7782,8 +7784,14 @@ function v138Apply() {
     q: v138R(res.total.applyQ, 1), fieldAvg: v138R(res.total.fieldAvg, 2), dust: v138R(res.saved.after, 1), saved: v138R(res.saved.vol, 1),
   };
   v.addAgg = 'yes';
-  v.agg = String(v131Round(v138LegacyAggFor(res.total.applyQ), 2));
   v138SyncLegacy(st, true);
+  /* V13.6 계산이 모달의 구역 합산과 같은 골재 루베가 되도록 전체 환산 두께를 역산한다. */
+  v.agg = String(v131Round(v138LegacyAggFor(res.total.applyQ), 2));
+  try {
+    const s6 = v136State();
+    s6.cfg = v136Norm({ ...s6.cfg, add: 'yes', mode: 'thickness', agg: String(v.agg) });
+    s6.draft = v136Copy(s6.cfg);
+  } catch (err) { /* ignore */ }
   try { v131Apply(); } catch (err) { console.error('[FM] v138 apply calc', err); }
   try { v136SyncLayers(v136Compute(v136Cfg())); } catch (err) { /* ignore */ }
   try { layerRefresh(); } catch (err) { /* ignore */ }
