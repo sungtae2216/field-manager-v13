@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.10</title>
+<title>운동장 종합관리 V13.11</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1309,6 +1309,144 @@ body.v138-lock{overflow:hidden!important}
 .v1310-tdetail summary{font-size:11.5px;color:#8b9a91;font-weight:700;cursor:pointer;padding:4px 0}
 .v1310-tdetail table{font-size:11px}
 
+/* ===================== V13.11 현장 위치 · 지도 · 내비 ===================== */
+/* 길찾기 버튼 (크게/작게) */
+.v1311-navwrap{display:inline-flex;align-items:stretch;gap:0;vertical-align:middle}
+.v1311-nav{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--green);background:var(--green);color:#04160d;
+  border-radius:12px 0 0 12px;padding:9px 12px;font-size:14px;font-weight:800;min-height:40px;letter-spacing:-.01em;white-space:nowrap}
+.v1311-nav.big{min-height:52px;padding:10px 18px;font-size:17px;border-radius:14px 0 0 14px}
+.v1311-nav svg{width:18px;height:18px;flex:0 0 auto}
+.v1311-nav.big svg{width:22px;height:22px}
+.v1311-nav span{white-space:nowrap}
+.v1311-mini:active{background:#16452f}
+.v1311-nav:active{filter:brightness(.93)}
+.v1311-arrow{border:1px solid #1d7f52;border-left:0;background:#0f2d20;color:#9ff2c4;border-radius:0 12px 12px 0;
+  padding:0 9px;font-size:15px;font-weight:800;min-height:40px;min-width:32px}
+.v1311-nav.big + .v1311-arrow{min-height:52px;border-radius:0 14px 14px 0;font-size:17px;min-width:38px}
+.v1311-arrow:active{background:#16452f}
+.v1311-mini{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid #23513a;background:#0e1a14;color:#8ff0b8;
+  display:inline-grid;place-items:center;flex:0 0 auto;padding:0}
+.v1311-mini svg{width:17px;height:17px}
+
+/* 목록 카드 주소줄 */
+.v1311-listaddr{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid #1a231e}
+.v1311-listaddr>span{flex:1;min-width:0;font-size:12px;color:#9fb0a6;font-weight:650;overflow-wrap:anywhere;line-height:1.35}
+
+/* 달력 현장 카드 */
+.day-site .ds-addr{display:block;margin-top:3px;font-size:11.5px;color:#9fb0a6;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.day-site .ds-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.day-site .ds-top .v1311-mini{margin-left:auto}
+
+/* 작업일지 상태바 주소줄 */
+.v1311-logline{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding-top:6px;border-top:1px solid #1f2a24}
+.v1311-ll-t{flex:1;min-width:0;font-size:12px;color:#9fb0a6;font-weight:650;overflow-wrap:anywhere;line-height:1.35}
+
+/* 계산기 상단 현장 위치 바 */
+.v1311-calcbar{margin:2px 0 10px}
+.v1311-cb{display:flex;align-items:center;gap:8px;background:#0c1210;border:1px solid #223029;border-radius:14px;padding:8px 9px;flex-wrap:nowrap}
+.v1311-cb-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v1311-cb-t small{font-size:10.5px;color:#8b9a91;font-weight:800;letter-spacing:.02em}
+.v1311-cb-t b{font-size:13.5px;color:#eafff3;font-weight:750;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.v1311-cb .v1311-navwrap{flex:0 0 auto}
+.v1311-cb-i{width:34px;height:34px;min-height:34px;border-radius:11px;border:1px solid var(--border-strong);background:#131a16;color:#9fb0a6;font-size:15px;padding:0;flex:0 0 auto}
+.v1311-cb-warn{display:block;margin:5px 2px 0;font-size:11px;color:#ffd9a0}
+
+/* 공통 위치 편집 블록 */
+.v1311-editor{display:block;margin:2px 0 4px}
+.v1311-newloc{margin:2px 0 10px;background:#0c1210;border:1px solid #223029;border-radius:14px;padding:10px 11px}
+.v1311-part{display:block}
+.v1311-ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.v1311-ph b{font-size:14.5px;color:#cfeedf}
+.v1311-pc{font-size:11px;color:#8b9a91;font-weight:700}
+.v1311-crow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v1311-locbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}
+.v1311-locbtns .btn{font-size:12.5px;padding:7px 8px;min-height:38px}
+.v1311-acc{display:block;font-size:11px;color:#8b9a91;line-height:1.45;min-height:15px;overflow-wrap:anywhere}
+.v1311-hint{display:block;margin-top:8px;font-size:11px;color:#7f9088;line-height:1.5}
+.v1311-det{margin:8px 0 0;border:1px solid #1e2a23;background:#0a100d;border-radius:12px;padding:0 10px 2px}
+.v1311-det>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:13.5px;font-weight:750;color:#cfeedf;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.v1311-det>summary::-webkit-details-marker{display:none}
+.v1311-det>summary::before{content:'▸';color:#8ff0b8;font-size:12px}
+.v1311-det[open]>summary::before{content:'▾'}
+.v1311-det>summary small{font-size:10.5px;color:#8b9a91;font-weight:700}
+.v1311-det .field{margin-bottom:9px}
+.v1311-det .v1311-crow .field{margin-bottom:6px}
+
+/* 현장 상세 위치 카드 */
+.v1311-detail{display:block;margin:0 0 12px}
+.v1311-bigrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 9px}
+.v1311-bigrow .v1311-navwrap{flex:1 1 100%;display:flex;align-items:stretch}
+.v1311-bigrow .v1311-nav{flex:1 1 auto;justify-content:center}
+.v1311-sharebtn{flex:1 1 auto;font-size:13.5px;padding:8px 11px;min-height:44px}
+.v1311-sum{background:#0c1210;border:1px solid #223029;border-radius:13px;padding:8px 10px;margin:0 0 10px}
+.v1311-srow{display:grid;grid-template-columns:66px 1fr auto;gap:7px;align-items:baseline;padding:4px 0;border-top:1px solid #16201a;font-size:12px}
+.v1311-srow:first-child{border-top:0}
+.v1311-srow b{color:#8ff0b8;font-size:11.5px}
+.v1311-srow span{color:#dfeee5;min-width:0;overflow-wrap:anywhere}
+.v1311-srow em{font-style:normal;color:#8b9a91;font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v1311-h3{font-size:14px;color:#cfeedf;margin:10px 0 6px}
+
+/* ① 탭 현장 위치 카드 */
+.v1311-area{margin-top:10px}
+.v1311-area h3{margin-bottom:7px}
+.v1311-arow{display:grid;grid-template-columns:78px 1fr auto;gap:7px;align-items:baseline;padding:4px 0;border-top:1px solid #1a231e;font-size:12px}
+.v1311-arow:first-of-type{border-top:0}
+.v1311-arow small{color:#8b9a91;font-weight:700;font-size:11px}
+.v1311-arow b{color:#dfeee5;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.v1311-arow em{font-style:normal;color:#8b9a91;font-size:10.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v1311-arow-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+
+/* 목적지 선택 · 앱 선택 · 실행 실패 */
+.v1311-note2{font-size:13px;line-height:1.55;color:#cfeedf;margin:0 0 10px}
+.v1311-dests{display:grid;gap:7px}
+.v1311-destrow{display:grid;gap:2px;text-align:left;border:1px solid #223029;background:#0c1210;border-radius:13px;padding:10px 11px;color:var(--ink)}
+.v1311-destrow:active{background:#131c17}
+.v1311-destrow b{font-size:14.5px;color:#eafff3}
+.v1311-destrow span{font-size:11.5px;color:#9fb0a6;font-weight:650;overflow-wrap:anywhere}
+.v1311-destrow em{font-style:normal;font-size:10.5px;color:#8b9a91;font-variant-numeric:tabular-nums}
+.v1311-apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.v1311-app{display:grid;gap:2px;justify-items:center;align-items:center;text-align:center;min-height:68px;border:1px solid #223029;background:#0c1210;border-radius:14px;padding:9px 6px;color:var(--ink)}
+.v1311-app:active{background:#131c17;border-color:#2f7a56}
+.v1311-app b{font-size:14.5px;color:#eafff3}
+.v1311-app small{font-size:10.5px;color:#8b9a91;font-weight:700;line-height:1.3}
+.v1311-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#cfeedf;padding:4px 0}
+.v1311-check input{width:20px;height:20px;accent-color:#19a966}
+.v1311-fall{display:grid;gap:7px;margin:0 0 8px}
+.v1311-fall .btn{width:100%}
+
+/* 지도 지정 모달 */
+.v1311-mapnote{font-size:12px;line-height:1.5;color:#9fb0a6;margin:0 0 8px}
+.v1311-map{width:100%;height:250px;border-radius:12px;border:1px solid #223029;margin:0 0 9px;background:#0a100d;z-index:0}
+.v1311-map .leaflet-control-attribution{font-size:9px}
+.v1311-nudges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.v1311-nudges>span{font-size:11px;color:#8b9a91;font-weight:800}
+.v1311-nudges .btn{min-height:34px;padding:5px 9px;font-size:12px}
+.v1311-quick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.v1311-rel{display:grid;gap:4px;background:#0a100d;border:1px solid #1e2a23;border-radius:11px;padding:8px 9px;font-size:11.5px}
+.v1311-relrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline}
+.v1311-relrow span{color:#8b9a91;font-weight:700}
+.v1311-relrow b{color:#dfeee5;font-weight:750}
+.v1311-relrow em{font-style:normal;color:#7f9088;font-variant-numeric:tabular-nums}
+
+/* 주소 검색 */
+.v1311-pcwrap{margin:0 0 8px}
+.v1311-postcode{width:100%;min-height:420px;border-radius:12px;overflow:hidden;background:#0a100d;border:1px solid #223029}
+.v1311-pcfall{display:block}
+.v1311-postcode iframe{width:100%!important;min-height:420px}
+
+/* 위치 공유 */
+.v1311-sharebox{width:100%;min-height:210px;font-size:13px;line-height:1.6;font-family:inherit;background:#0a100d;color:#eafff3;border:1px solid var(--border-strong);border-radius:12px;padding:10px;white-space:pre-wrap}
+
+/* 설정 안내 */
+#v1311DefaultState{line-height:1.4}
+@media (max-width:420px){
+  .v1311-bigrow .v1311-nav.big{font-size:16px}
+  .v1311-arow{grid-template-columns:66px 1fr}
+  .v1311-arow em{grid-column:2;font-size:10px}
+  .v1311-srow{grid-template-columns:56px 1fr}
+  .v1311-srow em{grid-column:2;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1320,7 +1458,7 @@ body.v138-lock{overflow:hidden!important}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.10</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.11</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -1463,6 +1601,7 @@ body.v138-lock{overflow:hidden!important}
         <div class="calc-id"><b id="calcSiteName">현장 없음</b><small id="calcSiteId"></small></div>
         <button class="icon-btn" type="button" id="calcSiteBtn" aria-label="현장 정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg></button>
       </div>
+      <div id="v1311CalcBar" class="v1311-calcbar"></div>
       <div id="tabbar" class="tabbar" role="tablist" aria-label="계산기 메뉴">
         <button type="button" role="tab" data-tab="level" aria-selected="false">⑥ 덴바·평면도</button>
         <button type="button" role="tab" data-tab="area" aria-selected="false">① 현장 규격·면적</button>
@@ -1543,7 +1682,7 @@ body.v138-lock{overflow:hidden!important}
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.10", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.11", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -1644,7 +1783,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.10',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.11',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -10828,6 +10967,15 @@ window.__FM1310 = {
   },
 };
 
+/* V13.11: ① 현장 규격·면적 탭에 현장 위치 카드 연결 */
+const v1311PanelAreaBase = v131PanelArea;
+v131PanelArea = function () {
+  let out = '';
+  try { out = v1311PanelAreaBase.apply(this, arguments); } catch (err) { out = ''; }
+  try { if (window.FM1311 && window.FM1311.areaCardHTML) out += window.FM1311.areaCardHTML(); } catch (err) { /* ignore */ }
+  return out;
+};
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -11409,7 +11557,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.10</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.11</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -11507,9 +11655,10 @@ function openSiteForm(opts = {}) {
       <label class="field"><span>현장 코드 <small class="muted">(자동 생성 가능)</small></span>
         <div class="row" style="gap:6px;flex-wrap:nowrap"><input class="input" id="fCode" value="${newSiteId()}" placeholder="예: S20261204-AB12" style="flex:1 1 auto"><button class="btn sm" type="button" id="fCodeAuto">자동</button></div>
       </label>
-      <div class="grid2">
-        <label class="field"><span>발주처</span><input class="input" id="fClient" placeholder="선택"></label>
-        <label class="field"><span>주소</span><input class="input" id="fAddress" placeholder="선택"></label>
+      <label class="field"><span>발주처</span><input class="input" id="fClient" placeholder="선택"></label>
+      <div class="v1311-newloc">
+        <div class="v1311-ph"><b>현장 위치</b><span class="v1311-pc">주소·좌표·진입로 (선택 · 나중에 등록해도 됩니다)</span></div>
+        ${FM1311.editorHTML(null, { formIds: true })}
       </div>
       <div class="grid2">
         <label class="field"><span>시작 예정일</span><input class="input" id="fStart" type="date" value="${esc(startDef)}"></label>
@@ -11536,10 +11685,14 @@ function openSiteForm(opts = {}) {
           if (!name) { const e = sheet.querySelector('#formErr'); e.textContent = '현장명은 필수입니다.'; e.hidden = false; return true; }
           if (!code) { const e = sheet.querySelector('#formErr'); e.textContent = '현장 코드를 입력하거나 자동 버튼을 눌러 주세요.'; e.hidden = false; return true; }
           if (State.sites.has(code)) { const e = sheet.querySelector('#formErr'); e.textContent = '이미 사용 중인 현장 코드입니다.'; e.hidden = false; return true; }
+          let location;
+          try { location = FM1311.readEditor(sheet); }
+          catch (err) { const e = sheet.querySelector('#formErr'); e.textContent = err.message; e.hidden = false; return true; }
           const site = {
             siteId: code, siteName: name,
             client: sheet.querySelector('#fClient').value.trim(),
-            address: sheet.querySelector('#fAddress').value.trim(),
+            address: location.main.roadAddr,
+            location,
             contact: '',
             planStart: sheet.querySelector('#fStart').value || '',
             planEnd: sheet.querySelector('#fEnd').value || '',
@@ -11595,7 +11748,8 @@ function openSiteDetail(siteId) {
         <div class="kv"><span>작업일지</span><b>${logs.length}건</b></div>
         <div class="kv"><span>최근 수정</span><b>${esc(fmtStamp(site.updatedAt))}</b></div>
       </div>
-      <label class="field"><span>발주처 / 주소</span><input class="input" id="dClient" value="${esc(site.client || '')}" placeholder="발주처"><input class="input" id="dAddress" value="${esc(site.address || '')}" placeholder="주소" style="margin-top:6px"></label>
+      <label class="field"><span>발주처</span><input class="input" id="dClient" value="${esc(site.client || '')}" placeholder="발주처"></label>
+      ${FM1311.detailHTML(site)}
       <label class="field"><span>일반 특이사항 (현장 전체)</span><textarea class="input" id="dNote" placeholder="현장 전체 특이사항. 날짜별 일지는 작업일지 화면에서 기록합니다.">${esc(site.note || '')}</textarea></label>
       <div class="grid2">
         <label class="field"><span>예정 시작일</span><input class="input" id="dPlanStart" type="date" value="${esc(plan.start || '')}"></label>
@@ -11619,7 +11773,11 @@ function openSiteDetail(siteId) {
       {
         label: '저장', kind: 'primary', onClick: async (close, sheet) => {
           site.client = sheet.querySelector('#dClient').value.trim();
-          site.address = sheet.querySelector('#dAddress').value.trim();
+          let location;
+          try { location = FM1311.readEditor(sheet.querySelector('[data-v1311-form]') || sheet); }
+          catch (err) { toast(err.message, true); return true; }
+          site.location = location;
+          site.address = location.main.roadAddr;
           site.note = sheet.querySelector('#dNote').value;
           const ps = sheet.querySelector('#dPlanStart').value || '';
           const pe = sheet.querySelector('#dPlanEnd').value || '';
@@ -11630,7 +11788,7 @@ function openSiteDetail(siteId) {
           site.updatedAt = nowISO();
           try { await idbPut('sites', site); } catch (e) { toast('저장에 실패했습니다.', true); return true; }
           if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
-          close(); toast('현장 정보를 저장했습니다.'); renderHome(); if (State.screen === 'list') renderList(); if (State.screen === 'calendar') renderCalendar(); if (State.screen === 'logs') renderLogs();
+          close(); toast('현장 정보를 저장했습니다.'); FM1311.paintAll(site);
         },
       },
     ],
@@ -11723,6 +11881,7 @@ function renderList() {
         <span>일지 ${logs}건</span>
         <span>수정 ${esc(fmtStamp(s.updatedAt))}</span>
       </div>
+      ${FM1311.listExtra(s)}
       ${s.note ? `<p class="muted" style="margin:8px 0 0;overflow-wrap:anywhere">${esc(s.note.slice(0, 90))}${s.note.length > 90 ? '…' : ''}</p>` : ''}
       <div class="acts">
         <button class="btn sm primary" type="button" data-act="calc" data-site="${esc(s.siteId)}">계산기</button>
@@ -11805,10 +11964,11 @@ function renderDayPanel() {
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
-      return `<button type="button" class="day-site" data-sitedetail="${esc(s.siteId)}">
-        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}</span>
+      return `<div class="day-site" role="button" tabindex="0" data-sitedetail="${esc(s.siteId)}">
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
-      </button>`;
+        ${FM1311.daySiteExtra(s)}
+      </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장 일정이 없습니다. 새 일정을 등록하거나 현장을 선택하세요.</div>'}
     ${logs.length ? `<div class="sec-head" style="margin-top:12px"><h3>이 날짜 작업일지</h3></div>` + logs.map((l) => `
       <article class="log-item" data-openlog="${esc(l.logId)}">
@@ -11836,10 +11996,11 @@ function openDaySheet(iso) {
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
-      return `<button type="button" class="day-site" data-daysite="${esc(s.siteId)}">
-        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}</span>
+      return `<div class="day-site" role="button" tabindex="0" data-daysite="${esc(s.siteId)}">
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
-      </button>`;
+        ${FM1311.daySiteExtra(s)}
+      </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장이 없습니다.</div>'}
     <div class="day-menu">
       <button class="btn" type="button" data-dayact="pick">기존 현장 선택</button>
@@ -11855,7 +12016,10 @@ function openDaySheet(iso) {
     actions: [{ label: '닫기', kind: 'ghost' }],
     onMount: (sheet, close) => {
       sheet.querySelectorAll('[data-dayact]').forEach((b) => b.addEventListener('click', () => { close(); openDayAction(b.dataset.dayact, iso); }));
-      sheet.querySelectorAll('[data-daysite]').forEach((b) => b.addEventListener('click', () => { close(); openSiteDetail(b.dataset.daysite); }));
+      sheet.querySelectorAll('[data-daysite]').forEach((b) => b.addEventListener('click', (ev) => {
+        if (ev.target.closest('[data-nav-go],[data-nav-pick]')) return;
+        close(); openSiteDetail(b.dataset.daysite);
+      }));
     },
   });
 }
@@ -12240,6 +12404,7 @@ function renderLogStatus() {
     <span class="lsb-plan">예정 ${esc(r.start || '—')} ~ ${esc(r.end || '—')}</span>
     <span class="lsb-upd">수정 ${esc(fmtStamp(site.updatedAt))}</span>
     <span class="lsb-stage">${esc(siteStage(site))}</span>
+    ${FM1311.logLineHTML(site)}
   </div>`;
 }
 
@@ -12868,6 +13033,7 @@ function renderCalcChrome() {
   if (idEl) idEl.textContent = site ? site.siteId + ' · ' + normStatus(site.status) : '';
   paintTabs(window.__FM && __FM.getTab ? __FM.getTab() : 'level');
   paintSave();
+  try { FM1311.paintCalcBar(site); } catch (e) { /* 위치 바 그리기 실패는 무시 */ }
 }
 
 /* 계산기 메뉴 탭 — 네이티브 select 대신 항상 보이는 버튼 바로 전환한다.
@@ -12910,13 +13076,13 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.10', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.11', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.10', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.11', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
@@ -13121,7 +13287,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.10 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.11 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -13136,6 +13302,8 @@ function openSettings(section) {
       <h3 style="margin:14px 0 6px">앱 업데이트</h3>
       <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
       <button class="btn block" type="button" id="btnUpdateCheck">새 버전 확인·적용</button>
+      <h3 style="margin:14px 0 6px">지도·내비게이션</h3>
+      ${FM1311.settingsHTML()}
       <h3 style="margin:14px 0 6px">설치 방법</h3>
       <p class="muted" style="margin:0 0 6px">아이폰 Safari: 공유 → 홈 화면에 추가<br>갤럭시 Chrome/삼성 인터넷: 메뉴 → 앱 설치<br>PC 크롬/엣지: 주소창 오른쪽 설치 아이콘</p>
       <p class="muted">설치는 HTTPS 주소에서 열었을 때만 가능합니다. 한 번 설치·캐시한 뒤에는 인터넷 없이 계산·기록·저장이 됩니다.</p>
@@ -13146,6 +13314,7 @@ function openSettings(section) {
       { label: '백업·불러오기', kind: 'ghost', onClick: (close) => { close(); go('backup'); } },
     ],
     onMount: (sheet, close) => {
+      try { FM1311.bindSettings(sheet); } catch (e) { /* ignore */ }
       const up = sheet.querySelector('#btnUpdateCheck');
       if (up) {
         up.addEventListener('click', async () => {
@@ -13460,6 +13629,1210 @@ function shiftMonth(n) {
   State.cal.y = y; State.cal.m = m;
   renderCalendar();
 }
+
+/* ---------------------------------------------------------------- V13.11 현장 위치·지도·내비 */
+/* ===================== V13.11 현장 위치 · 지도 · 내비게이션 =====================
+   - 현장 위치 3종(대표 / 일반 차량 진입로 / 덤프트럭·장비 진입로)은 site.location 에
+     저장되므로 기존 IndexedDB·localStorage 자동 저장과 JSON 백업에 그대로 포함된다.
+   - 유료·등록형 지도 SDK는 쓰지 않는다.
+       주소 검색 : 카카오 우편번호 서비스(키·비용 없음, 필요할 때만 동적 로드)
+       주소→좌표 : OpenStreetMap Nominatim
+       지도 핀   : Leaflet + OSM 타일(동적 로드)
+     모두 실패·오프라인일 때는 위도·경도 직접 입력, 현재 위치, 3종 위치 상대 보정으로 동작한다.
+   - 지도 앱은 공식 URL 스킴을 쓰고, 실행 여부를 확인해 웹 지도·스토어 안내로 대체한다.
+*/
+const FM1311 = (() => {
+  'use strict';
+
+  const VERSION = '13.11';
+  const KAKAO_POSTCODE = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+  const KAKAO_SDK = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+
+  const PARTS = ['main', 'carEntry', 'truckEntry'];
+  const PART_LABEL = { main: '현장 대표 위치', carEntry: '일반 차량 진입로', truckEntry: '덤프트럭·장비 진입로' };
+  const PART_SHORT = { main: '대표', carEntry: '일반차량', truckEntry: '덤프·장비' };
+  const ui = {};   /* 열려 있는 선택 시트의 문맥(목적지·앱·실행 실패·지도) */
+  const APP_ORDER = ['kakao', 'naver', 'tmap', 'kakaonavi'];
+  const APPS = {
+    kakao: { name: '카카오맵', short: '카카오맵', note: '앱으로 바로 길안내' },
+    naver: { name: '네이버지도', short: '네이버', note: '앱으로 바로 길안내' },
+    tmap: { name: 'T맵', short: 'T맵', note: '앱으로 바로 길안내' },
+    kakaonavi: { name: '카카오내비', short: '카카오내비', note: '목적지 전달은 앱 키 필요' },
+  };
+  const PIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+
+  /* ---------------------------------------------------------------- 기본 유틸 */
+  const num = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(String(v).replace(',', '.').trim());
+    return Number.isFinite(n) ? n : null;
+  };
+  const fmtCoord = (v) => { const n = num(v); return n === null ? '' : String(Number(n.toFixed(6))); };
+  const validCoord = (lat, lng) => {
+    const la = num(lat), ln = num(lng);
+    if (la === null || ln === null) return { ok: false, korea: false, reason: '좌표 없음' };
+    if (la < -90 || la > 90 || ln < -180 || ln > 180) return { ok: false, korea: false, reason: '위도·경도 범위를 벗어났습니다.' };
+    const korea = la >= 31 && la <= 44 && ln >= 122 && ln <= 133;
+    return { ok: true, korea, reason: korea ? '' : '한국 범위(위도 31~44, 경도 122~133)를 벗어난 좌표입니다.' };
+  };
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const storeUrl = (ios, android) => (isIOS() ? `https://apps.apple.com/kr/app/${ios}` : `https://play.google.com/store/apps/details?id=${android}`);
+  const blankPart = (p) => (p === 'main'
+    ? { roadAddr: '', detailAddr: '', lat: '', lng: '', memo: '' }
+    : { label: PART_LABEL[p], addr: '', lat: '', lng: '', memo: '' });
+  const str = (v) => String(v === null || v === undefined ? '' : v).trim();
+
+  function getSite(siteId) {
+    const id = siteId || State.activeSiteId;
+    return State.sites.get(String(id || '')) || null;
+  }
+
+  /* ---------------------------------------------------------------- 위치 데이터 */
+  function locOf(site) {
+    const src = site && site.location && typeof site.location === 'object' ? site.location : {};
+    const out = {};
+    PARTS.forEach((p) => {
+      const s = src[p] && typeof src[p] === 'object' ? src[p] : {};
+      const base = blankPart(p);
+      out[p] = { ...base };
+      Object.keys(base).forEach((k) => { if (s[k] !== undefined && s[k] !== null) out[p][k] = String(s[k]); });
+    });
+    if (!str(out.main.roadAddr) && site && site.address) out.main.roadAddr = str(site.address);
+    return out;
+  }
+
+  function partAddrText(L, part) {
+    if (!L) return '';
+    if (part === 'main') return [L.main.roadAddr, L.main.detailAddr].filter(Boolean).join(' ');
+    const e = L[part];
+    return [e.label, e.addr].filter(Boolean).join(' · ') || '';
+  }
+
+  function destOf(site, part) {
+    const s = site || getSite() || {};
+    const L = locOf(s);
+    const p = PARTS.includes(part) ? part : 'main';
+    const e = L[p];
+    const ok = validCoord(e.lat, e.lng);
+    const name = String(s.siteName || '현장') + (p === 'main' ? '' : ' ' + PART_SHORT[p] + ' 진입로');
+    return {
+      part: p, label: PART_LABEL[p], name, lat: fmtCoord(e.lat), lng: fmtCoord(e.lng), ok: ok.ok, korea: ok.korea,
+      addr: partAddrText(L, p), memo: str(e.memo),
+    };
+  }
+
+  function destOptions(site) {
+    const L = locOf(site || getSite());
+    return PARTS.filter((p) => validCoord(L[p].lat, L[p].lng).ok).map((p) => destOf(site || getSite(), p));
+  }
+
+  function missingParts(site) {
+    const L = locOf(site || getSite());
+    return PARTS.filter((p) => !validCoord(L[p].lat, L[p].lng).ok);
+  }
+
+  /* ---------------------------------------------------------------- 지도 앱 URL */
+  function appOrigin() {
+    try { return encodeURIComponent(location.origin + location.pathname); }
+    catch (e) { return encodeURIComponent('field-manager-v13'); }
+  }
+
+  function buildUrl(app, dest) {
+    const la = fmtCoord(dest && dest.lat), ln = fmtCoord(dest && dest.lng);
+    if (!validCoord(la, ln).ok) return null;
+    const name = str(dest && dest.name) || '현장 도착지';
+    const en = encodeURIComponent(name);
+    if (app === 'kakao') {
+      return {
+        app: `kakaomap://route?ep=${la},${ln}&by=car`,
+        web: `https://map.kakao.com/link/to/${en},${la},${ln}`,
+        store: storeUrl('id362057947', 'com.kakao.yellow'),
+      };
+    }
+    if (app === 'naver') {
+      return {
+        app: `nmap://navigation?dlat=${la}&dlng=${ln}&dname=${en}&appname=${appOrigin()}`,
+        web: `https://map.naver.com/p/directions/-/${ln},${la},${en}/-/car`,
+        store: storeUrl('id311867728', 'com.nhn.android.nmap'),
+      };
+    }
+    if (app === 'tmap') {
+      return {
+        app: `tmap://route?goalname=${en}&goalx=${ln}&goaly=${la}`,
+        web: '',
+        store: isIOS() ? 'https://apps.apple.com/kr/app/id431589174' : 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku',
+      };
+    }
+    if (app === 'kakaonavi') {
+      return {
+        app: 'kakaonavi://',
+        web: '',
+        store: storeUrl('id1044364322', 'com.locnall.KimGiSa'),
+      };
+    }
+    return null;
+  }
+
+  /* ---------------------------------------------------------------- 설정(기본 앱·카카오 키) */
+  function settings() {
+    const s = State.meta && State.meta.nav && typeof State.meta.nav === 'object' ? State.meta.nav : {};
+    return { defaultApp: APP_ORDER.includes(s.defaultApp) ? s.defaultApp : '', kakaoKey: str(s.kakaoKey), recent: Array.isArray(s.recent) ? s.recent : [] };
+  }
+  async function setSettings(patch) {
+    const next = { ...settings(), ...(patch || {}) };
+    if (next.defaultApp && !APP_ORDER.includes(next.defaultApp)) next.defaultApp = '';
+    State.meta.nav = next;
+    try { await idbPut('meta', { key: 'nav', value: next }); } catch (e) { /* 저장 실패해도 이번 실행에는 적용 */ }
+    return next;
+  }
+  function appName(app) { return (APPS[app] && APPS[app].name) || app; }
+
+  /* ---------------------------------------------------------------- 동적 로드 */
+  const loaded = {};
+  function loadScript(url, timeout = 8000) {
+    if (loaded[url]) return loaded[url];
+    loaded[url] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url; s.async = true;
+      let done = false;
+      s.onload = () => { done = true; resolve(true); };
+      s.onerror = () => { if (!done) reject(new Error('불러오기 실패')); };
+      setTimeout(() => { if (!done) reject(new Error('시간 초과')); }, timeout);
+      document.head.appendChild(s);
+    });
+    loaded[url].catch(() => { delete loaded[url]; });
+    return loaded[url];
+  }
+  function loadCss(url) {
+    if (loaded['css:' + url]) return;
+    loaded['css:' + url] = true;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = url;
+    document.head.appendChild(l);
+  }
+
+  /* ---------------------------------------------------------------- 지오코딩 (Nominatim) */
+  async function geocode(query) {
+    const q = str(query);
+    if (!q) throw new Error('주소를 먼저 입력해 주세요.');
+    if (navigator.onLine === false) throw new Error('인터넷 연결이 없습니다.');
+    const url = `${NOMINATIM}?format=json&limit=1&accept-language=ko&q=${encodeURIComponent(q)}`;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : 0;
+    let res;
+    try {
+      res = await fetch(url, { headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined });
+    } finally { if (timer) clearTimeout(timer); }
+    if (!res || !res.ok) throw new Error('주소를 찾지 못했습니다.');
+    const list = await res.json();
+    if (!Array.isArray(list) || !list.length) throw new Error('주소를 찾지 못했습니다.');
+    const lat = num(list[0].lat), lng = num(list[0].lon);
+    if (!validCoord(lat, lng).ok) throw new Error('좌표를 확인하지 못했습니다.');
+    return { lat: fmtCoord(lat), lng: fmtCoord(lng), display: str(list[0].display_name) };
+  }
+
+  /* ---------------------------------------------------------------- GPS */
+  function gpsPos() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+        reject(new Error('이 기기에서는 위치 기능을 사용할 수 없습니다.'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const c = pos && pos.coords ? pos.coords : {};
+          const lat = num(c.latitude), lng = num(c.longitude);
+          if (!validCoord(lat, lng).ok) { reject(new Error('위치 좌표를 확인하지 못했습니다.')); return; }
+          resolve({ lat: fmtCoord(lat), lng: fmtCoord(lng), acc: Math.max(1, Math.round(num(c.accuracy) || 0)) });
+        },
+        (err) => reject(err || new Error('위치 권한이 없습니다.')),
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    });
+  }
+
+  /* ---------------------------------------------------------------- 거리·방위 */
+  function haversine(a, b) {
+    const toR = (x) => (num(x) * Math.PI) / 180;
+    const la1 = toR(a.lat), la2 = toR(b.lat);
+    const dLa = la2 - la1, dLo = toR(b.lng) - toR(a.lng);
+    const s = Math.sin(dLa / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLo / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function bearingDeg(a, b) {
+    const toR = (x) => (num(x) * Math.PI) / 180;
+    const y = Math.sin(toR(b.lng) - toR(a.lng)) * Math.cos(toR(b.lat));
+    const x = Math.cos(toR(a.lat)) * Math.sin(toR(b.lat)) - Math.sin(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.cos(toR(b.lng) - toR(a.lng));
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+  function dirName(deg) { return ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(deg / 45) % 8]; }
+  function relText(from, to) {
+    const d = haversine(from, to);
+    const dir = dirName(bearingDeg(from, to));
+    return d < 1 ? '같은 위치' : `${Math.round(d)}m ${dir}쪽`;
+  }
+  function nudge(lat, lng, meters, dir) {
+    const la = num(lat), ln = num(lng);
+    if (la === null || ln === null) return { lat: '', lng: '' };
+    const dLat = meters / 111320;
+    const dLng = meters / (111320 * Math.max(0.1, Math.cos(la * Math.PI / 180)));
+    let nla = la, nln = ln;
+    if (dir === 'n') nla = la + dLat;
+    if (dir === 's') nla = la - dLat;
+    if (dir === 'e') nln = ln + dLng;
+    if (dir === 'w') nln = ln - dLng;
+    return { lat: fmtCoord(nla), lng: fmtCoord(nln) };
+  }
+
+  /* ---------------------------------------------------------------- 폼(편집) 블록 */
+  function statusText(L, p) {
+    const v = validCoord(L[p].lat, L[p].lng);
+    if (v.ok) return `${L[p].lat}, ${L[p].lng}${v.korea ? '' : ' · ' + v.reason}`;
+    return '좌표 미등록';
+  }
+
+  function mainFieldsHTML(site, opts) {
+    const L = locOf(site);
+    const idAttr = opts && opts.formIds ? ' id="fAddress"' : '';
+    return `
+      <label class="field"><span>도로명 주소</span><input class="input"${idAttr} data-loc-part="main" data-loc-key="roadAddr" inputmode="text" value="${esc(L.main.roadAddr)}" placeholder="예: 경기도 이천시 장호원읍 장호원리 123"></label>
+      <label class="field"><span>상세 주소 <small class="muted">(동·호수, 진입 방향)</small></span><input class="input" data-loc-part="main" data-loc-key="detailAddr" value="${esc(L.main.detailAddr)}" placeholder="예: 테마공원 뒤편, 2번 게이트"></label>
+      <div class="v1311-crow">
+        <label class="field"><span>위도</span><input class="input" inputmode="decimal" data-loc-part="main" data-loc-key="lat" value="${esc(L.main.lat)}" placeholder="37.123456"></label>
+        <label class="field"><span>경도</span><input class="input" inputmode="decimal" data-loc-part="main" data-loc-key="lng" value="${esc(L.main.lng)}" placeholder="127.123456"></label>
+      </div>
+      <div class="v1311-locbtns">
+        <button class="btn sm" type="button" data-loc-search="main">주소 검색</button>
+        <button class="btn sm" type="button" data-loc-gps="main">현재 위치</button>
+        <button class="btn sm" type="button" data-loc-map="main">지도에서 지정</button>
+        <button class="btn sm ghost" type="button" data-loc-geo="main">주소→좌표</button>
+      </div>
+      <small class="v1311-acc" data-loc-acc="main">${esc(statusText(L, 'main'))}</small>
+      <label class="field" style="margin-top:8px"><span>차량 진입 관련 메모</span><input class="input" data-loc-part="main" data-loc-key="memo" value="${esc(L.main.memo)}" placeholder="예: 2번 게이트로만 진입, 오전 7시 전 도착"></label>`;
+  }
+
+  function entryFieldsHTML(site, p) {
+    const L = locOf(site);
+    const isTruck = p === 'truckEntry';
+    return `
+      <label class="field"><span>진입로 이름·위치</span><input class="input" data-loc-part="${p}" data-loc-key="label" value="${esc(L[p].label)}" placeholder="${isTruck ? '예: 후문 덤프 진입로 (폭 4m)' : '예: 정문 주차장 옆 진입로'}"></label>
+      <label class="field"><span>주소 <small class="muted">(선택)</small></span><input class="input" data-loc-part="${p}" data-loc-key="addr" value="${esc(L[p].addr)}" placeholder="진입로 주소 또는 위치 설명"></label>
+      <div class="v1311-crow">
+        <label class="field"><span>위도</span><input class="input" inputmode="decimal" data-loc-part="${p}" data-loc-key="lat" value="${esc(L[p].lat)}" placeholder="37.123456"></label>
+        <label class="field"><span>경도</span><input class="input" inputmode="decimal" data-loc-part="${p}" data-loc-key="lng" value="${esc(L[p].lng)}" placeholder="127.123456"></label>
+      </div>
+      <div class="v1311-locbtns">
+        <button class="btn sm primary" type="button" data-loc-gps="${p}">현재 위치로 등록</button>
+        <button class="btn sm" type="button" data-loc-search="${p}">주소 검색</button>
+        <button class="btn sm" type="button" data-loc-map="${p}">지도에서 지정</button>
+        <button class="btn sm ghost" type="button" data-loc-geo="${p}">주소→좌표</button>
+      </div>
+      <small class="v1311-acc" data-loc-acc="${p}">${esc(statusText(L, p))}</small>
+      <label class="field" style="margin-top:8px"><span>차량 진입 메모</span><input class="input" data-loc-part="${p}" data-loc-key="memo" value="${esc(L[p].memo)}" placeholder="${isTruck ? '예: 25t 덤프 가능, 회전 반경 주의' : '예: 승용차는 운동장 옆 주차'}"></label>`;
+  }
+
+  function editorHTML(site, opts = {}) {
+    const L = locOf(site);
+    const openMain = opts.openMain !== false;
+    return `
+    <div class="v1311-editor" data-v1311-form data-site-id="${esc(site ? site.siteId : '')}">
+      <div class="v1311-part">
+        <div class="v1311-ph"><b>현장 대표 위치</b><span class="v1311-pc">${esc(statusText(L, 'main'))}</span></div>
+        ${openMain ? mainFieldsHTML(site, opts) : ''}
+      </div>
+      ${PARTS.slice(1).map((p) => {
+        const has = !!(L[p].addr || L[p].label !== PART_LABEL[p] || validCoord(L[p].lat, L[p].lng).ok);
+        return `<details class="v1311-det"${has ? ' data-has="1"' : ''}>
+          <summary>${PART_LABEL[p]} <small>${has ? '등록됨 · ' + esc(statusText(L, p)) : '미등록 (선택)'}</small></summary>
+          ${entryFieldsHTML(site, p)}
+        </details>`;
+      }).join('')}
+      <small class="v1311-hint">좌표를 등록하면 길찾기·위치 공유에 바로 쓰입니다. 주소만 있어도 저장되며, 길찾기 때 좌표 등록을 안내합니다.</small>
+    </div>`;
+  }
+
+  function readEditor(root) {
+    const out = { main: blankPart('main'), carEntry: blankPart('carEntry'), truckEntry: blankPart('truckEntry') };
+    const scope = root || document;
+    scope.querySelectorAll('[data-loc-part][data-loc-key]').forEach((el) => {
+      const p = el.dataset.locPart, k = el.dataset.locKey;
+      if (out[p] && Object.prototype.hasOwnProperty.call(out[p], k)) out[p][k] = str(el.value);
+    });
+    PARTS.forEach((p) => {
+      const e = out[p];
+      ['lat', 'lng'].forEach((k) => { e[k] = e[k] === '' ? '' : fmtCoord(e[k]); });
+      const hasLat = e.lat !== '', hasLng = e.lng !== '';
+      if (hasLat !== hasLng) throw new Error(`${PART_LABEL[p]}의 위도와 경도를 함께 입력해 주세요.`);
+      if (hasLat && hasLng && !validCoord(e.lat, e.lng).ok) throw new Error(`${PART_LABEL[p]}의 좌표가 올바르지 않습니다. (위도 -90~90, 경도 -180~180)`);
+    });
+    return out;
+  }
+
+  function applyEditorValues(root, loc) {
+    if (!root || !loc) return;
+    root.querySelectorAll('[data-loc-part][data-loc-key]').forEach((el) => {
+      const p = el.dataset.locPart, k = el.dataset.locKey;
+      if (loc[p] && loc[p][k] !== undefined) el.value = str(loc[p][k]);
+    });
+    PARTS.forEach((p) => {
+      const acc = root.querySelector(`[data-loc-acc="${p}"]`);
+      if (acc) acc.textContent = statusText(loc, p);
+    });
+  }
+
+  function fieldIn(root, part, key) {
+    return (root || document).querySelector(`[data-loc-part="${part}"][data-loc-key="${key}"]`);
+  }
+  function setPartValue(root, part, key, value) {
+    const el = fieldIn(root, part, key);
+    if (el) el.value = value;
+  }
+  function partAddress(root, part) {
+    const a = fieldIn(root, part, part === 'main' ? 'roadAddr' : 'addr');
+    const d = part === 'main' ? fieldIn(root, part, 'detailAddr') : null;
+    return [a && a.value, d && d.value].filter(Boolean).join(' ').trim();
+  }
+  function setAcc(root, part, text) {
+    const el = (root || document).querySelector(`[data-loc-acc="${part}"]`);
+    if (el) el.textContent = text;
+  }
+
+  /* ---------------------------------------------------------------- 주소 검색(카카오 우편번호) */
+  function applyPostcode(root, part, data) {
+    const d = data || {};
+    const road = str(d.roadAddress || d.address || '');
+    const jibun = str(d.jibunAddress || '');
+    if (part === 'main') {
+      setPartValue(root, 'main', 'roadAddr', road || jibun);
+      const detail = [str(d.bname1), str(d.bname2)].filter(Boolean).join(' ');
+      if (detail && !fieldIn(root, 'main', 'detailAddr').value.trim()) setPartValue(root, 'main', 'detailAddr', detail);
+    } else {
+      setPartValue(root, part, 'addr', road || jibun);
+      if (!str(fieldIn(root, part, 'label').value).trim() || fieldIn(root, part, 'label').value === PART_LABEL[part]) {
+        const zone = str(d.addressType === 'ROAD' ? '도로명' : '지번');
+        setPartValue(root, part, 'label', `${PART_LABEL[part]}${zone ? ' (' + zone + ')' : ''}`);
+      }
+    }
+    setAcc(root, part, '주소를 넣었습니다 · 좌표를 확인하는 중…');
+    return road || jibun;
+  }
+
+  function openPostcodeSheet(root, part) {
+    const { sheet, close } = openSheet({
+      title: `${PART_LABEL[part]} · 주소 검색`,
+      body: `<div class="v1311-pcwrap"><div id="v1311Postcode" class="v1311-postcode">주소 검색을 불러오는 중…</div>
+        <div id="v1311PcFallback" class="v1311-pcfall" hidden>
+          <p class="v1311-note2">주소 검색을 불러오지 못했습니다(오프라인 또는 스크립트 차단). 아래에 주소를 직접 입력해 저장하세요.</p>
+          <label class="field"><span>주소 직접 입력</span><input class="input" id="v1311PcManual" placeholder="도로명 또는 지번 주소"></label>
+          <label class="field"><span>위도 <small class="muted">(선택)</small></span><input class="input" id="v1311PcLat" inputmode="decimal" value="${esc(fieldIn(root, part, 'lat') ? fieldIn(root, part, 'lat').value : '')}"></label>
+          <label class="field"><span>경도 <small class="muted">(선택)</small></span><input class="input" id="v1311PcLng" inputmode="decimal" value="${esc(fieldIn(root, part, 'lng') ? fieldIn(root, part, 'lng').value : '')}"></label>
+          <button class="btn block primary" type="button" id="v1311PcSave">이 주소로 저장</button>
+        </div></div>
+        <small class="muted">주소 검색은 카카오 우편번호 서비스를 브라우저에서 불러와 사용합니다(키·비용 없음).</small>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: async (sh, close) => {
+        const host = sh.querySelector('#v1311Postcode');
+        const fallback = sh.querySelector('#v1311PcFallback');
+        const showFallback = (msg) => {
+          if (host) host.hidden = true;
+          if (fallback) fallback.hidden = false;
+          const note = fallback && fallback.querySelector('.v1311-note2');
+          if (note && msg) note.textContent = msg;
+        };
+        const manual = sh.querySelector('#v1311PcSave');
+        if (manual) {
+          manual.addEventListener('click', async () => {
+            const val = str(sh.querySelector('#v1311PcManual').value);
+            if (!val) { toast('주소를 입력해 주세요.', true); return; }
+            applyPostcode(root, part, { roadAddress: val });
+            const la = str(sh.querySelector('#v1311PcLat').value), ln = str(sh.querySelector('#v1311PcLng').value);
+            if (la) setPartValue(root, part, 'lat', la);
+            if (ln) setPartValue(root, part, 'lng', ln);
+            close();
+            toast('주소를 입력했습니다.');
+            if (!la && !ln) await geoFill(root, part, { silent: true });
+          });
+        }
+        try {
+          if (!(window.daum && window.daum.Postcode)) await loadScript(KAKAO_POSTCODE, 7000);
+          if (!(window.daum && window.daum.Postcode)) throw new Error('주소 검색 스크립트를 사용할 수 없습니다.');
+          host.innerHTML = '';
+          host.hidden = false;
+          // eslint-disable-next-line no-new
+          new window.daum.Postcode({
+            oncomplete: (data) => {
+              applyPostcode(root, part, data);
+              close();
+              toast('주소를 넣었습니다. 좌표를 확인합니다.');
+              geoFill(root, part, { silent: true });
+            },
+            width: '100%',
+            height: '100%',
+          }).embed(host);
+        } catch (e) {
+          showFallback('주소 검색을 불러오지 못했습니다(오프라인 또는 스크립트 차단). 아래에 주소를 직접 입력해 저장하세요.');
+        }
+      },
+    });
+    return sheet;
+  }
+
+  /* ---------------------------------------------------------------- 좌표 채우기 · 지도 */
+  async function geoFill(root, part, opts = {}) {
+    const addr = partAddress(root, part);
+    if (!addr) { if (!opts.silent) toast('주소를 먼저 입력해 주세요.', true); return false; }
+    setAcc(root, part, '주소로 좌표를 찾는 중…');
+    try {
+      const g = await geocode(addr);
+      setPartValue(root, part, 'lat', g.lat);
+      setPartValue(root, part, 'lng', g.lng);
+      setAcc(root, part, `좌표 확인 · ${g.lat}, ${g.lng}`);
+      if (!opts.silent) toast('주소로 좌표를 찾았습니다. 지도에서 확인해 보세요.');
+      return true;
+    } catch (e) {
+      const msg = (e && e.message) || '주소로 좌표를 찾지 못했습니다.';
+      setAcc(root, part, msg + ' · 지도에서 직접 지정하거나 위도·경도를 입력하세요.');
+      if (!opts.silent) toast(msg + ' 지도에서 직접 지정해 주세요.', true);
+      return false;
+    }
+  }
+
+  async function gpsFill(root, part) {
+    setAcc(root, part, '현재 위치를 확인하는 중…');
+    try {
+      const p = await gpsPos();
+      setPartValue(root, part, 'lat', p.lat);
+      setPartValue(root, part, 'lng', p.lng);
+      const v = validCoord(p.lat, p.lng);
+      setAcc(root, part, `현재 위치 반영 · 정확도 ±${p.acc}m${p.acc > 50 ? ' (정확도 낮음 · 지도에서 보정 권장)' : ''}${v.korea ? '' : ' · ' + v.reason}`);
+      toast(`현재 위치를 넣었습니다. (정확도 ±${p.acc}m)`);
+      return p;
+    } catch (e) {
+      setAcc(root, part, '위치를 가져오지 못했습니다. 위도·경도를 직접 입력하거나 지도에서 지정하세요.');
+      toast('위치 권한이 없거나 위치를 확인할 수 없습니다. 직접 입력해 주세요.', true);
+      return null;
+    }
+  }
+
+  function relListHTML(loc, part) {
+    const cur = loc[part];
+    if (!validCoord(cur.lat, cur.lng).ok) return '<small class="muted">좌표를 입력하면 다른 진입로와의 거리를 보여 줍니다.</small>';
+    const rows = PARTS.filter((p) => p !== part && validCoord(loc[p].lat, loc[p].lng).ok).map((p) => {
+      const d = haversine(cur, loc[p]);
+      return `<div class="v1311-relrow"><span>${PART_LABEL[p]}</span><b>${relText(cur, loc[p])}</b><em>${Math.round(d)}m</em></div>`;
+    });
+    return rows.length ? rows.join('') : '<small class="muted">다른 진입로가 등록되면 이 위치에서의 거리·방향을 함께 보여 줍니다.</small>';
+  }
+
+  function openMapPicker(root, part) {
+    const initial = readEditor(root);
+    const base = initial[part];
+    const startLat = num(base.lat), startLng = num(base.lng);
+    const { sheet, close } = openSheet({
+      title: `${PART_LABEL[part]} · 지도에서 지정`,
+      body: `
+        <div class="v1311-mapnote" id="v1311MapNote">지도를 불러오는 중… (오프라인이면 직접 입력·보정 UI로 동작합니다)</div>
+        <div id="v1311Map" class="v1311-map" hidden></div>
+        <div class="v1311-crow">
+          <label class="field"><span>위도</span><input class="input" id="v1311MapLat" inputmode="decimal" value="${esc(base.lat)}" placeholder="37.123456"></label>
+          <label class="field"><span>경도</span><input class="input" id="v1311MapLng" inputmode="decimal" value="${esc(base.lng)}" placeholder="127.123456"></label>
+        </div>
+        <div class="v1311-nudges">
+          <span>보정</span>
+          <button class="btn sm" type="button" data-nudge="n" data-step="5">↑ 5m</button>
+          <button class="btn sm" type="button" data-nudge="s" data-step="5">↓ 5m</button>
+          <button class="btn sm" type="button" data-nudge="w" data-step="5">← 5m</button>
+          <button class="btn sm" type="button" data-nudge="e" data-step="5">→ 5m</button>
+          <button class="btn sm ghost" type="button" data-nudge="n" data-step="20">↑ 20m</button>
+          <button class="btn sm ghost" type="button" data-nudge="s" data-step="20">↓ 20m</button>
+        </div>
+        <div class="v1311-quick">
+          <button class="btn sm" type="button" id="v1311MapGps">현재 위치</button>
+          <button class="btn sm ghost" type="button" id="v1311MapCopyMain">대표 위치와 같게</button>
+        </div>
+        <div class="v1311-rel" id="v1311Rel">${relListHTML(initial, part)}</div>`,
+      actions: [
+        { label: '취소', kind: 'ghost' },
+        {
+          label: '이 위치 사용', kind: 'primary', onClick: () => {
+            const la = str(sheet.querySelector('#v1311MapLat').value);
+            const ln = str(sheet.querySelector('#v1311MapLng').value);
+            if (!la || !ln) { toast('지도를 눌러 위치를 지정하거나 위도·경도를 입력해 주세요.', true); return true; }
+            if (!validCoord(la, ln).ok) { toast('좌표가 올바르지 않습니다.', true); return true; }
+            setPartValue(root, part, 'lat', la);
+            setPartValue(root, part, 'lng', ln);
+            setAcc(root, part, `${la}, ${ln}${validCoord(la, ln).korea ? '' : ' · ' + validCoord(la, ln).reason}`);
+            toast('지도에서 고른 위치를 넣었습니다.');
+          },
+        },
+      ],
+      onMount: (sh) => {
+        const latEl = sh.querySelector('#v1311MapLat');
+        const lngEl = sh.querySelector('#v1311MapLng');
+        const rel = sh.querySelector('#v1311Rel');
+        ui.map = { root, part, sh };
+        const repaintRel = () => {
+          const loc = { main: { ...initial.main }, carEntry: { ...initial.carEntry }, truckEntry: { ...initial.truckEntry } };
+          loc[part] = { ...loc[part], lat: latEl.value, lng: lngEl.value };
+          rel.innerHTML = relListHTML(loc, part);
+        };
+        [latEl, lngEl].forEach((el) => el && el.addEventListener('input', repaintRel));
+        const gpsBtn = sh.querySelector('#v1311MapGps');
+        if (gpsBtn) gpsBtn.addEventListener('click', async () => {
+          try {
+            const p = await gpsPos();
+            latEl.value = p.lat; lngEl.value = p.lng; repaintRel();
+            if (sh._v1311Marker) { try { sh._v1311Marker.setLatLng([num(p.lat), num(p.lng)]); sh._v1311Map && sh._v1311Map.setView([num(p.lat), num(p.lng)], 17); } catch (e) { /* ignore */ } }
+            sh.querySelector('#v1311MapNote').textContent = `현재 위치 · 정확도 ±${p.acc}m`;
+          } catch (e) { toast('현재 위치를 가져오지 못했습니다.', true); }
+        });
+        const copyBtn = sh.querySelector('#v1311MapCopyMain');
+        if (copyBtn) copyBtn.addEventListener('click', () => {
+          const L = readEditor(root);
+          if (!validCoord(L.main.lat, L.main.lng).ok) { toast('대표 위치 좌표가 없습니다.', true); return; }
+          latEl.value = L.main.lat; lngEl.value = L.main.lng; repaintRel();
+          if (sh._v1311Marker) { try { sh._v1311Marker.setLatLng([num(L.main.lat), num(L.main.lng)]); } catch (e) { /* ignore */ } }
+        });
+        initLeaflet(sh, startLat, startLng, latEl, lngEl, repaintRel);
+      },
+    });
+    return sheet;
+  }
+
+  async function initLeaflet(sh, startLat, startLng, latEl, lngEl, onChange) {
+    const note = sh.querySelector('#v1311MapNote');
+    const host = sh.querySelector('#v1311Map');
+    try {
+      loadCss(LEAFLET_CSS);
+      await loadScript(LEAFLET_JS, 7000);
+      if (!window.L || !host) throw new Error('지도를 불러오지 못했습니다.');
+      const has = startLat !== null && startLng !== null;
+      const la = has ? startLat : 36.5, ln = has ? startLng : 127.8;
+      host.hidden = false;
+      const map = window.L.map(host, { zoomControl: true, attributionControl: true }).setView([la, ln], has ? 16 : 7);
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: '© OpenStreetMap',
+      }).addTo(map);
+      const marker = window.L.marker([la, ln], { draggable: true }).addTo(map);
+      sh._v1311Map = map; sh._v1311Marker = marker;
+      const write = (nla, nln) => {
+        latEl.value = fmtCoord(nla); lngEl.value = fmtCoord(nln);
+        if (onChange) onChange();
+      };
+      marker.on('dragend', () => { const p = marker.getLatLng(); write(p.lat, p.lng); });
+      map.on('click', (e) => { marker.setLatLng(e.latlng); write(e.latlng.lat, e.latlng.lng); });
+      if (note) note.textContent = '지도를 눌러 핀을 옮기거나 핀을 끌어 위치를 지정하세요.';
+      setTimeout(() => { try { map.invalidateSize(); } catch (e) { /* ignore */ } }, 150);
+    } catch (e) {
+      if (note) note.textContent = '지도를 불러오지 못했습니다(오프라인·차단). 위도·경도를 직접 입력하거나 위 보정 화살표로 옮기세요.';
+    }
+  }
+
+  /* ---------------------------------------------------------------- 위치 저장 */
+  async function setLocation(siteId, loc) {
+    const site = getSite(siteId);
+    if (!site) return false;
+    site.location = loc;
+    site.address = str(loc.main.roadAddr) || str(site.address);
+    site.updatedAt = nowISO();
+    try { await idbPut('sites', site); } catch (e) { toast('위치 저장에 실패했습니다.', true); return false; }
+    return true;
+  }
+
+  async function saveFrom(root) {
+    const site = getSite(root && root.dataset ? root.dataset.siteId : '');
+    if (!site) { toast('현장을 찾을 수 없습니다.', true); return false; }
+    let loc;
+    try { loc = readEditor(root); } catch (e) { toast(e.message, true); return false; }
+    const ok = await setLocation(site.siteId, loc);
+    if (ok) {
+      toast('현장 위치를 저장했습니다.');
+      paintAll(site);
+    }
+    return ok;
+  }
+
+  function paintAll(site) {
+    try { if (State.screen === 'calc') paintCalcBar(site || getSite()); } catch (e) { /* ignore */ }
+    try { renderHome(); } catch (e) { /* ignore */ }
+    try { if (State.screen === 'list') renderList(); } catch (e) { /* ignore */ }
+    try { if (State.screen === 'calendar') renderCalendar(); } catch (e) { /* ignore */ }
+    try { if (State.screen === 'logs') renderLogStatus(); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- 길찾기 버튼 HTML */
+  function navBtnHTML(siteOrId, opts = {}) {
+    let site = siteOrId;
+    if (typeof siteOrId === 'string' || typeof siteOrId === 'number') site = getSite(siteOrId);
+    if (!site) return '';
+    const id = esc(site.siteId);
+    if (opts.mini) {
+      return `<button type="button" class="v1311-mini" data-nav-go="${id}" aria-label="길찾기" title="길찾기">${PIN}</button>`;
+    }
+    const cls = opts.big ? ' v1311-nav big' : ' v1311-nav';
+    return `<span class="v1311-navwrap"><button type="button" class="${cls.trim()}" data-nav-go="${id}">${PIN}<span>길찾기</span></button><button type="button" class="v1311-arrow" data-nav-pick="${id}" aria-label="다른 지도 앱 선택" title="다른 지도 앱 선택">▾</button></span>`;
+  }
+
+  function addrOf(site) {
+    const L = locOf(site);
+    return partAddrText(L, 'main') || '';
+  }
+
+  function listExtra(site) {
+    if (!site) return '';
+    const addr = addrOf(site);
+    return `<div class="v1311-listaddr"><span>${esc(addr || '주소 미등록 · 길찾기는 위치 등록 후 사용')}</span>${navBtnHTML(site, { mini: true })}</div>`;
+  }
+
+  function daySiteExtra(site) {
+    return `<span class="ds-addr">${esc(addrOf(site) || '주소 미등록')}</span>`;
+  }
+
+  function logLineHTML(site) {
+    if (!site) return '';
+    return `<div class="v1311-logline"><span class="v1311-ll-t">${esc(addrOf(site) || '주소 미등록')}</span>${navBtnHTML(site, { mini: true })}</div>`;
+  }
+
+  function calcBarHTML(site) {
+    if (!site) return '';
+    const L = locOf(site);
+    const addr = partAddrText(L, 'main') || '주소 미등록';
+    const has = destOptions(site).length > 0;
+    return `<div class="v1311-cb">
+      <div class="v1311-cb-t"><small>현장 위치</small><b>${esc(addr)}</b></div>
+      ${navBtnHTML(site, { big: true })}
+      <button class="v1311-cb-i" type="button" data-loc-edit="${esc(site.siteId)}" aria-label="현장 위치 수정" title="현장 위치 수정">✎</button>
+      <button class="v1311-cb-i" type="button" data-loc-share="${esc(site.siteId)}" aria-label="현장 위치 공유" title="현장 위치 공유">⤴</button>
+    </div>${has ? '' : '<small class="v1311-cb-warn">좌표가 없습니다 · 위치를 등록하면 길찾기가 바로 연결됩니다</small>'}`;
+  }
+
+  function paintCalcBar(site) {
+    const host = document.getElementById('v1311CalcBar');
+    if (!host) return;
+    const s = site || getSite();
+    host.innerHTML = s ? calcBarHTML(s) : '';
+  }
+
+  function areaCardHTML() {
+    const site = getSite();
+    if (!site) return '';
+    const L = locOf(site);
+    const row = (p) => {
+      const v = validCoord(L[p].lat, L[p].lng);
+      return `<div class="v1311-arow"><small>${PART_LABEL[p]}</small><b>${esc(partAddrText(L, p) || '미등록')}</b><em>${v.ok ? esc(`${L[p].lat}, ${L[p].lng}`) : '좌표 없음'}</em></div>`;
+    };
+    return `<div class="panel v1311-area" id="v1311areaLoc" data-v131-panel>
+      <h3>현장 위치 · 길찾기</h3>
+      ${PARTS.map(row).join('')}
+      <div class="v1311-arow-btns">
+        <button class="btn sm" type="button" data-loc-edit="${esc(site.siteId)}">위치 등록·수정</button>
+        ${navBtnHTML(site)}
+        <button class="btn sm ghost" type="button" data-loc-share="${esc(site.siteId)}">위치 공유</button>
+      </div>
+      <small class="muted" style="display:block;margin-top:6px">현장 위치는 이 현장 데이터에 저장되어 목록·달력·작업일지에 함께 반영됩니다.</small>
+    </div>`;
+  }
+
+  function detailHTML(site) {
+    if (!site) return '';
+    const L = locOf(site);
+    return `<div class="v1311-detail" data-v1311-form data-site-id="${esc(site.siteId)}">
+      <div class="v1311-bigrow">
+        ${navBtnHTML(site, { big: true })}
+        <button class="btn v1311-sharebtn" type="button" data-loc-share="${esc(site.siteId)}">위치 공유</button>
+      </div>
+      <div class="v1311-sum">
+        ${PARTS.map((p) => {
+          const v = validCoord(L[p].lat, L[p].lng);
+          return `<div class="v1311-srow"><b>${PART_SHORT[p]}</b><span>${esc(partAddrText(L, p) || '미등록')}</span><em>${v.ok ? esc(`${L[p].lat}, ${L[p].lng}`) : '좌표 없음'}</em></div>`;
+        }).join('')}
+      </div>
+      <h3 class="v1311-h3">현장 위치 등록·수정</h3>
+      ${editorHTML(site)}
+    </div>`;
+  }
+
+  /* ---------------------------------------------------------------- 위치 편집 시트 */
+  function openEditor(siteId) {
+    const site = getSite(siteId);
+    if (!site) { toast('현장을 찾을 수 없습니다.', true); return; }
+    const { sheet, close } = openSheet({
+      title: '현장 위치 등록·수정',
+      body: `<p class="muted" style="margin-top:0">${esc(site.siteName)} · ${esc(site.siteId)}</p>${editorHTML(site)}`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        {
+          label: '위치 저장', kind: 'primary', onClick: async () => {
+            const root = sheet.querySelector('[data-v1311-form]');
+            const ok = await saveFrom(root);
+            if (!ok) return true;
+            close();
+            toast('작업일지·달력·목록에 바로 반영됩니다.');
+          },
+        },
+      ],
+    });
+    return sheet;
+  }
+
+  /* ---------------------------------------------------------------- 실행 (스킴 → 폴백) */
+  const defaultOpen = (url) => { location.href = url; };
+  async function tryKakaoNavi(dest) {
+    try {
+      const key = settings().kakaoKey;
+      if (!key) return false;
+      if (!window.Kakao || !window.Kakao.Navi) await loadScript(KAKAO_SDK, 7000);
+      if (!window.Kakao || !window.Kakao.isInitialized || !window.Kakao.isInitialized()) window.Kakao.init(key);
+      window.Kakao.Navi.start({ name: dest.name, x: Number(dest.lng), y: Number(dest.lat), coordType: 'wgs84' });
+      return true;
+    } catch (e) {
+      toast('카카오내비를 직접 열지 못했습니다. 앱 실행 또는 다른 지도 앱을 이용해 주세요.', true);
+      return false;
+    }
+  }
+
+  function launch(app, dest, opts = {}) {
+    const u = buildUrl(app, dest);
+    if (!u) { toast('목적지 좌표를 확인해 주세요.', true); return null; }
+    api.lastLaunch = { app, dest: { ...dest }, ...u, at: Date.now() };
+    if (app === 'kakaonavi' && settings().kakaoKey) { tryKakaoNavi(dest); return u; }
+    if (opts.dry) return u;
+    attempt(u, app, dest);
+    return u;
+  }
+
+  function attempt(u, app, dest) {
+    let left = false;
+    const onVis = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onVis);
+    api.lastOpen = u.app;
+    try { api._open(u.app); } catch (e) { /* 스킴 차단 */ }
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onVis);
+      if (!left && !document.hidden) openFallback(app, dest, u);
+    }, api.fallbackMs || 1500);
+  }
+
+  function openFallback(app, dest, u) {
+    const name = appName(app);
+    const web = u && u.web;
+    openSheet({
+      title: '지도 앱을 열지 못했습니다',
+      body: `<p class="v1311-note2"><b>${esc(name)}</b> 앱이 설치되어 있지 않거나 이 환경에서 앱 실행이 막혀 있습니다. 아래에서 이어서 진행하세요.</p>
+        <div class="v1311-fall">
+          ${web ? `<button class="btn block" type="button" data-v1311-webmap="${esc(web)}">웹 지도로 열기</button>` : '<small class="muted">이 앱은 키 없는 웹 길찾기를 지원하지 않습니다. 다른 지도 앱을 선택해 주세요.</small>'}
+          <button class="btn block" type="button" data-v1311-appstore="${esc(u && u.store || '')}">앱 설치·스토어 열기</button>
+          <button class="btn block primary" type="button" data-v1311-appmenu="1">다른 지도 앱 선택</button>
+        </div>
+        <small class="muted">목적지: ${esc(dest && dest.name || '')} · ${esc((dest && dest.lat) || '')}, ${esc((dest && dest.lng) || '')}</small>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: (sh, close) => {
+        const pick = sh.querySelector('[data-v1311-appmenu]');
+        if (pick) pick.addEventListener('click', () => { close(); openAppPicker(getSite(), dest); });
+      },
+    });
+  }
+
+  /* ---------------------------------------------------------------- 목적지·앱 선택 */
+  function openDestPicker(site, opts = {}) {
+    const list = destOptions(site);
+    const L = locOf(site);
+    const main = L.main;
+    const rows = list.map((d) => {
+      const rel = d.part !== 'main' && validCoord(main.lat, main.lng).ok ? ` · 대표에서 ${relText(main, d)}` : '';
+      return `<button class="v1311-destrow" type="button" data-v1311-dest="${d.part}" data-site="${esc(site.siteId)}">
+        <b>${esc(d.label)}</b>
+        <span>${esc(d.addr || '주소 미등록')}${esc(rel)}</span>
+        <em>${esc(`${d.lat}, ${d.lng}`)}</em>
+      </button>`;
+    }).join('');
+    const missing = PARTS.filter((p) => !list.some((d) => d.part === p));
+    openSheet({
+      title: '목적지 선택',
+      body: `<p class="v1311-note2">${esc(site.siteName)} · 어느 위치로 길안내할까요?</p>
+        <div class="v1311-dests">${rows}</div>
+        ${missing.length ? `<small class="muted" style="display:block;margin-top:8px">좌표 미등록: ${missing.map((p) => PART_LABEL[p]).join(', ')} · 위치 등록·수정에서 추가할 수 있습니다.</small>` : ''}`,
+      actions: [
+        { label: '위치 수정', kind: 'ghost', onClick: (close) => { close(); openEditor(site.siteId); } },
+        { label: '닫기', kind: 'ghost' },
+      ],
+      onMount: (sh) => {
+        sh.querySelectorAll('[data-v1311-dest]').forEach((b) => b.addEventListener('click', () => {
+          const part = b.dataset.v1311Dest;
+          closeSheetOf(b);
+          goWithDest(site, destOf(site, part), opts);
+        }));
+      },
+    });
+  }
+
+  function closeSheetOf(el) {
+    const wrap = el && el.closest ? el.closest('.sheet-wrap') : null;
+    if (!wrap) return;
+    const x = wrap.querySelector('.sheet-x');
+    if (x) x.click();
+  }
+
+  function openAppPicker(site, dest, opts = {}) {
+    const s = settings();
+    openSheet({
+      title: '지도 앱 선택',
+      body: `<p class="v1311-note2">${esc(dest ? dest.name : '현장')} · ${esc((dest && dest.lat) || '')}, ${esc((dest && dest.lng) || '')}</p>
+        <div class="v1311-apps">${APP_ORDER.map((a) => `
+          <button class="v1311-app" type="button" data-v1311-app="${a}" data-site="${esc(site ? site.siteId : '')}" data-part="${esc(dest ? dest.part : 'main')}">
+            <b>${esc(APPS[a].name)}</b><small>${esc(APPS[a].note)}</small>
+          </button>`).join('')}</div>
+        <label class="v1311-check"><input type="checkbox" id="v1311DefaultChk"> 앞으로 이 앱을 기본으로 사용</label>
+        <small class="muted" style="display:block;margin-top:4px">기본 앱은 설정(⚙)에서 언제든 바꾸거나 초기화할 수 있습니다.</small>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: () => { ui.appPicker = { site, dest, opts }; },
+    });
+  }
+
+  function goWithDest(site, dest, opts = {}) {
+    if (!dest || !validCoord(dest.lat, dest.lng).ok) { openNoCoord(site); return; }
+    const def = opts.app || settings().defaultApp;
+    if (def && !opts.forcePicker) { launch(def, dest); return; }
+    openAppPicker(site, dest, opts);
+  }
+
+  function directions(siteId, opts = {}) {
+    const site = getSite(siteId);
+    if (!site) { toast('현장을 찾을 수 없습니다.', true); return; }
+    const list = destOptions(site);
+    if (!list.length) { openNoCoord(site); return; }
+    if (list.length > 1 && !opts.part) { openDestPicker(site, opts); return; }
+    const dest = opts.part ? destOf(site, opts.part) : list[0];
+    goWithDest(site, dest, opts);
+  }
+
+  function openNoCoord(site) {
+    const L = locOf(site);
+    const addr = partAddrText(L, 'main');
+    openSheet({
+      title: '좌표가 없습니다',
+      body: `<p class="v1311-note2">${addr ? `주소는 등록되어 있습니다.<br><b>${esc(addr)}</b>` : '현장 주소와 좌표가 아직 등록되지 않았습니다.'}</p>
+        <p class="v1311-note2">길찾기는 도착 좌표가 있어야 지도 앱으로 넘길 수 있습니다. 아래 중 하나로 좌표를 등록해 주세요.</p>
+        <div class="v1311-fall">
+          <button class="btn block" type="button" data-loc-geo="main" data-site="${esc(site.siteId)}">주소로 좌표 찾기</button>
+          <button class="btn block" type="button" data-loc-gps="main" data-site="${esc(site.siteId)}">현재 위치로 등록</button>
+          <button class="btn block primary" type="button" data-loc-edit="${esc(site.siteId)}">위치 직접 등록</button>
+        </div>
+        <small class="muted">오프라인이면 주소로 좌표를 찾을 수 없습니다. 위도·경도를 직접 입력하거나 현재 위치를 사용하세요.</small>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+    });
+  }
+
+  /* ---------------------------------------------------------------- 위치 공유 */
+  function shareText(siteId, part) {
+    const site = getSite(siteId);
+    if (!site) return '';
+    const L = locOf(site);
+    const lines = [`[${site.siteName}] 현장 위치 안내`];
+    const mainAddr = [L.main.roadAddr, L.main.detailAddr].filter(Boolean).join(' ');
+    lines.push(`도로명 주소: ${mainAddr || '미등록'}`);
+    PARTS.slice(1).forEach((p) => {
+      const e = L[p];
+      const v = validCoord(e.lat, e.lng);
+      const label = str(e.label) || PART_LABEL[p];
+      if (!e.addr && !v.ok && label === PART_LABEL[p]) return;
+      lines.push(`${PART_LABEL[p]}: ${label}${e.addr ? ' · ' + e.addr : ''}${v.ok ? ` (${fmtCoord(e.lat)}, ${fmtCoord(e.lng)})` : ''}`);
+    });
+    const memos = [
+      L.main.memo ? `대표: ${L.main.memo}` : '',
+      L.carEntry.memo ? `일반차량: ${L.carEntry.memo}` : '',
+      L.truckEntry.memo ? `덤프·장비: ${L.truckEntry.memo}` : '',
+    ].filter(Boolean);
+    if (memos.length) lines.push(`차량 진입 메모: ${memos.join(' / ')}`);
+    const opts = destOptions(site);
+    const pick = part ? destOf(site, part) : (opts.find((d) => d.part === 'main') || opts[0] || null);
+    if (pick) {
+      lines.push(`도착 좌표: ${pick.lat}, ${pick.lng}${pick.part === 'main' ? '' : ' (' + PART_SHORT[pick.part] + ')'}`);
+      const kak = buildUrl('kakao', pick);
+      const nav = buildUrl('naver', pick);
+      if (kak && kak.web) lines.push(`카카오맵: ${kak.web}`);
+      if (nav && nav.web) lines.push(`네이버지도: ${nav.web}`);
+    } else if (mainAddr) {
+      const q = encodeURIComponent(mainAddr);
+      lines.push(`지도 검색: https://map.kakao.com/?q=${q}`);
+    }
+    lines.push('운동장 종합관리 현장 위치 공유');
+    return lines.join('\n');
+  }
+
+  function smsUrl(text) {
+    return (isIOS() ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(text);
+  }
+
+  async function copyText(text, area) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        toast('위치 안내문을 복사했습니다.');
+        return true;
+      }
+    } catch (e) { /* 아래 폴백 */ }
+    if (area) {
+      try {
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        if (document.execCommand('copy')) { toast('위치 안내문을 복사했습니다.'); return true; }
+      } catch (e) { /* ignore */ }
+    }
+    toast('복사가 제한됩니다. 글상자를 길게 눌러 전체 선택 후 복사해 주세요.', true);
+    return false;
+  }
+
+  function openShare(siteId, part) {
+    const site = getSite(siteId);
+    if (!site) { toast('현장을 찾을 수 없습니다.', true); return; }
+    const text = shareText(site.siteId, part);
+    openSheet({
+      title: '현장 위치 공유',
+      body: `<p class="v1311-note2">작업자·장비 기사·덤프트럭 기사에게 전달할 안내문입니다.</p>
+        <textarea class="input v1311-sharebox" id="v1311ShareText" readonly rows="12">${esc(text)}</textarea>
+        <small class="muted">복사가 막히면 위 글상자를 길게 눌러 전체 선택 후 복사하세요.</small>`,
+      actions: [
+        { label: '카카오톡 공유', kind: 'ghost', onClick: async (close, sh) => {
+          const t = sh.querySelector('#v1311ShareText').value;
+          if (navigator.share) {
+            try { await navigator.share({ title: site.siteName + ' 현장 위치', text: t }); return true; }
+            catch (e) { if (e && e.name === 'AbortError') return true; }
+          }
+          await copyText(t, sh.querySelector('#v1311ShareText'));
+          toast('공유 창을 열 수 없어 안내문을 복사했습니다. 카카오톡 대화창에 붙여넣으세요.');
+          return true;
+        } },
+        { label: '문자메시지', kind: 'ghost', onClick: (close, sh) => {
+          const t = sh.querySelector('#v1311ShareText').value;
+          api._open(smsUrl(t));
+          return true;
+        } },
+        { label: '복사', kind: 'primary', onClick: async (close, sh) => {
+          await copyText(sh.querySelector('#v1311ShareText').value, sh.querySelector('#v1311ShareText'));
+          return true;
+        } },
+      ],
+    });
+  }
+
+  /* ---------------------------------------------------------------- 설정 UI */
+  function settingsHTML() {
+    const s = settings();
+    return `<label class="field"><span>기본 지도 앱</span>
+        <select class="input" id="v1311DefaultApp">
+          <option value="">매번 선택</option>
+          ${APP_ORDER.map((a) => `<option value="${a}"${s.defaultApp === a ? ' selected' : ''}>${APPS[a].name}</option>`).join('')}
+        </select></label>
+      <div class="row" style="margin:-4px 0 10px">
+        <button class="btn sm ghost" type="button" id="v1311DefaultReset">기본 앱 초기화</button>
+        <small class="muted" id="v1311DefaultState">${s.defaultApp ? esc(appName(s.defaultApp) + '로 바로 연결합니다.') : '길찾기할 때마다 앱을 고릅니다.'}</small>
+      </div>
+      <label class="field"><span>카카오 JS 앱 키 <small class="muted">(선택 · 카카오내비 목적지 전달)</small></span>
+        <input class="input" id="v1311KakaoKey" value="${esc(s.kakaoKey)}" placeholder="카카오내비를 직접 연결할 때만 입력" autocomplete="off"></label>
+      <p class="muted" style="margin:-4px 0 0">카카오내비는 공식 URL 스킴이 없습니다. 앱 키를 넣으면 목적지를 바로 넘기고, 없으면 앱 실행·스토어 안내 또는 카카오맵 길안내로 연결합니다.</p>`;
+  }
+
+  function bindSettings(sheet) {
+    if (!sheet) return;
+    const sel = sheet.querySelector('#v1311DefaultApp');
+    const state = sheet.querySelector('#v1311DefaultState');
+    const reset = sheet.querySelector('#v1311DefaultReset');
+    const key = sheet.querySelector('#v1311KakaoKey');
+    if (sel) sel.addEventListener('change', async () => {
+      await setSettings({ defaultApp: sel.value });
+      if (state) state.textContent = sel.value ? appName(sel.value) + '로 바로 연결합니다.' : '길찾기할 때마다 앱을 고릅니다.';
+      toast(sel.value ? appName(sel.value) + '를 기본 지도 앱으로 저장했습니다.' : '기본 지도 앱을 해제했습니다.');
+    });
+    if (reset) reset.addEventListener('click', async () => {
+      await setSettings({ defaultApp: '' });
+      if (sel) sel.value = '';
+      if (state) state.textContent = '길찾기할 때마다 앱을 고릅니다.';
+      toast('기본 지도 앱을 초기화했습니다.');
+    });
+    if (key) key.addEventListener('change', async () => {
+      await setSettings({ kakaoKey: str(key.value) });
+      toast(str(key.value) ? '카카오 JS 앱 키를 저장했습니다.' : '카카오 JS 앱 키를 비웠습니다.');
+    });
+  }
+
+  /* ---------------------------------------------------------------- 클릭·롱프레스 연결 */
+  const ACTION_SEL = '[data-nav-go],[data-nav-pick],[data-loc-edit],[data-loc-share],[data-loc-search],[data-loc-gps],[data-loc-map],[data-loc-geo],[data-v1311-app],[data-v1311-dest],[data-v1311-webmap],[data-v1311-appstore],[data-v1311-appmenu],[data-nudge]';
+
+  function scopeOf(el, attr) {
+    const editor = el.closest('[data-v1311-form]');
+    if (editor) return editor;
+    return document;
+  }
+
+  function handleClick(el, e) {
+    const goId = el.getAttribute('data-nav-go');
+    if (goId !== null) {
+      if (el.dataset.navLong === '1') { delete el.dataset.navLong; return; }
+      directions(goId); return;
+    }
+    const pickId = el.getAttribute('data-nav-pick');
+    if (pickId !== null) { directions(pickId, { forcePicker: true }); return; }
+
+    const editId = el.getAttribute('data-loc-edit');
+    if (editId !== null) { openEditor(editId || State.activeSiteId); return; }
+
+    const shareId = el.getAttribute('data-loc-share');
+    if (shareId !== null) { openShare(shareId || State.activeSiteId); return; }
+
+    const partSearch = el.getAttribute('data-loc-search');
+    if (partSearch !== null) { openPostcodeSheet(scopeOf(el), partSearch); return; }
+
+    const partGps = el.getAttribute('data-loc-gps');
+    if (partGps !== null) {
+      const root = scopeOf(el);
+      if (!root || root === document) { openEditor(el.getAttribute('data-site') || State.activeSiteId); return; }
+      gpsFill(root, partGps); return;
+    }
+
+    const partMap = el.getAttribute('data-loc-map');
+    if (partMap !== null) {
+      const root = scopeOf(el);
+      if (!root || root === document) { openEditor(el.getAttribute('data-site') || State.activeSiteId); return; }
+      openMapPicker(root, partMap); return;
+    }
+
+    const partGeo = el.getAttribute('data-loc-geo');
+    if (partGeo !== null) {
+      const root = scopeOf(el);
+      if (!root || root === document) {
+        const id = el.getAttribute('data-site') || State.activeSiteId;
+        const site = getSite(id);
+        if (!site) return;
+        const tmp = document.createElement('div');
+        tmp.setAttribute('data-v1311-form', '');
+        tmp.setAttribute('data-site-id', site.siteId);
+        tmp.innerHTML = editorHTML(site);
+        const part = partGeo;
+        setPartValue(tmp, part, 'lat', '');
+        (async () => {
+          const ok = await geoFill(tmp, part, {});
+          if (ok) {
+            let loc;
+            try { loc = readEditor(tmp); } catch (err) { toast(err.message, true); return; }
+            await setLocation(site.siteId, loc);
+            paintAll(site);
+            toast('주소로 좌표를 등록했습니다.');
+          }
+        })();
+        return;
+      }
+      geoFill(root, partGeo); return;
+    }
+
+    const app = el.getAttribute('data-v1311-app');
+    if (app !== null) {
+      const ctx = ui.appPicker || {};
+      const wrap = el.closest('.sheet-wrap');
+      const chk = wrap ? wrap.querySelector('#v1311DefaultChk') : null;
+      closeSheetOf(el);
+      const dest = ctx.dest || (ctx.site ? destOf(ctx.site, 'main') : null);
+      if (chk && chk.checked) {
+        setSettings({ defaultApp: app }).then(() => toast(`${appName(app)}를 기본 지도 앱으로 저장했습니다.`));
+      }
+      if (dest) launch(app, dest);
+      return;
+    }
+
+    const destPart = el.getAttribute('data-v1311-dest');
+    if (destPart !== null) {
+      const ctx = ui.destPicker || {};
+      const site = ctx.site || getSite(el.getAttribute('data-site'));
+      closeSheetOf(el);
+      if (site) goWithDest(site, destOf(site, destPart), ctx.opts || {});
+      return;
+    }
+
+    const menu = el.getAttribute('data-v1311-appmenu');
+    if (menu !== null) {
+      const ctx = ui.fallback || {};
+      closeSheetOf(el);
+      openAppPicker(ctx.site || getSite(), ctx.dest);
+      return;
+    }
+
+    const step = el.getAttribute('data-nudge');
+    if (step !== null) {
+      const wrap = el.closest('.sheet-wrap');
+      if (!wrap) return;
+      const latEl = wrap.querySelector('#v1311MapLat');
+      const lngEl = wrap.querySelector('#v1311MapLng');
+      if (!latEl || !lngEl) return;
+      if (!str(latEl.value) || !str(lngEl.value)) { toast('먼저 지도를 누르거나 현재 위치를 사용해 주세요.', true); return; }
+      const n = nudge(latEl.value, lngEl.value, Number(el.dataset.step) || 5, step);
+      latEl.value = n.lat; lngEl.value = n.lng;
+      latEl.dispatchEvent(new Event('input', { bubbles: true }));
+      const sh = ui.map && ui.map.sh;
+      if (sh && sh._v1311Marker) { try { sh._v1311Marker.setLatLng([num(n.lat), num(n.lng)]); } catch (err) { /* ignore */ } }
+      return;
+    }
+
+    const web = el.getAttribute('data-v1311-webmap');
+    if (web !== null) { closeSheetOf(el); api._open(web); return; }
+
+    const store = el.getAttribute('data-v1311-appstore');
+    if (store !== null) { if (store) { closeSheetOf(el); api._open(store); } else toast('스토어 주소를 확인할 수 없습니다.', true); return; }
+  }
+
+  let lpTimer = 0, lpEl = null, lpStart = null;
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-nav-go]') : null;
+    if (!b) return;
+    lpEl = b; lpStart = { x: e.clientX, y: e.clientY };
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(() => {
+      lpTimer = 0;
+      if (!lpEl) return;
+      lpEl.dataset.navLong = '1';
+      directions(lpEl.getAttribute('data-nav-go'), { forcePicker: true });
+    }, 500);
+  }, true);
+  function lpCancel() { clearTimeout(lpTimer); lpTimer = 0; lpEl = null; }
+  document.addEventListener('pointerup', lpCancel, true);
+  document.addEventListener('pointercancel', lpCancel, true);
+  document.addEventListener('pointermove', (e) => {
+    if (!lpTimer || !lpStart) return;
+    if (Math.abs(e.clientX - lpStart.x) > 12 || Math.abs(e.clientY - lpStart.y) > 12) lpCancel();
+  }, true);
+
+  document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest(ACTION_SEL) : null;
+    if (!el) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    try { handleClick(el, e); } catch (err) { console.error('[FM1311]', err); toast('지도 기능을 실행하지 못했습니다.', true); }
+  }, true);
+
+  /* ---------------------------------------------------------------- 내보내기 */
+  const api = {
+    version: VERSION,
+    PARTS, PART_LABEL, APPS,
+    loc: (siteId) => locOf(getSite(siteId)),
+    destOf, destOptions, missingParts, partAddrText,
+    buildUrl, validCoord, fmtCoord, nudge, haversine, relText,
+    settings, setSettings, settingsHTML, bindSettings,
+    geocode, gpsPos, applyPostcode, smsUrl, shareText,
+    directions, launch, openEditor, openShare, openAppPicker, openDestPicker, openNoCoord,
+    openMapPicker, openPostcodeSheet, saveFrom, setLocation, readEditor, editorHTML,
+    navBtnHTML, listExtra, daySiteExtra, logLineHTML, calcBarHTML, paintCalcBar, areaCardHTML, detailHTML,
+    paintAll, closeAll: () => closeAllSheets(),
+    _open: defaultOpen,
+    lastLaunch: null,
+    lastOpen: '',
+  };
+  return api;
+})();
+window.FM1311 = FM1311;
+
 
 /* ---------------------------------------------------------------- exports for core */
 window.FMStore = Store;
