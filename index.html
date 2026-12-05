@@ -17058,9 +17058,9 @@ const FM1314 = (() => {
     const popmax = pops.length ? Math.max.apply(null, pops) : null;
     if (snow) out.push({ k: 'snow', t: '눈 예보' });
     else if ((pmax !== null && pmax >= 1) || (popmax !== null && popmax >= 60) || idxs.some((i) => isRainCode(d.code[i]))) {
-      out.push({ k: 'rain', t: `비${pmax ? ' ' + fmt1(pmax) + 'mm' : ''}${popmax !== null ? ' · ' + Math.round(popmax) + '%' : ''}` });
+      const heavy = pmax !== null && pmax >= 20;
+      out.push({ k: heavy ? 'heavy' : 'rain', t: `${heavy ? '많은 비' : '비'}${pmax ? ' ' + fmt1(pmax) + 'mm' : ''}${popmax !== null ? ' · ' + Math.round(popmax) + '%' : ''}` });
     }
-    if (pmax !== null && pmax >= 20) out.push({ k: 'heavy', t: `많은 비 ${fmt1(pmax)}mm` });
     const winds = pick(d.wind);
     const wmax = winds.length ? Math.max.apply(null, winds) : null;
     if (wmax !== null && wmax >= 10) out.push({ k: 'wind', t: `강풍 최대 ${fmt1(wmax)}m/s` });
