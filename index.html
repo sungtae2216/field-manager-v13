@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.15</title>
+<title>운동장 종합관리 V13.15.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1750,6 +1750,8 @@ body::before {
 .v1315-sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 4px}
 .v1315-sgrid>div{background:#101713;border:1px solid #1d2b24;border-radius:10px;padding:6px 8px;min-width:0}
 .v1315-sgrid small{display:block;font-size:10px;color:#8fa197;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1315-sgrid small.v1315-s2{white-space:normal;text-overflow:clip}
+.v1315-sgrid small.v1315-s2 i{font-style:normal;color:#6f8579;font-weight:700}
 .v1315-sgrid b{font-size:13.5px;color:#eafff3;font-variant-numeric:tabular-nums;display:block;margin-top:1px;overflow-wrap:anywhere}
 .v1315-spath{margin:4px 0 2px;font-size:11px;line-height:1.5;color:#a9c4b5}
 .v1315-snote{margin:3px 0 0;font-size:10.5px;line-height:1.5;color:#7f948a}
@@ -1883,7 +1885,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.15</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.15.1</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2118,7 +2120,7 @@ body::before {
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.15", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.15.1", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -2219,7 +2221,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.15',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.15.1',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -4863,7 +4865,7 @@ function v135ZoomAt(factor) {
   C.zoom = v131Clamp(C.zoom * factor, 0.35, 8);
   C.view = '';
   v135MarkButtons();
-  v135Paint();
+  v13151RequestPaint();   /* V13.15.1: 휠·핀치 연속 입력을 프레임당 한 번으로 묶음 */
 }
 
 document.addEventListener('pointerdown', (e) => {
@@ -4898,7 +4900,7 @@ document.addEventListener('pointermove', (e) => {
     C.px = v135Pinch0.px + (mx - v135Pinch0.mx) / w;
     C.py = v135Pinch0.py + (my - v135Pinch0.my) / h;
     C.view = '';
-    v135Paint();
+    v13151RequestPaint();   /* V13.15.1: 한 프레임에 한 번만 그린다 */
     e.preventDefault();
     return;
   }
@@ -4913,7 +4915,7 @@ document.addEventListener('pointermove', (e) => {
   }
   C.view = '';
   v135MarkButtons();
-  v135Paint();
+  v13151RequestPaint();   /* V13.15.1: 회전·이동도 프레임당 한 번 */
   e.preventDefault();
 }, { passive: false });
 
@@ -4926,6 +4928,8 @@ function v135PtrEnd(e) {
     const cv = v135CanvasEl();
     v135Drag0 = { x: a.x, y: a.y, yaw: C.yaw, pitch: C.pitch, px: C.px, py: C.py, w: cv ? cv.clientWidth : 320, h: cv ? cv.clientHeight : 300 };
   } else if (v135Ptr.size === 0) v135Drag0 = null;
+  /* 조작이 끝나면 마지막 상태를 즉시 한 번 그려 둔다(예약된 프레임은 그대로 취소되지 않아도 된다). */
+  if (v135Ptr.size === 0) { try { if (tab === 'view3d') v135Paint(); } catch (err) { /* ignore */ } }
 }
 document.addEventListener('pointerup', v135PtrEnd);
 document.addEventListener('pointercancel', v135PtrEnd);
@@ -5033,10 +5037,17 @@ function v135ApplyNow() {
   const g = geo();
   const P = v135Params(g, 'draft');
   const st = v135Store();
-  const mean = (f) => V135_DIRS.reduce((a, d) => a + f(P.dirs[d.k]), 0) / V135_DIRS.length;
+  const mean = (f) => V135_DIRS.reduce((a, d) => a + f(P.dirs[d.k], d.k), 0) / V135_DIRS.length;
+  /* V13.15.1: ④ 사이드 높이는 '배수판 상단 기준' 상대 높이다. ⑧에서 적용할 때는
+     방향별 인셋 지점 높이에서 그 방향 배수판 높이를 빼서 되돌린다(0레벨 절대 높이를 넣지 않는다). */
+  const relH = (p, k) => {
+    if (!v1315BasisOn()) return p.h;
+    const b = v1312SideBoard(k, g);
+    return b === null ? p.h : p.h - b;
+  };
   si = 'height';
   v.center = v135Num(P.center, 2);
-  v.side = v135Num(mean((p) => p.h), 2);
+  v.side = v135Num(mean(relH), 2);
   v.offset = v135Num(-(Number(v.side) || 0), 2);
   v.inset = v135Num(Math.max(0, mean((p) => p.off)), 2);
   const dirs = {};
@@ -6244,6 +6255,7 @@ function v137RoundRect(ctx, x, y, w, h, r) {
 
 function v137Paint() {
   if (tab !== 'view3d') return;
+  try { v13151Stats.paints++; } catch (err) { /* ignore */ }
   const cv = document.getElementById('v135canvas');
   if (!cv) return;
   const ctx = cv.getContext('2d');
@@ -6274,20 +6286,10 @@ function v137Paint() {
   const N = 30;
   const nx = Math.max(8, Math.round(L >= W ? N : N * L / W));
   const ny = Math.max(8, Math.round(L >= W ? N * W / L : N));
-  const Hm = [];
-  let hmin = Infinity, hmax = -Infinity;
-  for (let j = 0; j <= ny; j++) {
-    const row = [];
-    for (let i = 0; i <= nx; i++) {
-      const hh = v1312PaintH(i / nx, j / ny, g, P);   /* V13.12: 성토/골재/석분 단계 면 */
-      const val = hh === null ? (g.side || 0) : hh;
-      row.push(val);
-      if (val < hmin) hmin = val;
-      if (val > hmax) hmax = val;
-    }
-    Hm.push(row);
-  }
-  if (!isFinite(hmin)) { hmin = 0; hmax = 0; }
+  /* V13.15.1: 카메라(회전·줌·이동)·과장 배율만 바뀔 때는 지형 격자를 다시 계산하지 않는다. */
+  const grid = v13151HeightGrid(g, P, nx, ny);
+  const Hm = grid.Hm;
+  const hmin = grid.hmin, hmax = grid.hmax;
   const spread = Math.max(1e-6, hmax - hmin);
   const layers = v1312PaintStack(g, P);   /* V13.12: 단계별 표시 자재층 */
   const thickTotal = layers.reduce((a, r) => a + r.thick, 0);
@@ -6621,7 +6623,7 @@ function v137Paint() {
   }
 
   /* 물 흐름 + 고임 지점 — 실제 설계면의 -∇Z를 3D로 투영해 그린다 */
-  const wdata = R.tg.water ? v1312WaterData(g, P, { n: 8 }) : null;   /* V13.12: 표시 면 기준 물길 */
+  const wdata = R.tg.water ? v13151WaterData(g, P, { n: 8 }) : null;   /* V13.12: 표시 면 기준 물길 · V13.15.1 캐시 */
   const flow = R.tg.water ? v137WaterFiltered(g, P, R.water, wdata) : { arrows: [], pools: [], flat: true };
   const flowDrawn = [];
   if (R.tg.water) {
@@ -7142,7 +7144,7 @@ document.addEventListener('pointermove', (e) => {
   }
   const now = v135Params(geo(), 'draft').dirs[v137Drag.k];
   v137ShowBadge(`${v137Drag.name} ${v137Drag.type === 'w' ? `폭 ${F(now.off, 2)}m` : `높이 ${v135F(now.h, 1)}전`}`, v137Drag.rx + dx, v137Drag.ry + dy);
-  v137RefreshLive();
+  v13151RequestLive();   /* V13.15.1: 한 프레임에 한 번만 다시 그린다 */
   e.preventDefault();
   e.stopPropagation();
 }, { capture: true });
@@ -7151,6 +7153,8 @@ function v137EndDrag(e) {
   if (!v137Drag || (e && e.pointerId !== v137Drag.id)) return;
   v137Drag = null;
   v137HideBadge();
+  /* 마지막 상태를 즉시 한 번 반영(프레임 예약이 남아 있어도 같은 값으로 다시 그린다). */
+  try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
   persist();
 }
 document.addEventListener('pointerup', v137EndDrag, { capture: true });
@@ -12921,9 +12925,10 @@ window.__FM1313 = {
       마감 접점 노란 점 · 아래 요약 카드)을 그대로 쓴다.
    ② '사이드 높이'(사이드 석분 높이, 전)와 '사이드 인셋'(배수판에서 떨어진 폭, m)을 ④에서 조절한다.
       배수판 앞 마감 접점 = 배수판 상단 + ⑥ 덴바의 마감 낮춤(그대로 격리, ④는 손대지 않는다).
-        · 0 ~ 인셋 구간  : 접점 → 인셋 지점(사이드 높이) 직선 경사
+        · 0 ~ 인셋 구간  : 접점 → 인셋 지점(배수판 + 사이드 높이) 직선 경사
         · 인셋 ~ 센터    : 인셋 지점 → 센터 2차 곡선
         · 인셋 = 0       : 접점과 인셋 지점이 같은 점(경사 없음)
+      V13.15.1: 사이드 높이는 0레벨 공통 기준이 아니라 각 지점 배수판 상단 기준의 상대 높이다.
       H()·단면도·3D·물량이 모두 같은 면을 쓴다.
    ③ 기존 계산식·측량값·저장 구조는 바꾸지 않는다. ⑥ 성토 높이/T는 이 파일에서 건드리지 않는다. */
 
@@ -12939,11 +12944,20 @@ function v1315InsetM() {
   const q = v139N(v.inset);
   return q === null ? 0 : Math.max(0, q);
 }
-/* 인셋 지점 높이. 인셋 0이면 접점과 같은 점이므로 접점 높이를 그대로 쓴다. */
-function v1315InsetH(contact) {
+/* 인셋 지점 높이 = 그 방향 배수판 상단 실측 높이(B) + 사이드 높이(S).
+   V13.15.1: V13.15는 사이드 높이를 0레벨(1번 배수판) 공통 기준으로 써서, 배수판이 낮은 방향에서
+   인셋 지점이 기준보다 높게 남고 마지막 인셋 구간이 절벽처럼 떨어졌다. 사이드 높이는 각 지점
+   배수판 상단 기준의 상대 높이이므로 방향마다 B를 더한다.
+   · 인셋 0이면 접점과 같은 점 → 접점 높이
+   · 배수판 실측이 없는 방향은 기준이 없으므로 0레벨 기준 값을 그대로 쓴다. */
+function v1315InsetH(side, contact, g) {
   const sh = v1315SideH();
-  if (sh === null || v1315InsetM() <= 1e-9) return contact;
-  return sh;
+  if (sh === null) return contact;
+  if (v1315InsetM() <= 1e-9) return contact;
+  const gg = g || geo();
+  const b = side ? v1312SideBoard(side, gg) : null;
+  if (b === null) return sh;
+  return b + sh;
 }
 function v1315Drop(side) {
   return v139N(v139State().drop[side]);
@@ -13019,6 +13033,41 @@ function v1315DropShow(side) {
   return v139N(v139State().sideContact);
 }
 
+/* V13.15.1: 변에서의 접점 보간도 접점과 같은 기준을 쓴다.
+   (낮춤 → 없으면 V13.15에서 고정한 업데이트 전 사이드 값 → 없으면 현재 사이드)
+   V13.15까지는 이 보간만 현재 ④ 사이드 높이를 그대로 써서, 사이드를 바꾸면 곡선 시작점이
+   접점에서 벗어나고 낮은 배수판 방향에서 변 높이가 어긋났다. */
+function v1315ContactDrop(side) {
+  const d = v139N(v139State().drop[side]);
+  if (d !== null) return d;
+  const frozen = v139N(v139State().sideContact);
+  if (frozen !== null) return frozen;
+  const sh = v139N(v.side);
+  return sh === null ? 0 : sh;
+}
+const v1315EdgeInterpBase = v1312EdgeInterp;
+v1312EdgeInterp = function (side, t, g) {
+  /* 낮춤이 있으면 원래 보간이 이미 그 값을 쓴다. 고정한 업데이트 전 사이드 값이 있을 때만 바꿔 끼운다. */
+  const frozen = v139N(v139State().sideContact);
+  if (frozen === null) return v1315EdgeInterpBase.apply(this, arguments);
+  if (v139N(v139State().drop[side]) !== null) return v1315EdgeInterpBase.apply(this, arguments);
+  const s = v1312Sides(g)[side];
+  if (!s || !s.list.length) return null;
+  const d = frozen;
+  const arr = s.list.map((x) => ({ t: v1312Along(side, x.p), h: x.board + d })).sort((a, b) => a.t - b.t);
+  if (arr.length === 1) return { h: arr[0].h, est: true, n: 1 };
+  if (t <= arr[0].t + 1e-9) return { h: arr[0].h, est: t < arr[0].t - 1e-9, n: arr.length };
+  for (let i = 0; i < arr.length - 1; i++) {
+    const a = arr[i], b = arr[i + 1];
+    if (t <= b.t + 1e-9) {
+      const k = Math.abs(b.t - a.t) < 1e-9 ? 0 : (t - a.t) / (b.t - a.t);
+      return { h: a.h + (b.h - a.h) * k, est: false, n: arr.length };
+    }
+  }
+  const last = arr[arr.length - 1];
+  return { h: last.h, est: t > last.t + 1e-9, n: arr.length };
+};
+
 /* ---------------------------------------------------------- 2. 4방향 면: 접점과 인셋 지점 분리 */
 const v1315DirsBase = v1312DirsAuto;
 v1312DirsAuto = function (g, P, mode) {
@@ -13029,7 +13078,7 @@ v1312DirsAuto = function (g, P, mode) {
     if (!p) return;
     if (!v1312ManualH(d.k, P, mode)) {
       p.base = v1312Contact(d.k, p, g);
-      if (!fillMode && p.base !== null) p.h = v1315InsetH(p.base);
+      if (!fillMode && p.base !== null) p.h = v1315InsetH(d.k, p.base, g);
     }
     p.grade = p.dist && p.dist > 0 ? (P.center - p.h) / p.dist : null;
   });
@@ -13113,7 +13162,7 @@ function v1315SecModel(axis) {
   const ends = v1315SecEnds(axis);
   if (ends[0].contact === null) ends[0].contact = pts[0];
   if (ends[1].contact === null) ends[1].contact = pts[N];
-  ends.forEach((e) => { e.insetH = v1315InsetH(e.contact); });
+  ends.forEach((e) => { e.insetH = v1315InsetH(e.k, e.contact, g); });
   const center = H(g.cx ?? 0.5, g.cy ?? 0.5, g);
   return { axis, short, len, fixed, pts, N, ends, center, inset: v1315InsetM(), sideH: v1315SideH() };
 }
@@ -13243,16 +13292,19 @@ function v1315SideBoxHTML() {
   const contactTxt = ends.length
     ? ends.map((e) => `${e.name} ${v1315F(e.contact, 1)}전`).join(' · ')
     : '—';
-  const pathTxt = `배수판 앞 접점 ${contactTxt} → ${ins > 0 ? `인셋 ${F(ins, 2)}m 지점 ${sh === null ? '접점과 동일' : (sh > 0 ? '+' : '') + F(sh, 1) + '전'} (직선)` : '인셋 0m · 접점에서 바로 곡선'} → 센터 ${M1(geo().rise)}전 (곡선)`;
+  const insetTxt = ends.length
+    ? ends.map((e) => `${e.name} ${v1315F(v1315InsetH(e.k, e.contact, g), 1)}전`).join(' · ')
+    : '—';
+  const pathTxt = `배수판 앞 접점 ${contactTxt} → ${ins > 0 ? `인셋 ${F(ins, 2)}m 지점 ${insetTxt} (직선)` : '인셋 0m · 접점에서 바로 곡선'} → 센터 ${M1(geo().rise)}전 (곡선)`;
   return `<div class="v1315-side" id="v1315side">
     <div class="v1315-sh"><b>사이드 높이 · 인셋 (④)</b><small>배수판에서 띄운 지점</small></div>
     <div class="v1315-sgrid">
       <div data-v1315cell="inset"><small>사이드 인셋</small><b>${F(ins, 2)}m</b></div>
-      <div data-v1315cell="sideh"><small>사이드 높이</small><b>${sh === null ? '자동' : (sh > 0 ? '+' : '') + F(sh, 1) + '전'}</b></div>
+      <div data-v1315cell="sideh"><small class="v1315-s2">사이드 높이 <i>배수판 기준</i></small><b>${sh === null ? '자동' : (sh > 0 ? '+' : '') + F(sh, 1) + '전'}</b></div>
       <div data-v1315cell="drop"><small>⑥ 덴바 마감 낮춤</small><b>${esc(dropTxt)}</b></div>
     </div>
     <p class="v1315-spath">${esc(pathTxt)}</p>
-    <p class="v1315-snote">마감 낮춤은 <b>⑥ 덴바·평면도</b>에서만 바꿉니다. ④의 사이드 높이·인셋을 바꿔도 ⑥ 성토 높이와 T값은 그대로입니다. <button type="button" class="v1315-linkbtn" data-v1315-go="level">⑥ 덴바·평면도 열기</button></p>
+    <p class="v1315-snote">사이드 높이는 <b>각 방향 배수판 상단 기준</b>의 상대 높이입니다(예: 상단 배수판 -20전 + 사이드 +0.1전 = -19.9전). 마감 낮춤은 <b>⑥ 덴바·평면도</b>에서만 바꿉니다. ④의 사이드 높이·인셋을 바꿔도 ⑥ 성토 높이와 T값은 그대로입니다. <button type="button" class="v1315-linkbtn" data-v1315-go="level">⑥ 덴바·평면도 열기</button></p>
   </div>`;
 }
 function M1(x) { return x === null || x === undefined ? '—' : F(x, 1); }
@@ -13302,8 +13354,8 @@ function v1315PanelSlope() {
       <button type="button" class="tiny" data-action="v131-reset">구배 초기화</button>
     </div>
     ${slope === 'one' ? '<p class="v131-warn">한쪽 구배에서는 설계면이 한 방향 직선이라 <b>센터 위치·사이드 인셋 이동은 적용되지 않습니다.</b> 센터 높이·사이드 높이는 그대로 적용됩니다. (양구배로 바꾸면 위치 이동이 적용됩니다.)</p>' : ''}
-    <p class="v131-src">사이드 높이는 <b>0레벨(기준 배수판 상단)</b> 기준입니다. 배수판 앞 접점은 <b>배수판 상단 + ⑥ 낮춤</b>이고, 인셋 폭만큼 직선으로 내려온 뒤 센터까지 곡선으로 이어집니다. 인셋 0이면 접점에서 바로 곡선입니다.</p>
-    <small>● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 기준 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
+    <p class="v131-src">사이드 높이는 <b>각 방향 배수판 상단 기준</b>의 상대 높이입니다. 배수판 앞 접점은 <b>배수판 상단 + ⑥ 낮춤</b>, 인셋 지점은 <b>배수판 상단 + ④ 사이드 높이</b>이고, 두 점을 직선으로 이은 뒤 센터까지 곡선으로 이어집니다. 인셋 0이면 접점에서 바로 곡선입니다.</p>
+    <small>● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 그 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
   </div>`;
 }
 v131PanelSlope = v1315PanelSlope;
@@ -13312,7 +13364,7 @@ v131PanelSlope = v1315PanelSlope;
 function v1315LegendHTML(g) {
   const sh = v1315SideH();
   return `<span><i class="lg-zero"></i>0레벨 = 기준 배수판 상단(흰 점선)</span>
-    <span><i class="lg-side"></i>사이드 ${sh === null ? '접점과 동일' : v131SideText(sh)} (④)</span>
+    <span><i class="lg-side"></i>사이드 ${sh === null ? '접점과 동일' : '배수판 ' + v131SideText(sh)} (④)</span>
     <span><i class="v1315-lgdiag"></i>접점 → 인셋 직선</span>
     <span><i class="lg-line"></i>설계면</span>`;
 }
@@ -13341,7 +13393,7 @@ simpleResult = function () {
       ${row('배수판 높이 차이', diff === null ? '—' : v1315F(diff, 1) + '전')}
       ${row('센터 높이', pick.center === null ? '—' : (pick.center > 0 ? '+' : '') + F(pick.center, 1) + '전')}
       ${row('사이드 인셋', F(v1315InsetM(), 2) + 'm')}
-      ${row('사이드 높이', v1315SideH() === null ? '접점과 동일' : v131SideText(v1315SideH()))}
+      ${row('사이드 높이', v1315SideH() === null ? '접점과 동일' : v131SideText(v1315SideH()) + ' (배수판 기준)')}
     </div>
     <p>센터 조정량 ${cur !== null && pick.center !== null ? F(pick.center - cur, 1) + '전' : '—'}</p>
     <small>배수판 기준 설계입니다. 마감 낮춤은 ⑥ 덴바·평면도, 성토 높이·목표 T도 ⑥에서 확인합니다.</small>`;
@@ -13358,7 +13410,7 @@ v131LiveLevel = function () {
     const ds = V139_SIDES.map((d) => v1315Drop(d.k)).filter(v1315Fin);
     const dropTxt = ds.length ? (ds.every((x) => Math.abs(x - ds[0]) < 1e-9) ? F(ds[0], 1) + '전' : ds.map((x) => F(x, 1)).join('/') + '전') : '0전';
     return html.replace(/<div><small>마감 낮춤<\/small>[\s\S]*?<\/div>/,
-      `<div><small>사이드 높이</small><b>${sh === null ? '접점과 동일' : v131SideText(sh)} <small>0레벨 기준</small></b></div>
+      `<div><small>사이드 높이</small><b>${sh === null ? '접점과 동일' : v131SideText(sh)} <small>배수판 기준</small></b></div>
        <div><small>⑥ 마감 낮춤</small><b>${dropTxt} <small>덴바에서 설정</small></b></div>`);
   } catch (err) { return html; }
 };
@@ -13398,12 +13450,12 @@ window.__FM1315 = {
   version: '13.15',
   sideH() { return v1315SideH(); },
   inset() { return v1315InsetM(); },
-  insetH() { return v1315InsetH(v1312SideContact('bottom', geo())); },
+  insetH(side) { const k = side || 'bottom'; return v1315InsetH(k, v1312SideContact(k, geo()), geo()); },
   drop(side) { return v1315Drop(side); },
   contact(side) { return v1312SideContact(side, geo()); },
   boards() { const g = geo(); return V139_SIDES.map((d) => ({ k: d.k, board: v1312SideBoard(d.k, g), drop: v1315Drop(d.k), contact: v1313SideContactSafe(d.k, g) })); },
   setSideH(v) { v131SetSide(v); return v1315SideH(); },
-  setInset(v) { v.inset = String(v131Round(Math.max(0, Number(v) || 0), 2)); v1312Reset(); v135CfgCache = { key: '', P: null }; return v1315InsetM(); },
+  setInset(x) { v.inset = String(v131Round(Math.max(0, Number(x) || 0), 2)); v1312Reset(); v135CfgCache = { key: '', P: null }; return v1315InsetM(); },
   setDrop(side, v) { v139SetBasis(side, 'drop', v); return v1315Drop(side); },
   migrate() { return v1315FreezeContact(); },
   sideContact() { return v139N(v139State().sideContact); },
@@ -13430,6 +13482,183 @@ window.__FM1315 = {
   h(x, y) { return H(x, y, geo()); },
 };
 function v1313SideContactSafe(side, g) { try { return v1312SideContact(side, g); } catch (err) { return null; } }
+
+/* ===================== V13.15.1 ⑧ 입체면도 성능 =====================
+   ① 지형 높이 격자(Hm)와 물길 화살표(v137Flow)는 현장 규격·구배·사이드·인셋·시공 단계·낮춤·골재·
+      자재층이 바뀔 때만 다시 계산한다. 카메라(회전 yaw/pitch · 줌 · 이동 px/py)와 높이 과장(exag),
+      표시 토글만 바뀔 때는 캐시를 그대로 쓴다.
+   ② 회전·줌 pointermove 와 핸들 드래그(v137RefreshLive)는 requestAnimationFrame 으로 묶어
+      한 프레임에 한 번만 그린다(60fps 상한).
+   ③ 계산·물량·저장값은 바꾸지 않는다. 그리기 비용만 줄인다. */
+
+/* ---------------------------------------------------------- 1. 캐시 키
+   설계면을 바꾸는 값(측량·배수판 기준·낮춤·사이드·인셋·센터·시공 단계·자재층·골재 구역·미리보기 입력)을
+   모두 넣는다. 이 키가 같으면 Hm 은 물리적으로 같은 면이다.
+   ※ v1312Sig() 는 배수판마다 다시 기준을 계산해 키로 쓰기에 너무 느리다(프레임마다 부르면 그 자체가 병목).
+     그래서 같은 입력값을 직접 읽어 가볍게 만든다. */
+function v13151RawSig() {
+  const st = v139State();
+  const parts = [v.l, v.w, v.cx, v.cy, v.center, v.side, v.inset, v.refPoint, v.slope, v.low, v.edgeMode,
+    v1310S().staffRef, st.reloc.value || '', Object.keys(st.reloc.pts || {}).sort().join(',')];
+  V139_SIDES.forEach((d) => parts.push(st.drop[d.k] === undefined ? '' : st.drop[d.k]));
+  const ds = v1312DrainList();
+  for (let i = 0; i < ds.length; i++) {
+    const p = ds[i];
+    const r = rec[p.id] || {};
+    parts.push(p.id, r.actual === undefined ? '' : r.actual, r.stone === undefined ? '' : r.stone,
+      p.actual === undefined ? '' : p.actual, st.pb[p.id] === undefined ? '' : st.pb[p.id]);
+  }
+  return parts.join('~');
+}
+
+function v13151GridKey(g, P, nx, ny) {
+  const parts = [nx, ny, g.L, g.W, g.cx, g.cy, g.inset, g.side, g.rise, g.ref, g.edgeMode, v13151RawSig()];
+  try {
+    parts.push(v1312S().stage, v1312LayerSig(), v1312AggSig(), v1310S().offMode,
+      Object.keys(v1312S().hManual || {}).sort().join('.'));
+  } catch (err) { parts.push('st?'); }
+  try {
+    const d = v135Store().draft;
+    parts.push(d.center, d.thick, d.all);
+    V135_DIRS.forEach((q) => { const x = d.dirs[q.k] || {}; parts.push(x.off + ':' + x.base + ':' + x.h); });
+  } catch (err) { parts.push('draft?'); }
+  if (P) {
+    parts.push(P.center, P.thick === null || P.thick === undefined ? '' : P.thick);
+    V135_DIRS.forEach((q) => {
+      const x = (P.dirs && P.dirs[q.k]) || {};
+      parts.push(x.off + '/' + x.base + '/' + x.h + '/' + x.dist);
+    });
+  }
+  return parts.join('|');
+}
+
+/* ---------------------------------------------------------- 2. 격자 캐시 */
+const v13151Stats = { gridHits: 0, gridMiss: 0, waterHits: 0, waterMiss: 0, paints: 0, liveCalls: 0 };
+let v13151Grid = { key: '', grid: null };
+
+function v13151HeightGrid(g, P, nx, ny) {
+  const key = v13151GridKey(g, P, nx, ny);
+  if (v13151Grid.grid && v13151Grid.key === key) {
+    v13151Stats.gridHits++;
+    return v13151Grid.grid;
+  }
+  v13151Stats.gridMiss++;
+  const Hm = [];
+  let hmin = Infinity, hmax = -Infinity;
+  for (let j = 0; j <= ny; j++) {
+    const row = [];
+    for (let i = 0; i <= nx; i++) {
+      const hh = v1312PaintH(i / nx, j / ny, g, P);   /* V13.12: 성토/골재/석분 단계 면 */
+      const val = hh === null ? (g.side || 0) : hh;
+      row.push(val);
+      if (val < hmin) hmin = val;
+      if (val > hmax) hmax = val;
+    }
+    Hm.push(row);
+  }
+  if (!isFinite(hmin)) { hmin = 0; hmax = 0; }
+  const grid = { Hm, hmin, hmax };
+  v13151Grid = { key, grid };
+  return grid;
+}
+
+/* ---------------------------------------------------------- 3. 물길 캐시 */
+let v13151Flow = { key: '', data: null };
+function v13151WaterData(g, P, opt) {
+  const o = opt || {};
+  const key = v13151GridKey(g, P, 0, 0) + '|w' + (o.n || 8) + '|' + (o.cut === undefined ? '' : o.cut);
+  if (v13151Flow.data && v13151Flow.key === key) {
+    v13151Stats.waterHits++;
+    return v13151Flow.data;
+  }
+  v13151Stats.waterMiss++;
+  const data = v1312WaterData(g, P, o);
+  v13151Flow = { key, data };
+  return data;
+}
+
+function v13151Clear() {
+  v13151Grid = { key: '', grid: null };
+  v13151Flow = { key: '', data: null };
+  v13151Avg = { key: '', val: null };
+}
+
+/* ---------------------------------------------------------- 3-1. 평균 높이 캐시
+   자재층 두께가 없을 때 v135Stack 이 v135AvgH 로 24×24 지점을 매번 다시 계산했는데,
+   이것도 형상이 바뀔 때만 계산하면 된다. */
+let v13151Avg = { key: '', val: null };
+const v13151AvgBase = v135AvgH;
+v135AvgH = function (g, P) {
+  const key = v13151GridKey(g, P, 24, 24) + '|avg';
+  if (v13151Avg.key === key) return v13151Avg.val;
+  const val = v13151AvgBase.apply(this, arguments);
+  v13151Avg = { key, val };
+  return val;
+};
+
+/* ---------------------------------------------------------- 4. 프레임 묶음
+   포인터 이동은 한 프레임에 여러 번 올 수 있다. 실제 그리기는 프레임당 한 번만 한다. */
+const v13151Raf = (cb) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(cb) : setTimeout(cb, 16));
+let v13151PaintAsk = 0;
+let v13151LiveAsk = 0;
+function v13151RequestPaint() {
+  if (v13151PaintAsk) return false;
+  v13151PaintAsk = v13151Raf(() => {
+    v13151PaintAsk = 0;
+    try { v137Paint(); } catch (err) { console.error('[FM] v13151 paint', err); }
+  });
+  return true;
+}
+function v13151RequestLive() {
+  if (v13151LiveAsk) return false;
+  v13151LiveAsk = v13151Raf(() => {
+    v13151LiveAsk = 0;
+    v13151Stats.liveCalls++;
+    try { v137RefreshLive(); } catch (err) { console.error('[FM] v13151 live', err); }
+  });
+  return true;
+}
+/* 대기 중인 프레임 예약을 버린다(탭 이동 등으로 화면이 사라질 때). */
+function v13151Cancel() {
+  if (v13151PaintAsk && typeof cancelAnimationFrame === 'function') { try { cancelAnimationFrame(v13151PaintAsk); } catch (err) { /* ignore */ } }
+  if (v13151LiveAsk && typeof cancelAnimationFrame === 'function') { try { cancelAnimationFrame(v13151LiveAsk); } catch (err) { /* ignore */ } }
+  v13151PaintAsk = 0;
+  v13151LiveAsk = 0;
+}
+
+/* 회전·줌으로 카메라만 바뀌면 Hm·물길 캐시는 그대로다. ④·⑥·⑧ 입력이 바뀌면 키가 바뀌어 즉시 다시 계산한다. */
+const v13151ApplyBase = v131Apply;
+v131Apply = function () {
+  try { v13151Clear(); } catch (err) { /* ignore */ }
+  return v13151ApplyBase.apply(this, arguments);
+};
+const v13151ResetBase = v1312Reset;
+v1312Reset = function () {
+  try { v13151Clear(); } catch (err) { /* ignore */ }
+  return v13151ResetBase.apply(this, arguments);
+};
+
+window.__FM13151 = {
+  version: '13.15.1',
+  stats() { return { ...v13151Stats }; },
+  resetStats() { Object.keys(v13151Stats).forEach((k) => { v13151Stats[k] = 0; }); return true; },
+  clear() { v13151Clear(); return true; },
+  key() { const g = geo(); return v13151GridKey(g, v135Params(g, 'draft'), 30, 19); },
+  gridNow() {
+    const g = geo();
+    const P = v135Params(g, 'draft');
+    const N = 30;
+    const nx = Math.max(8, Math.round(g.L >= g.W ? N : N * g.L / g.W));
+    const ny = Math.max(8, Math.round(g.L >= g.W ? N * g.W / g.L : N));
+    const r = v13151HeightGrid(g, P, nx, ny);
+    return { nx, ny, hmin: r.hmin, hmax: r.hmax, first: r.Hm[0][0] };
+  },
+  cached() { return !!(v13151Grid.grid && v13151Grid.key); },
+  pending() { return { paint: v13151PaintAsk, live: v13151LiveAsk }; },
+  requestPaint: v13151RequestPaint,
+  requestLive: v13151RequestLive,
+  cancel: v13151Cancel,
+};
 
 /* V13.11: ① 현장 규격·면적 탭에 현장 위치 카드 연결 */
 const v1311PanelAreaBase = v131PanelArea;
@@ -15554,13 +15783,13 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.15', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.15.1', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.15', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.15.1', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
@@ -15765,7 +15994,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.15 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.15.1 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -18307,7 +18536,7 @@ window.FM1314 = FM1314;
 
 const FM1315 = (() => {
   'use strict';
-  const VERSION = '13.15';
+  const VERSION = '13.15.1';
   const MAX_DEST = 6;
   let selId = '';
   let infoOpen = false;
@@ -18683,6 +18912,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.15.1', d: '2026-12-05', t: '사이드 높이를 배수판 기준으로 바로잡음 · ⑧ 입체면도 회전·드래그 성능',
+      li: ['④ 사이드 높이 = 그 방향 배수판 상단(B) + 사이드 높이(S) — 낮은 배수판 방향의 20전 절벽 제거',
+        '접점(B + ⑥ 낮춤) → 인셋 지점(B + ④ 사이드) 직선 → 센터 곡선을 H()·단면·⑧·② 물량이 같은 식으로 계산',
+        '⑧ 입체면도: 지형 격자·물길을 형상이 바뀔 때만 계산(회전·줌은 캐시 재사용)',
+        '⑧ 회전·줌·핸들 드래그를 프레임당 한 번만 그려 아이폰에서 부드럽게'] },
     { v: 'V13.15', d: '2026-12-05', t: '④ 짧은쪽 메인 단면 · 사이드 높이/인셋 분리 · 현장 목록 상단 상세 · 즐겨찾기 도착지 내비',
       li: ['④ 구배·센터: 짧은쪽 단면(세로축)을 위에, 긴쪽 단면을 아래에 같은 기준으로 표시',
         '사이드 높이(전)와 인셋(m)을 ⑥ 마감 낮춤과 분리 — 접점 → 인셋 직선 경사 → 센터 곡선',
@@ -18738,7 +18972,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.15</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.15.1</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
