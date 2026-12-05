@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.13</title>
+<title>운동장 종합관리 V13.14</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1621,6 +1621,125 @@ body::before {
 .v1313-simple small { display: block; font-size: 10px; color: var(--muted, #95a39b); line-height: 1.25; }
 .v1313-simple b { font-size: 15px; font-variant-numeric: tabular-nums; }
 
+/* ===================== V13.14 실시간 날씨 카드 ===================== */
+.v1314-host{margin:0 0 12px}
+.v1314-host.compact{margin:0 0 10px}
+.v1314-card{background:linear-gradient(168deg,#0d1712 0%,#121614 62%);border:1px solid #1e4030;border-radius:16px;
+  padding:11px 12px 9px;box-shadow:inset 0 1px 0 rgba(25,169,102,.10)}
+.v1314-card.site{border-color:#244a3a;background:linear-gradient(168deg,#0c1417 0%,#121614 62%)}
+.v1314-card.collapsed{padding-bottom:9px}
+.v1314-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.v1314-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.01em;
+  border-radius:999px;padding:3px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v1314-badge.cur{color:#04160d;background:var(--green);border:1px solid var(--green)}
+.v1314-badge.site{color:#bff3d6;background:#0f2d20;border:1px solid #2a6045}
+.v1314-region{font-size:12px;font-weight:750;color:#c6d8cf;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v1314-sp{flex:1 1 auto;min-width:4px}
+.v1314-ib{width:30px;height:30px;min-height:30px;border-radius:10px;border:1px solid #2a3a32;background:#131a16;
+  color:#bfe9d2;font-size:14px;font-weight:800;line-height:1;display:inline-grid;place-items:center;padding:0;flex:0 0 auto}
+.v1314-ib:active{background:#1a2a22}
+.v1314-ib.tiny{width:28px;height:28px;min-height:28px;font-size:12px}
+
+.v1314-now{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+.v1314-ico{font-size:30px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(25,169,102,.18))}
+.v1314-t{display:flex;align-items:flex-start;flex:0 0 auto;min-width:74px}
+.v1314-t b{font-size:38px;line-height:.95;font-weight:850;letter-spacing:-.03em;color:#f4fff8}
+.v1314-t i{font-style:normal;font-size:15px;font-weight:750;color:#9fe7bf;margin:2px 0 0 2px}
+.v1314-meta{display:flex;flex-wrap:wrap;gap:2px 10px;min-width:0;flex:1 1 auto}
+.v1314-meta span{font-size:11.5px;font-weight:700;color:#a9bcb2;line-height:1.45;white-space:nowrap}
+
+.v1314-alerts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.v1314-alert{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;line-height:1.4}
+.v1314-alert.rain{color:#bfe0ff;background:#12293d;border:1px solid #284a68}
+.v1314-alert.snow{color:#e6f3ff;background:#1b2a3a;border:1px solid #3a5570}
+.v1314-alert.cold{color:#cfe6ff;background:#152436;border:1px solid #2c4a67}
+.v1314-alert.wind{color:#ffe2b0;background:#332711;border:1px solid #5d4620}
+.v1314-alert.heavy{color:#ffd2d2;background:#3a1717;border:1px solid #6a2b2b}
+
+.v1314-more-btn{display:block;width:100%;text-align:left;margin:8px 0 0;padding:7px 2px;border:0;border-top:1px solid #1b2a22;
+  background:transparent;color:#b9e3cb;font-size:12.5px;font-weight:800}
+.v1314-more-btn small{font-weight:650;color:#7f948a;font-size:10.5px;margin-left:4px}
+.v1314-more{padding:2px 0 2px}
+.v1314-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:9px 0 5px}
+.v1314-sub b{font-size:12px;color:#d5eadf}
+.v1314-sub small{font-size:10.5px;color:#8fa398;font-weight:650;text-align:right}
+.v1314-hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.v1314-h{display:flex;flex-direction:column;align-items:center;gap:2px;background:#0c1210;border:1px solid #1d2b24;
+  border-radius:10px;padding:6px 2px;min-width:0}
+.v1314-h b{font-size:10px;color:#8fa398;font-weight:750;white-space:nowrap}
+.v1314-h .v1314-hi{font-size:15px;line-height:1.1}
+.v1314-h em{font-style:normal;font-size:12px;font-weight:800;color:#eafff3;white-space:nowrap}
+.v1314-h small{font-size:9px;color:#88a396;white-space:nowrap}
+.v1314-days{display:flex;flex-direction:column;gap:2px}
+.v1314-d{display:grid;grid-template-columns:52px 22px minmax(0,1fr) 38px 92px;align-items:center;gap:4px;
+  padding:5px 3px;border-radius:8px;font-size:11px;color:#b9c9c0}
+.v1314-d.today{background:#0f2018;border:1px solid #1e4030}
+.v1314-d.snow{color:#d5e8f8}
+.v1314-d b{font-weight:800;color:#d9eae1;white-space:nowrap;font-size:11px}
+.v1314-d .v1314-di{font-size:14px;text-align:center}
+.v1314-d .v1314-dt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#a6b9ae}
+.v1314-d em{font-style:normal;text-align:right;color:#8fb8ff;font-weight:800;font-size:10.5px}
+.v1314-d .v1314-dr{text-align:right;font-weight:800;color:#e6f4ec;white-space:nowrap;font-size:10.5px}
+.v1314-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#7d9087}
+
+.v1314-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding-top:7px;border-top:1px solid #1b2a22}
+.v1314-foot.slim{margin-top:5px;padding-top:5px;border-top:0}
+.v1314-foot small{font-size:10px;color:#7f948a;font-weight:650}
+.v1314-fbtns{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+.v1314-fbtns .btn{font-size:11.5px;padding:5px 9px;min-height:30px}
+.v1314-link{border:0;background:transparent;color:#8fe7b8;font-size:11px;font-weight:800;padding:2px 4px;text-decoration:underline}
+
+.v1314-mini{display:none}
+.v1314-card.collapsed .v1314-mini{display:flex;align-items:center;gap:7px;margin:5px 0 0;font-size:12px;color:#b9c9c0;flex-wrap:wrap}
+.v1314-card.collapsed .v1314-mini b{font-size:19px;color:#f2fff8;font-weight:850}
+.v1314-card.collapsed .v1314-mini span{font-size:11.5px;color:#9fb2a7;font-weight:700}
+
+.v1314-msg{display:flex;align-items:center;gap:9px;margin:9px 0 2px;flex-wrap:wrap}
+.v1314-msg-ico{font-size:20px;line-height:1;flex:0 0 auto}
+.v1314-msg>div{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v1314-msg b{font-size:12.5px;color:#e9fff2;font-weight:800}
+.v1314-msg small{font-size:10.5px;color:#93a79c;line-height:1.45;font-weight:600}
+.v1314-msg .btn{flex:0 0 auto;font-size:11.5px;padding:6px 10px;min-height:32px}
+.v1314-msg.loading{opacity:.85}
+.v1314-msg.noloc b{color:#ffe4b8}
+.v1314-msg.offline b{color:#ffd9a0}
+
+/* 달력·일지 안 날씨 */
+.v1314-cal{margin-top:5px}
+.v1314-cal-t{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#b9cdc1;line-height:1.5}
+.v1314-cal-t b{color:#e6f8ee;font-weight:800}
+.v1314-cal-t em{font-style:normal;font-size:9.5px;font-weight:800;color:#8ee6b6;background:#0f2d20;border:1px solid #235139;border-radius:6px;padding:0 4px;margin-left:2px}
+.v1314-cal-t.warn{color:#ffd9a0}
+.v1314-cal-t.muted{color:#8a9c92}
+.v1314-dot{color:#4f635a}
+
+.v1314-log{margin:6px 0 2px;background:#0c1210;border:1px solid #1e2c25;border-radius:12px;padding:8px 10px}
+.v1314-log-saved{display:flex;flex-direction:column;gap:1px;margin-bottom:5px}
+.v1314-log-saved b{font-size:11px;color:#8ee6b6;font-weight:800}
+.v1314-log-saved span{font-size:11.5px;color:#dfeee6;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.v1314-log-saved small{font-size:9.5px;color:#7f948a}
+.v1314-log-act{display:flex;justify-content:flex-end;margin-top:4px}
+.v1314-log-act .btn{font-size:11.5px;padding:5px 10px;min-height:30px}
+.v1314-log-act .btn[disabled]{opacity:.55}
+
+/* 상세 날씨 시트 */
+.v1314-pick .v1314-picks{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
+.v1314-pick .v1314-picks .btn{display:flex;align-items:center;justify-content:center;min-height:46px;font-weight:800;text-decoration:none}
+.v1314-check{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9cdc1;font-weight:700;margin:0 0 8px}
+.v1314-check input{width:18px;height:18px;accent-color:#19a966}
+
+@media(min-width:620px){
+  .v1314-t b{font-size:44px}
+  .v1314-meta span{font-size:12px}
+  .v1314-hours{grid-template-columns:repeat(6,minmax(64px,1fr))}
+}
+@media(max-width:360px){
+  .v1314-now{gap:8px}
+  .v1314-t b{font-size:33px}
+  .v1314-meta span{font-size:10.5px}
+  .v1314-d{grid-template-columns:46px 20px minmax(0,1fr) 34px 84px}
+}
+
 </style>
 </head>
 <body>
@@ -1632,7 +1751,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.13</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.14</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -1640,6 +1759,7 @@ body::before {
     </div>
 
     <div class="home-wrap">
+      <div id="v1314WxHome" class="v1314-host"></div>
       <div class="home-grid" id="homeGrid"></div>
 
       <div class="recent section">
@@ -1673,6 +1793,7 @@ body::before {
       <h2>현장 리스트</h2>
       <button class="btn sm primary" type="button" id="btnNewSite">+ 새 현장</button>
     </div>
+    <div id="v1314WxList" class="v1314-host compact"></div>
     <div class="filters">
       <input class="input wide" id="listSearch" type="search" placeholder="현장명·ID·주소·발주처 검색" aria-label="현장 검색">
       <select class="input" id="listStatus" aria-label="상태 필터">
@@ -1776,6 +1897,7 @@ body::before {
         <button class="icon-btn" type="button" id="calcSiteBtn" aria-label="현장 정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg></button>
       </div>
       <!-- V13.13: 계산기 상단 현장 위치·길찾기 바 제거 (목록·상세·일지·달력·① 탭에 유지) -->
+      <div id="v1314SiteWeather" class="v1314-host"></div>
       <div id="tabbar" class="tabbar" role="tablist" aria-label="계산기 메뉴">
         <button type="button" role="tab" data-tab="level" aria-selected="false">⑥ 덴바·평면도</button>
         <button type="button" role="tab" data-tab="area" aria-selected="false">① 현장 규격·면적</button>
@@ -1856,7 +1978,7 @@ body::before {
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.13", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.14", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -1957,7 +2079,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.13',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.14',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -13242,7 +13364,7 @@ async function boot() {
 
 function showStorageFatal(e) {
   document.getElementById('screen-home').innerHTML = `
-    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.13</span></div></div></div>
+    <div class="topbar"><div class="brand">${ICON.helmet.replace('currentColor', '#19a966')}<div><h1>운동장 종합관리</h1><span class="badge">V13.14</span></div></div></div>
     <div class="section" style="border-color:#5a2b2b">
       <h2 style="color:#ffb4b4">저장소를 열 수 없습니다</h2>
       <p>${esc(e && e.message || '알 수 없는 오류')}</p>
@@ -13313,6 +13435,7 @@ function renderHome() {
   }
   paintSave();
   paintOffline();
+  try { FM1314.paint('home'); } catch (e) { /* 날씨 카드 실패는 메인 화면에 영향 없음 */ }
 }
 
 function areaValue(s) {
@@ -13538,6 +13661,7 @@ async function deleteSite(siteId) {
 function renderList() {
   const host = $('#siteList');
   if (!host) return;
+  try { FM1314.paint('list'); } catch (e) { /* ignore */ }
   const L = State.list;
   const q = L.q.trim().toLowerCase();
   let arr = Array.from(State.sites.values()).filter((s) => (L.archived ? s.archived : !s.archived));
@@ -13653,6 +13777,7 @@ function renderDayPanel() {
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
         ${FM1311.daySiteExtra(s)}
+        ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장 일정이 없습니다. 새 일정을 등록하거나 현장을 선택하세요.</div>'}
     ${logs.length ? `<div class="sec-head" style="margin-top:12px"><h3>이 날짜 작업일지</h3></div>` + logs.map((l) => `
@@ -13661,6 +13786,7 @@ function renderDayPanel() {
         <p>${esc(logSummary(l))}</p>
       </article>`).join('') : ''}
     ${sites.filter((s) => s.note).map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.siteName)} 메모</b><br>${esc(s.note)}</div>`).join('')}`;
+  try { FM1314.paintCalendar(host); } catch (e) { /* ignore */ }
 }
 
 /* ---------------------------------------------------------------- 날짜 빠른 메뉴 */
@@ -13685,6 +13811,7 @@ function openDaySheet(iso) {
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
         ${FM1311.daySiteExtra(s)}
+        ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장이 없습니다.</div>'}
     <div class="day-menu">
@@ -13700,6 +13827,7 @@ function openDaySheet(iso) {
     body,
     actions: [{ label: '닫기', kind: 'ghost' }],
     onMount: (sheet, close) => {
+      try { FM1314.paintCalendar(sheet); } catch (e) { /* ignore */ }
       sheet.querySelectorAll('[data-dayact]').forEach((b) => b.addEventListener('click', () => { close(); openDayAction(b.dataset.dayact, iso); }));
       sheet.querySelectorAll('[data-daysite]').forEach((b) => b.addEventListener('click', (ev) => {
         if (ev.target.closest('[data-nav-go],[data-nav-pick]')) return;
@@ -14167,6 +14295,7 @@ function renderLogEditor() {
       <label class="field"><span>기상 (직접 입력)</span><input class="input" data-field="weather" value="${esc(d.weather)}" placeholder="예: 맑음 5℃, 오후 소나기"></label>
       <label class="field"><span>인원</span><input class="input" inputmode="numeric" data-field="people" value="${esc(d.people)}" placeholder="명"></label>
     </div>
+    ${FM1314.logWeatherHTML(d.siteId, d.date)}
     <div class="field"><span>장비 및 사용시간 / 일수</span>
       ${(d.equip || []).map((e, i) => `<div class="dyn-row"><input class="input" data-dyn="equip" data-idx="${i}" data-key="name" value="${esc(e.name || '')}" placeholder="장비명"><input class="input" data-dyn="equip" data-idx="${i}" data-key="hours" value="${esc(e.hours || '')}" placeholder="시간" inputmode="decimal"><input class="input" data-dyn="equip" data-idx="${i}" data-key="days" value="${esc(e.days || '')}" placeholder="일수" inputmode="decimal"><button class="icon-x" type="button" data-delrow="equip" data-idx="${i}" aria-label="장비 삭제">✕</button></div>`).join('')}
       <button class="btn sm" type="button" data-addrow="equip">+ 장비 추가</button>
@@ -14197,6 +14326,7 @@ function renderLogEditor() {
         <button class="btn sm primary" type="button" id="logSave">저장</button>
       </div>
     </div>`;
+  try { FM1314.paintLog(host); } catch (e) { /* ignore */ }
 }
 
 function siteOfD(d) {
@@ -14219,10 +14349,15 @@ function onLogInput(e) {
   } else if (t.dataset.field) {
     const d = State.logsUI.draft; if (!d) return;
     d[t.dataset.field] = t.value;
-    if (t.dataset.field === 'date') { State.logsUI.date = t.value; paintLogDate(); }
+    if (t.dataset.field === 'date') {
+      State.logsUI.date = t.value;
+      paintLogDate();
+      try { FM1314.updateLogHost(d.siteId, d.date); } catch (e) { /* ignore */ }
+    }
     if (t.dataset.field === 'siteId') {
       State.logsUI.siteId = t.value;
       renderSiteNoteBox();
+      try { FM1314.updateLogHost(d.siteId, d.date); } catch (e) { /* ignore */ }
       if (syncFromCalc(d)) { renderLogEditor(); return; }
     }
   } else if (t.dataset.dyn) {
@@ -14719,6 +14854,7 @@ function renderCalcChrome() {
   paintTabs(window.__FM && __FM.getTab ? __FM.getTab() : 'level');
   paintSave();
   try { FM1311.paintCalcBar(site); } catch (e) { /* 위치 바 그리기 실패는 무시 */ }
+  try { FM1314.paint('calc'); } catch (e) { /* 날씨 카드 실패는 계산 기능에 영향 없음 */ }
 }
 
 /* 계산기 메뉴 탭 — 네이티브 select 대신 항상 보이는 버튼 바로 전환한다.
@@ -14761,13 +14897,13 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.13', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.14', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.13', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.14', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
@@ -14972,7 +15108,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.13 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.14 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -15924,6 +16060,8 @@ const FM1311 = (() => {
     site.address = str(loc.main.roadAddr) || str(site.address);
     site.updatedAt = nowISO();
     try { await idbPut('sites', site); } catch (e) { toast('위치 저장에 실패했습니다.', true); return false; }
+    /* V13.14: 현장 좌표가 바뀌면 그 현장의 날씨 카드도 새 위치로 다시 조회한다. */
+    try { if (window.FM1314 && FM1314.invalidate) FM1314.invalidate(site.siteId); } catch (e) { /* ignore */ }
     return true;
   }
 
@@ -16517,6 +16655,972 @@ const FM1311 = (() => {
   return api;
 })();
 window.FM1311 = FM1311;
+
+
+/* ===================== V13.14 실시간 날씨 (현재 위치 · 현장별) =====================
+   - 무료 API만 사용한다(가입·키·CORS 제약 없음).
+       예보·현재 : Open-Meteo  https://api.open-meteo.com/v1/forecast
+       과거 관측 : Open-Meteo archive https://archive-api.open-meteo.com/v1/archive
+       좌표→지역명: OpenStreetMap Nominatim /reverse
+   - 데이터 사용량 최소화
+       · 좌표(소수 2자리 ≈ 1km)별로 localStorage 에 캐시하고 30분 동안 재조회하지 않는다.
+       · 화면을 다시 그려도 캐시를 재사용한다. 수동 새로고침만 60초 간격으로 재조회한다.
+       · document.hidden 이면 GPS·날씨 조회를 시작하지 않고 진행 중 요청도 중단한다.
+       · 오프라인이면 마지막 저장 날씨와 시각을 표시한다(운동장 관리 기능은 그대로 동작).
+   - 현재 위치(GPS)와 현장 위치(site.location.main)를 절대 섞지 않는다.
+       현장 좌표가 없으면 현재 GPS 로 대신하지 않고 '현장 위치 등록 필요'를 표시한다.
+   - 과거 날짜는 실측(archive)만 '실측'으로 표기하고, 최근 며칠은 과거 모델 기록임을 밝힌다.
+       자료가 없으면 현재 날씨로 채우지 않는다.
+*/
+const FM1314 = (() => {
+  'use strict';
+
+  const VERSION = '13.14';
+  const FORECAST = 'https://api.open-meteo.com/v1/forecast';
+  const ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
+  const REVERSE = 'https://nominatim.openstreetmap.org/reverse';
+  const TTL = 30 * 60 * 1000;          /* 자동 갱신 30분 */
+  const MANUAL_GAP = 60 * 1000;        /* 새로고침 연타 방지 */
+  const REGION_TTL = 24 * 60 * 60 * 1000;
+  const GPS_TTL = 10 * 60 * 1000;
+  const LS_WX = 'fm_v1314_wx_v1';
+  const LS_RG = 'fm_v1314_rg_v1';
+  const LS_UI = 'fm_v1314_ui_v1';
+  const MOUNTS = { home: 'v1314WxHome', list: 'v1314WxList', calc: 'v1314SiteWeather' };
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ---------------------------------------------------------------- 숫자·문자 */
+  const num = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+  const fmtT = (v) => { const n = num(v); return n === null ? '—' : String(Math.round(n * 10) / 10); };
+  const fmt1 = (v) => { const n = num(v); return n === null ? '—' : String(Math.round(n * 10) / 10); };
+  const pad2 = (x) => String(x).padStart(2, '0');
+  const clock = (ms) => {
+    const d = new Date(ms || Date.now());
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  };
+  const esc0 = (v) => String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------------------------------------------------------------- 날씨 코드 */
+  const WMO = {
+    0: ['맑음', '☀️'], 1: ['대체로 맑음', '🌤️'], 2: ['구름 조금', '⛅'], 3: ['흐림', '☁️'],
+    45: ['안개', '🌫️'], 48: ['서리 안개', '🌫️'],
+    51: ['약한 이슬비', '🌦️'], 53: ['이슬비', '🌦️'], 55: ['짙은 이슬비', '🌧️'], 56: ['어는 이슬비', '🌧️'], 57: ['어는 이슬비', '🌧️'],
+    61: ['약한 비', '🌦️'], 63: ['비', '🌧️'], 65: ['강한 비', '🌧️'], 66: ['어는 비', '🌧️'], 67: ['어는 비', '🌧️'],
+    71: ['약한 눈', '🌨️'], 73: ['눈', '🌨️'], 75: ['많은 눈', '❄️'], 77: ['싸락눈', '🌨️'],
+    80: ['약한 소나기', '🌦️'], 81: ['소나기', '🌧️'], 82: ['강한 소나기', '⛈️'],
+    85: ['소나기 눈', '🌨️'], 86: ['많은 소나기 눈', '❄️'],
+    95: ['뇌우', '⛈️'], 96: ['뇌우·우박', '⛈️'], 99: ['뇌우·우박', '⛈️'],
+  };
+  const wtext = (c) => (WMO[c] ? WMO[c][0] : '—');
+  const wicon = (c) => (WMO[c] ? WMO[c][1] : '🌡️');
+  const isSnowCode = (c) => [71, 73, 75, 77, 85, 86].includes(num(c));
+  const isRainCode = (c) => [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(num(c));
+
+  /* ---------------------------------------------------------------- 저장(localStorage) */
+  function lsRead(key, def) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : def; } catch (e) { return def; }
+  }
+  function lsWrite(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+  const wxStore = () => {
+    const s = lsRead(LS_WX, null);
+    return s && typeof s === 'object' && s.items && typeof s.items === 'object' ? s : { v: 1, items: {} };
+  };
+  function wxPrune(store) {
+    const keys = Object.keys(store.items);
+    keys.sort((a, b) => (num(store.items[b].at) || 0) - (num(store.items[a].at) || 0));
+    keys.slice(14).forEach((k) => { delete store.items[k]; });
+    keys.forEach((k) => { if (Date.now() - (num(store.items[k].at) || 0) > 5 * 24 * 60 * 60 * 1000) delete store.items[k]; });
+    return store;
+  }
+  function cacheGet(key) {
+    const s = wxStore();
+    const it = s.items[key];
+    return it && it.data ? it : null;
+  }
+  function cacheSet(key, rec) {
+    const s = wxPrune(wxStore());
+    s.items[key] = rec;
+    lsWrite(LS_WX, s);
+  }
+  function cacheKey(lat, lng) { return 'wx:' + Number(lat).toFixed(2) + ',' + Number(lng).toFixed(2); }
+
+  const ui = (() => {
+    const s = lsRead(LS_UI, null);
+    const base = { collapsed: { list: true }, more: {}, service: '', gps: null };
+    return Object.assign(base, s && typeof s === 'object' ? s : {});
+  })();
+  const saveUi = () => lsWrite(LS_UI, ui);
+
+  /* ---------------------------------------------------------------- 뷰 상태 */
+  const views = {};
+  function view(name) {
+    if (!views[name]) {
+      views[name] = {
+        name, state: 'idle', data: null, at: 0, label: '', region: '', err: '',
+        key: '', lat: null, lng: null, stale: false, offline: false,
+        collapsed: (name === 'list') ? true : !!ui.collapsed[name],
+        more: !!ui.more[name],
+      };
+    }
+    return views[name];
+  }
+
+  /* ---------------------------------------------------------------- 대상 좌표 */
+  function siteOf(siteId) {
+    const id = siteId || State.activeSiteId;
+    return State.sites.get(String(id || '')) || null;
+  }
+  function siteMainCoord(site) {
+    if (!site || !window.FM1311 || !FM1311.loc || !FM1311.validCoord) return null;
+    let L;
+    try { L = FM1311.loc(site.siteId); } catch (e) { return null; }
+    const m = L && L.main ? L.main : null;
+    if (!m) return null;
+    const v = FM1311.validCoord(m.lat, m.lng);
+    if (!v || !v.ok) return null;
+    return { lat: Number(m.lat), lng: Number(m.lng), addr: [m.roadAddr, m.detailAddr].filter(Boolean).join(' ') };
+  }
+  function gpsCached() {
+    const g = ui.gps;
+    if (g && Date.now() - (num(g.at) || 0) < GPS_TTL && num(g.lat) !== null && num(g.lng) !== null) return g;
+    return null;
+  }
+
+  /* ---------------------------------------------------------------- API */
+  function abortCtl() {
+    const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    return c;
+  }
+  const inflight = {};
+  const live = new Set();
+
+  function url(base, params) {
+    const u = new URL(base);
+    Object.keys(params).forEach((k) => u.searchParams.set(k, params[k]));
+    return u.toString();
+  }
+
+  async function fetchJson(u, ms = 9000, ctl) {
+    const c = ctl || abortCtl();
+    if (c) live.add(c);
+    const timer = setTimeout(() => { try { c && c.abort(); } catch (e) { /* ignore */ } }, ms);
+    try {
+      const res = await fetch(u, { headers: { Accept: 'application/json' }, signal: c ? c.signal : undefined });
+      if (!res || !res.ok) throw new Error('날씨 서버 응답 ' + (res ? res.status : '없음'));
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+      if (c) live.delete(c);
+    }
+  }
+
+  async function fetchForecast(lat, lng) {
+    return fetchJson(url(FORECAST, {
+      latitude: Number(lat).toFixed(4), longitude: (Number(lng)).toFixed(4),
+      timezone: 'Asia/Seoul', temperature_unit: 'celsius', wind_speed_unit: 'ms',
+      precipitation_unit: 'mm', past_days: 7, forecast_days: 7,
+      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day',
+      hourly: 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max',
+    }));
+  }
+  async function fetchArchive(lat, lng, iso) {
+    return fetchJson(url(ARCHIVE, {
+      latitude: Number(lat).toFixed(4), longitude: Number(lng).toFixed(4),
+      timezone: 'Asia/Seoul', start_date: iso, end_date: iso,
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max',
+    }));
+  }
+
+  function norm(j) {
+    if (!j || !j.current || !j.daily) throw new Error('날씨 데이터 형식 오류');
+    const c = j.current, d = j.daily, h = j.hourly || {};
+    const cur = {
+      temp: num(c.temperature_2m), feels: num(c.apparent_temperature), hum: num(c.relative_humidity_2m),
+      precip: num(c.precipitation), code: num(c.weather_code), wind: num(c.wind_speed_10m), isDay: num(c.is_day) === 1,
+    };
+    if (cur.temp === null) throw new Error('기온 정보 없음');
+    return {
+      current: cur,
+      hourly: {
+        time: Array.isArray(h.time) ? h.time : [],
+        temp: Array.isArray(h.temperature_2m) ? h.temperature_2m : [],
+        pop: Array.isArray(h.precipitation_probability) ? h.precipitation_probability : [],
+        precip: Array.isArray(h.precipitation) ? h.precipitation : [],
+        code: Array.isArray(h.weather_code) ? h.weather_code : [],
+        wind: Array.isArray(h.wind_speed_10m) ? h.wind_speed_10m : [],
+      },
+      daily: {
+        date: Array.isArray(d.time) ? d.time : [],
+        code: Array.isArray(d.weather_code) ? d.weather_code : [],
+        tmax: Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max : [],
+        tmin: Array.isArray(d.temperature_2m_min) ? d.temperature_2m_min : [],
+        pop: Array.isArray(d.precipitation_probability_max) ? d.precipitation_probability_max : [],
+        precip: Array.isArray(d.precipitation_sum) ? d.precipitation_sum : [],
+        wind: Array.isArray(d.wind_speed_10m_max) ? d.wind_speed_10m_max : [],
+      },
+    };
+  }
+
+  /* ---------------------------------------------------------------- 역지오코딩 */
+  function rgStore() { const s = lsRead(LS_RG, null); return s && s.items ? s : { v: 1, items: {} }; }
+  function rgKey(lat, lng) { return 'rg:' + Number(lat).toFixed(3) + ',' + Number(lng).toFixed(3); }
+  function rgGet(lat, lng) {
+    const s = rgStore(), it = s.items[rgKey(lat, lng)];
+    if (!it) return null;
+    if (Date.now() - (num(it.at) || 0) > REGION_TTL) return null;
+    return it;
+  }
+  function rgSet(lat, lng, label, region) {
+    const s = rgStore();
+    s.items[rgKey(lat, lng)] = { at: Date.now(), label, region };
+    const keys = Object.keys(s.items).sort((a, b) => (num(s.items[b].at) || 0) - (num(s.items[a].at) || 0));
+    keys.slice(30).forEach((k) => { delete s.items[k]; });
+    lsWrite(LS_RG, s);
+  }
+  function regionFromAddr(addr) {
+    const toks = String(addr || '').replace(/[(),]/g, ' ').split(/\s+/).filter(Boolean);
+    const pick = toks.filter((t) => /(시|군|구|읍|면|동|리)$/.test(t)).slice(0, 2);
+    return pick.join(' ') || toks.slice(0, 2).join(' ');
+  }
+  async function reverseGeocode(lat, lng) {
+    const hit = rgGet(lat, lng);
+    if (hit) return hit;
+    const j = await fetchJson(url(REVERSE, {
+      format: 'jsonv2', lat: Number(lat).toFixed(6), lon: Number(lng).toFixed(6),
+      zoom: 14, 'accept-language': 'ko', addressdetails: 1,
+    }), 8000);
+    const a = (j && j.address) || {};
+    const city = a.city || a.county || a.municipality || '';
+    const town = a.town || a.village || a.suburb || a.borough || a.quarter || a.neighbourhood || '';
+    let label = [city, town].filter(Boolean).join(' ');
+    if (!label && j && j.display_name) label = String(j.display_name).split(',').slice(0, 2).join(' ').trim();
+    if (!label) label = '';
+    const region = [city, town].filter(Boolean).join(' ') || label;
+    if (label) rgSet(lat, lng, label, region);
+    return { at: Date.now(), label, region };
+  }
+
+  /* ---------------------------------------------------------------- 현재 뷰 계산 */
+  function targetFor(ctx) {
+    if (ctx.kind === 'site') {
+      const site = siteOf(ctx.siteId);
+      if (!site) return { ok: false, reason: 'nos' };
+      const c = siteMainCoord(site);
+      if (!c) return { ok: false, reason: 'noloc', site };
+      return { ok: true, lat: c.lat, lng: c.lng, site, addr: c.addr };
+    }
+    return { ok: true, gps: true };
+  }
+
+  async function gpsTarget() {
+    const hit = gpsCached();
+    if (hit) return { ok: true, lat: Number(hit.lat), lng: Number(hit.lng), gps: true, cached: true };
+    if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition || !window.FM1311 || !FM1311.gpsPos) {
+      return { ok: false, reason: 'nogps' };
+    }
+    if (ui.gpsDeniedAt && Date.now() - ui.gpsDeniedAt < 5 * 60 * 1000) {
+      return { ok: false, reason: 'nogps', err: '위치 권한이 거부되었습니다.' };
+    }
+    try {
+      const p = await FM1311.gpsPos();
+      const lat = Number(p.lat), lng = Number(p.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { ok: false, reason: 'nogps' };
+      ui.gps = { at: Date.now(), lat, lng };
+      saveUi();
+      return { ok: true, lat, lng, gps: true };
+    } catch (e) {
+      ui.gpsDeniedAt = Date.now();
+      saveUi();
+      return { ok: false, reason: 'nogps', err: (e && e.message) || '위치 권한이 없습니다.' };
+    }
+  }
+
+  function labelFor(ctx, t, rec) {
+    if (rec && rec.label) return rec.label;
+    if (t && t.addr) {
+      const r = regionFromAddr(t.addr);
+      if (r) return r;
+    }
+    return t && Number.isFinite(t.lat) ? `${t.lat.toFixed(2)}, ${t.lng.toFixed(2)}` : '위치 확인 중…';
+  }
+  function regionFor(ctx, t, rec) {
+    if (rec && rec.region) return rec.region;
+    if (rec && rec.label) return rec.label;
+    if (t && t.addr) { const r = regionFromAddr(t.addr); if (r) return r; }
+    return t && Number.isFinite(t.lat) ? `위도 ${t.lat.toFixed(2)} 경도 ${t.lng.toFixed(2)}` : '현재 위치';
+  }
+
+  /* ---------------------------------------------------------------- 일자별 값 */
+  function todayISO() {
+    return typeof kstToday === 'function' ? kstToday() : new Date().toISOString().slice(0, 10);
+  }
+  function addDays(iso, n) {
+    const [y, m, d] = String(iso).split('-').map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d + Number(n || 0)));
+    return t.toISOString().slice(0, 10);
+  }
+  function dowOf(iso) {
+    const [y, m, d] = String(iso).split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  }
+  function dayFromRec(rec, iso) {
+    if (!rec || !rec.data || !rec.data.daily) return null;
+    const d = rec.data.daily;
+    const i = d.date.indexOf(iso);
+    if (i < 0) return null;
+    return {
+      date: iso, code: num(d.code[i]), tmax: num(d.tmax[i]), tmin: num(d.tmin[i]),
+      pop: num(d.pop[i]), precip: num(d.precip[i]), wind: num(d.wind[i]),
+    };
+  }
+
+  const archiveCache = {};
+
+  /* 해당 날짜의 예보/과거 자료. 없으면 kind 'none' (임의 생성 금지). */
+  async function dayWeather(lat, lng, iso) {
+    const today = todayISO();
+    const diff = Math.round((Date.parse(iso + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
+    let rec = cacheGet(cacheKey(lat, lng));
+    if (!rec) {
+      rec = { at: 0, data: norm(await fetchForecast(lat, lng)), label: '', region: '' };
+      cacheSet(cacheKey(lat, lng), rec);
+    }
+    if (diff >= 0 && diff <= 6) {
+      const day = dayFromRec(rec, iso);
+      if (!day) return { kind: 'none', reason: 'out' };
+      return { kind: 'forecast', day, label: rec.label || '', text: weatherText(day, '예보') };
+    }
+    if (diff > 6) return { kind: 'none', reason: 'out' };
+    /* 과거: archive(실측 관측) 우선 */
+    const ck = 'ar:' + cacheKey(lat, lng) + ':' + iso;
+    let ar = archiveCache[ck];
+    if (ar === undefined) {
+      ar = null;
+      try {
+        const j = await fetchArchive(lat, lng, iso);
+        const day = j && j.daily && j.daily.time && j.daily.time[0] === iso
+          ? {
+            date: iso, code: num(j.daily.weather_code && j.daily.weather_code[0]),
+            tmax: num(j.daily.temperature_2m_max && j.daily.temperature_2m_max[0]),
+            tmin: num(j.daily.temperature_2m_min && j.daily.temperature_2m_min[0]),
+            pop: null,
+            precip: num(j.daily.precipitation_sum && j.daily.precipitation_sum[0]),
+            wind: num(j.daily.wind_speed_10m_max && j.daily.wind_speed_10m_max[0]),
+          }
+          : null;
+        if (day && (day.tmax !== null || day.tmin !== null)) ar = day;
+      } catch (e) { ar = null; }
+      archiveCache[ck] = ar;
+    }
+    if (ar) return { kind: 'archive', day: ar, text: weatherText(ar, '실측 관측') };
+    const past = dayFromRec(rec, iso);
+    if (past) return { kind: 'pastmodel', day: past, text: weatherText(past, '과거 모델 기록(실측 아님)') };
+    return { kind: 'none', reason: 'nodata' };
+  }
+
+  function weatherText(day, source) {
+    const bits = [];
+    if (day.code !== null) bits.push(wtext(day.code));
+    const range = (day.tmin !== null || day.tmax !== null)
+      ? `${day.tmin !== null ? fmtT(day.tmin) + '℃' : '—'}~${day.tmax !== null ? fmtT(day.tmax) + '℃' : '—'}`
+      : '';
+    if (range) bits.push(range);
+    if (day.precip !== null) bits.push('강수 ' + fmt1(day.precip) + 'mm');
+    if (day.pop !== null) bits.push('강수확률 ' + Math.round(day.pop) + '%');
+    if (day.wind !== null) bits.push('바람 ' + fmt1(day.wind) + 'm/s');
+    if (source) bits.push(source);
+    return bits.join(' · ');
+  }
+
+  /* ---------------------------------------------------------------- 경고(현장 작업 영향) */
+  function alertsOf(rec) {
+    const out = [];
+    if (!rec || !rec.data) return out;
+    const d = rec.data.daily;
+    const ti = d.date.indexOf(todayISO());
+    const idxs = (ti >= 0 ? [ti, ti + 1, ti + 2] : [0, 1, 2]).filter((i) => i >= 0 && i < d.date.length);
+    if (!idxs.length) return out;
+    const pick = (arr) => idxs.map((i) => num(arr[i])).filter((v) => v !== null);
+    const tmins = pick(d.tmin);
+    const tmin = tmins.length ? Math.min.apply(null, tmins) : null;
+    if (tmin !== null && tmin <= 0) out.push({ k: 'cold', t: `영하 ${fmtT(tmin)}℃ · 결빙 가능` });
+    const snow = idxs.some((i) => isSnowCode(d.code[i]));
+    const precs = pick(d.precip);
+    const pmax = precs.length ? Math.max.apply(null, precs) : null;
+    const pops = pick(d.pop);
+    const popmax = pops.length ? Math.max.apply(null, pops) : null;
+    if (snow) out.push({ k: 'snow', t: '눈 예보' });
+    else if ((pmax !== null && pmax >= 1) || (popmax !== null && popmax >= 60) || idxs.some((i) => isRainCode(d.code[i]))) {
+      out.push({ k: 'rain', t: `비${pmax ? ' ' + fmt1(pmax) + 'mm' : ''}${popmax !== null ? ' · ' + Math.round(popmax) + '%' : ''}` });
+    }
+    if (pmax !== null && pmax >= 20) out.push({ k: 'heavy', t: `많은 비 ${fmt1(pmax)}mm` });
+    const winds = pick(d.wind);
+    const wmax = winds.length ? Math.max.apply(null, winds) : null;
+    if (wmax !== null && wmax >= 10) out.push({ k: 'wind', t: `강풍 최대 ${fmt1(wmax)}m/s` });
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- 비동기 보장 */
+  async function ensure(name, ctx, opt) {
+    opt = opt || {};
+    const v = view(name);
+    if (document.hidden) { if (v.data) v.state = 'ok'; return; }
+    if (opt.force) { ui.gpsDeniedAt = 0; saveUi(); }
+    const t0 = ctx.kind === 'site' ? targetFor(ctx) : { ok: true, gps: true };
+    if (!t0.ok) {
+      v.state = t0.reason; v.data = null; v.siteId = ctx.siteId || ''; v.siteName = ctx.siteName || '';
+      render(name, ctx);
+      return;
+    }
+    const t = t0.gps ? await gpsTarget() : t0;
+    if (!t.ok) { v.state = t.reason; v.err = t.err || ''; render(name, ctx); return; }
+    v.lat = t.lat; v.lng = t.lng;
+    const key = cacheKey(t.lat, t.lng);
+    v.key = key;
+    const hit = cacheGet(key);
+    const fresh = hit && (Date.now() - (num(hit.at) || 0)) < TTL;
+    if (!opt.force && fresh) {
+      apply(name, ctx, hit, t, {});
+      if (!hit.label) resolveLabel(name, ctx, t, hit);
+      return;
+    }
+    if (navigator.onLine === false) {
+      if (hit) apply(name, ctx, hit, t, { offline: true, stale: true });
+      else { v.state = 'offline'; v.err = ''; render(name, ctx); }
+      return;
+    }
+    if (opt.force) {
+      if (Date.now() - (num(v.lastForce) || 0) < MANUAL_GAP) {
+        if (hit) apply(name, ctx, hit, t, {});
+        toast('방금 새로고침했습니다. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      v.lastForce = Date.now();
+    }
+    if (inflight[key]) {
+      try { await inflight[key]; } catch (e) { /* ignore */ }
+      const h2 = cacheGet(key);
+      if (h2) apply(name, ctx, h2, t, {});
+      return;
+    }
+    v.state = hit ? 'refreshing' : 'loading';
+    render(name, ctx);
+    const p = (async () => {
+      const j = await fetchForecast(t.lat, t.lng);
+      return norm(j);
+    })();
+    inflight[key] = p;
+    try {
+      const data = await p;
+      const rec = { at: Date.now(), lat: t.lat, lng: t.lng, data, label: (hit && hit.label) || '', region: (hit && hit.region) || '' };
+      cacheSet(key, rec);
+      apply(name, ctx, rec, t, {});
+      resolveLabel(name, ctx, t, rec);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      if (hit) apply(name, ctx, hit, t, { stale: true, err: (e && e.message) || '날씨를 불러오지 못했습니다.' });
+      else {
+        v.state = navigator.onLine === false ? 'offline' : 'error';
+        v.err = (e && e.message) || '날씨를 불러오지 못했습니다.';
+        render(name, ctx);
+      }
+    } finally {
+      delete inflight[key];
+    }
+  }
+
+  function resolveLabel(name, ctx, t, rec) {
+    if (rec.label) return;
+    reverseGeocode(t.lat, t.lng).then((r) => {
+      if (!r || !r.label) return;
+      rec.label = r.label; rec.region = r.region || r.label;
+      if (rec.at) cacheSet(cacheKey(t.lat, t.lng), rec);
+      const v = view(name);
+      if (v.lat === t.lat && v.lng === t.lng) { v.label = rec.label; v.region = rec.region; render(name, ctx); }
+    }).catch(() => {});
+  }
+
+  function apply(name, ctx, rec, t, opt) {
+    if (name === 'calc') {
+      const cur = ctxFor('calc');
+      if (String(cur.siteId || '') !== String(ctx.siteId || '')) return;
+    }
+    const v = view(name);
+    v.data = rec.data;
+    v.at = rec.at;
+    v.label = labelFor(ctx, t, rec);
+    v.region = regionFor(ctx, t, rec);
+    v.state = 'ok';
+    v.stale = !!(opt && opt.stale);
+    v.offline = !!(opt && opt.offline) || navigator.onLine === false;
+    v.err = (opt && opt.err) || '';
+    v.siteId = ctx.siteId || '';
+    v.siteName = ctx.siteName || '';
+    render(name, ctx);
+  }
+
+  /* ---------------------------------------------------------------- 그리기 */
+  function mount(name) { return document.getElementById(MOUNTS[name]); }
+
+  function ctxFor(name) {
+    if (name === 'calc') {
+      const site = State.sites.get(String(State.activeSiteId)) || null;
+      return { kind: 'site', siteId: site ? site.siteId : '', siteName: site ? site.siteName : '' };
+    }
+    return { kind: 'gps' };
+  }
+
+  function badgeHTML(ctx) {
+    if (ctx.kind === 'site') {
+      const nm = ctx.siteName || (siteOf(ctx.siteId) || {}).siteName || '현장';
+      return `<span class="v1314-badge site">현장 날씨 · ${esc0(nm)}</span>`;
+    }
+    return '<span class="v1314-badge cur">현재 위치 날씨</span>';
+  }
+
+  function shellHTML(name, ctx, inner, extra) {
+    const v = view(name);
+    return `<div class="v1314-card ${ctx.kind === 'site' ? 'site' : 'cur'}${v.collapsed ? ' collapsed' : ''}" data-wx-card="${name}">
+      <div class="v1314-head">
+        ${badgeHTML(ctx)}
+        <span class="v1314-region" data-wx-region="${name}">${esc0(extra && extra.region ? extra.region : '')}</span>
+        <span class="v1314-sp"></span>
+        <button class="v1314-ib" type="button" data-wx-refresh="${name}" aria-label="날씨 새로고침" title="새로고침">↻</button>
+        <button class="v1314-ib" type="button" data-wx-toggle="${name}" aria-label="${v.collapsed ? '펼치기' : '접기'}" aria-expanded="${v.collapsed ? 'false' : 'true'}">${v.collapsed ? '▾' : '▴'}</button>
+      </div>
+      ${inner}
+    </div>`;
+  }
+
+  function stateHTML(name, ctx, kind, msg, extra) {
+    const icon = kind === 'noloc' ? '📍' : kind === 'nogps' ? '🛰️' : kind === 'offline' ? '📴' : '⚠️';
+    let acts = '';
+    if (kind === 'noloc') acts = `<button class="btn sm primary" type="button" data-wx-loc="${esc0(ctx.siteId || '')}">현장 위치 등록</button>`;
+    else if (kind === 'nogps') acts = `<button class="btn sm" type="button" data-wx-refresh="${name}">다시 시도</button>`;
+    else acts = `<button class="btn sm" type="button" data-wx-refresh="${name}">다시 시도</button>`;
+    return shellHTML(name, ctx, `<div class="v1314-msg ${kind}">
+        <span class="v1314-msg-ico">${icon}</span>
+        <div><b>${esc0(msg.title)}</b><small>${esc0(msg.desc || '')}</small></div>
+        ${acts}
+      </div>`, extra);
+  }
+
+  function render(name, ctx) {
+    const host = mount(name);
+    if (!host) return;
+    const v = view(name);
+    const region = v.region || v.label || '';
+    if (!v.data) {
+      if (v.state === 'noloc') {
+        host.innerHTML = stateHTML(name, ctx, 'noloc', {
+          title: '현장 위치 등록 필요',
+          desc: '이 현장은 대표 위치(좌표)가 없어 날씨를 조회하지 않습니다. 현재 위치 날씨로 대신하지 않습니다.',
+        }, { region: '위치 미등록' });
+      } else if (v.state === 'nogps') {
+        host.innerHTML = stateHTML(name, ctx, 'nogps', {
+          title: '현재 위치를 확인할 수 없습니다',
+          desc: (v.err ? v.err + ' · ' : '') + '위치 권한을 허용하거나 잠시 후 다시 시도해 주세요.',
+        }, { region: '위치 권한 필요' });
+      } else if (v.state === 'offline') {
+        host.innerHTML = stateHTML(name, ctx, 'offline', {
+          title: '오프라인입니다',
+          desc: '저장된 날씨가 없습니다. 연결되면 새로 불러옵니다.',
+        }, { region: '연결 없음' });
+      } else if (v.state === 'error') {
+        host.innerHTML = stateHTML(name, ctx, 'error', {
+          title: '날씨를 불러오지 못했습니다',
+          desc: (v.err || '잠시 후 다시 시도해 주세요.') + ' · 운동장 관리 기능은 그대로 사용할 수 있습니다.',
+        }, { region: '조회 실패' });
+      } else {
+        host.innerHTML = shellHTML(name, ctx, `<div class="v1314-msg loading"><span class="v1314-msg-ico">⛅</span><div><b>날씨 불러오는 중…</b><small>Open-Meteo</small></div></div>`, { region: '위치 확인 중…' });
+      }
+      return;
+    }
+    host.innerHTML = cardHTML(name, ctx, v, region);
+  }
+
+  function cardHTML(name, ctx, v, region) {
+    const d = v.data;
+    const c = d.current || {};
+    const dly = d.daily || {};
+    const ti = dly.date ? dly.date.indexOf(todayISO()) : -1;
+    const hi = ti >= 0 ? num(dly.tmax[ti]) : null;
+    const lo = ti >= 0 ? num(dly.tmin[ti]) : null;
+    const pop = ti >= 0 ? num(dly.pop[ti]) : null;
+    const alerts = alertsOf({ data: d });
+    const mini = `<div class="v1314-mini">${wicon(c.code)} <b>${fmtT(c.temp)}℃</b><span>${wtext(c.code)}</span>${pop !== null ? `<span>강수 ${Math.round(pop)}%</span>` : ''}${alerts.length ? `<em class="v1314-alert ${alerts[0].k}">${esc0(alerts[0].t)}</em>` : ''}</div>`;
+    const main = `<div class="v1314-now">
+        <div class="v1314-ico" aria-hidden="true">${wicon(c.code)}</div>
+        <div class="v1314-t"><b>${fmtT(c.temp)}</b><i>℃</i></div>
+        <div class="v1314-meta">
+          <span>체감 ${fmtT(c.feels)}℃</span>
+          <span>최고 ${hi !== null ? fmtT(hi) + '℃' : '—'} / 최저 ${lo !== null ? fmtT(lo) + '℃' : '—'}</span>
+          <span>강수 ${pop !== null ? Math.round(pop) + '%' : '—'}${num(c.precip) ? ' · ' + fmt1(c.precip) + 'mm' : ''}</span>
+          <span>바람 ${fmt1(c.wind)}m/s</span>
+          <span>습도 ${num(c.hum) !== null ? Math.round(c.hum) + '%' : '—'}</span>
+        </div>
+      </div>
+      ${alerts.length ? `<div class="v1314-alerts">${alerts.map((a) => `<span class="v1314-alert ${a.k}">${esc0(a.t)}</span>`).join('')}</div>` : ''}`;
+    const more = moreHTML(name, v);
+    const foot = `<div class="v1314-foot">
+        <small data-wx-updated="${name}">${v.state === 'refreshing' ? '갱신 중… ' : '업데이트 '}${clock(v.at)} · Open-Meteo${v.stale ? ' · 마지막 저장 날씨' : ''}${v.offline ? ' · 오프라인' : ''}</small>
+        <span class="v1314-fbtns">
+          <button class="btn sm" type="button" data-wx-detail="${name}">상세 날씨</button>
+          <button class="v1314-ib tiny" type="button" data-wx-pick="${name}" aria-label="날씨 서비스 선택" title="네이버·구글 선택">▾</button>
+        </span>
+      </div>`;
+    const inner = v.collapsed ? mini + `<div class="v1314-foot slim"><small>${clock(v.at)} 기준${v.stale ? ' · 마지막 저장' : ''}</small><button class="v1314-link" type="button" data-wx-detail="${name}">상세 날씨</button></div>` : main + more + foot;
+    return shellHTML(name, ctx, inner, { region });
+  }
+
+  function moreHTML(name, v) {
+    const d = v.data || {};
+    const today = todayISO();
+    const hourly = [];
+    const h = d.hourly || {};
+    if (h.time && h.time.length) {
+      const now = new Date();
+      const nowKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}T${pad2(now.getHours())}`;
+      let i = h.time.findIndex((t) => String(t).slice(0, 13) >= nowKey);
+      if (i < 0) i = 0;
+      for (let k = 0; k < 6 && i + k < h.time.length; k++) {
+        const j = i + k;
+        hourly.push(`<div class="v1314-h"><b>${esc0(String(h.time[j]).slice(11, 16))}</b><span class="v1314-hi">${wicon(h.code[j])}</span><em>${fmtT(h.temp[j])}℃</em><small>${num(h.pop[j]) !== null ? Math.round(h.pop[j]) + '%' : '—'}${num(h.precip[j]) ? ' · ' + fmt1(h.precip[j]) + 'mm' : ''}</small></div>`);
+      }
+    }
+    const dly = d.daily || {};
+    const ti = dly.date ? dly.date.indexOf(today) : -1;
+    const todayRow = ti >= 0 ? dly : null;
+    const rows = [];
+    if (todayRow) {
+      for (let k = 0; k < 7 && ti + k < dly.date.length; k++) {
+        const j = ti + k;
+        const iso = dly.date[j];
+        rows.push(`<div class="v1314-d${k === 0 ? ' today' : ''}${isSnowCode(dly.code[j]) ? ' snow' : ''}">
+          <b>${k === 0 ? '오늘' : (WD[dowOf(iso)] + '요일')}</b>
+          <span class="v1314-di">${wicon(dly.code[j])}</span>
+          <span class="v1314-dt">${esc0(wtext(dly.code[j]))}</span>
+          <em>${num(dly.pop[j]) !== null ? Math.round(dly.pop[j]) + '%' : '—'}</em>
+          <span class="v1314-dr">${fmtT(dly.tmin[j])} / ${fmtT(dly.tmax[j])}℃</span>
+        </div>`);
+      }
+    }
+    const tomorrow = ti >= 0 && ti + 1 < dly.date.length ? {
+      code: dly.code[ti + 1], tmin: dly.tmin[ti + 1], tmax: dly.tmax[ti + 1], precip: dly.precip[ti + 1], pop: dly.pop[ti + 1],
+    } : null;
+    const dayPrecip = ti >= 0 ? num(dly.precip[ti]) : null;
+    return `<button class="v1314-more-btn" type="button" data-wx-more="${name}" aria-expanded="${v.more ? 'true' : 'false'}">${v.more ? '▾' : '▸'} 현장 시공용 예보 <small>시간별 6시간 · 7일 · 강수 · 결빙</small></button>
+      <div class="v1314-more"${v.more ? '' : ' hidden'}>
+        <div class="v1314-sub"><b>향후 6시간</b><small>기온 · 강수확률 · 예상 강수량</small></div>
+        <div class="v1314-hours">${hourly.length ? hourly.join('') : '<small class="muted">시간별 자료 없음</small>'}</div>
+        <div class="v1314-sub"><b>오늘 예상 누적 강수</b><small>${dayPrecip !== null ? fmt1(dayPrecip) + 'mm' : '자료 없음'}</small></div>
+        <div class="v1314-sub"><b>내일</b><small>${tomorrow ? `${wtext(tomorrow.code)} · ${fmtT(tomorrow.tmin)}~${fmtT(tomorrow.tmax)}℃ · 강수 ${num(tomorrow.precip) !== null ? fmt1(tomorrow.precip) + 'mm' : '—'}` : '자료 없음'}</small></div>
+        <div class="v1314-sub"><b>향후 7일</b><small>최저 / 최고</small></div>
+        <div class="v1314-days">${rows.length ? rows.join('') : '<small class="muted">예보 자료 없음</small>'}</div>
+        <p class="v1314-note">예보는 참고용입니다. 비·눈·강풍·영하 조건은 강조 표시만 하며, 작업 가능 여부를 단정하지 않습니다.</p>
+      </div>`;
+  }
+
+  /* ---------------------------------------------------------------- 이벤트 */
+  function invalidate(siteId) {
+    const v = views.calc;
+    if (v && String(v.siteId || State.activeSiteId || '') === String(siteId || '')) delete views.calc;
+    if (State.screen === 'calc' && mount('calc')) paint('calc');
+  }
+
+  function toggle(name) {
+    const v = view(name);
+    v.collapsed = !v.collapsed;
+    ui.collapsed = ui.collapsed || {};
+    ui.collapsed[name] = v.collapsed;
+    saveUi();
+    render(name, ctxFor(name));
+  }
+  function toggleMore(name) {
+    const v = view(name);
+    v.more = !v.more;
+    ui.more = ui.more || {};
+    ui.more[name] = v.more;
+    saveUi();
+    render(name, ctxFor(name));
+  }
+  function refresh(name) {
+    ensure(name, ctxFor(name), { force: true });
+  }
+
+  /* ---------------------------------------------------------------- 상세 날씨(네이버·구글) */
+  function serviceDefault() {
+    return ui.service === 'naver' || ui.service === 'google' ? ui.service : '';
+  }
+  function setService(svc) {
+    ui.service = svc === 'naver' || svc === 'google' ? svc : '';
+    saveUi();
+    return ui.service;
+  }
+  function serviceName(svc) { return svc === 'google' ? '구글' : '네이버'; }
+  function serviceUrl(region, svc) {
+    const q = `${region || '현재 위치'} 날씨`;
+    if (svc === 'google') return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+    return `https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`;
+  }
+  function openDetail(name) {
+    const v = view(name);
+    const ctx = ctxFor(name);
+    if (!v.data) { toast('날씨를 아직 불러오지 못했습니다.', true); return; }
+    const svc = serviceDefault();
+    const region = v.region || v.label || '현재 위치';
+    if (svc) {
+      openExternal(serviceUrl(region, svc));
+      return;
+    }
+    openPicker(name);
+  }
+  function openExternal(u) {
+    try { window.open(u, '_blank'); } catch (e) { location.href = u; }
+  }
+  function pickerHTML(name) {
+    const v = view(name);
+    const region = v.region || v.label || '현재 위치';
+    const svc = serviceDefault();
+    return `<div class="v1314-pick">
+      <p class="muted" style="margin-top:0">검색 지역: <b>${esc0(region)}</b></p>
+      <div class="v1314-picks">
+        <a class="btn block" data-wx-svc="naver" href="${esc0(serviceUrl(region, 'naver'))}" target="_blank" rel="noopener">네이버 날씨</a>
+        <a class="btn block" data-wx-svc="google" href="${esc0(serviceUrl(region, 'google'))}" target="_blank" rel="noopener">구글 날씨</a>
+      </div>
+      <label class="v1314-check"><input type="checkbox" id="wxDefaultPick"> 기본 날씨 서비스로 설정 (다음부터 바로 연결)</label>
+      <p class="muted" style="margin-bottom:0">${svc ? `현재 기본: ${serviceName(svc)} · <button type="button" class="v1314-link" data-wx-svc-clear="1">기본 해제</button>` : '지역명은 이 화면의 위치 기준으로 전달됩니다.'}</p>
+    </div>`;
+  }
+  function openPicker(name) {
+    const v = view(name);
+    if (!v.data) { toast('날씨를 아직 불러오지 못했습니다.', true); return; }
+    openSheet({
+      title: '상세 날씨',
+      body: pickerHTML(name),
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: (sheet) => {
+        sheet.querySelectorAll('[data-wx-svc]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const chk = sheet.querySelector('#wxDefaultPick');
+            if (chk && chk.checked) setService(el.getAttribute('data-wx-svc'));
+          });
+        });
+        const clear = sheet.querySelector('[data-wx-svc-clear]');
+        if (clear) clear.addEventListener('click', () => { setService(''); toast('기본 날씨 서비스를 해제했습니다.'); });
+      },
+    });
+  }
+
+  /* 카드 위임 클릭 */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const el = t.closest('[data-wx-toggle],[data-wx-more],[data-wx-refresh],[data-wx-detail],[data-wx-pick],[data-wx-loc],[data-wx-log-fill]');
+    if (!el) return;
+    if (el.dataset.wxToggle !== undefined) { e.preventDefault(); toggle(el.dataset.wxToggle); return; }
+    if (el.dataset.wxMore !== undefined) { e.preventDefault(); toggleMore(el.dataset.wxMore); return; }
+    if (el.dataset.wxRefresh !== undefined) { e.preventDefault(); refresh(el.dataset.wxRefresh); return; }
+    if (el.dataset.wxDetail !== undefined) { e.preventDefault(); openDetail(el.dataset.wxDetail); return; }
+    if (el.dataset.wxPick !== undefined) { e.preventDefault(); openPicker(el.dataset.wxPick); return; }
+    if (el.dataset.wxLoc !== undefined) {
+      e.preventDefault();
+      const id = el.dataset.wxLoc;
+      if (window.FM1311 && FM1311.openEditor) FM1311.openEditor(id);
+      return;
+    }
+    if (el.dataset.wxLogFill !== undefined) {
+      e.preventDefault();
+      fillLogFromButton();
+    }
+  }, true);
+
+  /* ---------------------------------------------------------------- 달력 */
+  function calendarHTML(siteId, iso) {
+    return `<div class="v1314-cal" data-wx-cal="${esc0(siteId)}" data-wx-date="${esc0(iso)}"><small class="muted">날씨 확인 중…</small></div>`;
+  }
+
+  function calStateHTML(text, cls) {
+    return `<span class="v1314-cal-t ${cls || ''}">${esc0(text)}</span>`;
+  }
+
+  async function fillCal(el) {
+    const siteId = el.getAttribute('data-wx-cal');
+    const iso = el.getAttribute('data-wx-date');
+    const gen = el.getAttribute('data-wx-gen') || '';
+    const site = siteOf(siteId);
+    if (!site) { el.innerHTML = calStateHTML('현장 없음', 'muted'); return; }
+    const c = siteMainCoord(site);
+    if (!c) { el.innerHTML = calStateHTML('현장 위치 등록 필요', 'warn'); return; }
+    if (document.hidden) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const rec = cacheGet(cacheKey(c.lat, c.lng));
+      const day = rec ? dayFromRec(rec, iso) : null;
+      if (day) { el.innerHTML = calDayHTML(day, '예보'); return; }
+      el.innerHTML = calStateHTML('오프라인 · 예보 없음', 'muted'); return;
+    }
+    try {
+      const r = await dayWeather(c.lat, c.lng, iso);
+      if (el.getAttribute('data-wx-gen') !== gen) return;
+      if (r.kind === 'none') {
+        el.innerHTML = calStateHTML(r.reason === 'out' ? '예보 제공 기간 외' : '과거 관측 자료 없음', 'warn');
+        return;
+      }
+      el.innerHTML = calDayHTML(r.day, r.kind === 'archive' ? '실측' : r.kind === 'pastmodel' ? '과거 기록' : '예보');
+    } catch (e) {
+      el.innerHTML = calStateHTML('날씨를 불러오지 못했습니다', 'muted');
+    }
+  }
+
+  function calDayHTML(day, source) {
+    const bits = [`${wicon(day.code)} <b>${esc0(wtext(day.code))}</b>`];
+    if (day.tmin !== null || day.tmax !== null) bits.push(`${fmtT(day.tmin)}~${fmtT(day.tmax)}℃`);
+    if (day.precip !== null && num(day.precip) > 0) bits.push(`강수 ${fmt1(day.precip)}mm`);
+    else if (day.pop !== null) bits.push(`강수 ${Math.round(day.pop)}%`);
+    bits.push(`<em>${esc0(source)}</em>`);
+    return `<span class="v1314-cal-t">${bits.join(' <span class="v1314-dot">·</span> ')}</span>`;
+  }
+
+  function paintCalendar(root) {
+    const scope = root || document;
+    const list = scope.querySelectorAll ? scope.querySelectorAll('[data-wx-cal]') : [];
+    Array.prototype.forEach.call(list, (el) => {
+      el.setAttribute('data-wx-gen', String(Date.now()) + Math.random().toString(36).slice(2, 6));
+      fillCal(el);
+    });
+  }
+
+  /* ---------------------------------------------------------------- 작업일지 */
+  function logWeatherHTML(siteId, iso) {
+    const wd = State.logsUI && State.logsUI.draft && State.logsUI.draft.weatherData;
+    const have = wd && String(wd.date) === String(iso) ? wd : null;
+    return `<div class="v1314-log" data-wx-log="${esc0(siteId)}" data-wx-date="${esc0(iso)}">
+      ${have ? `<div class="v1314-log-saved"><b>저장된 날씨</b><span>${esc0(have.text || '')}</span><small>${esc0(have.fetchedAt ? clock(Date.parse(have.fetchedAt)) + ' 저장' : '저장됨')} · 새로 조회해도 이 기록은 유지됩니다</small></div>` : '<small class="muted">이 현장·날짜의 날씨를 불러와 일지에 담을 수 있습니다.</small>'}
+      <div class="v1314-log-act">
+        <button class="btn sm" type="button" data-wx-log-fill="1" ${have ? 'disabled' : ''}>${have ? '저장된 날씨 유지' : '날씨 불러와 저장'}</button>
+      </div>
+    </div>`;
+  }
+
+  async function fillLogFromButton() {
+    const U = State.logsUI;
+    const d = U && U.draft;
+    if (!d) return;
+    if (d.weatherData) { toast('이미 저장된 날씨 기록은 유지됩니다. 직접 입력으로만 바꿀 수 있습니다.', true); return; }
+    if (!d.siteId) { toast('대상 현장을 먼저 선택해 주세요.', true); return; }
+    const t = targetFor({ kind: 'site', siteId: d.siteId });
+    if (!t.ok) { toast('현장 위치를 먼저 등록해 주세요. 현재 위치 날씨로 대신하지 않습니다.', true); return; }
+    const btn = document.querySelector('[data-wx-log-fill]');
+    if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+    let r;
+    try { r = await dayWeather(t.lat, t.lng, d.date); }
+    catch (e) { r = { kind: 'none', reason: 'error' }; }
+    if (r.kind === 'none') {
+      if (btn) { btn.disabled = false; btn.textContent = '날씨 불러와 저장'; }
+      toast(r.reason === 'out' ? '예보 제공 기간 외입니다. 날씨를 임의로 채우지 않았습니다.' : r.reason === 'nodata' ? '과거 실측 관측 자료가 없습니다. 현재 날씨로 대체하지 않았습니다.' : '날씨를 불러오지 못했습니다.', true);
+      return;
+    }
+    d.weather = r.text;
+    d.weatherData = {
+      date: d.date, siteId: d.siteId, source: r.kind, text: r.text,
+      code: r.day.code, tmin: r.day.tmin, tmax: r.day.tmax, precip: r.day.precip, pop: r.day.pop, wind: r.day.wind,
+      lat: t.lat, lng: t.lng, fetchedAt: new Date().toISOString(),
+    };
+    const input = document.querySelector('#logEditor [data-field="weather"]');
+    if (input) input.value = d.weather;
+    if (typeof scheduleLogSave === 'function') scheduleLogSave();
+    if (typeof renderLogEditor === 'function') renderLogEditor();
+    toast('작업일지에 날씨를 담았습니다.');
+  }
+
+  function updateLogHost(siteId, iso) {
+    const host = document.querySelector('[data-wx-log]');
+    if (!host) return;
+    host.setAttribute('data-wx-log', String(siteId || ''));
+    host.setAttribute('data-wx-date', String(iso || ''));
+    const d = State.logsUI && State.logsUI.draft;
+    const wd = d && d.weatherData;
+    const have = wd && String(wd.date) === String(iso) ? wd : null;
+    host.innerHTML = `${have ? `<div class="v1314-log-saved"><b>저장된 날씨</b><span>${esc0(have.text || '')}</span><small>${esc0(have.fetchedAt ? clock(Date.parse(have.fetchedAt)) + ' 저장' : '저장됨')} · 새로 조회해도 이 기록은 유지됩니다</small></div>` : '<small class="muted">이 현장·날짜의 날씨를 불러와 일지에 담을 수 있습니다.</small>'}
+      <div class="v1314-log-act"><button class="btn sm" type="button" data-wx-log-fill="1"${have ? ' disabled' : ''}>${have ? '저장된 날씨 유지' : '날씨 불러와 저장'}</button></div>`;
+    paintLog(host);
+  }
+
+  function paintLog(root) {
+    const host = (root || document).querySelector('[data-wx-log]');
+    if (!host) return;
+    /* 미리보기: 아직 저장 전이면 이 날짜의 날씨를 조용히 보여 준다(입력은 건드리지 않음). */
+    const saved = State.logsUI && State.logsUI.draft && State.logsUI.draft.weatherData;
+    if (saved) return;
+    const siteId = host.getAttribute('data-wx-log');
+    const iso = host.getAttribute('data-wx-date');
+    const t = targetFor({ kind: 'site', siteId });
+    if (!t.ok) {
+      const s0 = host.querySelector('small.muted');
+      if (s0 && t.reason === 'noloc') s0.textContent = '현장 위치를 등록하면 이 날짜의 날씨를 담을 수 있습니다.';
+      return;
+    }
+    dayWeather(t.lat, t.lng, iso).then((r) => {
+      if (!document.body.contains(host) || (State.logsUI.draft && State.logsUI.draft.weatherData)) return;
+      if (r.kind === 'none') return;
+      const s = host.querySelector('small.muted');
+      if (s) s.textContent = `이 날짜 날씨: ${r.text}`;
+    }).catch(() => {});
+  }
+
+  /* ---------------------------------------------------------------- 화면별 진입 */
+  function paint(name) {
+    const host = mount(name);
+    if (!host) return;
+    render(name, ctxFor(name));
+    ensure(name, ctxFor(name), {});
+  }
+
+  /* ---------------------------------------------------------------- 백그라운드 중단 */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      live.forEach((c) => { try { c.abort(); } catch (e) { /* ignore */ } });
+      live.clear();
+      return;
+    }
+    const name = State.screen === 'calc' ? 'calc' : State.screen === 'list' ? 'list' : State.screen === 'home' ? 'home' : '';
+    if (name && mount(name)) paint(name);
+  });
+
+  /* ---------------------------------------------------------------- 테스트·디버그 */
+  function stats() { return { version: VERSION, ttl: TTL, inflight: Object.keys(inflight).length }; }
+  function logState() {
+    const d = State.logsUI && State.logsUI.draft;
+    return d ? { weather: d.weather, weatherData: d.weatherData || null, date: d.date, siteId: d.siteId } : null;
+  }
+  function clearCache() {
+    try { localStorage.removeItem(LS_WX); localStorage.removeItem(LS_RG); } catch (e) { /* ignore */ }
+    Object.keys(archiveCache).forEach((k) => delete archiveCache[k]);
+    Object.keys(views).forEach((k) => delete views[k]);
+  }
+
+  const api = {
+    version: VERSION,
+    TTL, MANUAL_GAP,
+    paint, paintCalendar, calendarHTML,
+    logWeatherHTML, paintLog, updateLogHost, fillLogWeather: fillLogFromButton,
+    refresh, toggle, toggleMore, openDetail, openPicker, invalidate,
+    setService, serviceDefault, serviceUrl, serviceName,
+    alertsOf, dayWeather, weatherText,
+    cacheKey, cacheGet, clearCache, stats, logState,
+    _views: views,
+    todayISO, addDays,
+  };
+  return api;
+})();
+window.FM1314 = FM1314;
 
 
 /* ---------------------------------------------------------------- exports for core */
