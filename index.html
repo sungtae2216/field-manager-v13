@@ -11650,8 +11650,8 @@ function v1312AutoBasisHTML() {
     const src = s ? s.src : 'none';
     const pick = s ? s.pick : null;
     const contacts = own.length
-      ? own.map((x) => `${v139HLabel(x.board + dr, x.board + dr)}`).join(' / ')
-      : (pick ? `${v139HLabel(pick.board + dr, pick.board + dr)} (추정)` : '미측정');
+      ? own.map((x) => `${F(x.board + dr, 1)}전`).join(' / ')
+      : (pick ? `${F(pick.board + dr, 1)}전 (추정)` : '미측정');
     const detail = own.length
       ? own.map((x) => `${esc(pname(x.p))} ${F(x.staff, 1)}cm → ${F(x.board, 1)}전`).join(' · ')
       : (pick ? `${esc(pname(pick.p))} ${F(pick.staff, 1)}cm 로 추정` : '');
@@ -11690,7 +11690,7 @@ function v1312DirTableHTML() {
     return `<tr data-v1312dir="${d.k}">
       <td>${d.name}</td>
       <td>${b === null ? '—' : F(b, 1) + '전'}</td>
-      <td><b>${c === null ? '—' : v139HLabel(c, c)}</b></td>
+      <td><b>${c === null ? '—' : F(c, 1) + '전'}</b></td>
       <td>${gap === null ? '—' : F(gap, 1) + '전'}</td>
       <td>${v1312SideSrc(d.k, g) === 'drain' ? '실측' : v1312SideSrc(d.k, g) === 'est' ? '추정' : '미측정'}</td>
     </tr>`;
@@ -11969,10 +11969,10 @@ v135SecCard = function (g, P, key) {
   const rows = (s && s.list ? s.list : []).map((x) => {
     const c = x.board + dr;
     const dd = center === null ? null : center - c;
-    return `<tr data-v1312dr="${esc(x.p.id)}"><td>${esc(pname(x.p))}</td><td>${F(x.staff, 1)}</td><td>${F(x.board, 1)}</td><td><b>${v139HLabel(c, c)}</b></td><td>${dd === null ? '—' : F(dd, 1) + '전'}</td></tr>`;
+    return `<tr data-v1312dr="${esc(x.p.id)}"><td>${esc(pname(x.p))}</td><td>${F(x.staff, 1)}</td><td>${F(x.board, 1)}</td><td><b>${F(c, 1)}전</b></td><td>${dd === null ? '—' : F(dd, 1) + '전'}</td></tr>`;
   }).join('');
   const extra = `<div class="v12-secdet" data-v1312-sec="${key}">
-    ${gap === null ? '' : `<p class="v12-note">${s && s.src === 'est' ? '추정 접점' : '배수판 접점'} ${contact === null ? '—' : v139HLabel(contact, contact)} → 센터 ${center === null ? '—' : F(center, 1)}전 · 차이 <b>${F(gap, 1)}전</b></p>`}
+    ${gap === null ? '' : `<p class="v12-note">${s && s.src === 'est' ? '추정 접점' : '배수판 접점'} ${contact === null ? '—' : F(contact, 1) + '전'} → 센터 ${center === null ? '—' : F(center, 1)}전 · 차이 <b>${F(gap, 1)}전</b></p>`}
     ${rows ? `<div class="scroll v12-mtable"><table><thead><tr><th>배수판</th><th>스태프</th><th>높이</th><th>마감 접점</th><th>접점→센터</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="v12-note">이 방향에 실측 배수판이 없어 인접 배수판으로 추정했습니다.</p>'}
   </div>`;
   return html.replace(/<\/div>\s*$/, extra + '</div>');
