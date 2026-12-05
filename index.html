@@ -12967,7 +12967,8 @@ function v1315BasisOn() {
 }
 
 /* ④ 사이드 값은 ⑥ 낮춤을 건드리지 않는다(V13.13의 낮춤 동기화 제거).
-   v.side = 사이드 높이(0레벨 기준 전), v.offset = 하위 호환용 거울값. */
+   V13.15.1: 저장되는 값은 '배수판 상단 기준 상대 높이'다(절대 0레벨 높이가 아니다).
+   v.side = 사이드 높이(각 방향 배수판 상단 기준 전), v.offset = 하위 호환용 거울값. */
 v131SetSide = function (val) {
   const x = v131Clamp(Math.round(Number(val) * 10) / 10, -50, 50);
   v.side = String(Number.isFinite(x) ? x : 0);
