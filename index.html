@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.16.1</title>
+<title>운동장 종합관리 V13.17</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1939,6 +1939,71 @@ body::before {
 
 /* ⑧ 라벨 가독성: 캔버스 위 라벨 배경은 스크립트가 그린다 */
 
+/* ===================== V13.17 ⑧ 높이 기준 전환 =====================
+   3D 캔버스 바로 위 한 줄: [배수판 기준] / [센터 기준] + 0전 기준 안내.
+   버튼은 켜짐 = 초록 + ✓ (앱의 다른 토글과 같은 표기). */
+
+.v1317-bar{
+  margin:2px 0 6px;padding:8px 9px 7px;
+  border:1px solid #26372e;border-radius:11px;
+  background:linear-gradient(180deg,#111a15,#0c1310);
+}
+.v1317-bar .v1317-row{display:flex;align-items:center;gap:7px}
+.v1317-bar .v1317-lab{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  color:#8fb3a2;
+}
+.v1317-bar .v1317-btns{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+#app.calc .v1317-bar .v1317-b{
+  height:34px;min-width:0;padding:0 4px;border-radius:9px;
+  border:1px solid #2f3d35;background:#1b221d;color:#a9b8af;
+  font:800 12.5px/1 inherit;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#app.calc .v1317-bar .v1317-b.on{
+  background:#17915a;border-color:#26b378;color:#fff;
+  box-shadow:0 0 0 1px rgba(34,176,114,.45) inset;
+}
+#app.calc .v1317-bar .v1317-b:active{transform:translateY(1px)}
+.v1317-bar .v1317-cnt{
+  flex:0 0 auto;font-size:10px;font-weight:800;color:#7f9488;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.v1317-bar .v1317-cnt b{color:#cfe6d9;font-weight:900}
+.v1317-bar .v1317-note{
+  margin:6px 1px 0;font-size:10.5px;line-height:1.45;color:#93a89b;
+  letter-spacing:-.01em;
+}
+.v1317-bar .v1317-note b{color:#e9fff3;font-weight:900}
+.v1317-bar[data-v1317-basis="center"] .v1317-note b{color:#9fd0ff}
+.v1317-bar[data-v1317-basis="board"] .v1317-note b{color:#ffe9a8}
+
+/* ⑧ 요약 카드의 기준 줄 */
+.v137-sum .v137-sum-h small b{color:#cfe6d9}
+
+@media(max-width:360px){
+  #app.calc .v1317-bar .v1317-b{font-size:11.5px}
+  .v1317-bar .v1317-lab{display:none}
+}
+
+/* ④·⑧ 단면의 0전 기준선·교차점 */
+.v1317-seczero{font-size:8.5px;font-weight:700;fill:#cfe6d9;opacity:.9}
+.v1317-crossline{stroke:#ffe08a;stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+.v1317-crossdot{fill:#ffe08a;stroke:#3a2c06;stroke-width:.7}
+.v1317-crosslab{font-size:8.5px;font-weight:800;fill:#ffe9a8}
+.v1317-refline{stroke:#ffd21f;stroke-width:2.2}
+.v1317-reflab{font-size:8.5px;font-weight:800;fill:#ffe9a8}
+.v1317-crossrow{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin:4px 1px 0;padding:5px 8px;border-radius:8px;background:#0f1713;border:1px solid #24352b;font-size:10.5px;line-height:1.5;color:#b8cdc0}
+.v1317-crossrow b{color:#e9fff3;font-weight:800}
+.v1317-crossrow span b{color:#ffe9a8}
+/* ⑧ 표시 영역: 시설물·기준 표시 두 번째 줄 */
+.v12-disp .v1317-sh2{margin-top:7px}
+.v12-disp .v1317-facrow{grid-template-columns:repeat(3,1fr)}
+.v12-disp .v1317-facrow .v12-chip{min-height:40px;font-size:11.5px}
+.v12-disp .v1317-facrow .v12-chip{font-size:10.6px;line-height:1.22;word-break:keep-all;padding:0 3px;min-height:44px}
+.v1317-facnote{margin:5px 1px 0;font-size:10.5px;color:#a9c4b4;line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -1950,7 +2015,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.16.1</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.17</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2185,7 +2250,7 @@ body::before {
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.16.1", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.17", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -2286,7 +2351,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.16.1',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.17',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -4610,6 +4675,37 @@ function v135SecCard(g, P, key) {
      ④ 단면도와 같이 초록 곡선 끝이 배수판 상단에 정확히 닿는다. */
   const barTop = p.base === null || p.base === undefined || !Number.isFinite(Number(p.base)) ? 0 : Number(p.base);
   const barY = Y(barTop);
+  /* V13.17: 0전(기준 배수판) 기준선 · 배수판별 기준 대비 차이 · 0전 교차점(실제 곡선) */
+  let v17refMark = '';
+  let v17cross = '';
+  let v17metrics = '';
+  try {
+    const sideInfo = v1312Sides(g)[key];
+    const pickP = sideInfo && sideInfo.pick ? sideInfo.pick.p : null;
+    const refB = v1317RefBoard();
+    const isRefSide = !!(refB && pickP && refB.p && pickP.id === refB.p.id);
+    if (isRefSide && v1315Fin(barTop)) {
+      v17refMark = `<line x1="${(bx - 3).toFixed(1)}" y1="${barY.toFixed(1)}" x2="${(bx + 12).toFixed(1)}" y2="${barY.toFixed(1)}" class="v1317-refline"/>`
+        + `<text x="${(bx + 14).toFixed(1)}" y="${(barY - 5).toFixed(1)}" class="v1317-reflab">기준 ${esc(pname(refB.p))} 0전</text>`;
+    }
+    if (v1315Fin(barTop)) {
+      const rel = barTop;   /* 0레벨 = 기준 배수판 상단 */
+      v17metrics += metric('기준 대비', `<b>${rel > 0 ? '+' : ''}${v135F(rel, 1)}전</b>`);
+    }
+    const cr = v1317Cross(key, g);
+    if (cr && cr.found && v1315Fin(cr.dEdgeToCross)) {
+      const xc = bx + (cr.dEdgeToCross / Math.max(1e-9, cr.total)) * bw;
+      const yc = Y(0);
+      v17cross = `<line x1="${xc.toFixed(1)}" y1="${(by - 2).toFixed(1)}" x2="${xc.toFixed(1)}" y2="${(by + bh).toFixed(1)}" class="v1317-crossline"/>`
+        + `<path d="M${xc.toFixed(1)} ${(yc - 4.4).toFixed(1)}L${(xc + 4.4).toFixed(1)} ${yc.toFixed(1)}L${xc.toFixed(1)} ${(yc + 4.4).toFixed(1)}L${(xc - 4.4).toFixed(1)} ${yc.toFixed(1)}Z" class="v1317-crossdot"/>`
+        + `<text x="${v131Clamp(xc, bx + 14, bx + bw - 14).toFixed(1)}" y="${(by + 7).toFixed(1)}" text-anchor="middle" class="v1317-crosslab">0전 ${F(cr.dEdgeToCross, 2)}m</text>`;
+      v17metrics += metric('0전 교차', F(cr.dEdgeToCross, 2) + 'm') + metric('교차→센터', F(cr.dCrossToCenter, 2) + 'm');
+    } else {
+      v17metrics += metric('0전 교차점', '<small>없음</small>') + metric('교차→센터', '—');
+    }
+    const gap = v1317BoardGap(key, g);
+    v17metrics += metric('기준 배수판', gap === null ? '—' : F(gap, 2) + 'm');
+  } catch (err) { /* ignore */ }
   const zeroLy = zeroY + 11;
   let sideLy = sideY - 5;
   if (Math.abs(sideLy - zeroLy) < 12) sideLy = zeroLy + 12;
@@ -4627,11 +4723,13 @@ function v135SecCard(g, P, key) {
       <line x1="${bx}" y1="${zeroY.toFixed(1)}" x2="${bx + bw}" y2="${zeroY.toFixed(1)}" class="v135-zero"/>
       <path d="${path}" class="v135-line"/>
       <line x1="${bx}" y1="${sideY.toFixed(1)}" x2="${bx + bw}" y2="${sideY.toFixed(1)}" class="v135-side"/>
+      ${v17cross}
       ${p.off > 0.001 ? `<line x1="${offX.toFixed(1)}" y1="${by}" x2="${offX.toFixed(1)}" y2="${by + bh}" class="v135-offline"/><circle cx="${offX.toFixed(1)}" cy="${offY.toFixed(1)}" r="3.6" class="v135-offdot"/>` : ''}
       <circle cx="${bx + bw}" cy="${topY.toFixed(1)}" r="4.2" class="v135-cdot"/>
       <text x="${bx}" y="${by + bh + 15}" class="v135-ax">${from}</text>
       <text x="${bx + bw}" y="${by + bh + 15}" text-anchor="end" class="v135-ax">센터</text>
-      <text x="${bx + bw - 2}" y="${zeroLy.toFixed(1)}" text-anchor="end" class="v135-ax">0레벨(배수판)</text>
+      <text x="${bx + bw - 2}" y="${zeroLy.toFixed(1)}" text-anchor="end" class="v135-ax">${esc(v1317ZeroLineText())}</text>
+      ${v17refMark}
       ${p.off > 0.001 ? `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">띄움 ${F(p.off, 2)}m · ${v135F(p.h, 1)}전</text>` : `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">${Math.abs((p.h ?? 0) - barTop) < 0.05 ? '접점' : '사이드'} ${v135F(p.h, 1)}전</text>`}
       <text x="${bx + bw - 2}" y="${(topY - 10).toFixed(1)}" text-anchor="end" class="v135-ax">센터 ${v135F(P.center, 1)}전</text>
       <text x="${bx + 3}" y="${by + 8}" class="v135-ax">배수로 ${v135F(p.base, 1)}전</text>
@@ -4643,7 +4741,9 @@ function v135SecCard(g, P, key) {
       ${metric('연결 구배', grade === null ? '—' : F(grade, 2) + '%')}
       ${metric('센터 T', tT === null ? '<small>실측 후</small>' : F(tT) + 'cm')}
       ${metric('높이 차', has ? `<span style="color:${grade === null ? 'inherit' : grade < 0 ? 'var(--red)' : 'inherit'}">${v135F(P.center - p.h, 1)}전</span>` : '—')}
+      ${v17metrics}
     </div>
+    ${v1317FacilityNote([key]) ? `<p class="v1317-facnote">이 면 주변: ${esc(v1317FacilityNote([key]))}</p>` : ''}
   </div>`;
 }
 
@@ -5995,8 +6095,12 @@ const V137_SCOPE = [['all', '전체 동일'], ['lr', '좌우 동일'], ['tb', '�
 
 function v137Blank() {
   return {
-    tg: { shade: true, hmap: false, slope: false, water: false, labels: true, explode: false, handles: true, minvis: true, centerRel: true, flowDrop: false },
+    tg: { shade: true, hmap: false, slope: false, water: false, labels: true, explode: false, handles: true, minvis: true, centerRel: true, flowDrop: false,
+      /* V13.17: 시설물·기준 배수판·0전 기준선·0전 교차점 표시(기본 켜짐) */
+      podium: true, building: true, entry: true, refBoard: true, zeroLine: true, cross: true },
     water: 'all', sec: { axis: 'long', pos: 0.5 }, scope: 'all', hl: false,
+    /* V13.17: 높이 기준 — 'center' = 센터 0전(기본), 'board' = 0전 기준 배수판 */
+    basis: 'center',
   };
 }
 
@@ -6013,6 +6117,7 @@ function v137Store() {
   s.sec.pos = v131Clamp(Number(s.sec.pos), 0, 1);
   if (!V137_SCOPE.some((x) => x[0] === s.scope)) s.scope = 'all';
   if (typeof s.hl !== 'boolean') s.hl = false;
+  if (s.basis !== 'board' && s.basis !== 'center') s.basis = 'center';
   v.v137 = s;
   return s;
 }
@@ -6060,15 +6165,17 @@ function v137Summary(g, P) {
 
 function v137SummaryHTML(g, P) {
   const s = v137Summary(g, P);
+  /* V13.17: 이 카드의 높이도 3D 화면과 같은 기준(배수판/센터) 하나로 표시한다. */
+  const z = v1317Zero(g, P);
   const row = (k, v2, unit) => `<div class="v137-sumrow"><span>${k}</span><b>${v2}${unit ? `<small>${unit}</small>` : ''}</b></div>`;
   return `<div class="panel v135 v137-sum" id="v137sumbox">
-    <div class="v137-sum-h"><b>입체면도 요약</b><small>과장 배율과 무관한 실제 값</small></div>
+    <div class="v137-sum-h"><b>입체면도 요약</b><small>과장 배율과 무관한 실제 값 · <b data-v1317-sum-basis="1">${esc(v1317LegendMode())}</b></small></div>
     <div class="v137-sum-grid">
       ${row('가로 × 세로', `${v135F(s.L, 1)} × ${v135F(s.W, 1)}`, 'm')}
-      ${row('최고 높이', v135F(s.hmax, 1), '전')}
-      ${row('최저 높이', v135F(s.hmin, 1), '전')}
-      ${row('센터 높이', v135F(s.center, 1), '전')}
-      ${row('평균 높이', v135F(s.avg, 1), '전')}
+      ${row('최고 높이', v1317Fmt(s.hmax, z, 1), '전')}
+      ${row('최저 높이', v1317Fmt(s.hmin, z, 1), '전')}
+      ${row('센터 높이', v1317Fmt(s.center, z, 1), '전')}
+      ${row('평균 높이', v1317Fmt(s.avg, z, 1), '전')}
       ${row('석분 평균 두께', v135F(s.dust, 1), '전')}
       ${row('골재 평균 두께', v135F(s.agg, 1), '전')}
       ${row('자재층 수', String(s.layers), '층')}
@@ -6349,6 +6456,10 @@ function v137Paint() {
   }
   const st = v135Store(), C = st.view, R = v137Store();
   const P = v135Params(g, 'draft');
+  try { v1317BarSync(); } catch (err) { /* ignore */ }
+  /* V13.17: 이 화면의 모든 수치가 쓰는 하나의 0점(배수판 기준 0 · 센터 기준 센터 높이). */
+  const Z7 = v1317Zero(g, P);
+  const vZ = (x) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? null : Number(x) - Z7);
   const L = g.L, W = g.W;
   const exag = C.exag;
 
@@ -6639,6 +6750,72 @@ function v137Paint() {
     ctx.restore();
   }
 
+  /* ---------------------------------------------------------- V13.17 기준선·시설물
+     0전 = ⑥ 기준 배수판 상단. 다른 배수판 높이와 무관하게 이 높이에 고정한다.
+     시설물은 ⑥ 주변 환경 설정 위치를 실제 좌표로 옮겨 그린다(높이 데이터는 만들지 않는다). */
+  const TG17 = v1317FacilitiesOn();
+  const refB17 = v1317RefBoard();
+  if (TG17.zeroLine) {
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+    ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    const ring0 = [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(([X, Y]) => proj(X, Y, Zof(0)));
+    ring0.forEach((q, i) => { if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+    /* 기준선 이름은 모델 위가 아니라 캔버스 왼쪽 위에 고정해 곡선·수치를 가리지 않는다. */
+    ctx.font = '800 10.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+    ctx.textAlign = 'left';
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+    ctx.strokeText(v1317ZeroLineText(true), 8, 13);
+    ctx.fillStyle = '#f4f7f5';
+    ctx.fillText(v1317ZeroLineText(true), 8, 13);
+    ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+    ctx.lineWidth = 1.15;
+    ctx.beginPath(); ctx.moveTo(8, 20); ctx.lineTo(46, 20); ctx.stroke();
+  }
+  const crossTxt = [];
+  if (TG17.cross) {
+    ctx.save();
+    V135_DIRS.forEach((d) => {
+      const cr = v1317Cross(d.k, g);
+      if (!cr || !cr.found || !Number.isFinite(cr.dEdgeToCross)) return;
+      const cxN = v131Clamp(g.cx ?? 0.5, 0, 1), cyN = v131Clamp(g.cy ?? 0.5, 0, 1);
+      const from = d.a === 0 ? 0 : 1;
+      const u = from + (cxN - from) * (cr.dEdgeToCross / Math.max(1e-9, Math.abs((d.axis === 'long' ? cxN : cyN) - from) * (d.axis === 'long' ? L : W)));
+      const X = d.axis === 'long' ? (u - 0.5) * L : (cxN - 0.5) * L;
+      const Y = d.axis === 'long' ? (cyN - 0.5) * W : (u - 0.5) * W;
+      const q = proj(X, Y, Zof(0));
+      ctx.beginPath();
+      ctx.moveTo(q.x, q.y - 4.6); ctx.lineTo(q.x + 4.6, q.y); ctx.lineTo(q.x, q.y + 4.6); ctx.lineTo(q.x - 4.6, q.y);
+      ctx.closePath();
+      ctx.fillStyle = '#ffe9a8';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(30,22,4,0.9)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      /* 거리 숫자는 캔버스 아래 한 줄 요약으로 모아 곡선·수치를 가리지 않는다. */
+      crossTxt.push(`${d.name} ${F(cr.dEdgeToCross, 1)}m`);
+    });
+    ctx.restore();
+    if (crossTxt.length) {
+      ctx.save();
+      ctx.textAlign = 'right';
+      ctx.font = '800 9.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+      const line = `0전 교차 ${crossTxt.join(' · ')}`;
+      ctx.strokeText(line, cssW - 6, 27);
+      ctx.fillStyle = '#ffe9a8';
+      ctx.fillText(line, cssW - 6, 27);
+      ctx.restore();
+    }
+  }
+
   /* 석분 포설 시작 경계 */
   const insL = Math.min(P.dirs.left.off, L / 2), insR = Math.min(P.dirs.right.off, L / 2);
   const insB = Math.min(P.dirs.bottom.off, W / 2), insT = Math.min(P.dirs.top.off, W / 2);
@@ -6839,7 +7016,7 @@ function v137Paint() {
     const ty = d.axis === 'long' ? nm : mm / W;
     const hh = v135Surface(v131Clamp(tx, 0, 1), v131Clamp(ty, 0, 1), g, P);
     const q = proj(X, Y, Zof(hh === null ? p.h : hh));
-    if (R.tg.labels && !R.tg.flowDrop) addLabel(`${d.name} ${v135F(p.h, 1)}전`, q.x, q.y + (d.k === 'top' ? -16 : 16), '#ffe9a8', 11.5, true);
+    if (R.tg.labels && !R.tg.flowDrop) addLabel(`${d.name} ${v135F(vZ(p.h), 1)}전`, q.x, q.y + (d.k === 'top' ? -16 : 16), '#ffe9a8', 11.5, true);
     /* 드래그 핸들 */
     const edgeX = d.axis === 'long' ? (d.a === 0 ? -L / 2 : L / 2) : X;
     const edgeY = d.axis === 'long' ? Y : (d.a === 0 ? -W / 2 : W / 2);
@@ -6857,7 +7034,7 @@ function v137Paint() {
       wx: vx / vlen, wy: vy / vlen, mperpx: distM / vlen, hperpx: Math.min(100 / Math.max(1e-6, sc * exag), Math.max(0.15, spread / 200)),
     });
   });
-  addLabel(`센터 ${v135F(cH === null ? P.center : cH, 1)}전`, cTop.x, cTop.y - 14, '#ffc9c9', 12, true);
+  addLabel(`센터 ${v135F(vZ(cH === null ? P.center : cH), 1)}전`, cTop.x, cTop.y - 14, '#ffc9c9', 12, true);
 
   /* 최고·최저점 */
   let hi = { h: -Infinity, i: 0, j: 0 }, lo2 = { h: Infinity, i: 0, j: 0 };
@@ -6868,29 +7045,87 @@ function v137Paint() {
   }
   if (R.tg.labels && !R.tg.flowDrop && hi.h > lo2.h + 0.05) {
     const a = surf[hi.j][hi.i], b = surf[lo2.j][lo2.i];
-    addLabel(`최고 ${v135F(hi.h, 1)}전`, a.x, a.y - 22, '#ffd0a8', 11);
-    addLabel(`최저 ${v135F(lo2.h, 1)}전`, b.x, b.y + 14, '#a8d8ff', 11);
+    addLabel(`최고 ${v135F(vZ(hi.h), 1)}전`, a.x, a.y - 22, '#ffd0a8', 11);
+    addLabel(`최저 ${v135F(vZ(lo2.h), 1)}전`, b.x, b.y + 14, '#a8d8ff', 11);
   }
-  /* 배수로 라벨 */
-  if (C.tg.drain && R.tg.labels) {
-    /* V13.12: 배수판 라벨도 실측 높이 위치에 붙인다(높은 쪽 0전 · 낮은 쪽 -18전 확인). */
-    const dg2 = v1312DrainGeom(g);
-    const seen = new Set();
-    dg2.pts.forEach((q) => {
-      const key = q.side;
-      if (seen.has(key)) return;
-      seen.add(key);
-      const c = proj((q.xy[0] - 0.5) * L, (q.xy[1] - 0.5) * W, Zof(q.h));
-      /* V13.16: 기본은 '센터 기준 높이 차이'(예: 센터 대비 -27전). 토글을 끄면 0레벨 기준. */
-      const lab = R.tg.centerRel ? `배수판 ${v135F(q.h - P.center, 1)}전` : `배수판 ${F(q.h, 1)}전`;
-      addLabel(lab, c.x, c.y + 10, R.tg.centerRel ? '#b9e3ff' : '#c9d2d8', 10);
+  /* 배수판 라벨 — V13.17: 모서리 몇 개가 아니라 ⑥에 등록된 배수판을 전부 표시한다.
+     값은 화면의 기준 하나(배수판 0전 / 센터 0전)로만 적는다. */
+  const bpts = v1317BoardPoints(g, P);
+  if (C.tg.drain) {
+    const refId = v1317RefId();
+    const cxT = v131Clamp(g.cx ?? 0.5, 0, 1), cyT = v131Clamp(g.cy ?? 0.5, 0, 1);
+    bpts.forEach((bp) => {
+      const hh = bp.h === null ? 0 : bp.h;
+      const c = proj((bp.x - 0.5) * L, (bp.y - 0.5) * W, Zof(hh));
+      const isRef = !!refId && bp.id === refId;
+      /* 마커: 측정=파랑 사각 · 미측정=회색 · 기준(0전)=노란 사각 + 테두리 */
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(c.x - 3, c.y - 3, 6, 6);
+      ctx.fillStyle = !bp.measured ? 'rgba(168,176,172,0.9)' : (isRef ? '#ffd21f' : '#7fd0ff');
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(4,16,28,0.9)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      if (isRef) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 6.6, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,210,31,0.95)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      ctx.restore();
+      if (!R.tg.labels) return;
+      const lab = bp.measured
+        ? `배수판 ${v135F(vZ(bp.h), 1)}전${isRef ? ' · 기준' : ''}`
+        : `배수판 ${pname({ id: bp.id })} 미측정`;
+      /* 라벨은 면 바깥쪽에 붙여 한 곳에 몰리지 않게 한다. */
+      const ax = Math.sign(bp.x - cxT) || (bp.x >= 0.5 ? 1 : -1);
+      const ay = Math.sign(bp.y - cyT) || (bp.y >= 0.5 ? 1 : -1);
+      const c2 = proj((bp.x - 0.5) * L + ax * L * 0.02, (bp.y - 0.5) * W + ay * W * 0.02, Zof(hh));
+      let vx = c2.x - c.x, vy = c2.y - c.y;
+      const vl = Math.hypot(vx, vy) || 1;
+      vx /= vl; vy /= vl;
+      addLabel(lab, c.x + vx * 20, c.y + vy * 14, isRef ? '#ffe9a8' : (bp.measured ? '#b9e3ff' : '#a8b8ae'), 10, isRef);
     });
-    if (!dg2.pts.length) {
+    if (!bpts.length) {
       const ring = [[0, 0], [L, 0], [L, W], [0, W]].map(([x, y]) => proj(x - L / 2, y - W / 2, Zof(0)));
       ring.forEach((q) => addLabel('배수로', q.x, q.y + 9, '#c9d2d8', 10));
     }
   }
 
+  if (TG17.podium || TG17.building || TG17.entry) {
+    const facs = v1317Facilities();
+    ctx.save();
+    facs.forEach((fc) => {
+      if (fc.k === 'podium' && !TG17.podium) return;
+      if (fc.k === 'school' && !TG17.building) return;
+      if (fc.k === 'entry' && !TG17.entry) return;
+      const off = 0.02;
+      const out = fc.edge === 'left' ? [-off, 0] : fc.edge === 'right' ? [off, 0]
+        : fc.edge === 'bottom' ? [0, -off] : [0, off];
+      const X = (fc.x - 0.5 + out[0]) * L, Y = (fc.y - 0.5 + out[1]) * W;
+      const hh = fc.edge === 'left' ? v135Surface(0, fc.y, g, P) : fc.edge === 'right' ? v135Surface(1, fc.y, g, P)
+        : fc.edge === 'bottom' ? v135Surface(fc.x, 0, g, P) : v135Surface(fc.x, 1, g, P);
+      const q = proj(X, Y, Zof(hh === null ? 0 : hh));
+      const isEntry = fc.k === 'entry';
+      ctx.beginPath();
+      if (isEntry) { ctx.rect(q.x - 6, q.y - 3, 12, 6); } else { ctx.rect(q.x - 4, q.y - 4, 8, 8); }
+      ctx.fillStyle = fc.color;
+      ctx.globalAlpha = 0.92;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      const ox = fc.edge === 'left' ? -26 : fc.edge === 'right' ? 26 : 0;
+      const oy = fc.edge === 'bottom' ? 20 : fc.edge === 'top' ? -16 : 0;
+      const fx = v131Clamp(q.x + ox, 24, cssW - 24);
+      const fy = v131Clamp(q.y + oy, 30, cssH - 40);
+      addLabel(fc.name, fx, fy, fc.color === '#8b93a1' ? '#dfe6ea' : '#ffd7a0', 10, true);
+    });
+    ctx.restore();
+  }
   /* 겹침 방지: y가 가까우면 아래로 밀기 */
   labels.sort((a, b) => a.y - b.y);
   const placed = [];
@@ -7011,6 +7246,10 @@ function v137Paint() {
     flow: { arrows: flow.arrows.length, drawn: flowDrawn.length, pools: flow.pools.length, mode: R.water, flat: !!flow.flat, N: flow.N || 0 },
     flowDetail: flowDrawn,
     heightRange: { min: hmin, max: hmax },
+    /* V13.17: 화면이 쓴 기준과 표시값(검증용) */
+    basis: v1317Basis(), zero: Z7,
+    showRange: { min: vZ(hmin), max: vZ(hmax) },
+    boards: bpts, refId: v1317RefId(), legend: v1317LegendMode(),
     centerRel: !!R.tg.centerRel, flowDrop: !!R.tg.flowDrop, flowRows,
     labels: placed.length, ratio, layers: drawLayers.length, exploded: !!R.tg.explode,
     labelList: placed.map((l) => ({ text: l.text, x: Math.round(l.x), y: Math.round(l.y), size: l.size })),
@@ -7021,11 +7260,11 @@ function v137Paint() {
     if (bar) {
       const lo = bar.querySelector('[data-cbmin]');
       const hi = bar.querySelector('[data-cbmax]');
-      if (lo) lo.textContent = `${v135F(hmin, 1)}전`;
-      if (hi) hi.textContent = `${v135F(hmax, 1)}전`;
+      if (lo) lo.textContent = `${v135F(vZ(hmin), 1)}전`;
+      if (hi) hi.textContent = `${v135F(vZ(hmax), 1)}전`;
       let mode = bar.querySelector('[data-cbmode]');
       if (!mode) { mode = document.createElement('small'); mode.dataset.cbmode = '1'; bar.appendChild(mode); }
-      mode.textContent = R.tg.centerRel ? '배수판 = 센터 대비' : '배수판 = 0레벨';
+      mode.textContent = v1317LegendMode();
       bar.hidden = false;
     }
     const box = document.getElementById('v137flow');
@@ -7035,8 +7274,8 @@ function v137Paint() {
         const sorted = [...flowRows].sort((a, b) => a.h - b.h);
         const low = sorted[0], high = sorted[sorted.length - 1];
         box.hidden = false;
-        box.innerHTML = `<div class="fl-h"><b>센터 ${v135F(P.center, 1)}전 → 4방향 낙차</b><small>가장 낮은 곳 <b>${esc(low.name)} ${v135F(low.h, 1)}전</b> · 가장 높은 곳 <b>${esc(high.name)} ${v135F(high.h, 1)}전</b></small></div>
-          <div class="fl-row">${sorted.map((r) => `<span class="fl-i${r.k === low.k ? ' low' : r.k === high.k ? ' high' : ''}">${r.k === low.k ? '↓ 최저 ' : r.k === high.k ? '↑ 최고 ' : ''}${esc(r.name)} <em>${v135F(r.h, 1)}전</em> · 낙차 ${v135F(r.drop, 1)}전 · ${v135F(r.gradeM, 2)}%</span>`).join('')}</div>`;
+        box.innerHTML = `<div class="fl-h"><b>센터 ${v135F(vZ(P.center), 1)}전 → 4방향 낙차</b><small>가장 낮은 곳 <b>${esc(low.name)} ${v135F(vZ(low.h), 1)}전</b> · 가장 높은 곳 <b>${esc(high.name)} ${v135F(vZ(high.h), 1)}전</b></small></div>
+          <div class="fl-row">${sorted.map((r) => `<span class="fl-i${r.k === low.k ? ' low' : r.k === high.k ? ' high' : ''}">${r.k === low.k ? '↓ 최저 ' : r.k === high.k ? '↑ 최고 ' : ''}${esc(r.name)} <em>${v135F(vZ(r.h), 1)}전</em> · 낙차 ${v135F(r.drop, 1)}전 · ${v135F(r.gradeM, 2)}%</span>`).join('')}</div>`;
       }
     }
   })();
@@ -7046,7 +7285,7 @@ function v137Paint() {
   ctx.fillText(`${ratio} · 가로 ${F(L, 1)}m × 세로 ${F(W, 1)}m`, 8, cssH - 26);
   ctx.fillStyle = '#7f9488';
   const extra = R.tg.explode ? ` · 분해도 ${drawLayers.length}층` : (layers.length ? ` · 자재 ${layers.length}층` : '');
-  ctx.fillText(`최고 ${v135F(hmax, 1)}전 · 최저 ${v135F(hmin, 1)}전${extra} · ${v1312StageName()} 보기`, 8, cssH - 11);
+  ctx.fillText(`최고 ${v135F(vZ(hmax), 1)}전 · 최저 ${v135F(vZ(hmin), 1)}전${extra} · ${v1312StageName()} 보기`, 8, cssH - 11);
   if (minVisApplied) {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#f0cf8a';
@@ -12306,6 +12545,14 @@ function v1312StageBarHTML() {
     <p class="v12-note ${note.tone === 'warn' ? 'warn' : ''}" id="v1312stagenote">${esc(note.text)}</p>
   </div>`;
 }
+function v1317FacilityChipsHTML() {
+  const R = v137Store();
+  const items = [
+    ['podium', '조회대 표시'], ['building', '건물 표시'], ['entry', '차량 진입로 표시'],
+    ['refBoard', '기준 배수판 표시'], ['zeroLine', '0레벨 기준선 표시'], ['cross', '0전 교차점·거리'],
+  ];
+  return `<div class="v12-chip-row v1317-facrow" data-v1317-facrow="1">${items.map(([k, lab]) => v1312Chip(lab, !!R.tg[k], 'v137-toggle', k)).join('')}</div>`;
+}
 function v1312DispBarHTML() {
   const C = v135Store().view, R = v137Store();
   const items = [
@@ -12322,6 +12569,8 @@ function v1312DispBarHTML() {
   return `<div class="v12-disp" id="v1312dispbar">
     <div class="v12-sh"><b>표시</b><small>켜짐 = 초록 + ✓</small></div>
     <div class="v12-chip-row">${html}</div>
+    <div class="v12-sh v1317-sh2"><b>시설물·기준 표시</b><small>⑥ 주변 환경 설정과 연동 · 끄면 숨김</small></div>
+    ${v1317FacilityChipsHTML()}
   </div>`;
 }
 function v1312WaterBarHTML() {
@@ -12419,6 +12668,7 @@ function v1312View() {
         <div class="v135-title"><b>3D 입체면도</b><span class="v135-badge" id="v135ratio"></span></div>
         <small id="v135viewName"></small>
       </div>
+      ${v1317BarHTML(g, P)}
       <div class="v137-cvwrap v12-cvwrap">
         <canvas id="v135canvas" class="v135-canvas" aria-label="운동장 3D 입체면도 · 끌어서 회전, 두 손가락으로 확대·이동, 핸들로 폭·높이 조절"></canvas>
         <div class="v137-badge" id="v137badge" hidden></div>
@@ -13400,6 +13650,27 @@ function v1315SecSVG(axis) {
   };
   const dot = (x, val) => (v1315Fin(val) ? `<circle cx="${x.toFixed(1)}" cy="${Y(val).toFixed(1)}" r="4.4" class="v1313-dot"/>` : '');
   const lab = (x, val, txt, anchor) => (v1315Fin(val) ? `<text x="${(x + (anchor === 'end' ? -6 : 6)).toFixed(1)}" y="${(Y(val) - 11).toFixed(1)}" text-anchor="${anchor}" class="v1313-lab">${esc(txt)}</text>` : '');
+  /* V13.17: 0전 교차점(실제 H() 곡선) — 배수판 끝에서 0전까지의 수평거리 */
+  let v17crossSvg = '';
+  let v17crossCards = '';
+  try {
+    [[E0, x0, 1], [E1, x0 + w, -1]].forEach(([e, xe, dir]) => {
+      void xe;
+      const cr = v1317Cross(e.k, geo());
+      if (!cr || !v1315Fin(cr.total) || cr.total <= 0) return;
+      if (cr.found && v1315Fin(cr.dEdgeToCross)) {
+        const dEdge = dir > 0 ? cr.dEdgeToCross : cr.total - cr.dEdgeToCross;
+        const xc = Xd(v131Clamp(dEdge, 0, cr.total));
+        v17crossSvg += `<line x1="${xc.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${xc.toFixed(1)}" y2="${(y0 + h).toFixed(1)}" class="v1317-crossline"/>`
+          + `<path d="M${xc.toFixed(1)} ${(zeroY - 4.2).toFixed(1)}L${(xc + 4.2).toFixed(1)} ${zeroY.toFixed(1)}L${xc.toFixed(1)} ${(zeroY + 4.2).toFixed(1)}L${(xc - 4.2).toFixed(1)} ${zeroY.toFixed(1)}Z" class="v1317-crossdot"/>`
+          + `<text x="${v131Clamp(xc, x0 + 12, x0 + w - 12).toFixed(1)}" y="${(y0 + h - 3).toFixed(1)}" text-anchor="middle" class="v1317-crosslab">0전 ${F(cr.dEdgeToCross, 2)}m</text>`;
+      }
+      const gap = v1317BoardGap(e.k, geo());
+      v17crossCards += cr.found && v1315Fin(cr.dEdgeToCross)
+        ? `<div class="v1317-crossrow"><b>${esc(e.label)}</b><span>0전 교차 <b>${F(cr.dEdgeToCross, 2)}m</b> · 교차→센터 ${F(cr.dCrossToCenter, 2)}m · 배수로→센터 ${F(cr.total, 2)}m · 기준 배수판까지 ${gap === null ? '—' : F(gap, 2) + 'm'}</span></div>`
+        : `<div class="v1317-crossrow"><b>${esc(e.label)}</b><span>0전 교차점 없음 · 배수로→센터 ${F(cr.total, 2)}m · 기준 배수판까지 ${gap === null ? '—' : F(gap, 2) + 'm'}</span></div>`;
+    });
+  } catch (err) { /* ignore */ }
   const diff = (v1315Fin(E0.contact) && v1315Fin(E1.contact)) ? Math.abs(E1.contact - E0.contact) : null;
   const diffX = x0 + w + 9;
   const diffBlock = (diff !== null && diff > 0.05) ? `
@@ -13431,7 +13702,8 @@ function v1315SecSVG(axis) {
     <path d="${d}L${X(last).toFixed(1)} ${baseY.toFixed(1)}L${X(first).toFixed(1)} ${baseY.toFixed(1)}Z" class="v131-secfill"/>
     ${bar(x0 - 5, E0.board)}${bar(x0 + w - 5, E1.board)}
     <line x1="${x0}" y1="${zeroY.toFixed(1)}" x2="${x0 + w}" y2="${zeroY.toFixed(1)}" class="v1313-zero"/>
-    <text x="${x0 - 8}" y="${(zeroY + 3.5).toFixed(1)}" text-anchor="end" class="v131-ax">0</text>
+    <text x="${x0 - 8}" y="${(zeroY + 3.5).toFixed(1)}" text-anchor="end" class="v131-ax">0전</text>
+    ${v17crossSvg}
     <path d="${d}" class="v131-secline"/>
     ${insetAt(E0, x0, 1)}${insetAt(E1, x0 + w, -1)}
     ${dot(x0, E0.contact)}${dot(x0 + w, E1.contact)}
@@ -13521,11 +13793,14 @@ function v1315SecBlockHTML(axis, host, svgId) {
     return n ? `${e.label} ${n}` : e.label;
   };
   const title = axis === 'short' ? '짧은쪽 단면' : '긴쪽 단면';
-  const sub = len ? `${axis === 'short' ? '세로' : '가로'} ${F(len, 1)}m · ${nm(ends[0])} ↔ 센터 ↔ ${nm(ends[1])}` : '규격 미입력';
+  const sub = (len ? `${axis === 'short' ? '세로' : '가로'} ${F(len, 1)}m · ${nm(ends[0])} ↔ 센터 ↔ ${nm(ends[1])}` : '규격 미입력')
+    + ` · ${v1317ZeroLineText()}`;
   return `<section class="v1315-secblock" data-sec="${axis}">
     <div class="v1315-sech"><b>${title}</b><span class="v1315-secbadge">${axis === 'short' ? '메인' : '함께 보기'}</span><small>${esc(sub)}</small></div>
     <svg id="${svgId}" viewBox="0 0 340 152" class="v131-sec" aria-label="${title} 단면도">${axis === 'short' ? v1315SecSVG('short') : v1315SecSVG('long')}</svg>
     <div id="${host}" class="v1313-cards">${v1315SecCardsHTML(axis)}</div>
+    ${v1317CrossRowsHTML(axis === 'short' ? ['bottom', 'top'] : ['left', 'right'])}
+    ${v1317FacilityNote(axis === 'short' ? ['bottom', 'top'] : ['left', 'right']) ? `<p class="v1317-facnote">주변 시설: ${esc(v1317FacilityNote(axis === 'short' ? ['bottom', 'top'] : ['left', 'right']))}</p>` : ''}
   </section>`;
 }
 
@@ -13647,7 +13922,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------------------------------------------------------- 8. 확인용 API */
 window.__FM1315 = {
-  version: '13.16.1',
+  version: '13.17',
   sideH() { return v1315SideH(); },
   inset() { return v1315InsetM(); },
   insetH(side) { const k = side || 'bottom'; return v1315InsetH(k, v1312SideContact(k, geo()), geo()); },
@@ -13839,7 +14114,7 @@ v1312Reset = function () {
 };
 
 window.__FM13151 = {
-  version: '13.16.1',
+  version: '13.17',
   stats() { return { ...v13151Stats }; },
   resetStats() { Object.keys(v13151Stats).forEach((k) => { v13151Stats[k] = 0; }); return true; },
   clear() { v13151Clear(); return true; },
@@ -14202,7 +14477,7 @@ try {
 
 /* ---------------------------------------------------------- 3. 바깥에 알리는 확인용 API */
 window.__FM1316 = {
-  version: '13.16.1',
+  version: '13.17',
   setDirAdj(k, kind, val) { return v1316AdjSet(k, kind || 'h', val); },
   clearDirAdj(k) { v1316AdjClear(k); return v1316AdjFor(k); },
   adj(k) { return { ...v1316AdjFor(k) }; },
@@ -14214,6 +14489,449 @@ window.__FM1316 = {
   fillInfo() { return v1316FillInfo(); },
   fill(x, y) { return v1310FillAt(x, y, geo()); },
   conflicts() { return v139Conflicts(geo()); },
+};
+
+/* ===================== V13.17 ⑧ 입체면도 높이 기준 통일 · 등록 배수판 전체 표시 =====================
+   보기 기준만 바꾼다. 계산식·물량·단면도·측량값·저장 구조는 건드리지 않는다.
+   · [배수판 기준] = ⑥ 덴바·평면도에서 0전으로 지정한 배수판(없으면 가장 높은 배수판)을 0전으로 본다.
+       → 0레벨 절대값(설계면·배수판·최고/최저·범례)을 그대로 쓴다. 값은 이미 그 배수판 상단이 0이다.
+   · [센터 기준]   = 센터를 0전으로 본다. → 모든 표시값 = (0레벨 값 − 센터 높이)
+   한 화면(3D 미니맵 라벨·컬러 범례·높낮이 요약·높낮이 흐름)은 선택한 기준 하나만 쓴다.
+   ⑥에서 등록·측정된 배수판은 모서리 몇 개가 아니라 전부 마커+수치로 표시한다. */
+
+const V1317_OFF_MAX = 20;   /* 20m를 넘는 '띄움'은 옛 버전의 공통값 — 띄움으로 보지 않는다 */
+/* 옛 버전이 저장한 20m 넘는 공통 띄움을 한 번 걷어낸다(측량값·다른 설정은 건드리지 않는다).
+   남겨 두면 핸들이 그 위치에서 시작해 다시 큰 평탄 구간을 만들기 때문이다. */
+let v1317Touched = {};
+function v1317CleanLegacyOff() {
+  try {
+    const st = v135Store();
+    const fix = (dirs) => V135_DIRS.forEach((d) => {
+      if (v1317Touched[d.k]) return;
+      const cell = dirs && dirs[d.k];
+      if (!cell) return;
+      const q = v139N(cell.off);
+      if (q !== null && q > V1317_OFF_MAX) cell.off = '';
+    });
+    if (st.draft && st.draft.dirs) fix(st.draft.dirs);
+    if (st.cfg && st.cfg.dirs) fix(st.cfg.dirs);
+  } catch (err) { /* ignore */ }
+}
+function v1317S() {
+  const R = v137Store();
+  v1317CleanLegacyOff();
+  if (R.basis !== 'board' && R.basis !== 'center') {
+    /* V13.16 저장값(표시 > 센터 기준 높이)이 있으면 그 기준을 이어받는다. */
+    R.basis = R.tg && R.tg.centerRel === false ? 'board' : 'center';
+  }
+  return R;
+}
+function v1317Basis() { return v1317S().basis; }
+function v1317IsCenter() { return v1317Basis() === 'center'; }
+/* 표시 0점: 배수판 기준은 0레벨 그대로(0), 센터 기준은 센터 높이 */
+function v1317Zero(g, P) {
+  if (!v1317IsCenter()) return 0;
+  let q = null;
+  try { q = v139N((P || v135Params(g || geo(), 'draft')).center); } catch (err) { q = null; }
+  return q === null ? 0 : q;
+}
+function v1317Val(x, zero) {
+  if (x === null || x === undefined || !Number.isFinite(Number(x))) return null;
+  return Number(x) - (Number(zero) || 0);
+}
+function v1317Fmt(x, zero, d = 1) { return v135F(v1317Val(x, zero), d); }
+
+/* 0전 기준 배수판: ⑥에서 지정한 기준점 → 없으면 가장 높은 배수판(기존 폴백) */
+function v1317RefBoard() {
+  try {
+    if (v1313RefPicked()) {
+      const p = v1312RefPoint();
+      if (p) return { p, designated: true };
+    }
+  } catch (err) { /* ignore */ }
+  try {
+    const b = v1312Basis();
+    if (b && b.p) return { p: b.p, designated: false };
+  } catch (err) { /* ignore */ }
+  return null;
+}
+function v1317RefId() {
+  const r = v1317RefBoard();
+  return r ? r.p.id : null;
+}
+function v1317RefText() {
+  const r = v1317RefBoard();
+  if (!r) return null;
+  return `${r.designated ? '지정 배수판' : '가장 높은 배수판'} ${pname(r.p)}`;
+}
+function v1317LegendMode() {
+  if (v1317IsCenter()) return '기준: 센터(0전)';
+  const r = v1317RefBoard();
+  return r ? `기준: ${r.designated ? '지정 배수판' : '가장 높은 배수판'} ${pname(r.p)}(0전)` : '기준: 0레벨(0전)';
+}
+
+/* ⑥에 등록된 배수판 전부(측정값이 없는 곳도 위치는 보여 준다) */
+function v1317BoardPoints(g, P) {
+  const gg = g || geo();
+  const out = [];
+  const seen = new Set();
+  try {
+    const dg = v1312DrainGeom(gg);
+    (dg.pts || []).forEach((q) => {
+      if (seen.has(q.id)) return;
+      seen.add(q.id);
+      out.push({ id: q.id, name: q.name || pname({ id: q.id }), x: q.xy[0], y: q.xy[1], h: q.h, measured: true });
+    });
+  } catch (err) { /* ignore */ }
+  try {
+    v1312DrainList().forEach((p) => {
+      if (seen.has(p.id)) return;
+      seen.add(p.id);
+      const b = v139BoardAt(p);
+      out.push({ id: p.id, name: pname(p), x: p.x, y: p.y, h: b, measured: b !== null });
+    });
+  } catch (err) { /* ignore */ }
+  return out;
+}
+
+/* ---------------------------------------------------------- 상단 전환 버튼 */
+function v1317BarHTML(g, P) {
+  const basis = v1317Basis();
+  const zero = v1317Zero(g, P);
+  const pts = v1317BoardPoints(g, P);
+  const meas = pts.filter((q) => q.measured).length;
+  const btn = (k, lab) => `<button type="button" class="v1317-b${basis === k ? ' on' : ''}" data-action="v1317-basis" data-arg="${k}" aria-pressed="${basis === k}">${lab}${basis === k ? ' ✓' : ''}</button>`;
+  const note = basis === 'center'
+    ? `0전 = <b>센터 ${v135F(zero, 1)}전</b>(배수판 기준) · 배수판·사이드·최고/최저·범례가 모두 센터에서 뺀 값입니다.`
+    : (() => {
+      const r = v1317RefBoard();
+      return r
+        ? `0전 = <b>${esc(v1317RefText())}</b> 상단 · 배수판·센터·사이드·최고/최저·범례가 모두 이 배수판에서 뺀 값입니다.`
+        : '측정된 배수판이 없어 0레벨(0전)을 기준으로 표시합니다.';
+    })();
+  return `<div class="v1317-bar" id="v1317bar" data-v1317-basis="${basis}">
+    <div class="v1317-row">
+      <span class="v1317-lab">높이 기준</span>
+      <div class="v1317-btns">${btn('board', '배수판 기준')}${btn('center', '센터 기준')}</div>
+      <span class="v1317-cnt">배수판 <b>${meas}</b>/${pts.length}곳</span>
+    </div>
+    <p class="v1317-note">${note}</p>
+  </div>`;
+}
+let v1317BarSig = '';
+function v1317BarSync() {
+  const g = geo();
+  const P = v135Params(g, 'draft');
+  const sig = [v1317Basis(), v1317RefId(), v1317RefStaffCm(), v135F(P.center, 2), v135F(v1317Zero(g, P), 2)].join('|');
+  const bar = document.getElementById('v1317bar');
+  if (!bar) { v1317BarSig = ''; return; }
+  if (sig === v1317BarSig) return;
+  v1317BarSig = sig;
+  bar.outerHTML = v1317BarHTML(g, P);
+}
+/* ⑥에서 0레벨 기준점을 바꾸면(API 포함) ⑧ 기준선·안내를 바로 다시 그린다. */
+const v1317SetRefBase = v1313SetRef;
+v1313SetRef = function () {
+  const out = v1317SetRefBase.apply(this, arguments);
+  try {
+    v1317BarSync();
+    if (typeof tab !== 'undefined' && tab === 'view3d') v137RefreshLive();
+  } catch (err) { /* ignore */ }
+  return out;
+};
+const v1317RedrawBase = v1310Redraw;
+v1310Redraw = function () {
+  const out = v1317RedrawBase.apply(this, arguments);
+  try {
+    v1317BarSync();
+    if (typeof tab !== 'undefined' && tab === 'view3d') v137RefreshLive();
+  } catch (err) { /* ignore */ }
+  return out;
+};
+function v1317SyncUI() {
+  v1317BarSig = '';
+  const R = v1317S();
+  if (R.tg) R.tg.centerRel = R.basis === 'center';
+  let g = null, P = null;
+  try { g = geo(); P = v135Params(g, 'draft'); } catch (err) { return false; }
+  const bar = document.getElementById('v1317bar');
+  if (bar) bar.outerHTML = v1317BarHTML(g, P);
+  const sum = document.getElementById('v137summary');
+  if (sum) { try { sum.innerHTML = v137SummaryHTML(g, P); } catch (err) { /* ignore */ } }
+  try { v137RefreshLive(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+  return true;
+}
+function v1317SetBasis(k) {
+  const R = v1317S();
+  R.basis = k === 'center' ? 'center' : 'board';
+  v1317SyncUI();
+  try { if (typeof toast === 'function') toast(R.basis === 'center' ? '높이 기준 = 센터(0전)' : `높이 기준 = ${v1317RefText() || '배수판 0레벨'}(0전)`); } catch (err) { /* ignore */ }
+  return R.basis;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action="v1317-basis"]') : null;
+  if (!b) return;
+  e.preventDefault();
+  v1317SetBasis(b.dataset.arg);
+});
+/* 기존 '표시 > 센터 기준 높이' 토글도 같은 상태를 쓴다(v137 토글 처리 뒤에 실행). */
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action="v137-toggle"][data-arg="centerRel"]') : null;
+  if (!b) return;
+  const R = v137Store();
+  R.basis = R.tg && R.tg.centerRel ? 'center' : 'board';
+  v1317SyncUI();
+});
+
+/* ---------------------------------------------------------- 4방향 띄움 거리
+   ① 사용자가 ⑧·④에서 그 방향에 직접 넣은 띄움(draft)만 인정한다.
+   ② 저장된 옛 적용값(cfg)에 남은 같은 띄움(예: 22.68m)을 모든 방향에 다시 쓰지 않는다.
+      → 값이 없으면 띄움 0m(배수판 접점 → 센터 자연 곡선)이고 평탄 구간이 생기지 않는다. */
+function v1317ExplicitOff(side) {
+  try {
+    const st = v135Store();
+    const one = (k) => {
+      const d = st.draft && st.draft.dirs ? st.draft.dirs[k] : null;
+      const q = d ? v139N(d.off) : null;
+      return q !== null && q > 0 ? q : 0;
+    };
+    const q = one(side);
+    if (v1317Touched[side]) return q;          /* 이번에 사용자가 직접 정한 값은 그대로 */
+    if (q <= 0 || q > V1317_OFF_MAX) return 0;
+    return q;
+  } catch (err) { return 0; }
+}
+/* 적용/저장(현장) 값의 띄움: V13.17에서 [덴바에 적용]으로 저장한 값(cfg.v1317)만 인정한다.
+   그 전 버전이 저장한 공통 띄움(예: 22.68m)은 모든 방향을 평평하게 만들었으므로 쓰지 않는다. */
+function v1317GlobalOff() {
+  const q = v139N(v.inset);
+  /* ④ 사이드 인셋은 보통 0~1m. 20m를 넘는 값은 옛 버전이 남긴 공통값으로 본다. */
+  return q !== null && q > 0 && q <= V1317_OFF_MAX ? q : 0;
+}
+function v1317OffFor(mode, side) {
+  const m = mode || 'applied';
+  const draftOff = v1317ExplicitOff(side);
+  if (m === 'draft' && draftOff > 0) return draftOff;
+  try {
+    const st = v135Store();
+    const cfgOff = (k) => {
+      const q = st.cfg && st.cfg.dirs && st.cfg.dirs[k] ? v139N(st.cfg.dirs[k].off) : null;
+      return q === null ? 0 : Math.max(0, q);
+    };
+    /* 옛 버전이 저장한 20m 넘는 공통 띄움(22.68m·98.23m)은 모든 방향을 평평하게 만든 흔적이므로
+       쓰지 않는다. 20m 이내의 방향별 값은 그대로 쓴다. */
+    const offs = V135_DIRS.map((d) => cfgOff(d.k));
+    if (offs.every((x) => x > V1317_OFF_MAX)) return v1317GlobalOff();
+    const v = cfgOff(side);
+    if (v > V1317_OFF_MAX) return v1317GlobalOff();
+    if (st.cfg && st.cfg.v1317) return v;
+    return v > 0 ? v : v1317GlobalOff();
+  } catch (err) { return 0; }
+}
+try {
+  const v1317SetDirBase = v137SetDir;
+  v137SetDir = function (k, type, val) {
+    const out = v1317SetDirBase.apply(this, arguments);
+    if (type === 'off') {
+      try { v137ScopeKeys(k).forEach((kk) => { v1317Touched[kk] = true; }); } catch (err) { v1317Touched[k] = true; }
+    }
+    return out;
+  };
+  const v1317SetFieldBase = v135SetField;
+  v135SetField = function (key, val) {
+    const out = v1317SetFieldBase.apply(this, arguments);
+    const m = /^off:(\w+)$/.exec(String(key || ''));
+    if (m) v1317Touched[m[1]] = true;
+    return out;
+  };
+} catch (err) { console.warn('[FM1317] off hook', err); }
+const v1317ApplyBase = v135ApplyNow;
+v135ApplyNow = function () {
+  const out = v1317ApplyBase.apply(this, arguments);
+  try {
+    const st = v135Store();
+    if (st.cfg) st.cfg.v1317 = true;
+    v135CfgCache = { key: '', P: null };
+  } catch (err) { /* ignore */ }
+  return out;
+};
+const v1317DirsBase = v1312DirsAuto;
+v1312DirsAuto = function (g, P, mode) {
+  const out = v1317DirsBase.apply(this, arguments);
+  if (!P || !P.dirs || !v1310Basis()) return out;
+  if (v1310S().offMode === 'fill') return out;
+  V135_DIRS.forEach((d) => {
+    const p = P.dirs[d.k];
+    if (!p) return;
+    const span = d.axis === 'long' ? (g.L || 0) : (g.W || 0);
+    const c = d.axis === 'long' ? (g.cx ?? 0.5) : (g.cy ?? 0.5);
+    const len = (d.a === 0 ? c : 1 - c) * span;
+    p.off = Math.min(v1317OffFor(mode, d.k), Math.max(0, len - 0.01));
+    p.dist = Math.max(0, len - p.off);
+    p.grade = p.dist > 0 ? (P.center - p.h) / p.dist : null;
+  });
+  return out;
+};
+
+/* ---------------------------------------------------------- 0전 기준선·교차점
+   0전 = ⑥에서 지정한 배수판(없으면 가장 높은 배수판)의 상단. 설계면 높이도 그 배수판 기준이다.
+   0전 교차점은 화면 격자나 고정값이 아니라 H()(실제 적용 설계면)을 따라 0을 지나는 지점을
+   이분법으로 찾아 계산한다. */
+function v1317RefStaffCm() {
+  try { const r = v1317RefBoard(); return r ? v1312StaffOf(r.p) : null; } catch (err) { return null; }
+}
+/* 한 방향 측면(배수판 → 센터)에서 0전 도달 거리(m) — 실제 H() 곡선으로 계산 */
+function v1317Cross(side, g) {
+  const gg = g || geo();
+  try {
+    const d = V135_DIRS.find((x) => x.k === side);
+    if (!d) return null;
+    const L = gg.L, W = gg.W;
+    if (!(L > 0) || !(W > 0)) return null;
+    const axisLen = d.axis === 'long' ? L : W;
+    const cx = v131Clamp(gg.cx ?? 0.5, 0, 1), cy = v131Clamp(gg.cy ?? 0.5, 0, 1);
+    const cAlong = d.axis === 'long' ? cx : cy;
+    const from = d.a === 0 ? 0 : 1;                 /* 배수판 끝 (0 또는 1) */
+    const hAt = (u) => (d.axis === 'long' ? H(u, cy, gg) : H(cx, u, gg));
+    const hEdge = hAt(from), hCenter = hAt(cAlong);
+    const dir = cAlong > from ? 1 : -1;
+    const total = Math.abs(cAlong - from) * axisLen;
+    if (hEdge === null || hCenter === null) return { side, hEdge, hCenter, total, found: false, reason: 'no-data' };
+    const f = (u) => hAt(u);
+    let found = false, uCross = null;
+    if ((hEdge < 0 && hCenter > 0) || (hEdge > 0 && hCenter < 0)) {
+      /* 배수판 끝에서 센터까지 400칸으로 좁힌 뒤 이분법 18회 */
+      const N = 400;
+      let u0 = from, h0 = hEdge;
+      for (let i = 1; i <= N; i++) {
+        const u = from + dir * (Math.abs(cAlong - from) * i / N);
+        const h = f(u);
+        if (h === null) continue;
+        if ((h0 < 0 && h >= 0) || (h0 > 0 && h <= 0)) {
+          let a = u0, b = u, fa = h0;
+          for (let k = 0; k < 18; k++) {
+            const m = (a + b) / 2, fm = f(m);
+            if (fm === null) break;
+            if ((fa < 0 && fm >= 0) || (fa > 0 && fm <= 0)) b = m; else { a = m; fa = fm; }
+          }
+          uCross = (a + b) / 2; found = true; break;
+        }
+        u0 = u; h0 = h;
+      }
+    } else if (hEdge === 0) { found = true; uCross = from; }
+    const dEdgeToCross = found ? Math.abs(uCross - from) * axisLen : null;
+    const dCrossToCenter = found ? Math.abs(cAlong - uCross) * axisLen : null;
+    return { side, hEdge, hCenter, total, found, dEdgeToCross, dCrossToCenter };
+  } catch (err) { return null; }
+}
+/* 해당 방향 배수판 → 실제 기준 배수판까지의 평면 거리(m) */
+function v1317BoardGap(side, g) {
+  const gg = g || geo();
+  try {
+    const ref = v1317RefBoard();
+    const S = v1312Sides(gg)[side];
+    const a = S && S.pick ? S.pick.p : null;
+    if (!a || !ref || !ref.p) return null;
+    const L = gg.L, W = gg.W;
+    if (!(L > 0) || !(W > 0)) return null;
+    return Math.hypot((a.x - ref.p.x) * L, (a.y - ref.p.y) * W);
+  } catch (err) { return null; }
+}
+function v1317ZeroLineText(short) {
+  const r = v1317RefBoard();
+  if (!r) return '0전 기준선';
+  const s = v1317RefStaffCm();
+  if (short) return `0전 기준 · ${pname(r.p)}${s === null ? '' : ` (${v135F(s, 1)}cm)`}`;
+  return `0전 · 기준 ${pname(r.p)}${s === null ? '' : ` (스태프 ${v135F(s, 1)}cm)`}`;
+}
+/* 단면(④·⑧) 아래에 붙는 0전 교차·거리 줄 */
+function v1317CrossRowsHTML(keys) {
+  const g = geo();
+  return keys.map((k) => {
+    const d = V135_DIRS.find((x) => x.k === k);
+    if (!d) return '';
+    const cr = v1317Cross(k, g);
+    const gap = v1317BoardGap(k, g);
+    if (!cr) return '';
+    const head = cr.found && Number.isFinite(cr.dEdgeToCross)
+      ? `0전 교차 <b>${F(cr.dEdgeToCross, 2)}m</b> · 교차→센터 ${F(cr.dCrossToCenter, 2)}m`
+      : '0전 교차점 없음';
+    return `<div class="v1317-crossrow" data-v1317-cross="${k}"><b>${esc(d.name)} 배수판</b><span>${head} · 배수로→센터 ${F(cr.total, 2)}m · 기준 배수판까지 ${gap === null ? '—' : F(gap, 2) + 'm'}</span></div>`;
+  }).join('');
+}
+
+/* ---------------------------------------------------------- 시설물(조회대·건물·진입로)
+   ⑥ 주변 환경 설정(v.entry·v.podium·v.school)의 위치를 그대로 쓴다. 높이는 만들지 않는다. */
+const V1317_FAC = [
+  { k: 'podium', short: '조회대', color: '#b7791f' },
+  { k: 'school', short: '건물', color: '#8b93a1' },
+  { k: 'entry', short: '진입로', color: '#16834d' },
+];
+function v1317Facilities() {
+  const out = [];
+  try {
+    V1317_FAC.forEach((e) => {
+      const raw = v[e.k];
+      if (!raw || raw === 'none') return;
+      const parts = String(raw).split('-');
+      const edge = parts[0], pos = parts[1];
+      if (!['left', 'right', 'bottom', 'top'].includes(edge)) return;
+      const p = pos === 'start' ? 0 : pos === 'mid' ? 0.5 : 1;
+      const t = (edge === 'left' || edge === 'right') ? 1 - p : p;
+      const xy = edge === 'left' ? [0, t] : edge === 'right' ? [1, t] : edge === 'bottom' ? [t, 0] : [t, 1];
+      out.push({ k: e.k, name: e.short, color: e.color, edge, t, x: xy[0], y: xy[1] });
+    });
+  } catch (err) { /* ignore */ }
+  return out;
+}
+function v1317FacilityNote(edges) {
+  let list = [];
+  try { list = v1317Facilities(); } catch (err) { return ''; }
+  const rows = list.filter((f) => !edges || edges.includes(f.edge)).map((f) => {
+    let lab = '';
+    try {
+      const raw = String(v[f.k] || '');
+      const hit = (typeof locations !== 'undefined' ? locations : []).find((x) => x[0] === raw);
+      lab = hit ? hit[1] : '';
+    } catch (err) { lab = ''; }
+    return `${f.name}${lab ? `(${lab})` : ''}`;
+  });
+  return rows.join(' · ');
+}
+function v1317FacilitiesOn() {
+  const R = v137Store();
+  return {
+    podium: R.tg.podium !== false, building: R.tg.building !== false, entry: R.tg.entry !== false,
+    refBoard: R.tg.refBoard !== false, zeroLine: R.tg.zeroLine !== false, cross: R.tg.cross !== false,
+  };
+}
+
+/* ---------------------------------------------------------- 확인용 API */
+window.__FM1317 = {
+  version: '13.17',
+  basis() { return v1317Basis(); },
+  setBasis(k) { return v1317SetBasis(k); },
+  zero() { const g = geo(); return v1317Zero(g, v135Params(g, 'draft')); },
+  cross(side) { return v1317Cross(side); },
+  crossAll() { return V135_DIRS.map((d) => v1317Cross(d.k)); },
+  boardGap(side) { return v1317BoardGap(side); },
+  facilities() { return v1317Facilities(); },
+  offs() { const P = v135Params(geo(), 'draft'); return V135_DIRS.map((d) => ({ k: d.k, off: P.dirs[d.k].off, dist: P.dirs[d.k].dist, grade: P.dirs[d.k].grade, h: P.dirs[d.k].h })); },
+  ref() {
+    const r = v1317RefBoard();
+    return r ? { id: r.p.id, name: pname(r.p), designated: r.designated, board: v1317Fmt(v139BoardAt(r.p), 0, 2) } : null;
+  },
+  boards() {
+    const g = geo();
+    const z = v1317Zero(g, v135Params(g, 'draft'));
+    return v1317BoardPoints(g).map((q) => ({ ...q, show: q.measured ? Number(v1317Val(q.h, z).toFixed(2)) : null }));
+  },
+  legend() { return v1317LegendMode(); },
+  bar() {
+    const g = geo();
+    return v1317BarHTML(g, v135Params(g, 'draft'));
+  },
 };
 
 /* V13.11: ① 현장 규격·면적 탭에 현장 위치 카드 연결 */
@@ -16339,13 +17057,13 @@ function syncCalcHeader(name, id) {
 function siteExport(site) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   return {
-    format: 'field-manager-v13-site', version: '13.16.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-site', version: '13.17', exportedAt: nowISO(),
     site: clone(site), logs: clone(logs),
   };
 }
 function allExport() {
   return {
-    format: 'field-manager-v13-backup', version: '13.16.1', exportedAt: nowISO(),
+    format: 'field-manager-v13-backup', version: '13.17', exportedAt: nowISO(),
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
@@ -16550,7 +17268,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.16.1 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.17 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -19167,7 +19885,7 @@ window.FM1314 = FM1314;
 
 const FM1315 = (() => {
   'use strict';
-  const VERSION = '13.16.1';
+  const VERSION = '13.17';
   const MAX_DEST = 6;
   let selId = '';
   let infoOpen = false;
@@ -19543,6 +20261,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.17', d: '2026-12-06', t: '⑧ 높이 기준 [배수판]/[센터] 전환 · 기준 배수판 0전 · 0전 교차점 · 4방향 구배 평탄 구간 제거 · 시설물 표시',
+      li: ['4방향 구배: 저장된 공통 띄움(22.68m)이 모든 방향에 평탄 구간을 만들던 문제 수정 — 방향별 실제 배수판·센터·거리로 독립 계산',
+          '⑧ 상단 [배수판 기준]/[센터 기준] 전환 — 배수판·사이드·최고/최저·컬러 범례·높낮이 요약이 한 기준으로 통일',
+          '0전 = ⑥에서 지정한 기준 배수판(없으면 가장 높은 배수판) · 등록된 배수판 전부 마커+수치 표시',
+          '0전 수평 기준선·기준 배수판 스태프·기준 대비 높이 차이 표시(배수판이 낮으면 정상 음수)',
+          '0전 교차점을 실제 곡선에서 계산 — 배수로→교차, 교차→센터, 배수로→센터, 기준 배수판까지 거리 표시',
+          '④·⑧ 단면과 3D에 조회대·건물·차량 진입로 위치 표시(높이 임의 생성 없음) + 표시 ON/OFF 6종'] },
     { v: 'V13.16.1', d: '2026-12-06', t: '주소→좌표 핫픽스 · 시·도 약칭 주소(충북·경남…) 좌표 찾기 · 예전 좌표 삭제',
       li: ['주소→좌표 버튼·주소 검색 뒤 자동 변환이 여러 단계 주소 찾기(정규화 폴백)를 쓰도록 연결',
           '충북→충청북도, 경남→경상남도처럼 시·도 약칭을 정식 명칭으로 바꿔 다시 찾고, 시·도를 뺀 주소(영동읍 대학로 10)까지 재시도',
@@ -19615,7 +20340,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.16.1</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.17</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
