@@ -7120,7 +7120,7 @@ function v137Paint() {
       ctx.stroke();
       const ox = fc.edge === 'left' ? -26 : fc.edge === 'right' ? 26 : 0;
       const oy = fc.edge === 'bottom' ? 20 : fc.edge === 'top' ? -16 : 0;
-      const fx = v131Clamp(q.x + ox, 24, cssW - 24);
+      const fx = v131Clamp(q.x + ox, 38, cssW - 38);
       const fy = v131Clamp(q.y + oy, 30, cssH - 40);
       addLabel(fc.name, fx, fy, fc.color === '#8b93a1' ? '#dfe6ea' : '#ffd7a0', 10, true);
     });
