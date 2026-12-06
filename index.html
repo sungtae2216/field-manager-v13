@@ -19704,6 +19704,26 @@ try {
 })();
 
 
+/* 즐겨찾기 도착지: 좌표가 없어도 저장된 주소로 한 번 더 좌표를 찾고 길찾기를 이어 간다. */
+try {
+  if (window.FM1315 && typeof FM1315.go === 'function') {
+    const v1316DestGo = FM1315.go;
+    FM1315.go = async function (id, opts) {
+      try {
+        const list = FM1315.destinations();
+        const d = (list || []).find((x) => x.id === id);
+        if (d && !(d.lat && d.lng) && d.addr) {
+          const g = await FM1311.geocode(d.addr);
+          d.lat = g.lat; d.lng = g.lng;
+          await FM1315.saveDestinations(list);
+          if (typeof toast === 'function') toast('도착지 주소로 좌표를 채웠습니다.');
+        }
+      } catch (err) { /* 주소로도 못 찾으면 기존 안내(위치 등록) */ }
+      return v1316DestGo.call(this, id, opts);
+    };
+  }
+} catch (err) { console.warn('[FM1316] dest hook', err); }
+
 
 /* ---------------------------------------------------------------- exports for core */
 window.FMStore = Store;
