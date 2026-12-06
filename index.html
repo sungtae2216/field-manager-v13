@@ -17287,6 +17287,12 @@ const FM1311 = (() => {
       }
     }
     setAcc(root, part, '주소를 넣었습니다 · 좌표를 확인하는 중…');
+    /* V13.16.1: 주소 검색으로 새 주소를 골랐으니 그 주소의 예전 좌표는 지운다. */
+    setPartValue(root, part, 'lat', '');
+    setPartValue(root, part, 'lng', '');
+    clearCoordHead(root, part);
+    const af = addrField(root, part);
+    if (af && af.dataset.geoAddr) delete af.dataset.geoAddr;
     return road || jibun;
   }
 
@@ -17375,14 +17381,15 @@ const FM1311 = (() => {
     if (pc && part === 'main') pc.textContent = '좌표 미등록';
   }
   /* V13.16.1: 주소가 바뀌었는데 예전 주소의 좌표가 남아 있으면 지운다.
-     (충북 영동 주소를 넣었는데 서울 좌표가 그대로 저장되는 문제) */
+     (충북 영동 주소를 넣었는데 서울 좌표가 그대로 저장되는 문제)
+     기록된 주소가 없을 때(저장된 현장을 그대로 연 경우)는 건드리지 않는다. */
   function dropStaleCoords(root, part) {
     const lat = fieldIn(root, part, 'lat'), lng = fieldIn(root, part, 'lng');
     if (!lat || !lng) return false;
     if (!str(lat.value) && !str(lng.value)) return false;
     const el = addrField(root, part);
     const sig = el ? (el.dataset.geoAddr || '') : '';
-    if (sig && sig === addrSig(root, part)) return false;
+    if (!sig || sig === addrSig(root, part)) return false;
     lat.value = ''; lng.value = '';
     clearCoordHead(root, part);
     return true;
