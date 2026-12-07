@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.25</title>
+<title>운동장 종합관리 V13.26</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2127,7 +2127,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.25</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.26</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -6543,6 +6543,33 @@ function v137RoundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+/* V13.26: display-only z-buffered triangles. Shared vertex colors, no cell borders.
+   Actual heights, stage model and all stored measurements remain unchanged. */
+function v1326RGB(c) {
+  const n=parseInt(hexOf(c).slice(1),16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+let v1326RasterCanvas=null;
+function v1326Raster(ctx,quads,w,h,dpr) {
+  const res=Math.min(dpr,1100/Math.max(w,h)), W=Math.max(1,Math.round(w*res)), H=Math.max(1,Math.round(h*res));
+  if(!v1326RasterCanvas)v1326RasterCanvas=document.createElement('canvas');
+  const c=v1326RasterCanvas;if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;
+  const g=c.getContext('2d'),im=g.createImageData(W,H),pix=im.data,depth=new Float32Array(W*H);depth.fill(Infinity);
+  function tri(a,b,c,ca,cb,cc){
+    const ax=a.x*res,ay=a.y*res,bx=b.x*res,by=b.y*res,cx=c.x*res,cy=c.y*res;
+    const den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(den)<1e-9)return;
+    const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(W-1,Math.ceil(Math.max(ax,bx,cx)));
+    const y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(H-1,Math.ceil(Math.max(ay,by,cy)));
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+      const u=((by-cy)*(x+.5-cx)+(cx-bx)*(y+.5-cy))/den,v=((cy-ay)*(x+.5-cx)+(ax-cx)*(y+.5-cy))/den,t=1-u-v;
+      if(u<-.00001||v<-.00001||t<-.00001)continue;
+      const z=u*a.d+v*b.d+t*c.d,k=y*W+x;if(z>=depth[k])continue;depth[k]=z;
+      const i=k*4;pix[i]=u*ca[0]+v*cb[0]+t*cc[0];pix[i+1]=u*ca[1]+v*cb[1]+t*cc[1];pix[i+2]=u*ca[2]+v*cb[2]+t*cc[2];pix[i+3]=255;
+    }
+  }
+  for(const q of quads){if(q.pts.length!==4)continue;const [a,b,c,d]=q.pts,col=q.colors||Array(4).fill(v1326RGB(q.fill));if(q.flip){tri(a,b,d,col[0],col[1],col[3]);tri(b,c,d,col[1],col[2],col[3]);}else{tri(a,b,c,col[0],col[1],col[2]);tri(a,c,d,col[0],col[2],col[3]);}}
+  g.putImageData(im,0,0);ctx.drawImage(c,0,0,w,h);
+}
 function v137Paint() {
   if (tab !== 'view3d') return;
   try { v13151Stats.paints++; } catch (err) { /* ignore */ }
@@ -6571,6 +6598,7 @@ function v137Paint() {
   const st = v135Store(), C = st.view, R = v137Store();
   const P = v135Params(g, 'draft');
   const cad = v1324UI.mode === 'cad';
+  const heat = v1324UI.mode === 'heat';
   const rear = (side) => v1324UI.hide && v1324Rear(side, C.yaw, C.pitch);
   const rearXY = (x,y) => v1324RearXY(x,y,rear);
   v1324Sync(C);
@@ -6581,9 +6609,8 @@ function v137Paint() {
   const L = g.L, W = g.W;
   const exag = C.exag;
 
-  const N = 60;
-  const nx = Math.max(8, Math.round(L >= W ? N : N * L / W));
-  const ny = Math.max(8, Math.round(L >= W ? N * W / L : N));
+  const N = 80;
+  const nx = N, ny = N;
   /* V13.15.1: 카메라(회전·줌·이동)·과장 배율만 바뀔 때는 지형 격자를 다시 계산하지 않는다. */
   const grid = v13151HeightGrid(g, P, nx, ny);
   const Hm = grid.Hm;
@@ -6637,11 +6664,11 @@ function v137Paint() {
   const lightAngle = C.yaw - 0.9;
   const LX = Math.cos(lightAngle) * 0.55, LY = Math.sin(lightAngle) * 0.55, LZ = 0.62;
   const shadeAt = (i, j) => {
-    if (!R.tg.shade && !cad) return 1;
+    if (!R.tg.shade || cad) return 1;
     const i0 = Math.max(0, i - 1), i1 = Math.min(nx, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(ny, j + 1);
-    const gx = (Hm[j][i1] - Hm[j][i0]) / Math.max(1e-6, (i1 - i0) * spread);
-    const gy = (Hm[j1][i] - Hm[j0][i]) / Math.max(1e-6, (j1 - j0) * spread);
-    const nxv = -gx * nx * .45, nyv = -gy * ny * .45;
+    const gx = (Hm[j][i1] - Hm[j][i0]) * exag / 100 / Math.max(1e-6, (i1 - i0) * L/nx);
+    const gy = (Hm[j1][i] - Hm[j0][i]) * exag / 100 / Math.max(1e-6, (j1 - j0) * W/ny);
+    const nxv = -gx, nyv = -gy;
     const len = Math.hypot(nxv, nyv, 1);
     const dot = Math.max(0, (nxv * LX + nyv * LY + LZ) / len);
     return 0.55 + 0.80 * dot;
@@ -6649,7 +6676,7 @@ function v137Paint() {
   let shMin = Infinity, shMax = -Infinity;
 
   const quads = [];
-  const addQuad = (pts, fill, stroke, dep) => { quads.push({ pts, fill, stroke, dep }); };
+  const addQuad = (pts, fill, stroke, dep, colors=null, flip=false) => { quads.push({ pts, fill, stroke, dep, colors, flip }); };
 
   /* 바닥 */
   const basePts = [proj(-L / 2, -W / 2, zLo), proj(L / 2, -W / 2, zLo), proj(L / 2, W / 2, zLo), proj(-L / 2, W / 2, zLo)];
@@ -6663,23 +6690,16 @@ function v137Paint() {
     surf.push(sRow);
   }
 
-  // Smooth vertex colors interpolated across each projected face; no changes to height data.
+  const displayStage=v1312S().stage, colorCache=new Map();
   const vertexColor = (i,j,mat=topMat) => {
+    const key=mat.color+'|'+i+'|'+j;if(colorCache.has(key))return colorCache.get(key);
     const u=(Hm[j][i]-hmin)/spread;
-    const color=cad ? v137Heat(u) : R.tg.hmap ? v137Heat(u) : v135Shade(v1316HeightTint(mat.color,u),.84+.26*u);
-    return v135Shade(hexOf(color),shadeAt(i,j)*(cad?.77:1));
+    const color=heat ? v137Heat(u) : (displayStage==='fill'?V135_MAT.masa.color:mat.color);
+    const out=v1326RGB(v135Shade(hexOf(color),shadeAt(i,j)));colorCache.set(key,out);return out;
   };
-  const smoothFace=(pts,i,j,mat=topMat)=>{
-    const ij=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
-    const cs=ij.map(([x,y])=>vertexColor(x,y,mat));
-    const vv=ij.map(([x,y])=>Hm[y][x]);
-    let lo=vv.indexOf(Math.min(...vv)),hi=vv.indexOf(Math.max(...vv));
-    if(lo===hi || Math.hypot(pts[lo].x-pts[hi].x,pts[lo].y-pts[hi].y)<.1)return cs[lo];
-    const gr=ctx.createLinearGradient(pts[lo].x,pts[lo].y,pts[hi].x,pts[hi].y);
-    gr.addColorStop(0,cs[lo]);gr.addColorStop(1,cs[hi]);return gr;
-  };
+  const smoothColors=(i,j,mat=topMat)=>[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>vertexColor(x,y,mat));
   /* 각 층 판(plate) 그리기 — 분해도는 층 사이 간격 */
-  for (let k = drawLayers.length - 1; k >= 0; k--) {
+  for (let k = cad?-1:drawLayers.length - 1; k >= 0; k--) {
     const r = drawLayers[k];
     let above = 0;
     for (let m = k + 1; m < drawLayers.length; m++) above += drawLayers[m].draw;
@@ -6696,8 +6716,8 @@ function v137Paint() {
           const h2 = (Hm[j][i] + Hm[j][i + 1] + Hm[j + 1][i + 1] + Hm[j + 1][i]) / 4;
           const u = (h2 - hmin) / spread;
           const f = shadeAt(i, j);
-          const fill = R.tg.hmap ? v137Heat(u) : v135Shade(r.mat.color, 0.86 + 0.24 * u);
-          addQuad([a, b, c, d], smoothFace([a,b,c,d],i,j,r.mat), null, (a.d + b.d + c.d + d.d) / 4);
+          const fill = heat ? v137Heat(u) : v135Shade(r.mat.color, 0.86 + 0.24 * u);
+          addQuad([a, b, c, d], r.mat.color, null, (a.d + b.d + c.d + d.d) / 4, smoothColors(i,j,r.mat),((i+.5)/nx-(g.cx??.5))*((j+.5)/ny-(g.cy??.5))<0);
         }
       }
       /* 판 옆면 */
@@ -6720,7 +6740,7 @@ function v137Paint() {
   }
 
   /* 최상층 윗면(기본 모드) */
-  if (!R.tg.explode) {
+  if (!R.tg.explode && !cad) {
     for (let j = 0; j < ny; j++) {
       for (let i = 0; i < nx; i++) {
         const a = surf[j][i], b = surf[j][i + 1], c = surf[j + 1][i + 1], d = surf[j + 1][i];
@@ -6730,10 +6750,10 @@ function v137Paint() {
         if (f < shMin) shMin = f;
         if (f > shMax) shMax = f;
         /* V13.16: 높이맵을 켜지 않아도 높낮이가 보이도록 자재색에 높이 색을 살짝 섞는다. */
-        let baseCol = R.tg.hmap ? v137Heat(u) : v135Shade(v1316HeightTint(topMat.color, u), 0.84 + 0.26 * u);
-        const ov = v1312CellColor(i, j, g, P, baseCol);
+        let baseCol = heat ? v137Heat(u) : v135Shade(v1316HeightTint(topMat.color, u), 0.84 + 0.26 * u);
+        const ov = displayStage==='agg' ? v1312CellColor(i, j, g, P, baseCol) : null;
         if (ov) baseCol = ov;
-        addQuad([a, b, c, d], ov && !cad ? v135Shade(hexOf(baseCol), f) : smoothFace([a,b,c,d],i,j), null, (a.d + b.d + c.d + d.d) / 4);
+        addQuad([a, b, c, d], topMat.color, null, (a.d + b.d + c.d + d.d) / 4, ov && !heat && displayStage==='agg' ? Array(4).fill(v1326RGB(v135Shade(hexOf(baseCol),f))) : smoothColors(i,j),((i+.5)/nx-(g.cx??.5))*((j+.5)/ny-(g.cy??.5))<0);
       }
     }
     /* 옆면 자재 밴드 */
@@ -6775,7 +6795,7 @@ function v137Paint() {
   for (let i = 1; i < 4; i++) ctx.lineTo(basePts[i].x, basePts[i].y);
   ctx.closePath();
   if (!cad && !v1324UI.hide) { ctx.fill(); ctx.stroke(); }
-  if (sp < -0.001 && drawTotal > 0 && !R.tg.explode) {
+  if (!cad && sp < -0.001 && drawTotal > 0 && !R.tg.explode) {
     for(let j=0;j<ny;j++) for(let i=0;i<nx;i++) {
       const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>proj(PX(x),PY(y),Zof(Hm[y][x]-drawTotal)));
       addQuad(q, V135_MAT.base.color, null, q.reduce((sum,p)=>sum+p.d,0)/4);
@@ -6798,7 +6818,8 @@ function v137Paint() {
     });
   }
 
-  quads.sort((p, q) => q.dep - p.dep);
+  if(!cad)v1326Raster(ctx,quads,cssW,cssH,dpr);
+  quads.sort((p,q)=>q.dep-p.dep);
   for (const q of quads) {
     if (q.pts.length === 2) {
       if (q.dash) ctx.setLineDash(q.dash);
@@ -6821,17 +6842,12 @@ function v137Paint() {
       ctx.stroke();
       continue;
     }
-    ctx.beginPath();
-    ctx.moveTo(q.pts[0].x, q.pts[0].y);
-    for (let i = 1; i < q.pts.length; i++) ctx.lineTo(q.pts[i].x, q.pts[i].y);
-    ctx.closePath();
-    if (!cad || !q.stroke) { ctx.fillStyle = q.fill; ctx.fill(); ctx.strokeStyle = q.stroke || q.fill; ctx.lineWidth = q.stroke ? 0.6 : 0.75; ctx.stroke(); }
-    else { ctx.strokeStyle = '#7fbac6'; ctx.lineWidth = 0.65; ctx.stroke(); }
+    // Polygon faces were rasterized with depth; wireframe never uses colored faces.
   }
 
   /* CAD: 동일한 월드 좌표의 3D 격자, 동일 카메라 */
   if(cad){
-    ctx.save();ctx.setLineDash([]);ctx.strokeStyle='rgba(225,248,255,.63)';ctx.lineWidth=0.55;
+    ctx.save();ctx.setLineDash([]);ctx.strokeStyle='rgba(180,223,238,.72)';ctx.lineWidth=0.55;
     for(let j=0;j<=ny;j++){if(j%2 && j!==ny)continue;ctx.lineWidth=j%10===0?1.25:.55;if((j===0&&rear('bottom'))||(j===ny&&rear('top')))continue;ctx.beginPath();surf[j].forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
     for(let i=0;i<=nx;i++){if(i%2 && i!==nx)continue;ctx.lineWidth=i%10===0?1.25:.55;if((i===0&&rear('left'))||(i===nx&&rear('right')))continue;ctx.beginPath();for(let j=0;j<=ny;j++){const q=surf[j][i];j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
     ctx.restore();
@@ -15437,14 +15453,26 @@ const v1321RefreshBase=v137RefreshLive;
 v137RefreshLive=function(){const out=v1321RefreshBase.apply(this,arguments);try{if(tab==='view3d')v1321Refresh();}catch(e){console.warn('[FM1321] profile',e);}return out;};
 
 /* V13.22: 읽기 전용 CAD 도면 및 업체 전달용 내보내기. */
-const v1322UI={open:false,mode:'cad',az:-45,el:35,ex:25,prepared:null};
+const v1322UI={open:false,mode:'cad',az:-45,el:35,ex:25,paper:'A4',prepared:null};
+const V1326_SHEETS=['solid','plan','cad','edge','cross','layers','drainage','survey'];
 function v1322Data(){
   const g=geo(),P=v135Params(g,'draft');
   if(!(g.L>0&&g.W>0))throw Error('가로·세로 규격을 먼저 입력해 주세요.');
   const zero=v1317Zero(g,P), stage=v1312StageFn(g,P);
   const height=(x,y)=>{const h=stage?stage(x,y):v135Surface(x,y,g,P);return Number.isFinite(h)?h-zero:null;};
-  const boards=v1312DrainList().map(p=>({...p,name:pname(p),h:v139BoardAt(p),measured:v1312StaffOf(p)!==null})).filter(p=>Number.isFinite(p.h)&&p.measured);
-  return {g,height,boards,zero,stage:stage?v1312StageName():'최종 설계면',datum:v1317LegendMode(),name:siteName||'미지정 현장',id:siteId||'',date:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
+  const ref=g.ref, basis=v1317RefBoard(), basisRaw=basis?actual(basis.p):null;
+  const model=v1312StageModel(g,P), cx=g.cx??.5,cy=g.cy??.5;
+  const survey=p=>{const raw=p?actual(p):null,groundRaw=p?ground(p):null;
+    const h=height(p?.x??cx,p?.y??cy),fill=model.fillTop(p?.x??cx,p?.y??cy);
+    const T=Number.isFinite(ref)&&Number.isFinite(h)?ref-(h+zero):null;
+    const fillT=Number.isFinite(ref)&&Number.isFinite(fill)?ref-fill:null;
+    return {raw,groundRaw,T,fillT,work:Number.isFinite(groundRaw)&&Number.isFinite(fillT)?groundRaw-fillT:null,rel:Number.isFinite(raw)&&Number.isFinite(basisRaw)?basisRaw-raw:null};
+  };
+  const allBoards=v1312DrainList().map(p=>({...p,name:pname(p),h:v139BoardAt(p),measured:v1312StaffOf(p)!==null,...survey(p)}));
+  const boards=allBoards.filter(p=>Number.isFinite(p.h)&&p.measured);
+  const cp=(g.rods||[]).find(p=>Math.abs(p.x-cx)<1e-9&&Math.abs(p.y-cy)<1e-9);
+  const center={name:'센터',x:cx,y:cy,h:height(cx,cy),...survey(cp)};
+  return {g,height,boards,allBoards,center,ref,basisRaw,basisName:basis?pname(basis.p):'미지정',layers:v1312LayerInfo(g,P),facility:v1317Facilities(),zero,stage:stage?v1312StageName():'최종 설계면',datum:v1317LegendMode(),name:siteName||'미지정 현장',id:siteId||'',date:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
 }
 function v1322Mesh(d,n=20){
   const lines=[];
@@ -15464,7 +15492,7 @@ function v1322Dxf(d){
   a.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
   const mm=(n,f)=>String(Math.round(n*f*1000)/1000);
   const coords=(p,c)=>[String(10+c),mm(p.x,1000),String(20+c),mm(p.y,1000),String(30+c),mm(p.z,10)];
-  for(const l of v1322Mesh(d,40))for(let i=1;i<l.length;i++){const p=l[i-1],q=l[i];if(Number.isFinite(p.z)&&Number.isFinite(q.z))a.push('0','LINE','8','DESIGN_SURFACE',...coords(p,0),...coords(q,1));}
+  for(const l of v1322Mesh(d,80))for(let i=1;i<l.length;i++){const p=l[i-1],q=l[i];if(Number.isFinite(p.z)&&Number.isFinite(q.z))a.push('0','LINE','8','DESIGN_SURFACE',...coords(p,0),...coords(q,1));}
   for(const p of d.boards)if(Number.isFinite(p.x)&&Number.isFinite(p.y))a.push('0','POINT','8','MEASURED_DRAIN',...coords({x:p.x*d.g.L,y:p.y*d.g.W,z:p.h-d.zero},0));
   a.push('0','ENDSEC','0','EOF');return a.join('\r\n')+'\r\n';
 }
@@ -15473,35 +15501,43 @@ function v1322Drawing(d,mode,opt={}){
   const text=(x,y,s,size=16,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+esc(s)+'</text>';
   const line=(x,y,X,Y,stroke='#28485c',width=1,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
   const fmt=z=>Number.isFinite(z)?(z>0?'+':'')+F(z,2):'—';
-  const titles={cad:'3D CAD 와이어프레임',plan:'설계 평면도 · 계획고',edge:'4면 종단 상세도',solid:'3D 입체면도'};
+  const titles={cad:'3D CAD 와이어프레임',plan:'설계 평면도 · 계획고',edge:'4면 종단 상세도',solid:'3D 입체면도 · 조감도',cross:'센터 종단·횡단 상세도',layers:'시공 자재층 상세도',drainage:'배수·물고임 분석도',survey:'레벨 실측 및 성토·절토 일람표'};
+  const codes={solid:'C-001',plan:'C-002',cad:'C-003',edge:'C-004',cross:'C-005',layers:'C-006',drainage:'C-007',survey:'C-008'};
+  const surveyRows=[...(d.allBoards||d.boards||[]),...(d.center?[d.center]:[])];const staff=z=>Number.isFinite(z)?F(z,2):'미측정';
+  const workLabel=z=>Number.isFinite(z)?(z>0?'성토 +':z<0?'절토 −':'동레벨 ')+F(Math.abs(z),2):'—';
+  const rawLabel=p=>p.name+' · 실측 '+staff(p.raw);
+  const tableRow=(p,x,y)=>{a.push(text(x,y,String(p.name).slice(0,9),13,'font-weight="bold"'),text(x+105,y,staff(p.raw),13),text(x+178,y,staff(p.groundRaw),13),text(x+252,y,staff(p.T),13),text(x+325,y,staff(p.fillT),13),text(x+400,y,workLabel(p.work),13),line(x,y+7,x+520,y+7,'#c2ccd0',.65));};
   const ex=opt.ex??10,az=(opt.az??-45)*Math.PI/180,el=(opt.el??35)*Math.PI/180;
   const rows=v1322Mesh(d,20), valid=rows.flat().filter(p=>Number.isFinite(p.z));
   if(!valid.length)throw Error('표시할 설계 높이가 없습니다.');
   const mn=Math.min(...valid.map(p=>p.z)),mx=Math.max(...valid.map(p=>p.z));
   a.push('<rect width="1120" height="790" fill="white"/><g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#132b3a"><rect x="18" y="18" width="1084" height="754" stroke="#132b3a" fill="none" stroke-width="2"/>');
-  a.push(text(40,55,titles[mode],28,'font-weight="bold"'),text(40,85,d.name.slice(0,45)+' · '+d.id.slice(0,38),18),text(40,112,d.stage+'  |  '+d.datum+'  |  '+F(g.L,2)+' × '+F(g.W,2)+' m',17),line(18,129,1102,129));
+  a.push(text(40,55,titles[mode],28,'font-weight="bold"'),text(40,85,d.name.slice(0,45)+' · '+d.id.slice(0,38),18),text(40,112,d.stage+'  |  '+d.datum+'  |  '+F(g.L,2)+' × '+F(g.W,2)+' m',17),text(1078,55,codes[mode]||'',24,'text-anchor="end" font-weight="bold"'),line(18,129,1102,129));
   if(mode==='cad'||mode==='solid'){
-    const n=48, mesh=Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>({x:i*g.L/n,y:j*g.W/n,z:d.height(i/n,j/n)})));
+    const n=80, mesh=Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>({x:i*g.L/n,y:j*g.W/n,z:d.height(i/n,j/n)})));
     const pts=mesh.flat().filter(p=>Number.isFinite(p.z));
     const project=p=>{const x=p.x-g.L/2,y=p.y-g.W/2,z=p.z/100*ex,yr=x*Math.sin(az)+y*Math.cos(az);return [x*Math.cos(az)-y*Math.sin(az),-yr*Math.sin(el)-z*Math.cos(el),yr*Math.cos(el)-z*Math.sin(el)];};
     const measured=d.boards.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.h)).map(p=>({...p,x:p.x*g.L,y:p.y*g.W,z:p.h-d.zero}));
-    const pp=[...pts,...measured].map(project),xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),scale=Math.min(880/Math.max(.001,r-l),365/Math.max(.001,b-t));
-    const XY=p=>{const [x,y]=project(p);return [560+(x-(l+r)/2)*scale,351+(y-(t+b)/2)*scale];};
+    const pp=[...pts,...measured].map(project),xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),scale=Math.min(680/Math.max(.001,r-l),425/Math.max(.001,b-t));
+    const XY=p=>{const [x,y]=project(p);return [395+(x-(l+r)/2)*scale,371+(y-(t+b)/2)*scale];};
     const low=Math.min(...pts.map(p=>p.z)),high=Math.max(...pts.map(p=>p.z)),span=Math.max(.001,high-low);
-    const color=(z,shade=1)=>{const u=Math.max(0,Math.min(1,(z-low)/span));const stops=[[41,103,158],[87,171,165],[240,206,100],[207,120,44]];const v=u*3,i=Math.min(2,Math.floor(v)),f=v-i;return 'rgb('+stops[i].map((c,k)=>Math.round(Math.min(255,(c+(stops[i+1][k]-c)*f)*shade))).join(',')+')';};
+    const color=(z,shade=1)=>{const base=d.stage==='성토'?[171,137,91]:d.stage==='골재'?[141,149,153]:[195,185,166];return 'rgb('+base.map(c=>Math.round(Math.min(255,c*shade))).join(',')+')';};
     const faces=[];
-    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=[mesh[j][i],mesh[j][i+1],mesh[j+1][i+1],mesh[j+1][i]];if(q.some(p=>!Number.isFinite(p.z)))continue;const z=q.reduce((a,p)=>a+p.z,0)/4,dx=(q[1].z-q[0].z)*ex/100/(g.L/n),dy=(q[3].z-q[0].z)*ex/100/(g.W/n),shade=.72+.42*Math.max(0,(.85-.4*dx+.4*dy)/Math.hypot(dx,dy,1));faces.push({q,z,shade,dep:q.reduce((a,p)=>a+project(p)[2],0)/4});}
+    if(mode==='solid')for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=[mesh[j][i],mesh[j][i+1],mesh[j+1][i+1],mesh[j+1][i]];if(q.some(p=>!Number.isFinite(p.z)))continue;const z=q.reduce((a,p)=>a+p.z,0)/4,dx=(q[1].z-q[0].z)*ex/100/(g.L/n),dy=(q[3].z-q[0].z)*ex/100/(g.W/n),shade=.72+.42*Math.max(0,(.85-.4*dx+.4*dy)/Math.hypot(dx,dy,1));faces.push({q,z,shade,dep:q.reduce((a,p)=>a+project(p)[2],0)/4});}
     faces.sort((a,b)=>b.dep-a.dep);
     // Color + directional shading make small height changes legible in both CAD and solid sheets.
-    for(const f of faces){const c=color(f.z,f.shade),path=f.q.map(p=>XY(p).map(v=>v.toFixed(2)).join(',')).join(' ');a.push('<polygon points="'+path+'" fill="'+c+'" stroke="'+c+'" stroke-width=".65"/>');}
-    if(mode==='cad')for(const axis of [0,1])for(let i=0;i<=n;i+=2){const row=mesh.map((p,j)=>axis?mesh[i][j]:mesh[j][i]);let path='',pen=false;for(const p of row){if(!Number.isFinite(p.z)){pen=false;continue;}const [x,y]=XY(p);path+=(pen?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#173c51" stroke-opacity=".65" stroke-width="'+(i%8===0?1.5:.7)+'"/>');}
+    if(mode==='solid')for(const f of faces){const c=color(f.z,f.shade),path=f.q.map(p=>XY(p).map(v=>v.toFixed(2)).join(',')).join(' ');a.push('<polygon points="'+path+'" fill="'+c+'" stroke="'+c+'" stroke-width=".25"/>');}
+    if(mode==='cad')for(const axis of [0,1])for(let i=0;i<=n;i+=2){const row=mesh.map((p,j)=>axis?mesh[i][j]:mesh[j][i]);let path='',pen=false;for(const p of row){if(!Number.isFinite(p.z)){pen=false;continue;}const [x,y]=XY(p);path+=(pen?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#173c51" stroke-opacity=".65" stroke-width="'+(i%10===0?1.05:.45)+'"/>');}
     const center={x:(g.cx??.5)*g.L,y:(g.cy??.5)*g.W,z:d.height(g.cx??.5,g.cy??.5)};
-    const labels=[...measured.map((p,i)=>({...p,label:(p.name||p.id||('배수판 '+(i+1)))+' '+fmt(p.z)+'전'})),{...center,label:'센터 '+fmt(center.z)+'전'}].filter(p=>Number.isFinite(p.z));
+    const labels=[...measured.map((p,i)=>({...p,label:(p.name||p.id||('배수판 '+(i+1)))+' S'+staff(p.raw)+' / '+fmt(p.z)+'전'})),{...center,label:'센터 S'+staff(d.center?.raw)+' / '+fmt(center.z)+'전'}].filter(p=>Number.isFinite(p.z));
     const used=[];
-    for(const p of labels){const [X,Y]=XY(p);let xx=Math.max(85,Math.min(1035,X)),yy=Math.max(147,Y-12);while(used.some(q=>Math.abs(q[0]-xx)<110&&Math.abs(q[1]-yy)<17)&&yy<590)yy+=18;used.push([xx,yy]);a.push(line(X,Y,xx,yy+3,'#243e4d',.8),'<circle cx="'+X+'" cy="'+Y+'" r="3.8" fill="#b45418" stroke="white"/>',text(xx,yy,p.label,13,'text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="3"'));}
-    a.push(text(40,568,'배수판 실측고 · '+measured.length+'곳 (미측정값 제외)',15,'font-weight="bold"'));
-    measured.forEach((p,i)=>{const col=i%5,row=Math.floor(i/5);if(row<4)a.push(text(40+col*211,588+row*16,(p.name||p.id||('배수판 '+(i+1)))+' '+fmt(p.z)+'전',13));});
-    a.push(text(40,658,'표시 높이 배율 ×'+ex+' · 수치는 실제 높이(전=cm) · 투상도(축척 없음)',17));
+    for(const p of labels){const [X,Y]=XY(p);let xx=Math.max(85,Math.min(670,X)),yy=Math.max(147,Y-12);while(used.some(q=>Math.abs(q[0]-xx)<155&&Math.abs(q[1]-yy)<17)&&yy<590)yy+=18;used.push([xx,yy]);a.push(line(X,Y,xx,yy+3,'#243e4d',.8),'<circle cx="'+X+'" cy="'+Y+'" r="3.8" fill="#b45418" stroke="white"/>',text(xx,yy,p.label,13,'text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="3"'));}
+    a.push(line(765,145,765,653,'#8599a4'),text(787,174,'측량 기준 · LEVEL DATA',17,'font-weight="bold"'),text(787,200,'기준 배수판: '+(d.basisName||'미지정'),14),text(787,222,'실측 S = '+staff(d.basisRaw)+' cm',15,'font-weight="bold"'),text(787,248,'점명 / 실측 S / 상대 높이',13,'font-weight="bold"'),line(787,257,1080,257));
+    surveyRows.slice(0,12).forEach((p,i)=>{const yy=278+i*23;const z=p===d.center?p.h:Number.isFinite(p.h)?p.h-d.zero:null;a.push(text(787,yy,String(p.name).slice(0,10),13,'font-weight="bold"'),text(920,yy,staff(p.raw),13),text(1077,yy,fmt(z)+'전',13,'text-anchor="end"'),line(787,yy+6,1080,yy+6,'#c4cfd4',.7));});
+    if(surveyRows.length>12)a.push(text(787,566,'전체 지점은 C-008 측량 일람 참조',13));
+    if(d.center){a.push(text(787,584,'센터 성토 목표 T '+staff(d.center.fillT)+' cm',13),text(787,606,'센터 작업량 '+workLabel(d.center.work)+'전',13,'font-weight="bold"'));}
+    for(const f of d.facility||[]){const z=d.height(f.x,f.y);if(Number.isFinite(z)){const [x,y]=XY({x:f.x*g.L,y:f.y*g.W,z});a.push('<rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="#427260"/>',text(x+5,y+15,f.name,12,'paint-order="stroke" stroke="white" stroke-width="3"'));}}
+    a.push(text(40,633,'S: 원본 레벨 실측(cm) · 전: 계산 높이차(cm) · 계산 보간면(실측면 아님)',14),text(40,658,'표시 높이 배율 ×'+ex+' · 수치는 실제 높이(전=cm) · 투상도(축척 없음)',15));
   }else if(mode==='plan'){
     const s=Math.min(850/g.L,410/g.W),w=g.L*s,h=g.W*s,x0=560-w/2,y0=380-h/2,X=x=>x0+w*x,Y=y=>y0+h*(1-y);
     a.push('<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#f3f8f8" stroke="#203e51" stroke-width="2"/>');
@@ -15518,7 +15554,9 @@ function v1322Drawing(d,mode,opt={}){
       a.push(line(X0-ux*len,Y0-uy*len,X1,Y1,'#137b62',2),line(X1,Y1,X1-ux*9+uy*5,Y1-uy*9-ux*5,'#137b62',2),line(X1,Y1,X1-ux*9-uy*5,Y1-uy*9+ux*5,'#137b62',2));
       a.push(text(X0+6,Y0+16,F(m,2)+'%',12,'fill="#137b62" paint-order="stroke" stroke="white" stroke-width="3"'));
     }
-    for(const p of d.boards){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;a.push('<rect x="'+(X(p.x)-4)+'" y="'+(Y(p.y)-4)+'" width="8" height="8" fill="#bb641c"/>',text(X(p.x)+7,Y(p.y)+14,fmt(p.h-d.zero)+'전',12,'fill="#854010" paint-order="stroke" stroke="white" stroke-width="3"'));}
+    for(const p of d.boards){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;a.push('<rect x="'+(X(p.x)-4)+'" y="'+(Y(p.y)-4)+'" width="8" height="8" fill="#bb641c"/>',text(X(p.x)+7,Y(p.y)+14,(p.name||'배수판')+' S'+staff(p.raw)+' / '+fmt(p.h-d.zero)+'전',12,'fill="#854010" paint-order="stroke" stroke="white" stroke-width="3"'));}
+    for(const f of d.facility||[])a.push(text(X(f.x)+7,Y(f.y)-12,f.name,13,'font-weight="bold" fill="#426d5c" paint-order="stroke" stroke="white" stroke-width="3"'));
+    a.push(text(X(cx)+8,Y(cy)-18,'센터 S'+staff(d.center?.raw),14,'font-weight="bold" paint-order="stroke" stroke="white" stroke-width="3"'));
     a.push(line(x0,y0-27,x0+w,y0-27),line(x0,y0-32,x0,y0-20),line(x0+w,y0-32,x0+w,y0-20),text(560,y0-34,F(g.L,2)+' m',16,'text-anchor="middle"'),line(x0-28,y0,x0-28,y0+h),line(x0-34,y0,x0-21,y0),line(x0-34,y0+h,x0-21,y0+h),text(x0-35,380,F(g.W,2)+' m',16,'text-anchor="middle" transform="rotate(-90 '+(x0-35)+' 380)"'));
     a.push(text(40,630,'● 설계 계획고(전)   ■ 배수판 입력 위치   → 계산상 하향 방향·국부 구배(%)',17),text(40,654,'센터선 점선 · 현장 좌표(좌하 원점), 방위·실제 측량 좌표 아님 · 출력 축척 미지정',15));
   }else if(mode==='edge'){
@@ -15533,8 +15571,33 @@ function v1322Drawing(d,mode,opt={}){
       p.sample.forEach((q,j)=>{if(q&&Number.isFinite(q.h))a.push(text(X(j/4),by+178,F(j*p.length/4,1)+'m',11,'text-anchor="middle"'),text(X(j/4),by+194,fmt(q.h)+'전',12,'text-anchor="middle"'));});
       a.push(text(bx,by+215,'평균 구배 '+fmt(v1321Grade(p.sample[0],p.sample[4],p.length))+'%',14));
     });a.push(text(40,672,'공통 높이·거리 축척(높이 강조) · 녹색: 설계면 / 주황점: 배수판 입력고 · 높이 단위 전',15));
+  }else if(mode==='survey'){
+    a.push(text(42,165,'원본 스타프 S(cm) · 보정 기준 T(cm) · 성토/절토(전=cm)',18,'font-weight="bold"'),text(42,192,'기준 배수판 '+(d.basisName||'미지정')+' · 원본 S '+staff(d.basisRaw)+' · 계산 기준 '+staff(d.ref),16));
+    a.push(text(42,220,'미측정은 공란 대신 미측정 표시. 구조물 상단 S와 안쪽 지반 S를 구분합니다.',14));
+    for(let col=0;col<2;col++){const x=40+col*530;a.push('<rect x="'+x+'" y="238" width="520" height="30" fill="#e8eff2"/>',text(x,258,'측정 지점',13,'font-weight="bold"'),text(x+105,258,'실측 S',13),text(x+178,258,'지반 S',13),text(x+252,258,'계획 T',13),text(x+325,258,'성토 T',13),text(x+400,258,'작업량(전)',13));}
+    surveyRows.slice(0,32).forEach((p,i)=>tableRow(p,40+Math.floor(i/16)*530,289+i%16*21));
+    if(surveyRows.length>32)a.push(text(42,642,'지점 32개 초과: 전체 측량 CSV를 함께 저장하십시오.',14));
+    a.push(text(42,667,'작업량 = 지반 실측 S − 성토 완료 목표 T · 양수 성토, 음수 절토 · 완료 실측과 계획을 구분',14));
+  }else if(mode==='cross'){
+    const cx=g.cx??.5,cy=g.cy??.5;const axes=[['A–A 긴 방향 종단',g.L,t=>d.height(t,cy)],['B–B 짧은 방향 횡단',g.W,t=>d.height(cx,t)]];
+    const low=mn-5,high=mx+5;
+    axes.forEach(([name,len,fn],i)=>{const X=t=>110+t*900,Y=z=>178+i*225+155*(high-z)/Math.max(1,high-low);a.push(text(42,161+i*225,name+' · '+F(len)+'m',18,'font-weight="bold"'));for(let k=0;k<=4;k++){const z=low+(high-low)*k/4;a.push(line(110,Y(z),1010,Y(z),'#cbd6dc'),text(100,Y(z)+4,fmt(z),12,'text-anchor="end"'));}let path='';for(let j=0;j<=160;j++){const z=fn(j/160);if(Number.isFinite(z))path+=(path?'L':'M')+X(j/160)+' '+Y(z);}a.push('<path d="'+path+'" fill="none" stroke="#276b61" stroke-width="2"/>');for(let j=0;j<=4;j++)a.push(text(X(j/4),Y(low)+22,F(len*j/4,1)+'m',12,'text-anchor="middle"'));});
+    a.push(text(42,646,'센터를 실제 등록 위치에서 절단 · 높이는 강조 표시 · 가로 m / 세로 전',15));
+  }else if(mode==='layers'){
+    a.push(text(45,165,'시공단계별 설계 두께 · 실제 포설 입력값',19,'font-weight="bold"'));
+    const info=d.layers||{},rows=[['석분 마감',info.dust,'#c6bca9'],['골재층',info.agg,'#929b9f'],['마사층',info.masa,'#ac8455']];let y=215;
+    rows.forEach(([name,t,col])=>{a.push('<rect x="100" y="'+y+'" width="620" height="80" fill="'+col+'" stroke="#30424d"/>',text(124,y+45,name,20,'font-weight="bold"'),text(750,y+45,Number.isFinite(t)?F(t)+' cm':'미입력',20));y+=92;});
+    a.push(text(100,518,'성토 완료면 (계산)',19,'font-weight="bold"'),line(100,535,720,535,'#805b38',3),text(45,598,'층 두께는 등록값 · 구역별 골재량은 기존 ⑦/골재 설정 참조 · 그림은 두께 비례 아님',15),text(45,628,'없는 자재층은 미입력으로 표시하고 설계 두께를 임의 생성하지 않습니다.',15));
+  }else if(mode==='drainage'){
+    const N=40,H=Array.from({length:N+1},(_,j)=>Array.from({length:N+1},(_,i)=>d.height(i/N,j/N)));if(H.flat().some(z=>!Number.isFinite(z)))throw Error('배수 분석에 필요한 설계면이 없습니다.');
+    const risk=v1324Risk(H),sc=Math.min(810/g.L,440/g.W),w=g.L*sc,h=g.W*sc,x0=80,y0=190,X=x=>x0+x*w,Y=y=>y0+(1-y)*h;
+    a.push(text(42,160,'계산 설계면 기준 · 개방 경계 가정 · 실제 강우/배수 용량은 별도 검토',16),'<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#f5f8f8" stroke="#34515f" stroke-width="2"/>');
+    for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){if(i%5||j%5||i===0||i===N||j===0||j===N)continue;const dx=(H[j][i-1]-H[j][i+1])/g.L,dy=(H[j-1][i]-H[j+1][i])/g.W,z=Math.hypot(dx,dy);if(z<1e-8)continue;const x=X(i/N),y=Y(j/N),u=dx/z,v=-dy/z; a.push(line(x,y,x+19*u,y+19*v,'#287f9a',1.5),line(x+19*u,y+19*v,x+12*u+4*v,y+12*v-4*u,'#287f9a',1.5),line(x+19*u,y+19*v,x+12*u-4*v,y+12*v+4*u,'#287f9a',1.5));}
+    risk.basins.forEach((p,i)=>{for(const [u,v] of p.edges)a.push(line(X(u[0]/N),Y(u[1]/N),X(v[0]/N),Y(v[1]/N),'#1684ad',2,'stroke-dasharray="4 3"'));const x=X((p.point%risk.nx)/N),y=Y(Math.floor(p.point/risk.nx)/N);a.push(text(x,y,'P'+(i+1),14,'font-weight="bold" paint-order="stroke" stroke="white" stroke-width="3"'));});
+    a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
+    a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),text(40,718,'계산 설계 높이 범위: '+fmt(mn)+' ~ '+fmt(mx)+'전 (격자 표본)  |  작성: '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능 · V13.25',15),text(1080,745,mode.toUpperCase(),14,'text-anchor="end"'),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.26',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -15549,9 +15612,9 @@ function v1322Refresh(){
   try{
     const d=v1322Data(),mode=v1322UI.mode;
     const btn=(k,label,active=false)=>'<button type="button" data-v1322="'+k+'" class="'+(active?'primary':'')+'">'+label+'</button>';
-    body.innerHTML='<div class="two">'+[['cad','3D CAD'],['plan','설계 평면도'],['edge','4면 종단도'],['solid','3D 입체면도']].map(([k,l])=>btn(k,l,k===mode)).join('')+'</div>'+
+    body.innerHTML='<div class="two">'+[['cad','3D CAD'],['plan','설계 평면도'],['edge','4면 종단도'],['solid','3D 입체면도'],['cross','센터 종·횡단'],['layers','자재층 상세'],['drainage','배수 분석'],['survey','레벨 실측 일람']].map(([k,l])=>btn(k,l,k===mode)).join('')+'</div>'+
       (['cad','solid'].includes(mode)?'<div class="v1325-print-views v1322-tools">'+btn('turn','회전 ↻')+V1325_PRESETS.map(([k,l])=>btn('view-'+k,l)).join('')+btn('real','실제 비율 ×1',v1322UI.ex===1)+btn('ex','높이 ×10',v1322UI.ex===10)+btn('ex25','높이 ×25',v1322UI.ex===25)+btn('ex50','높이 ×50',v1322UI.ex===50)+'</div>':'')+
-      '<div class="v1322-preview">'+v1322Drawing(d,mode,v1322Options(mode))+'</div><div class="two v1322-tools">'+btn('pdf','현재 도면 PDF 저장·공유')+btn('pdfall','전체 도면 PDF 저장·공유')+btn('print','현재 도면 인쇄')+btn('all','전체 도면 인쇄')+btn('png','PNG 이미지 저장')+btn('svg','SVG 벡터 저장')+btn('dxf','CAD DXF 저장')+btn('share','이미지 공유 준비')+'</div><div id="v1322msg" role="status"></div><p class="v1322-help">PDF 저장·공유는 인쇄창 없이 파일을 생성합니다(A4 가로, 2240×1580 고해상도 이미지). 벡터 PDF가 필요하면 인쇄를 이용하세요. 카카오톡·메일에 도면 파일을 첨부할 수 있습니다. DXF는 실제 mm 단위 3D 선과 배수판 실측점이며 CAD에서 편집할 수 있습니다. 도면만 내보내며 현장 메모·개인정보·백업은 포함하지 않습니다.</p>';
+      '<div class="two v1322-tools">'+btn('paper-A4','A4 가로',v1322UI.paper==='A4')+btn('paper-A3','A3 가로',v1322UI.paper==='A3')+'</div><div class="v1322-preview">'+v1322Drawing(d,mode,v1322Options(mode))+'</div><div class="two v1322-tools">'+btn('pdf','현재 도면 PDF 저장·공유')+btn('pdfall','전체 도면 PDF 저장·공유')+btn('print','현재 도면 인쇄')+btn('all','전체 도면 인쇄')+btn('png','PNG 이미지 저장')+btn('svg','SVG 벡터 저장')+btn('dxf','CAD DXF 저장')+btn('csv','측량 CSV 저장')+btn('share','이미지 공유 준비')+'</div><div id="v1322msg" role="status"></div><p class="v1322-help">PDF 저장·공유는 인쇄창 없이 파일을 생성합니다(A4/A3 가로, 2240×1580 고해상도 이미지). 벡터 PDF가 필요하면 인쇄를 이용하세요. 카카오톡·메일에 도면 파일을 첨부할 수 있습니다. DXF는 실제 mm 단위 3D 선과 배수판 실측점이며 CAD에서 편집할 수 있습니다. 도면만 내보내며 현장 메모·개인정보·백업은 포함하지 않습니다.</p>';
     v1322UI.prepared=null;
   }catch(e){body.innerHTML='<p>'+esc(e.message)+'</p>';}
 }
@@ -15565,11 +15628,11 @@ async function v1322PNG(svg,type='image/png'){
 }
 // Pure local PDF 1.4 export. A4 landscape, 7mm margins, opaque JPEG sheets.
 // Byte offsets in xref are computed from byte arrays, not JavaScript string length.
-function v1323PDF(jpegs){
+function v1323PDF(jpegs,paper='A4'){
   const enc=new TextEncoder(),parts=[],offsets=[0];let size=0;
   const push=x=>{const a=typeof x==='string'?enc.encode(x):x;parts.push(a);size+=a.byteLength;};
   const obj=(n,head,body=null)=>{offsets[n]=size;push(n+' 0 obj\n'+head);if(body!==null){push('\nstream\n');push(body);push('\nendstream');}push('\nendobj\n');};
-  const pageW=841.89,pageH=595.28,margin=19.84;
+  const pageW=paper==='A3'?1190.55:841.89,pageH=paper==='A3'?841.89:595.28,margin=19.84;
   const w=Math.min(pageW-2*margin,(pageH-2*margin)*2240/1580),h=w*1580/2240;
   const x=(pageW-w)/2,y=(pageH-h)/2;
   push('%PDF-1.4\n');push(new Uint8Array([37,226,227,207,211,10]));
@@ -15595,7 +15658,7 @@ function v1323Prepared(blob,name,btn){
 
 function v1322Print(d,modes){
   const old=document.getElementById('v1322print');if(old)old.remove();
-  const host=document.createElement('div');host.id='v1322print';host.innerHTML=modes.map(m=>'<section>'+v1322Drawing(d,m,v1322Options(m))+'</section>').join('');
+  const host=document.createElement('div');host.id='v1322print';host.innerHTML='<style>@media print{@page{size:'+v1322UI.paper+' landscape;margin:7mm}#v1322print svg{width:100%;height:auto;max-height:'+(v1322UI.paper==='A3'?278:190)+'mm}}</style>'+modes.map(m=>'<section>'+v1322Drawing(d,m,v1322Options(m))+'</section>').join('');
   document.body.appendChild(host);
   // Print inline: no popup blocked by Safari/PWA. Screen keeps the app as-is.
   document.body.classList.add('v1322-printing');
@@ -15606,7 +15669,8 @@ document.addEventListener('toggle',e=>{if(e.target?.id==='v1322details'){v1322UI
 document.addEventListener('click',async e=>{
   const btn=e.target?.closest?.('[data-v1322]');if(!btn)return;
   const key=btn.dataset.v1322;
-  if(['cad','plan','edge','solid'].includes(key)){v1322UI.mode=key;v1322Refresh();return;}
+  if(V1326_SHEETS.includes(key)){v1322UI.mode=key;v1322Refresh();return;}
+  if(key.startsWith('paper-')){v1322UI.paper=key.slice(6);v1322Refresh();return;}
   if(key.startsWith('view-')){const p=V1325_PRESETS.find(p=>'view-'+p[0]===key);if(p){v1322UI.az=p[2];v1322UI.el=p[3];v1322Refresh();}return;}
   if(['turn','top','real','ex','ex25','ex50'].includes(key)){if(key==='turn')v1322UI.az=(v1322UI.az+90)%360;if(key==='top')v1322UI.el=v1322UI.el===90?35:90;if(key==='real')v1322UI.ex=1;if(key==='ex')v1322UI.ex=10;if(key==='ex25')v1322UI.ex=25;if(key==='ex50')v1322UI.ex=50;v1322Refresh();return;}
   try{
@@ -15618,13 +15682,14 @@ document.addEventListener('click',async e=>{
       return;
     }
     const d=v1322Data(),m=v1322UI.mode,name=(d.name+'_'+m).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,90);
+    if(key==='csv'){const rows=[['지점','구조물/지반 실측 S(cm)','지반 S(cm)','현재 설계면 목표 T(cm)','성토 완료 목표 T(cm)','성토/절토(전)'],...[...d.allBoards,d.center].map(p=>[p.name,p.raw,p.groundRaw,p.T,p.fillT,p.work])];const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');v1322Save(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),name+'_측량.csv');return;}
     if(key==='pdf'||key==='pdfall'){
-      const modes=key==='pdfall'?['solid','cad','plan','edge']:[m],svgs=modes.map(k=>v1322Drawing(d,k,v1322Options(k)));
+      const modes=key==='pdfall'?V1326_SHEETS:[m],svgs=modes.map(k=>v1322Drawing(d,k,v1322Options(k)));
       btn.disabled=true;v1322Message('PDF 파일 생성 중…');
-      try{const imgs=[];for(const svg of svgs){const jpg=await v1322PNG(svg,'image/jpeg');imgs.push(new Uint8Array(await jpg.arrayBuffer()));}v1323Prepared(v1323PDF(imgs),(key==='pdfall'?d.name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,70)+'_전체도면':name)+'.pdf',btn);}finally{btn.disabled=false;}
+      try{const imgs=[];for(const svg of svgs){const jpg=await v1322PNG(svg,'image/jpeg');imgs.push(new Uint8Array(await jpg.arrayBuffer()));}v1323Prepared(v1323PDF(imgs,v1322UI.paper),(key==='pdfall'?d.name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,70)+'_전체도면':name)+'.pdf',btn);}finally{btn.disabled=false;}
       return;
     }
-    if(key==='print'||key==='all'){v1322Print(d,key==='all'?['solid','cad','plan','edge']:[m]);v1322Message('인쇄창에서 PDF로 저장 또는 프린터를 선택하세요.');return;}
+    if(key==='print'||key==='all'){v1322Print(d,key==='all'?V1326_SHEETS:[m]);v1322Message('인쇄창에서 PDF로 저장 또는 프린터를 선택하세요.');return;}
     if(key==='dxf'){v1322Save(new Blob([v1322Dxf(d)],{type:'application/dxf'}),name+'_3D_mm.dxf');v1322Message('실제 mm 좌표 DXF 다운로드 요청 완료.');return;}
     const svg=v1322Drawing(d,m,v1322Options(m));
     if(key==='svg'){v1322Save(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),name+'.svg');v1322Message('벡터 SVG 다운로드 요청 완료.');return;}
@@ -15640,9 +15705,10 @@ function v1324Angle(a){const t=Math.PI*2;return ((a%t)+t)%t;}
 function v1324Rear(side,yaw,pitch){const x=Math.sin(yaw)*Math.cos(pitch),y=Math.cos(yaw)*Math.cos(pitch);return ({left:-x,right:x,bottom:-y,top:y}[side]||0)>0.06;}
 function v1324RearXY(x,y,rear){const sides=[];if(x<1e-6)sides.push('left');if(x>1-1e-6)sides.push('right');if(y<1e-6)sides.push('bottom');if(y>1-1e-6)sides.push('top');return sides.length>0&&sides.every(rear);}
 const V1325_PRESETS=[['diag','사선',-45,35],['top','상부',0,90],['front','하단 긴변',0,0],['back','상단 긴변',180,0],['left','좌측 짧은변',270,0],['right','우측 짧은변',90,0],['below','밑에서',0,270]];
-function v1324Controls(){return `<div class="v1324-controls"><div class="v1324-modes"><button type="button" data-v1324="solid" aria-pressed="${v1324UI.mode==='solid'}">입체면도</button><button type="button" data-v1324="cad" aria-pressed="${v1324UI.mode==='cad'}">3D CAD 면도</button></div><label class="v1324-check"><input type="checkbox" id="v1324hide" ${v1324UI.hide?'checked':''}> 뒤쪽 변 숨기기</label><div class="v1324-angles">${V1325_PRESETS.map(([k,l])=>`<button type="button" data-v1324="${k}">${l}</button>`).join('')}<button type="button" data-v1324="yaw">좌우 +90°</button><button type="button" data-v1324="pitch">상하 +90°</button><small id="v1324angle"></small></div></div>`;}
-function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));document.querySelectorAll('[data-action="v137-water"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===v137Store().water)));document.querySelectorAll('.v1324-angles [data-v1324]').forEach(b=>{const p=V1325_PRESETS.find(q=>q[0]===b.dataset.v1324);if(p)b.setAttribute('aria-pressed',String(Math.abs(v1324Angle(C.yaw)-v1324Angle(p[2]*Math.PI/180))<.001&&Math.abs(v1324Angle(C.pitch)-v1324Angle(p[3]*Math.PI/180))<.001));});const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
-document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-v1324]');if(!b)return;const C=v135Cam(),k=b.dataset.v1324;if(k==='solid'||k==='cad')v1324UI.mode=k;else if(V1325_PRESETS.some(p=>p[0]===k)){const p=V1325_PRESETS.find(p=>p[0]===k);C.yaw=v1324Angle(p[2]*Math.PI/180);C.pitch=v1324Angle(p[3]*Math.PI/180);C.zoom=1;C.px=0;C.py=0;C.view='';C.move=false;}else if(k==='yaw'){C.yaw=v1324Angle(C.yaw+Math.PI/2);C.view='';C.move=false;}else if(k==='pitch'){C.pitch=v1324Angle(C.pitch+Math.PI/2);C.view='';C.move=false;}v1324Sync(C);v13151RequestPaint();});
+function v1324Controls(){return `<div class="v1324-controls"><div class="v1324-modes"><button type="button" data-v1324="solid" aria-pressed="${v1324UI.mode==='solid'}">입체면도</button><button type="button" data-v1324="cad" aria-pressed="${v1324UI.mode==='cad'}">3D CAD 면도</button><button type="button" data-v1324="heat" aria-pressed="${v1324UI.mode==='heat'}">높이맵</button></div><label class="v1324-check"><input type="checkbox" id="v1324hide" ${v1324UI.hide?'checked':''}> 뒤쪽 변 숨기기</label><div class="v1324-angles">${V1325_PRESETS.map(([k,l])=>`<button type="button" data-v1324="${k}">${l}</button>`).join('')}<button type="button" data-v1324="yaw">좌우 +90°</button><button type="button" data-v1324="pitch">상하 +90°</button><small id="v1324angle"></small></div></div>`;}
+function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"],[data-v1324="heat"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));document.querySelectorAll('[data-action="v137-water"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===v137Store().water)));document.querySelectorAll('.v1324-angles [data-v1324]').forEach(b=>{const p=V1325_PRESETS.find(q=>q[0]===b.dataset.v1324);if(p)b.setAttribute('aria-pressed',String(Math.abs(v1324Angle(C.yaw)-v1324Angle(p[2]*Math.PI/180))<.001&&Math.abs(v1324Angle(C.pitch)-v1324Angle(p[3]*Math.PI/180))<.001));});const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
+document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-v1324]');if(!b)return;const C=v135Cam(),k=b.dataset.v1324;if(['solid','cad','heat'].includes(k)){v1324UI.mode=k;v137Store().tg.hmap=k==='heat';v137Mark();}else if(V1325_PRESETS.some(p=>p[0]===k)){const p=V1325_PRESETS.find(p=>p[0]===k);C.yaw=v1324Angle(p[2]*Math.PI/180);C.pitch=v1324Angle(p[3]*Math.PI/180);C.zoom=1;C.px=0;C.py=0;C.view='';C.move=false;}else if(k==='yaw'){C.yaw=v1324Angle(C.yaw+Math.PI/2);C.view='';C.move=false;}else if(k==='pitch'){C.pitch=v1324Angle(C.pitch+Math.PI/2);C.view='';C.move=false;}v1324Sync(C);v13151RequestPaint();});
+document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-arg="hmap"]');if(b){queueMicrotask(()=>{v1324UI.mode=v137Store().tg.hmap?'heat':'solid';v13151RequestPaint();});}});
 document.addEventListener('change',e=>{if(e.target?.id==='v1324hide'){v1324UI.hide=e.target.checked;v13151RequestPaint();}});
 function v1324RodSig(g){return (g.rods||[]).map(p=>{const r=rec[p.id]||{};return [p.id,p.x,p.y,r.actual,r.manualWork,r.manualTarget].join(':');}).join(',');}
 function v1324FillDesign(g,P,base){
@@ -18140,7 +18206,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.25 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.26 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
