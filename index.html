@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.19</title>
+<title>운동장 종합관리 V13.20</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1223,6 +1223,10 @@ body.v138-lock{overflow:hidden!important}
 .day-memo-full{margin:8px 0;overflow-wrap:anywhere}
 .day-memo-full p{white-space:pre-wrap;margin:6px 0 0;line-height:1.65}
 
+/* V13.20 날짜별 메모 편집 */
+.day-memo-full textarea{min-height:90px;resize:vertical;white-space:pre-wrap}
+.day-memo-full small{display:block;margin:0 0 3px}
+
 /* ===================== V13.10 ===================== */
 .v1310-sec{margin:0 0 14px}
 .v1310-sh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
@@ -2053,7 +2057,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.19</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.20</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -16203,43 +16207,113 @@ function renderCalendar() {
   renderDayPanel();
 }
 
-/* V13.19 — 일정에서 현장별 메모만 요약·열람 (저장 구조 변경 없음) */
+/* V13.20 — 일정 메모 편집: 각 원본 레코드의 메모 필드만 수정 */
+const DAY_LOG_MEMO_FIELDS = [['작업 내용','work'], ['자유 메모','memo'], ['측량 메모','surveyNote'], ['특이사항','issuesNote'], ['조치 내용','action'], ['다음 계획','nextPlan']];
+function dayMemoFields(site, iso, logs = State.logs) {
+  const fields = [];
+  const add = (label, value, target) => fields.push({ label, text: String(value ?? ''), ...target });
+  const history = siteHistory(site);
+  let planIndex = -1;
+  history.forEach((h,i) => {
+    if (['plan','delay'].includes(h.type) && h.to?.start && h.to.start <= iso && (h.to.end || h.to.start) >= iso) planIndex = i;
+  });
+  if (planIndex >= 0) {
+    const h = history[planIndex];
+    add('일정 메모', h.note === '일정 등록' ? '' : h.note,
+      { kind:'plan', planIndex, original:h.note, signature:JSON.stringify(h),
+        scope: h.to.start + ' ~ ' + (h.to.end || h.to.start) + ' 일정 공통' });
+  }
+  const selected = logs.filter(l => String(l.siteId) === String(site.siteId) && l.date === iso);
+  selected.forEach((l,i) => {
+    DAY_LOG_MEMO_FIELDS.forEach(([label,key]) => {
+      if (String(l[key] ?? '').trim() || key === 'memo') add(label,l[key],
+        { kind:'log', key, logId:l.logId, scope:'작업일지 ' + (i+1) + ' · ' + fmtStamp(l.createdAt) });
+    });
+  });
+  add('현장 공통 메모',site.note,{kind:'site',scope:'이 현장의 모든 날짜에 공통 적용'});
+  return fields;
+}
 function dayMemoEntries(site, iso, logs = State.logs) {
   const entries = [];
-  const add = (label, value) => {
-    const text = String(value ?? '').trim();
-    if (text && !entries.some((e) => e.label === label && e.text === text)) entries.push({ label, text });
-  };
-  // 현재 선택 날짜에 해당하는 일정 변경 메모만, 다른 날짜의 이력 제외.
-  const plans = siteHistory(site).filter((h) => ['plan', 'delay'].includes(h.type) &&
-    h.to?.start && h.to.start <= iso && (h.to.end || h.to.start) >= iso);
-  const current = plans[plans.length - 1];
-  if (current && current.note !== '일정 등록') add('일정 메모', current.note);
-  for (const l of logs.filter((l) => String(l.siteId) === String(site.siteId) && l.date === iso)) {
-    add('작업 내용', l.work);
-    add('자유 메모', l.memo);
-    add('측량 메모', l.surveyNote);
-    add('특이사항', l.issuesNote);
-    add('조치 내용', l.action);
-    add('다음 계획', l.nextPlan);
+  for (const f of dayMemoFields(site,iso,logs)) {
+    const text = f.text.trim();
+    if (text && !entries.some(e => e.label === f.label && e.text === text)) entries.push({label:f.label,text});
   }
-  add('현장 공통 메모', site.note);
   return entries;
 }
 function dayMemoPreview(site, iso, logs) {
-  const entries = dayMemoEntries(site, iso, logs);
-  const summary = entries.map((e) => e.text.replace(/\s+/g, ' ')).join(' · ');
-  return `<span class="ds-memo-preview">${esc(summary || '등록된 메모 없음')}</span><span class="ds-memo-more">전체 메모 보기 ›</span>`;
+  const summary = dayMemoEntries(site,iso,logs).map(e => e.text.replace(/\s+/g,' ')).join(' · ');
+  return `<span class="ds-memo-preview">${esc(summary || '등록된 메모 없음')}</span><span class="ds-memo-more">전체 메모 보기·수정 ›</span>`;
+}
+async function saveDayMemoField(siteId, iso, f, value) {
+  const site = State.sites.get(String(siteId));
+  if (!site) throw new Error('현장이 없어졌습니다. 다시 열어 주세요.');
+  if (f.text === value) return;
+  if (f.kind === 'log') {
+    const index = State.logs.findIndex(l => l.logId === f.logId && String(l.siteId) === String(siteId) && l.date === iso);
+    const current = State.logs[index];
+    if (!current || String(current[f.key] ?? '') !== f.text) throw new Error('다른 곳에서 메모가 변경되었습니다. 다시 열어 주세요.');
+    const u = State.logsUI;
+    if (u?.draft?.logId === f.logId && u.dirty) throw new Error('작성 중인 일지를 먼저 저장해 주세요.');
+    const updated = {...current,[f.key]:value,updatedAt:nowISO()};
+    await idbPut('logs',updated);
+    const liveIndex = State.logs.findIndex(l => l.logId === f.logId);
+    if (liveIndex >= 0) State.logs[liveIndex] = updated;
+    if (u?.draft?.logId === f.logId && !u.dirty) u.draft = clone(updated);
+  } else {
+    let updated = {...site,updatedAt:nowISO()};
+    if (f.kind === 'site') {
+      if (String(site.note ?? '') !== f.text) throw new Error('다른 곳에서 메모가 변경되었습니다. 다시 열어 주세요.');
+      updated.note = value;
+    } else {
+      const h = siteHistory(site)[f.planIndex];
+      if (!h || JSON.stringify(h) !== f.signature) throw new Error('일정이 변경되었습니다. 다시 열어 주세요.');
+      updated.history = siteHistory(site).slice();
+      updated.history[f.planIndex] = {...h,note:value};
+      if (h.type === 'delay' && site.delayNote === h.note && !siteHistory(site).slice(f.planIndex+1).some(x=>x.type==='delay')) updated.delayNote = value;
+    }
+    await idbPut('sites',updated);
+    Object.assign(site,updated);
+  }
+  markSaved();
 }
 function openDaySiteMemo(siteId, iso) {
   const site = State.sites.get(String(siteId));
   if (!site) return;
-  const entries = dayMemoEntries(site, iso);
+  const fields = dayMemoFields(site,iso);
+  let saving = false;
   openSheet({
     title: `${site.siteName} 메모`,
-    body: `<div class="muted day-memo-date">${esc(dateLong(iso))}</div>` +
-      (entries.length ? entries.map((e) => `<div class="note day-memo-full"><b>${esc(e.label)}</b><p>${esc(e.text)}</p></div>`).join('') : '<div class="empty">등록된 메모가 없습니다.</div>'),
-    actions: [{ label: '닫기', kind: 'ghost' }],
+    body: `<div class="muted day-memo-date">${esc(dateLong(iso))}</div><p class="muted">메모를 터치해 수정한 뒤 저장하세요.</p>` +
+      fields.map((f,i) => `<label class="field day-memo-full"><span>${esc(f.label)}</span><small class="muted">${esc(f.scope)}</small><textarea class="input" data-memo-index="${i}" rows="3" placeholder="메모 입력">${esc(f.text)}</textarea></label>`).join(''),
+    actions: [{label:'취소',kind:'ghost'}, {label:'저장',kind:'primary',onClick:async (close,sheet) => {
+      if (saving) return true;
+      saving = true;
+      const controls = [...sheet.querySelectorAll('[data-memo-index]')];
+      const buttons = [...sheet.querySelectorAll('button')];
+      const changes = controls.map((el,i)=>({i,value:el.value})).filter(({i,value})=>value!==fields[i].text);
+      buttons.forEach(b=>b.disabled=true);
+      controls.forEach(el=>el.disabled=true);
+      let saved=0;
+      try {
+        for (const {i,value} of changes) {
+          await saveDayMemoField(siteId,iso,fields[i],value);
+          fields[i].text=value;
+          if (fields[i].kind==='plan') fields[i].signature=JSON.stringify(siteHistory(State.sites.get(String(siteId)))[fields[i].planIndex]);
+          saved++;
+        }
+        close(); toast(changes.length ? '메모를 저장했습니다.' : '변경된 메모가 없습니다.');
+        return true;
+      } catch (e) {
+        toast((saved ? saved+'개 메모 저장 완료 · 나머지 ' : '')+'저장 실패: '+e.message,true);
+        return true;
+      } finally {
+        saving=false;
+        buttons.forEach(b=>b.disabled=false);
+        controls.forEach(el=>el.disabled=false);
+        if(saved) { renderCalendar(); renderHome(); }
+      }
+    }}],
   });
 }
 
@@ -17615,7 +17689,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.19 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.20 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -20615,6 +20689,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.20', d: '2026-12-07', t: '일정 메모 바로 수정', li: ['전체 메모 창에서 기존 메모 수정·저장', '현장 공통·일정·작업일지 메모 각각 원본에 저장', '다른 현장·날짜·계산값 유지'] },
     { v: 'V13.19', d: '2026-12-07', t: '일정 메모 간편 보기', li: ['날짜별 현장 카드에 메모 요약 표시', '카드를 누르면 선택한 현장의 해당 날짜 전체 메모만 표시', '길찾기·날씨·작업일지 및 기존 현장 정보 화면 유지'] },
     { v: 'V13.18', d: '2026-12-07', t: '☁️ 클라우드 동기화 — 아이폰·PC 실시간 양방향 · 오프라인 우선 · 항목별 안전 병합',
       li: ['설정·백업에 [☁️ 클라우드 동기화] 패널 — Google 로그인 + 이메일/비밀번호 로그인·회원가입',
