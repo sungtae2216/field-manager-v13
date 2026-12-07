@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.17.1</title>
+<title>운동장 종합관리 V13.18</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2004,6 +2004,37 @@ body::before {
 .v12-disp .v1317-facrow .v12-chip{font-size:10.6px;line-height:1.22;word-break:keep-all;padding:0 3px;min-height:44px}
 .v1317-facnote{margin:5px 1px 0;font-size:10.5px;color:#a9c4b4;line-height:1.45}
 
+/* ===== V13.18 ☁️ 클라우드 동기화 ===== */
+.v1318{display:flex;flex-direction:column;gap:8px}
+.v1318-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v1318-head b{font-size:15px}
+.v1318-badge{display:inline-block;font-size:11.5px;font-weight:750;color:#c9ffdf;background:#0f2d20;
+  border:1px solid #1e5138;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.v1318-badge[data-sync-status="pending"]{color:#ffe6a8;background:#2a2110;border-color:#5b4413}
+.v1318-badge[data-sync-status="syncing"],
+.v1318-badge[data-sync-status="loading"]{color:#cfe4ff;background:#101f2f;border-color:#24476b}
+.v1318-badge[data-sync-status="error"]{color:#ffd0d0;background:#2a1212;border-color:#5c2323}
+.v1318-badge-btn{border:0;background:transparent;padding:0;font-size:12.5px;color:var(--muted);
+  font-weight:650;min-height:0;line-height:1.4}
+.v1318-badge-btn[data-sync-status="synced"]{color:#8fe7b8}
+.v1318-badge-btn[data-sync-status="pending"]{color:#f0b429}
+.v1318-badge-btn[data-sync-status="error"]{color:var(--danger)}
+.v1318-lead{margin:0;font-size:12.5px;line-height:1.55}
+.v1318-small{font-size:11.5px;line-height:1.5;margin:2px 0 0}
+.v1318-or{display:flex;align-items:center;gap:8px;margin:10px 0 6px;color:var(--muted);font-size:11.5px}
+.v1318-or::before,.v1318-or::after{content:'';flex:1;height:1px;background:var(--border)}
+.v1318-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.v1318-row .btn{width:100%}
+.v1318-google{min-height:46px}
+.v1318-syncmsg{margin:6px 0 0;font-size:12px;line-height:1.5;color:#cfe4ff;background:#101f2f;
+  border:1px solid #24476b;border-radius:10px;padding:8px 10px}
+.v1318-syncmsg[data-tone="err"]{color:#ffd0d0;background:#2a1212;border-color:#5c2323}
+.v1318 .kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;
+  border-bottom:1px solid var(--border);font-size:13px}
+.v1318 .kv:last-of-type{border-bottom:0}
+.v1318 .kv b{font-weight:650;text-align:right;overflow-wrap:anywhere}
+@media(max-width:360px){.v1318-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -2015,7 +2046,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.17.1</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.18</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2250,7 +2281,7 @@ body::before {
 <div id="toastHost" aria-live="polite"></div>
 <div id="offlineBar" class="offline-bar" hidden>인터넷 연결이 없습니다 · 저장과 계산은 계속 사용할 수 있습니다</div>
 
-<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.17.1", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
+<script id="initial" type="application/json">{"siteName": "", "siteId": "", "date": "", "version": "13.18", "status": "", "provenance": {}, "v": {"cx": "", "cy": "", "inset": "0", "agg": "0", "addAgg": "no", "hMode": "auto", "area": "", "l": "", "w": "", "total": "", "cars": "", "load": "17", "compare": "15", "thick": "", "center": "", "rate": "1", "axis": "short", "offset": "0", "side": "0", "low": "bottom", "reference": "axisavg", "refPoint": "d1", "lr": "left", "sr": "bottom", "entry": "none", "podium": "none", "school": "none", "known": "", "current": "", "stone": "", "sl": "", "masa": "", "ml": "", "finish": "", "pl": "", "pw": "", "p1": "", "p2": "", "price": "", "people": "", "daily": "", "workdays": "", "material": "", "transport": "", "hotel": "", "food": "", "fuel": "", "extra": "", "vat": "excluded", "bm": "", "bs": "", "staff": "", "elev": "", "excl": "", "startInset": "0", "insetSide": "bottom", "insetEnd": "left", "edgeMode": "local"}, "machines": [{"id": 1, "name": "그레이더", "kind": "외부", "rate": "80", "days": "0", "move": "100"}, {"id": 2, "name": "비브켓", "kind": "외부", "rate": "75", "days": "0", "move": ""}, {"id": 3, "name": "트랙터", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 4, "name": "탠덤롤러", "kind": "자체", "rate": "75", "days": "0", "move": ""}, {"id": 5, "name": "콤비롤러", "kind": "자체", "rate": "", "days": "0", "move": ""}], "slope": "crown", "si": "percent", "nx": 0, "ny": 0, "orientation": "auto", "comparison": {"aId": "", "bId": "", "segments": []}, "points": [], "estimate": {"rent": 0, "own": 0, "labor": 0, "other": 0, "cost": 0, "rev": null, "profit": null}}</script>
 <script>
 (()=>{'use strict';
 const root=document.getElementById('app'),$=s=>root.querySelector(s),main=$('#main'),popup=$('#popup'),shade=$('#shade');
@@ -2351,7 +2382,7 @@ function render(){try{if(tab==='level')level();else if(tab==='cost')costView();e
 function selectPair(which,id){if(which==='A'){if(id===bId)bId=aId;aId=id;compareNext='B'}else{if(id===aId)return;bId=id;compareNext='A'}compare();persist()}
 function changeInput(e){const path=e.dataset.path,k=e.dataset.key;if(!path||!k)return;if(path.startsWith('layer:')){layerChange(e);return}if(path==='compare'){if(k==='a'||k==='b'){selectPair(k.toUpperCase(),e.value);return}if(k==='mode')compareMode=e.value;compare();persist();return}if(path.startsWith('m:')){const m=machines.find(m=>String(m.id)===path.slice(2));if(m)m[k]=e.value;costResult();persist();return}if(path==='config'){if(k==='orientation'){orientation=e.value;renderMap();compare();persist();return}if(k==='slope')slope=e.value;if(k==='si')si=e.value;if(k==='vm')vm=e.value;if(k==='pm'){pm=e.value;v.pitShape=pm;}if(tab==='level'){settings();markers();results()}else render();persist();return}v[k]=e.value;root.querySelectorAll('[data-path=v][data-key='+k+']').forEach(x=>{if(x!==e)x.value=e.value});if(['layerActive','layerCost','layerStage','pitLayer'].includes(k)){render();persist();return}if(tab==='level'&&(k==='rate'||k==='center')){si=k==='rate'?'percent':'height';const mode=$('#settings select[data-key="si"]');if(mode)mode.value=si;}if(tab==='level'){if(['l','w','total'].includes(k)){sel='';renderMap();const g=geo();$('#area').innerHTML=metric('실측 면적',F(g.L===null?null:g.L*g.W)+'㎡');$('#spacing').innerHTML=metric('긴쪽 간격',F(g.dx,3)+'m')+metric('짧은쪽 간격',F(g.dy,3)+'m')}if(['entry','podium','school','lr','sr','startInset','insetSide','insetEnd'].includes(k))renderMap();if(k==='reference')settings();markers();results()}else if(tab==='cost')costResult();else simpleResult();layerRefresh();persist()}
 function clearManual(id){if(rec[id]){delete rec[id].manualTarget;delete rec[id].manualWork}}
-function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.17.1',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
+function snapshot(){const g=geo(),ids=new Set(g.points.map(p=>p.id));return{siteName,siteId,date:new Date().toISOString(),version:'13.18',edition:'pwa',status:siteStatus,provenance,v:{...v},machines:clone(machines),slope,si,nx:g.nx,ny:g.ny,orientation,directionGrades:directionSlopes(g).map(q=>({pointId:q.p.id,direction:q.dir,distance:q.d,actualDrain:q.a,finishTarget:q.t,centerTarget:q.ct,heightDifference:q.delta,grade:q.grade})),ui:{tab,vm,compareMode,compareNext},comparison:{aId,bId,segments:segments(find(aId,g),find(bId,g),g).map(s=>({from:s.a.id,to:s.b.id,distance:s.d,drop:s.dh,cumulative:s.cum}))},points:g.points.map(p=>({...p,...rec[p.id],designTarget:design(p,g),automaticWork:autoWork(p,g),target:target(p,g),work:work(p,g),tieTarget:p.type==='rod'?target(p,g):null})),archivedPoints:Object.entries(rec).filter(([id,r])=>!ids.has(id)&&Object.keys(r).length).map(([id,r])=>({id,...r})),estimate:estimate()}}
 const storageKey='field_manager_autosave_v1',legacyKeys=['field_manager_V12.16_draft1185','field_manager_V12.15_draft1185','field_manager_V12.14_draft1185','field_manager_V12.13_draft1185','field_manager_V12.12_draft1185','field_manager_V12.11_standalone'];
 let store={schema:1,active:null,sites:[]},storageBlocked=false,lastSaved='';
 function saveStatus(t,error=false){const el=$('#autoSaveStatus');if(el){el.textContent=t;el.style.color=error?'var(--red)':'var(--green)'}if(window.FMUI&&FMUI.saveState)FMUI.saveState(t,error)}
@@ -17530,11 +17561,12 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.17.1 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.18 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
       </div>
+      <div id="syncSection" style="margin:14px 0 6px">${window.FM1318 ? window.FM1318.panelHTML(true) : ''}</div>
       <h3 style="margin:14px 0 6px" id="paySection">일당·공제 (근무일수)</h3>
       <div class="grid2">
         <label class="field"><span>일당(원)</span><input class="input" id="setDaily" inputmode="numeric" value="${esc(State.workSettings.daily || '')}" placeholder="예: 180000"></label>
@@ -17560,6 +17592,7 @@ function openSettings(section) {
     ],
     onMount: (sheet, close) => {
       try { FM1311.bindSettings(sheet); } catch (e) { /* ignore */ }
+      try { if (window.FM1318) window.FM1318.bind(sheet); } catch (e) { /* ignore */ }
       const up = sheet.querySelector('#btnUpdateCheck');
       if (up) {
         up.addEventListener('click', async () => {
@@ -20523,6 +20556,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.18', d: '2026-12-07', t: '☁️ 클라우드 동기화 — 아이폰·PC 실시간 양방향 · 오프라인 우선 · 항목별 안전 병합',
+      li: ['설정·백업에 [☁️ 클라우드 동기화] 패널 — Google 로그인 + 이메일/비밀번호 로그인·회원가입',
+          '현장·작업일지·설정을 Firebase Firestore(서울)에 기기별로 나눠 저장하고, 바뀌면 즉시 반대 기기에 반영',
+          '인터넷이 없어도 이 기기에는 그대로 저장(IndexedDB) — 연결되면 자동으로 맞춤',
+          '처음 로그인할 때 병합 전 백업을 남기고, 항목별 최신 수정 시각으로 합침(통째로 덮어쓰지 않음)',
+          '삭제는 삭제 표시(tombstone)로 남겨 다른 기기에서 되살아나지 않게 함',
+          '입력 중에는 다른 기기 변경으로 화면을 덮어쓰지 않고, 입력을 마친 뒤 맞춤',
+          'Firebase 연결이 막힌 환경(미니앱·오프라인)에서는 로컬 전용으로 그대로 동작'] },
     { v: 'V13.17.1', d: '2026-12-07', t: '속도 개선 — 화면 그리기 중 같은 계산을 수만 번 반복하던 것 제거 · 입력·탭 전환 즉시 반응',
       li: ['원인: 설계면 높이(H)를 그릴 때마다 ⑧ 4방향 접점·기준 배수판을 다시 계산해, ⑥ 탭 한 번에 같은 계산이 100만 번 넘게 돌았습니다(측정값)',
           '같은 상태에서 나온 계산 결과(설계 파라미터·단면 파라미터·성토 두께·평균 높이)를 한 번만 계산해 재사용하도록 변경 — 계산식·저장 구조·화면 값은 그대로',
@@ -20841,6 +20882,865 @@ try {
   }
 } catch (err) { console.warn('[FM1316] dest hook', err); }
 
+/* ================= V13.18 ☁️ 클라우드 동기화 (Firebase Auth · Firestore) =================
+   원본은 이 기기의 IndexedDB. Firestore는 기기 사이를 잇는 사본이다.
+   SDK는 동기화를 켤 때만 불러오고, 오프라인·미니앱·SDK 차단에서도 앱은 로컬로 그대로 동작한다. */
+const v1318 = (() => {
+  'use strict';
+
+  const VERSION = '13.18';
+  const CFG = {"apiKey": "AIzaSyBvOhM1kyOh6NKTv5c4v_lY4DBmA7KF3Ho", "authDomain": "field-manager-sync.firebaseapp.com", "projectId": "field-manager-sync", "storageBucket": "field-manager-sync.firebasestorage.app", "messagingSenderId": "331398725469", "appId": "1:331398725469:web:94d448595a022e6148b2b4"};
+  const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const COLLS = ['sites', 'logs', 'meta'];
+  const LS_USER = 'fm_v13_sync_user';
+  const SKIP_META = new Set([
+    'activeSiteId', 'schemaVersion', 'migration_v1217',
+    'syncTombstones', 'syncMetaTs', 'syncBackup',
+  ]);
+
+  const S = {
+    user: null, mods: null, loading: null, sdkFailed: false,
+    status: 'local', msg: '', err: '', at: null, online: true,
+    applying: false, merging: false, deferred: 0,
+    merges: 0, pushes: 0, applies: 0,
+    tombstones: { sites: {}, logs: {} }, metaTs: {},
+    queue: new Map(), seen: {}, unsubs: [],
+    booted: false, backedUp: false, backupInfo: null, timer: 0, tbTimer: 0,
+  };
+
+  /* ------------------------------------------------------------ helpers */
+  const nowMs = () => Date.now();
+  const isoOf = (ms) => new Date(Number(ms) || 0).toISOString();
+  const isStandalone = () => {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  };
+  function msOf(v) {
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (v && typeof v === 'object' && typeof v.toMillis === 'function') { try { return v.toMillis(); } catch (e) { return 0; } }
+    const t = Date.parse(String(v == null ? '' : v));
+    return isFinite(t) ? t : 0;
+  }
+  function stable(v) {
+    if (Array.isArray(v)) return v.map(stable);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).sort().forEach((k) => { o[k] = stable(v[k]); });
+      return o;
+    }
+    return v;
+  }
+  function hashStr(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+    return h.toString(36);
+  }
+  function hashObj(o) { try { return hashStr(JSON.stringify(stable(o))); } catch (e) { return ''; } }
+  const keyOf = (coll, id) => coll + '/' + id;
+  function collOf(store) {
+    if (store === 'sites' || store === 'logs' || store === 'meta') return store;
+    return '';
+  }
+  function withTimeout(p, ms, message) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const t = setTimeout(() => { if (!done) { done = true; reject(new Error(message || 'timeout')); } }, ms);
+      p.then((v) => { if (!done) { done = true; clearTimeout(t); resolve(v); } },
+        (e) => { if (!done) { done = true; clearTimeout(t); reject(e); } });
+    });
+  }
+
+  function errMsg(e) {
+    const c = (e && e.code) || '';
+    const map = {
+      'auth/invalid-email': '이메일 형식이 올바르지 않습니다.',
+      'auth/missing-password': '비밀번호를 입력하세요.',
+      'auth/weak-password': '비밀번호는 6자 이상이어야 합니다.',
+      'auth/email-already-in-use': '이미 가입된 이메일입니다. 로그인을 눌러 주세요.',
+      'auth/invalid-credential': '이메일 또는 비밀번호가 맞지 않습니다.',
+      'auth/invalid-login-credentials': '이메일 또는 비밀번호가 맞지 않습니다.',
+      'auth/wrong-password': '비밀번호가 맞지 않습니다.',
+      'auth/user-not-found': '가입된 계정이 없습니다. 회원가입을 눌러 주세요.',
+      'auth/too-many-requests': '시도가 너무 많습니다. 잠시 뒤 다시 해보세요.',
+      'auth/network-request-failed': '네트워크에 연결하지 못했습니다. 인터넷을 확인하세요.',
+      'auth/operation-not-allowed': 'Firebase 콘솔에서 이메일/비밀번호 로그인이 꺼져 있습니다.',
+      'auth/unauthorized-domain': 'Firebase 승인된 도메인에 이 주소가 없습니다.',
+      'auth/popup-closed-by-user': '로그인 창을 닫았습니다.',
+      'auth/cancelled-popup-request': '로그인 창이 취소되었습니다.',
+      'auth/popup-blocked': '로그인 창이 차단되었습니다. 이메일 로그인을 이용하세요.',
+      'permission-denied': 'Firestore 보안 규칙에서 이 계정의 접근이 막혔습니다.',
+      'unavailable': '서버에 연결할 수 없습니다. 오프라인 대기로 저장합니다.',
+      'invalid-argument': '클라우드에 저장할 수 없는 자료가 있습니다(크기·형식).',
+    };
+    if (map[c]) return map[c];
+    if (e && /Failed to fetch|dynamically imported|import|sdk|NetworkError|Load failed/i.test(String(e.message || e))) {
+      return '이 환경에서는 클라우드 연결을 쓸 수 없습니다. 로컬 전용으로 계속 동작합니다.';
+    }
+    return (e && (e.message || e.code)) || '알 수 없는 오류';
+  }
+
+  /* ------------------------------------------------------------ status / paint */
+  function statusLabel() {
+    if (S.status === 'loading') return '연결 중…';
+    if (S.status === 'syncing') return '동기화 중…';
+    if (S.status === 'synced') return '동기화 완료' + (S.at ? ' · ' + fmtClock(new Date(S.at)) : '');
+    if (S.status === 'pending') return '오프라인 대기' + (S.queue.size ? ' · ' + S.queue.size + '건' : '');
+    if (S.status === 'error') return '동기화 오류';
+    return S.user ? '동기화 대기' : '로컬 전용';
+  }
+  function paint() {
+    const label = statusLabel();
+    const self = document;
+    self.querySelectorAll('[data-sync-badge]').forEach((el) => {
+      el.textContent = '☁️ ' + label;
+      el.dataset.syncStatus = S.status;
+      el.title = S.msg || label;
+    });
+    self.querySelectorAll('[data-sync-state]').forEach((el) => { el.textContent = label; });
+    self.querySelectorAll('[data-sync-email]').forEach((el) => {
+      el.textContent = S.user ? (S.user.email || S.user.name || '로그인됨') : '로그인 안 됨';
+    });
+    self.querySelectorAll('[data-sync-at]').forEach((el) => { el.textContent = S.at ? fmtStamp(isoOf(S.at)) : '—'; });
+    self.querySelectorAll('[data-sync-msg]').forEach((el) => {
+      el.textContent = S.msg || '';
+      el.hidden = !S.msg;
+      el.dataset.tone = S.status === 'error' ? 'err' : '';
+    });
+    self.querySelectorAll('[data-sync-out]').forEach((el) => { el.hidden = !!S.user; });
+    self.querySelectorAll('[data-sync-in]').forEach((el) => { el.hidden = !S.user; });
+    self.querySelectorAll('[data-sync-busy]').forEach((el) => { el.hidden = S.status !== 'loading' && S.status !== 'syncing'; });
+    self.querySelectorAll('[data-sync-backup]').forEach((el) => {
+      el.hidden = !S.backupInfo;
+      if (S.backupInfo) el.textContent = '병합 전 백업 보관함 · ' + (S.backupInfo.count || 0) + '건 · ' + fmtStamp(S.backupInfo.at);
+    });
+  }
+  function setStatus(st, msg) {
+    S.status = st;
+    if (msg !== undefined) S.msg = msg;
+    paint();
+  }
+
+  /* ------------------------------------------------------------ panel UI */
+  function panelHTML(head) {
+    return `<section class="v1318" data-sync-root>
+      ${head === false ? '' : `<div class="v1318-head"><b>☁️ 클라우드 동기화</b><span class="v1318-badge" data-sync-badge data-sync-status="local">☁️ 로컬 전용</span></div>`}
+      <p class="muted v1318-lead">아이폰과 PC가 같은 현장·작업일지를 함께 씁니다. 인터넷이 없어도 이 기기에는 그대로 저장되고, 연결되면 자동으로 맞춥니다.</p>
+      <div data-sync-out>
+        <button class="btn block v1318-google" type="button" data-sync-act="google">Google 계정으로 로그인</button>
+        <p class="muted v1318-small">아이폰 홈 화면 앱에서는 Google 창이 막히면 이동 방식으로 다시 시도합니다. 그래도 안 되면 아래 이메일 로그인을 쓰세요.</p>
+        <div class="v1318-or"><span>이메일로 로그인</span></div>
+        <label class="field"><span>이메일</span><input class="input v1318-email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com"></label>
+        <label class="field"><span>비밀번호</span><input class="input v1318-pass" type="password" autocomplete="current-password" placeholder="6자 이상"></label>
+        <div class="row v1318-row">
+          <button class="btn primary" type="button" data-sync-act="signin">로그인</button>
+          <button class="btn" type="button" data-sync-act="signup">회원가입</button>
+        </div>
+      </div>
+      <div data-sync-in hidden>
+        <div class="kv"><span>계정</span><b data-sync-email>—</b></div>
+        <div class="kv"><span>동기화</span><b data-sync-state>—</b></div>
+        <div class="kv"><span>마지막</span><b data-sync-at>—</b></div>
+        <div class="row v1318-row">
+          <button class="btn primary" type="button" data-sync-act="now">지금 동기화</button>
+          <button class="btn" type="button" data-sync-act="out">로그아웃</button>
+        </div>
+      </div>
+      <p class="v1318-syncmsg" data-sync-msg hidden></p>
+      <p class="v1318-syncmsg" data-sync-busy hidden>Firebase 연결 중…</p>
+      <p class="muted v1318-small" data-sync-backup hidden></p>
+      <p class="muted v1318-small">처음 로그인할 때는 이 기기의 자료를 먼저 백업한 뒤, 항목별로 더 최근 것을 골라 합칩니다(덮어쓰지 않음).</p>
+    </section>`;
+  }
+
+  function panelRoot(node) {
+    if (!node) return null;
+    return node.matches && node.matches('[data-sync-root]') ? node : node.querySelector('[data-sync-root]');
+  }
+
+  function bind(node) {
+    const root = panelRoot(node);
+    if (!root) return;
+    paint();
+    if (root.dataset.syncBound) return;
+    root.dataset.syncBound = '1';
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-sync-act]');
+      if (!b) return;
+      const act = b.dataset.syncAct;
+      const run = async () => {
+        if (act === 'google') return googleSignIn();
+        if (act === 'signin') return emailSignIn(root, false);
+        if (act === 'signup') return emailSignIn(root, true);
+        if (act === 'now') return runMerge({ manual: true });
+        if (act === 'out') return signOutUser();
+        return null;
+      };
+      run().catch((err) => {
+        S.err = errMsg(err);
+        setStatus(S.user ? 'error' : 'local', S.err);
+      });
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target || !e.target.matches('.v1318-email,.v1318-pass')) return;
+      e.preventDefault();
+      emailSignIn(root, false).catch((err) => setStatus(S.user ? 'error' : 'local', errMsg(err)));
+    });
+  }
+
+  function openSheetUI() {
+    const { sheet } = openSheet({
+      title: '☁️ 클라우드 동기화',
+      body: panelHTML(true),
+      actions: [{ label: '닫기', kind: 'primary' }],
+      onMount: (sh) => bind(sh),
+    });
+    return sheet;
+  }
+
+  function mount() {
+    try {
+      const strip = document.querySelector('#screen-home .status-strip');
+      if (strip && !strip.querySelector('[data-sync-badge]')) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'v1318-badge-btn';
+        b.setAttribute('data-sync-badge', '1');
+        b.addEventListener('click', () => openSheetUI());
+        strip.appendChild(b);
+      }
+      const backup = document.querySelector('#screen-backup');
+      if (backup && !backup.querySelector('[data-sync-panel]')) {
+        const sec = document.createElement('div');
+        sec.className = 'section';
+        sec.setAttribute('data-sync-panel', '1');
+        const h = document.createElement('h3');
+        h.textContent = '☁️ 클라우드 동기화';
+        sec.appendChild(h);
+        const host = document.createElement('div');
+        sec.appendChild(host);
+        const first = backup.querySelector('.section');
+        backup.insertBefore(sec, first || null);
+        host.innerHTML = panelHTML(false);
+        bind(host);
+      }
+      paint();
+    } catch (e) { /* 배지·패널을 못 붙여도 앱은 그대로 동작 */ }
+  }
+
+  /* ------------------------------------------------------------ merge plan (순수 함수) */
+  function cmpView(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    try {
+      const o = clone(obj);
+      delete o.updatedAtISO;
+      delete o.deletedAt;
+      if ('updatedAt' in o) o.updatedAt = '';
+      return o;
+    } catch (e) { return obj; }
+  }
+
+  /* local  : { id: { ms } }              기기에 있는 항목
+     cloud  : { id: { ms, deletedAt } }   클라우드 문서
+     tomb   : { id: ms }                  이 기기에서 지운 표시
+     → { download, upload, removeLocal, deleteCloud }  */
+  function planMerge(local, cloud, tomb) {
+    const out = { download: [], upload: [], removeLocal: [], deleteCloud: [] };
+    const ids = new Set(Object.keys(local || {}).concat(Object.keys(cloud || {})));
+    ids.forEach((id) => {
+      const L = (local || {})[id];
+      const C = (cloud || {})[id];
+      const T = (tomb || {})[id] || 0;
+      if (!L && !C) return;
+      if (C && C.deletedAt) {
+        if (L && L.ms > C.deletedAt) out.upload.push({ id, ms: L.ms });
+        else out.removeLocal.push({ id, ms: msOf(C.deletedAt) });
+        return;
+      }
+      if (L && C) {
+        if (C.ms > L.ms) out.download.push({ id, ms: C.ms });
+        else if (L.ms > C.ms) out.upload.push({ id, ms: L.ms });
+        else if (hashObj(cmpView(L.obj)) !== hashObj(cmpView(C.obj))) out.upload.push({ id, ms: L.ms + 1 });
+        return;
+      }
+      if (L) { if (!T) out.upload.push({ id, ms: L.ms }); return; }
+      if (T && T >= C.ms) out.deleteCloud.push({ id, ms: T });
+      else out.download.push({ id, ms: C.ms });
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------ local maps */
+  function localMap(coll) {
+    const m = {};
+    if (coll === 'sites') {
+      State.sites.forEach((s, id) => { m[String(id)] = { obj: s, ms: msOf(s.updatedAt) }; });
+    } else if (coll === 'logs') {
+      State.logs.forEach((l) => { if (l && l.logId) m[String(l.logId)] = { obj: l, ms: msOf(l.updatedAt) }; });
+    } else {
+      Object.keys(State.meta).forEach((k) => {
+        if (SKIP_META.has(k) || String(k).indexOf('sync') === 0) return;
+        m[k] = { obj: { key: k, value: State.meta[k] }, ms: S.metaTs[k] || 0 };
+      });
+    }
+    return m;
+  }
+
+  /* ------------------------------------------------------------ tombstones */
+  function recordTombstone(coll, id, ms) {
+    if (!S.tombstones[coll]) S.tombstones[coll] = {};
+    const k = String(id);
+    if (!(S.tombstones[coll][k] >= ms)) S.tombstones[coll][k] = ms;
+    saveTombstones();
+  }
+  function clearTombstone(coll, id) {
+    if (S.tombstones[coll] && S.tombstones[coll][String(id)] != null) {
+      delete S.tombstones[coll][String(id)];
+      saveTombstones();
+    }
+  }
+  function saveTombstones() {
+    clearTimeout(S.tbTimer);
+    S.tbTimer = setTimeout(() => {
+      try { rawPut('meta', { key: 'syncTombstones', value: S.tombstones }); } catch (e) { /* ignore */ }
+    }, 400);
+  }
+  function saveMetaTs() {
+    clearTimeout(S.mtTimer);
+    S.mtTimer = setTimeout(() => {
+      try { rawPut('meta', { key: 'syncMetaTs', value: S.metaTs }); } catch (e) { /* ignore */ }
+    }, 800);
+  }
+
+  /* ------------------------------------------------------------ local write hooks */
+  /* idbPut / idbDelete를 감싸 로컬 변경을 동기화 큐에 넣는다.
+     내부(원격 적용·백업)는 원래 함수(rawPut/rawDel)를 써서 다시 큐에 들어가지 않는다. */
+  const rawPut = idbPut;
+  const rawDel = idbDelete;
+
+  idbPut = function (store, value) {
+    try { onLocalWrite(store, value); } catch (e) { /* ignore */ }
+    return rawPut(store, value);
+  };
+  idbDelete = function (store, key) {
+    try { onLocalDelete(store, key); } catch (e) { /* ignore */ }
+    return rawDel(store, key);
+  };
+
+  function onLocalWrite(store, value) {
+    const coll = collOf(store);
+    if (!coll || !value) return;
+    const id = String(coll === 'meta' ? value.key : (coll === 'sites' ? value.siteId : value.logId));
+    if (!id || id === 'undefined') return;
+    if (coll === 'meta') {
+      if (SKIP_META.has(id) || id.indexOf('sync') === 0) return;
+      S.metaTs[id] = nowMs();
+      saveMetaTs();
+    } else {
+      clearTombstone(coll, id);
+    }
+    if (!S.user) return;
+    const ms = coll === 'meta' ? S.metaTs[id] : (msOf(value.updatedAt) || nowMs());
+    enqueue(coll, id, ms, false);
+  }
+
+  function onLocalDelete(store, rawKey) {
+    const coll = collOf(store);
+    if (!coll) return;
+    const id = String(rawKey);
+    if (coll === 'meta' && (SKIP_META.has(id) || id.indexOf('sync') === 0)) return;
+    const ms = nowMs();
+    recordTombstone(coll, id, ms);
+    if (!S.user) return;
+    enqueue(coll, id, ms, true);
+  }
+
+  function enqueue(coll, id, ms, del) {
+    const k = keyOf(coll, id);
+    const cur = S.queue.get(k);
+    const stamp = Math.max(ms || 0, cur ? cur.ms + 1 : 0);
+    S.queue.set(k, { coll, id: String(id), ms: stamp, del: !!del });
+    clearTimeout(S.timer);
+    S.timer = setTimeout(() => { flushQueue().catch(() => {}); }, 800);
+    if (S.status === 'synced') { S.status = S.online ? 'syncing' : 'pending'; paint(); }
+  }
+
+  async function flushQueue() {
+    clearTimeout(S.timer);
+    S.timer = 0;
+    if (!S.user || !S.mods || !S.mods.fs || !S.queue.size) return;
+    const items = Array.from(S.queue.values());
+    S.queue.clear();
+    setStatus(S.online ? 'syncing' : 'pending');
+    for (const it of items) {
+      try {
+        if (it.del) await pushTombstone(it.coll, it.id, it.ms);
+        else await pushOne(it.coll, it.id, it.ms);
+      } catch (e) {
+        S.err = errMsg(e);
+        S.queue.set(keyOf(it.coll, it.id), it);
+      }
+    }
+    if (S.queue.size) { setStatus('error', S.err); return; }
+    S.at = nowMs();
+    setStatus(S.online ? 'synced' : 'pending');
+    if (S.deferred && !editingNow()) setTimeout(() => { runMerge({ auto: true }).catch(() => {}); }, 600);
+  }
+
+  /* ------------------------------------------------------------ payload */
+  function buildPayload(coll, id, ms) {
+    let obj;
+    if (coll === 'sites') obj = State.sites.get(String(id));
+    else if (coll === 'logs') obj = State.logs.find((l) => String(l.logId) === String(id));
+    else {
+      if (SKIP_META.has(String(id)) || !(String(id) in State.meta)) return null;
+      obj = { key: String(id), value: State.meta[String(id)] };
+    }
+    if (!obj) return null;
+    let out;
+    if (coll === 'meta') {
+      out = { key: String(id), value: obj.value == null ? null : clone(obj.value) };
+    } else {
+      out = clone(obj);
+      out[coll === 'sites' ? 'siteId' : 'logId'] = String(id);
+    }
+    out.updatedAt = ms;
+    out.updatedAtISO = isoOf(ms);
+    return out;
+  }
+
+  async function pushOne(coll, id, ms) {
+    const m = S.mods;
+    if (!m || !m.fs) return false;
+    const payload = buildPayload(coll, id, ms);
+    if (!payload) return false;
+    S.seen[keyOf(coll, String(id))] = ms;
+    try {
+      await m.fs.setDoc(m.fs.doc(m.db, 'users', S.user.uid, coll, String(id)), payload);
+      S.pushes++;
+      clearTombstone(coll, id);
+      return true;
+    } catch (e) {
+      /* Firestore가 싫어하는 자료 구조(중첩 배열 등)면 JSON 문자열 한 칸으로 보관한다. */
+      if (e && e.code === 'invalid-argument' && coll !== 'meta') {
+        try {
+          const body = { updatedAt: ms, updatedAtISO: isoOf(ms), j: JSON.stringify(payload) };
+          await m.fs.setDoc(m.fs.doc(m.db, 'users', S.user.uid, coll, String(id)), body);
+          S.pushes++;
+          clearTombstone(coll, id);
+          return true;
+        } catch (e2) { e = e2; }
+      }
+      S.err = errMsg(e);
+      if (e && e.code === 'invalid-argument') S.msg = '현장 자료가 커서 클라우드 한도(1건 1MB)를 넘었습니다. 사진이 많은 현장은 JSON 백업을 쓰세요.';
+      throw e;
+    }
+  }
+
+  async function pushTombstone(coll, id, ms) {
+    const m = S.mods;
+    if (!m || !m.fs) return false;
+    const body = { updatedAt: ms, deletedAt: ms, updatedAtISO: isoOf(ms) };
+    if (coll === 'meta') { body.key = String(id); body.value = null; }
+    S.seen[keyOf(coll, String(id))] = ms;
+    await m.fs.setDoc(m.fs.doc(m.db, 'users', S.user.uid, coll, String(id)), body);
+    S.pushes++;
+    return true;
+  }
+
+  /* ------------------------------------------------------------ apply remote */
+  function editingNow() {
+    try {
+      if (Store.pending || Store.mode === 'saving') return true;
+      if (window.__FM && window.__FM.isOpen && window.__FM.isOpen()) return true;
+      const a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
+  function fromDoc(coll, id, data, ms) {
+    let raw = data;
+    if (typeof data.j === 'string') {
+      try { raw = JSON.parse(data.j); } catch (e) { raw = null; }
+      if (!raw || typeof raw !== 'object') return null;
+    }
+    const o = clone(raw);
+    delete o.deletedAt;
+    delete o.updatedAtISO;
+    delete o.j;
+    if (coll === 'meta') {
+      const k = String(o.key || id);
+      if (SKIP_META.has(k)) return null;
+      return { key: k, value: o.value == null ? null : o.value };
+    }
+    o.updatedAt = data.updatedAtISO || isoOf(ms);
+    if (coll === 'sites') o.siteId = String(o.siteId || id);
+    if (coll === 'logs') o.logId = String(o.logId || id);
+    return o;
+  }
+
+  async function writeLocal(coll, obj, id, ms) {
+    if (coll === 'sites') {
+      State.sites.set(String(id), obj);
+      await rawPut('sites', obj);
+      if (String(State.activeSiteId) === String(id) && State.screen === 'calc') {
+        try { activateSite(String(id), false); renderCalcChrome(); } catch (e) { /* ignore */ }
+      }
+    } else if (coll === 'logs') {
+      const i = State.logs.findIndex((l) => String(l.logId) === String(id));
+      if (i >= 0) State.logs[i] = obj; else State.logs.push(obj);
+      await rawPut('logs', obj);
+    } else {
+      State.meta[obj.key] = obj.value;
+      S.metaTs[obj.key] = ms || nowMs();
+      saveMetaTs();
+      await rawPut('meta', { key: obj.key, value: obj.value });
+    }
+  }
+
+  async function removeLocal(coll, id, ms) {
+    if (coll === 'sites') {
+      const sid = String(id);
+      const orphans = State.logs.filter((l) => String(l.siteId) === sid);
+      State.sites.delete(sid);
+      await rawDel('sites', sid);
+      State.logs = State.logs.filter((l) => String(l.siteId) !== sid);
+      for (const l of orphans) {
+        await rawDel('logs', l.logId);
+        recordTombstone('logs', l.logId, ms);
+        if (S.user) enqueue('logs', l.logId, ms, true);
+      }
+      if (String(State.activeSiteId) === sid) {
+        State.activeSiteId = null;
+        State.meta.activeSiteId = '';
+        if (State.screen === 'calc') { try { go('list'); } catch (e) { /* ignore */ } }
+      }
+    } else if (coll === 'logs') {
+      State.logs = State.logs.filter((l) => String(l.logId) !== String(id));
+      await rawDel('logs', id);
+    } else {
+      const k = String(id);
+      if (SKIP_META.has(k)) return;
+      delete State.meta[k];
+      await rawDel('meta', k);
+    }
+    recordTombstone(coll, id, ms);
+  }
+
+  async function applyRemote(coll, id, data) {
+    if (!data) return false;
+    const ms = msOf(data.updatedAt) || 0;
+    const del = msOf(data.deletedAt) || 0;
+    const k = keyOf(coll, String(id));
+    if (del) {
+      recordTombstone(coll, String(id), del);
+      S.applying = true;
+      try { await removeLocal(coll, String(id), del); } finally { S.applying = false; }
+      S.applies++;
+      S.seen[k] = Math.max(ms, del);
+      return true;
+    }
+    const obj = fromDoc(coll, String(id), data, ms);
+    if (!obj) return false;
+    if (coll === 'sites' && String(State.activeSiteId) === String(id) && editingNow()) {
+      S.deferred++;
+      S.msg = '이 기기에서 입력 중이라 다른 기기의 변경을 잠시 미뤘습니다. 입력을 마치면 맞춥니다.';
+      paint();
+      return false;
+    }
+    S.applying = true;
+    try { await writeLocal(coll, obj, String(id), ms); } finally { S.applying = false; }
+    S.applies++;
+    S.seen[k] = Math.max(S.seen[k] || 0, ms);
+    return true;
+  }
+
+  /* ------------------------------------------------------------ cloud read / sync */
+  async function fetchCloud() {
+    const m = S.mods;
+    const out = { sites: {}, logs: {}, meta: {} };
+    if (!m || !m.fs) return out;
+    for (const coll of COLLS) {
+      const snap = await m.fs.getDocs(m.fs.collection(m.db, 'users', S.user.uid, coll));
+      snap.forEach((d) => { out[coll][d.id] = d.data() || {}; });
+    }
+    return out;
+  }
+
+  async function backupBeforeMerge() {
+    if (S.backedUp) return;
+    S.backedUp = true;
+    const sites = Array.from(State.sites.values());
+    if (!sites.length && !State.logs.length) return;
+    const payload = {
+      at: isoOf(nowMs()),
+      uid: S.user.uid,
+      email: S.user.email || '',
+      sites: clone(sites),
+      logs: clone(State.logs),
+      workSettings: clone(State.workSettings),
+    };
+    S.backupInfo = { at: payload.at, uid: payload.uid, count: sites.length + State.logs.length };
+    try { await rawPut('meta', { key: 'syncBackup', value: payload }); } catch (e) { /* ignore */ }
+    paint();
+  }
+
+  function cloudMap(coll, docs) {
+    const m = {};
+    Object.keys(docs).forEach((id) => {
+      const d = docs[id] || {};
+      m[id] = { obj: d, ms: msOf(d.updatedAt) || 0, deletedAt: msOf(d.deletedAt) || 0 };
+      S.seen[keyOf(coll, id)] = Math.max(S.seen[keyOf(coll, id)] || 0, msOf(d.updatedAt) || 0, msOf(d.deletedAt) || 0);
+    });
+    return m;
+  }
+
+  async function runMerge(opts) {
+    const o = opts || {};
+    if (!S.user) { S.msg = '먼저 로그인하세요.'; setStatus('local'); return false; }
+    if (!S.mods) {
+      try { await ensureSDK(); } catch (e) { setStatus('local', errMsg(e)); return false; }
+    }
+    if (!S.mods || S.merging) return false;
+    S.merging = true;
+    setStatus(S.online ? 'syncing' : 'pending', o.manual ? '지금 동기화 중…' : '동기화 중…');
+    let applied0 = S.applies;
+    try {
+      const cloud = await fetchCloud();
+      await backupBeforeMerge();
+      for (const coll of COLLS) {
+        const local = localMap(coll);
+        const plan = planMerge(local, cloudMap(coll, cloud[coll]), S.tombstones[coll] || {});
+        for (const d of plan.removeLocal) await applyRemote(coll, d.id, { deletedAt: d.ms, updatedAt: d.ms });
+        for (const d of plan.download) await applyRemote(coll, d.id, cloud[coll][d.id]);
+        for (const u of plan.upload) { try { await pushOne(coll, u.id, u.ms); } catch (e) { if (e && e.code === 'permission-denied') throw e; } }
+        for (const t of plan.deleteCloud) await pushTombstone(coll, t.id, t.ms);
+      }
+      S.at = nowMs();
+      S.merges++;
+      S.deferred = 0;
+      S.msg = S.applies > applied0 ? '다른 기기의 변경 ' + (S.applies - applied0) + '건을 받아왔습니다.' : (o.manual ? '동기화했습니다.' : '');
+      setStatus(S.online ? 'synced' : 'pending');
+      startListeners();
+      refreshUI();
+      if (S.queue.size) flushQueue().catch(() => {});
+      return true;
+    } catch (e) {
+      S.err = errMsg(e);
+      setStatus('error', S.err);
+      return false;
+    } finally {
+      S.merging = false;
+      paint();
+    }
+  }
+
+  function startListeners() {
+    stopListeners();
+    const m = S.mods;
+    if (!m || !m.fs) return;
+    COLLS.forEach((coll) => {
+      const un = m.fs.onSnapshot(
+        m.fs.collection(m.db, 'users', S.user.uid, coll),
+        { includeMetadataChanges: true },
+        (snap) => {
+          if (!snap.metadata.fromCache) {
+            S.online = true;
+            if (S.status === 'pending') { S.status = 'synced'; S.at = nowMs(); }
+          } else if (navigator.onLine === false) {
+            S.online = false;
+            if (S.status === 'synced') S.status = 'pending';
+          }
+          snap.docChanges().forEach((ch) => {
+            if (ch.type === 'removed') return;
+            const data = ch.doc.data() || {};
+            const id = String(ch.doc.id);
+            const ms = Math.max(msOf(data.updatedAt) || 0, msOf(data.deletedAt) || 0);
+            if (ms <= (S.seen[keyOf(coll, id)] || 0)) return;
+            applyRemote(coll, id, data).then(() => {
+              refreshUI();
+              if (S.status === 'synced') S.at = nowMs();
+              paint();
+            }).catch((err) => { S.err = errMsg(err); paint(); });
+          });
+          paint();
+        },
+        (err) => { S.err = errMsg(err); setStatus('error', S.err); }
+      );
+      S.unsubs.push(un);
+    });
+  }
+
+  function stopListeners() {
+    S.unsubs.forEach((un) => { try { un(); } catch (e) { /* ignore */ } });
+    S.unsubs = [];
+  }
+
+  function refreshUI() {
+    try {
+      if (State.screen === 'home') renderHome();
+      else if (State.screen === 'list') renderList();
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ------------------------------------------------------------ auth */
+  async function ensureSDK() {
+    if (S.mods) return S.mods;
+    if (S.sdkFailed) throw new Error('Firebase SDK를 불러올 수 없습니다.');
+    if (S.loading) return S.loading;
+    S.loading = (async () => {
+      const [appM, authM, fsM] = await withTimeout(Promise.all([
+        import(SDK_BASE + 'firebase-app.js'),
+        import(SDK_BASE + 'firebase-auth.js'),
+        import(SDK_BASE + 'firebase-firestore.js'),
+      ]), 15000, 'Firebase SDK를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
+      const app = appM.initializeApp(CFG);
+      const auth = authM.getAuth(app);
+      let db;
+      try {
+        db = fsM.initializeFirestore(app, {
+          localCache: fsM.persistentLocalCache({ tabManager: fsM.persistentMultipleTabManager() }),
+        });
+      } catch (e) {
+        db = fsM.getFirestore(app);
+      }
+      S.mods = { app, auth, db, appM, authM, fs: fsM };
+      authM.onAuthStateChanged(auth, (u) => { onUser(u).catch(() => {}); });
+      try { await authM.getRedirectResult(auth); } catch (e) { /* ignore */ }
+      return S.mods;
+    })();
+    try {
+      return await S.loading;
+    } catch (e) {
+      S.loading = null;
+      S.sdkFailed = true;
+      throw e;
+    }
+  }
+
+  async function onUser(u) {
+    if (!u) {
+      S.user = null;
+      stopListeners();
+      if (S.status !== 'local') setStatus('local');
+      return;
+    }
+    S.user = { uid: u.uid, email: u.email || '', name: u.displayName || '' };
+    try { localStorage.setItem(LS_USER, JSON.stringify({ uid: u.uid, email: u.email || '', at: nowMs() })); } catch (e) { /* ignore */ }
+    S.backedUp = false;
+    await runMerge({ auto: true });
+  }
+
+  async function emailSignIn(root, create) {
+    const email = (root.querySelector('.v1318-email').value || '').trim();
+    const pass = root.querySelector('.v1318-pass').value || '';
+    if (!email) { S.msg = '이메일을 입력하세요.'; setStatus(S.status === 'local' ? 'local' : S.status); return; }
+    if (!pass) { S.msg = '비밀번호를 입력하세요.'; paint(); return; }
+    setStatus('loading', create ? '회원가입 중…' : '로그인 중…');
+    try {
+      const m = await ensureSDK();
+      if (create) await m.authM.createUserWithEmailAndPassword(m.auth, email, pass);
+      else await m.authM.signInWithEmailAndPassword(m.auth, email, pass);
+      setStatus('loading', '로그인되었습니다. 자료를 합치는 중…');
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  async function googleSignIn() {
+    setStatus('loading', 'Google 로그인 준비 중…');
+    const m = await ensureSDK();
+    const provider = new m.authM.GoogleAuthProvider();
+    try {
+      await m.authM.signInWithPopup(m.auth, provider);
+    } catch (e) {
+      const code = (e && e.code) || '';
+      if (/popup-blocked|operation-not-supported|cancelled-popup-request/.test(code) || isStandalone()) {
+        setStatus('loading', 'Google 로그인 화면으로 이동합니다…');
+        try { await m.authM.signInWithRedirect(m.auth, provider); return; } catch (e2) { throw e2; }
+      }
+      throw e;
+    }
+  }
+
+  async function signOutUser() {
+    try { if (S.mods) await S.mods.authM.signOut(S.mods.auth); } catch (e) { /* ignore */ }
+    S.user = null;
+    S.at = null;
+    stopListeners();
+    try { localStorage.removeItem(LS_USER); } catch (e) { /* ignore */ }
+    setStatus('local', '로그아웃했습니다. 이 기기의 자료는 그대로 남아 있습니다.');
+  }
+
+  /* ------------------------------------------------------------ boot */
+  async function loadLocalMeta() {
+    let metas = [];
+    try { metas = await idbAll('meta'); } catch (e) { return; }
+    const t = metas.find((m) => m && m.key === 'syncTombstones');
+    if (t && t.value) {
+      S.tombstones.sites = t.value.sites || {};
+      S.tombstones.logs = t.value.logs || {};
+    }
+    const mt = metas.find((m) => m && m.key === 'syncMetaTs');
+    if (mt && mt.value) S.metaTs = mt.value;
+    const b = metas.find((m) => m && m.key === 'syncBackup');
+    if (b && b.value) S.backupInfo = { at: b.value.at, count: (b.value.sites || []).length + (b.value.logs || []).length };
+  }
+
+  async function lateBoot() {
+    if (S.booted) return;
+    S.booted = true;
+    try { await loadLocalMeta(); } catch (e) { /* ignore */ }
+    mount();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(LS_USER) || 'null'); } catch (e) { saved = null; }
+    if (!saved || !saved.uid) { paint(); return; }
+    if (navigator.onLine === false) {
+      S.user = { uid: saved.uid, email: saved.email || '', name: '' };
+      S.status = 'pending';
+      S.msg = '오프라인입니다. 연결되면 자동으로 동기화합니다.';
+      paint();
+      return;
+    }
+    setStatus('loading', '클라우드 연결 중…');
+    ensureSDK().catch((err) => {
+      S.loading = null;
+      setStatus('local', errMsg(err));
+    });
+  }
+
+  window.addEventListener('online', () => {
+    S.online = true;
+    paint();
+    if (S.user && S.mods) runMerge({ auto: true }).catch(() => {});
+    else if (S.user) ensureSDK().catch(() => {});
+  });
+  window.addEventListener('offline', () => {
+    S.online = false;
+    if (S.user) setStatus('pending', '오프라인입니다. 입력한 내용은 이 기기에 저장되고 연결되면 올라갑니다.');
+    else paint();
+  });
+
+  const api = {
+    version: VERSION,
+    panelHTML, bind, mount, openSheet: openSheetUI, lateBoot,
+    runMerge, planMerge, applyRemote, localMap, msOf, hashObj, errMsg,
+    status: () => ({
+      status: S.status, label: statusLabel(),
+      user: S.user ? { uid: S.user.uid, email: S.user.email } : null,
+      msg: S.msg, at: S.at, online: S.online, deferred: S.deferred,
+      backup: S.backupInfo,
+    }),
+    stats: () => ({ merges: S.merges, pushes: S.pushes, applies: S.applies, queue: S.queue.size, seen: Object.keys(S.seen).length }),
+    tombstones: () => clone(S.tombstones),
+    _state: S,
+  };
+  return api;
+})();
+window.__FM1318 = v1318;
+window.FM1318 = v1318;
+
 
 /* ---------------------------------------------------------------- exports for core */
 window.FMStore = Store;
@@ -20885,6 +21785,7 @@ function paintHomeGrid() {
 paintHomeGrid();
 bindGlobal();
 boot();
+setTimeout(() => { try { v1318.lateBoot(); } catch (e) { /* ignore */ } }, 900);
 
 })();
 
