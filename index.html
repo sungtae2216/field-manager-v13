@@ -8,13 +8,32 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.20</title>
+<title>운동장 종합관리 V13.21</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{color-scheme:light dark;--bg:#f6f8f7;--paper:#fff;--ink:#17251e;--muted:#5d6b65;--border:#c9d3ce;--soft:#edf2ef;--green:#19684d;--blue:#2563eb;--purple:#9333ea;--red:#dc2626} @media(prefers-color-scheme:dark){:root{--bg:#151a18;--paper:#202824;--ink:#e9f0eb;--muted:#a7b5ac;--border:#46564d;--soft:#2a362f;--green:#19684d;--purple:#c084fc;--blue:#60a5fa;--red:#f87171}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif} #app{max-width:760px;margin:auto;padding:14px 12px 36px} h1{font-size:21px;margin:0} h2{font-size:16px;margin:17px 0 8px} h3{font-size:14px;margin:0 0 7px} p{margin:6px 0} small,.muted{font-size:11px;color:var(--muted)} input,select,button{font:inherit;color:inherit;min-width:0;touch-action:manipulation} input,select{width:100%;font-size:16px;min-height:40px;border:1px solid var(--border);background:var(--paper);border-radius:7px;padding:7px} button{background:var(--paper);border:1px solid var(--border);border-radius:7px;min-height:36px;padding:7px;cursor:pointer;-webkit-tap-highlight-color:transparent} button:disabled{opacity:.45;cursor:default} button.primary{background:var(--green);color:white;border-color:var(--green)} button.danger{color:var(--red);border-color:var(--red)} .full{width:100%} label{display:block;font-size:12px;font-weight:650;margin:4px 0} .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px} .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px} .row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap} .panel{background:var(--paper);border:1px solid var(--border);border-radius:9px;padding:10px;margin:9px 0} .metric{background:var(--soft);border-radius:7px;padding:7px;min-width:0;overflow-wrap:anywhere} .metric b{display:block;font-size:19px;font-variant-numeric:tabular-nums} .maprow{display:grid;grid-template-columns:34px minmax(0,1fr) 34px} .fieldrow{display:grid;border-left:3px solid #78909c;border-right:3px solid #78909c;background:#89988b17} .fieldrow.first{border-top:3px solid #78909c}.fieldrow.last{border-bottom:3px solid #78909c} .cell{min-width:0;height:60px;display:flex;align-items:center;justify-content:center} button.mark{border:0;width:100%;height:60px;padding:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;line-height:1.12} .mark span{pointer-events:none} .dot{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:750} .dot.drain{border-radius:3px} .outer{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;overflow-wrap:anywhere} .dim{font-size:10px;color:var(--muted);text-align:center} .edge{font-size:12px;font-weight:700;text-align:center;margin:5px 0} .facility{border:1px solid currentColor;border-radius:4px;text-align:center;font-size:10px;padding:2px;font-weight:700} .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin:7px 0} .scroll{overflow:auto;max-width:100%} table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums} th,td{padding:7px 4px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border)} svg{display:block;width:100%;height:auto} [hidden]{display:none!important} .shade{position:fixed;inset:0;z-index:100;background:#0008;touch-action:none} .popup{position:fixed;z-index:101;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 16px);max-width:355px;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#18251e;color-scheme:light;border:2px solid #78909c;border-radius:12px;padding:8px;box-shadow:0 8px 26px #0005;user-select:none;-webkit-user-select:none;overflow-anchor:none} .popup label,.popup small,.popup strong{color:#18251e;opacity:1} .popup button{background:white;color:#18251e;padding:3px 6px;min-height:28px;border-color:#aebbb4} .popup button.primary{background:#19684d;color:white} .popup .readout{width:100%;height:38px;background:#edf2ef;text-align:left;font-size:18px;font-weight:750} .popup .readout.active{border:2px solid #078ac6;background:#edf8ff} .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:5px 0} .keys button{font-size:18px;font-weight:650;min-height:34px;height:34px;background:#edf2ef;border:0} .keys button.aux{font-size:12px;background:#dce7e0} .keys button.primary{background:#19684d} .popup .metric{background:#edf2ef;color:#18251e;padding:5px 7px} .popup .metric b{font-size:20px} .popup label{font-size:11px;margin:2px 0} .tiny{font-size:11px;min-height:26px} .editheight{background:var(--soft);width:100%;text-align:left} .editheight b{display:block;font-size:19px} .segment{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)} .segment button{min-width:86px;font-weight:750} .segment .names{flex:1;font-size:12px} [data-cp],[data-seg]{cursor:pointer} .popup-head{position:sticky;top:-8px;background:white;padding:4px 0;z-index:2} .notice{font-size:12px;border-left:3px solid #d6a538;padding:6px 8px} @media(max-height:440px){.popup{max-width:620px}.keys button{height:29px;min-height:29px}.popup .metric b{font-size:16px}}
 .grade-cell{height:80px}.grade-cell button.mark{height:80px}.grade-mark{font-size:11px;font-weight:800;white-space:nowrap}
+/* V13.21 시공업자용 구배 상세도 */
+.v1321-panel>summary{font-weight:750;font-size:15px;cursor:pointer;padding:5px 0}
+.v1321-panel>summary small{display:block;margin:4px 0 0}
+.v1321-controls{margin:8px 0}.v1321-card{border:1px solid var(--border);border-radius:10px;padding:9px;min-width:0}
+.v1321-gridcards{display:grid;gap:8px;margin-top:8px;grid-template-columns:minmax(0,1fr)}
+.v1321-caption,.v1321-meta{font-size:12px;color:var(--muted);margin:6px 0}
+.v1321-svg text{fill:var(--ink);font-size:10px}
+.v1321-grid{stroke:var(--border);stroke-width:1}.v1321-zero{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.v1321-design{stroke:#19a966;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.v1321-board{stroke:#e7a54c;stroke-width:1.8;stroke-dasharray:5 3;fill:none}
+.v1321-boarddot{fill:#e7a54c;stroke:var(--paper);stroke-width:1}
+.v1321-cut{stroke:#19a966;stroke-width:2;stroke-dasharray:5 3}
+.v1321-field{fill:var(--soft);stroke:var(--muted);stroke-width:1}
+.v1321-plan{max-width:350px;margin:6px auto}
+.v1321-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#19a966;margin:5px 0}
+.v1321-dash{color:#e7a54c}.v1321-values{margin:8px 0;font-size:12px}.v1321-values>summary{cursor:pointer}
+.v1321-values td,.v1321-values th{white-space:normal;font-size:11px}
+@media(min-width:850px){.v1321-gridcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <style>
 /* ===== V13.0 shell theme ===== */
@@ -2057,7 +2076,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.20</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.21</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -12726,6 +12745,7 @@ function v1312View() {
       ${accWrap('v1312more', '기타 상세 설정', '배율·화면·자재층', v1312ViewMore(g, P))}
     </div>
     <div id="v1312basis3d">${v1312BasisCardHTML3D()}</div>
+    <div id="v1321profiles"></div>
     <div id="v137sec" class="v137"></div>
     <div id="v137summary" class="v137"></div>
     <div id="v135sections"></div>
@@ -15247,6 +15267,114 @@ v131PanelArea = function () {
   return out;
 };
 
+/* V13.21: 시공 설명용 보조 도면. 설계·저장값을 변경하지 않는 읽기 전용 표시. */
+const v1321View = { open:false, mode:'edge', axis:'short' };
+function v1321Profiles(g, P, mode, axis, height, boardPoints, zero) {
+  const profiles = [];
+  const add = (name, along, pos, length, crossLength, edge) => {
+    const at = t => along==='long' ? [t,pos] : [pos,t];
+    const measured = edge ? boardPoints.filter(p => {
+      const q = along==='long' ? p.y : p.x;
+      return Number.isFinite(p.h) && p.measured && Math.abs(q-pos)<1e-7;
+    }).map(p=>({t:along==='long'?p.x:p.y,h:p.h-zero,name:p.name})).sort((a,b)=>a.t-b.t) : [];
+    const ts = [...new Set([...Array.from({length:81},(_,i)=>i/80),...measured.map(p=>p.t)])].sort((a,b)=>a-b);
+    const pts=ts.map(t=>{const [x,y]=at(t);const h=height(x,y);return {t,h:Number.isFinite(h)?h-zero:null};});
+    const sample=Array.from({length:5},(_,i)=>{const t=i/4;return pts.find(p=>Math.abs(p.t-t)<1e-9);});
+    profiles.push({name,along,pos,length,crossLength,measured,pts,sample});
+  };
+  if (mode==='edge') {
+    add('상단 긴변','long',1,g.L,g.W,true);
+    add('하단 긴변','long',0,g.L,g.W,true);
+    add('좌측 짧은변','short',0,g.W,g.L,true);
+    add('우측 짧은변','short',1,g.W,g.L,true);
+  } else {
+    [0,.25,.5,.75,1].forEach((pos,i)=>{
+      const along=axis==='long'?'long':'short';
+      add('ABCDE'[i]+'–'+'ABCDE'[i],along,pos,along==='long'?g.L:g.W,along==='long'?g.W:g.L,false);
+    });
+  }
+  return profiles;
+}
+function v1321Extent(profiles) {
+  const hs=profiles.flatMap(p=>[...p.pts,...p.measured].map(q=>q.h)).filter(Number.isFinite);
+  if (!hs.length) return null;
+  const bottom=Math.min(0,...hs),top=Math.max(0,...hs);
+  const raw=Math.max(5,(top-bottom)/4);
+  const mag=10**Math.floor(Math.log10(raw));
+  const step=([1,2,5,10].find(n=>n*mag>=raw)||10)*mag;
+  return {lo:Math.floor(bottom/step)*step,hi:Math.max(Math.ceil(top/step)*step,Math.floor(bottom/step)*step+step),step};
+}
+function v1321Grade(a,b,length) {
+  if(!a||!b||!Number.isFinite(a.h)||!Number.isFinite(b.h)||!(length>0)||b.t<=a.t) return null;
+  return (b.h-a.h)/(length*(b.t-a.t));
+}
+function v1321ProfileCard(p, range, maxLen, mode) {
+  const bx=42,by=17,w=284,h=102,dy=range.hi-range.lo;
+  const X=t=>bx+w*(p.length/maxLen)*t;
+  const Y=z=>by+h*(range.hi-z)/dy;
+  const grids=[];
+  for(let tick=range.lo;tick<=range.hi+1e-8;tick+=range.step) grids.push(`<line x1="${bx}" x2="${X(1)}" y1="${Y(tick)}" y2="${Y(tick)}" class="${tick===0?'v1321-zero':'v1321-grid'}"/><text x="36" y="${Y(tick)+4}" text-anchor="end">${F(tick,1)}</text>`);
+  let path='',pen=false;
+  for(const q of p.pts) {if(!Number.isFinite(q.h)){pen=false;continue;}path+=(pen?'L':'M')+X(q.t).toFixed(2)+' '+Y(q.h).toFixed(2);pen=true;}
+  const boardPath=p.measured.map((q,i)=>(i?'L':'M')+X(q.t).toFixed(2)+' '+Y(q.h).toFixed(2)).join('');
+  const dots=p.measured.map(q=>`<circle cx="${X(q.t)}" cy="${Y(q.h)}" r="3.5" class="v1321-boarddot"><title>${esc(q.name)} · ${F(q.t*p.length,2)}m · ${F(q.h,1)}전</title></circle>`).join('');
+  const extrema=p.pts.map(q=>q.h).filter(Number.isFinite);
+  const span=extrema.length?Math.max(...extrema)-Math.min(...extrema):null;
+  const posTxt=mode==='edge'?'길이 '+F(p.length,2)+'m':'절단 위치 '+F(p.pos*p.crossLength,2)+'m ('+Math.round(p.pos*100)+'%)';
+  const fmt=z=>Number.isFinite(z)?(z>0?'+':'')+F(z,2):'—';
+  const rows=p.sample.map((q,i)=>`<tr><td>${F(p.length*i/4,2)}m</td><td>${fmt(q?.h)}전</td><td>${i?fmt(v1321Grade(p.sample[i-1],q,p.length))+'%':'—'}</td></tr>`).join('');
+  const boards=p.measured.length?`<details class="v1321-values"><summary>배수판 실측·입력 높이 ${p.measured.length}점</summary><div class="scroll"><table><thead><tr><th>지점</th><th>거리</th><th>높이</th><th>구간 평균 구배</th></tr></thead><tbody>${p.measured.map((q,i)=>`<tr><td>${esc(q.name)}</td><td>${F(q.t*p.length,2)}m</td><td>${fmt(q.h)}전</td><td>${i?fmt(v1321Grade(p.measured[i-1],q,p.length))+'%':'—'}</td></tr>`).join('')}</tbody></table></div></details>`:mode==='edge'?'<small>이 면의 배수판 입력값 없음 · 설계면만 표시</small>':'';
+  return `<article class="v1321-card"><div class="row"><b>${p.name}</b><small>${posTxt}</small></div><div class="v1321-meta">설계 최고 ${extrema.length?fmt(Math.max(...extrema)):'—'}전 · 최저 ${extrema.length?fmt(Math.min(...extrema)):'—'}전 · 높이차 ${F(span,1)}전</div>
+    <svg viewBox="0 0 340 145" role="img" aria-label="${p.name} 거리별 설계 높이와 배수판 높이" class="v1321-svg">
+    ${grids.join('')}<line x1="${bx}" x2="${bx}" y1="${by}" y2="${by+h}" class="v1321-grid"/><text x="6" y="11">전</text>
+    ${path?`<path d="${path}" class="v1321-design"/>`:''}${boardPath?`<path d="${boardPath}" class="v1321-board"/>`:''}${dots}
+    ${[0,.5,1].map(t=>`<text x="${X(t)}" y="137" text-anchor="${t===0?'start':t===1?'end':'middle'}">${F(t*p.length,1)}m</text>`).join('')}</svg>
+    ${boards}<details class="v1321-values"><summary>설계 거리별 높이·구배 (5지점)</summary><table><thead><tr><th>거리</th><th>높이</th><th>직전 구간 평균 구배</th></tr></thead><tbody>${rows}</tbody></table></details></article>`;
+}
+function v1321Plan(profiles,g,mode) {
+  const bx=38,by=25,w=264,h=104;
+  const X=x=>bx+w*x,Y=y=>by+h*(1-y);
+  const letters=profiles.map((p,i)=>{
+    const long=p.along==='long',x1=long?X(0):X(p.pos),x2=long?X(1):X(p.pos),y1=long?Y(p.pos):Y(0),y2=long?Y(p.pos):Y(1);
+    return `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" class="v1321-cut"/>${mode==='multi'? `<text x="${long?bx-12:x1}" y="${long?y1+4:by-8}" text-anchor="middle">${'ABCDE'[i]}</text>`:''}`;
+  }).join('');
+  return `<svg class="v1321-plan v1321-svg" viewBox="0 0 340 153" aria-label="평면에서 단면 절단 위치"><rect x="${bx}" y="${by}" width="${w}" height="${h}" class="v1321-field"/>${letters}<circle cx="${X(g.cx??.5)}" cy="${Y(g.cy??.5)}" r="4" class="v1321-boarddot"/><text x="${X(g.cx??.5)+6}" y="${Y(g.cy??.5)-6}">센터</text><text x="170" y="146" text-anchor="middle">가로 ${F(g.L,1)}m · 세로 ${F(g.W,1)}m</text></svg>`;
+}
+function v1321Refresh() {
+  const host=document.getElementById('v1321profiles');
+  if(!host)return;
+  if(!host.firstElementChild) host.innerHTML='<details class="panel v1321-panel" id="v1321details"><summary>시공업자용 구배 상세도 <small>4면 비교 · 여러 위치 단면</small></summary><div id="v1321body"></div></details>';
+  const det=host.querySelector('#v1321details');
+  if (det.open!==v1321View.open) det.open=v1321View.open;
+  if(!det.open)return;
+  const body=host.querySelector('#v1321body'),g=geo(),P=v135Params(g,'draft');
+  if(!(g.L>0&&g.W>0)){body.innerHTML='<p>가로·세로 규격을 먼저 입력해 주세요.</p>';return;}
+  const stage=v1312StageFn(g,P),zero=v1317Zero(g,P);
+  const height=stage || ((x,y)=>v135Surface(x,y,g,P));
+  const boardPoints=v1312DrainList().map(p=>({...p,h:v139BoardAt(p),measured:v1312StaffOf(p)!==null}));
+  const mode=v1321View.mode,axis=v1321View.axis;
+  const profiles=v1321Profiles(g,P,mode,axis,height,boardPoints,zero);
+  const range=v1321Extent(profiles),maxLen=Math.max(g.L,g.W);
+  const btn=(text,key,on)=>`<button type="button" class="${on?'primary':''}" aria-pressed="${on}" data-v1321="${key}">${text}</button>`;
+  body.innerHTML=`<div class="two v1321-controls">${btn('4면 종단도','edge',mode==='edge')}${btn('여러 위치 단면','multi',mode==='multi')}</div>${mode==='multi'? `<div class="two v1321-controls">${btn('세로로 자르기','short',axis==='short')}${btn('가로로 자르기','long',axis==='long')}</div>`:''}
+  <p class="v1321-caption">${esc(v1317LegendMode())} · ${stage?esc(v1312StageName()):'최종 설계면'} · 실제 수치 / 높이 강조 그림</p>
+  ${v1321Plan(profiles,g,mode)}
+  <div class="v1321-legend"><span>━ 설계면</span>${mode==='edge'?'<span class="v1321-dash">● ┄ 배수판 실측점·지점 간 직선 연결</span>':''}</div>
+  ${range? `<small>동일 가로·높이 축척 · 표시 높이 과장 약 ×${F((102/(range.hi-range.lo))*100/(284/maxLen),1)}. 구배는 실제 거리와 높이로 계산.</small><div class="v1321-gridcards">${profiles.map(p=>v1321ProfileCard(p,range,maxLen,mode)).join('')}</div>`:'<p>설계 높이와 실측 정보가 없습니다.</p>'}
+  <p class="v1321-caption">곡선은 기존 3D 설계면의 계산 결과입니다. 실측점 사이 높이는 추정이며, 연결선은 실제 시공 상태를 보증하지 않습니다. 값이 없는 곳은 추가 측량 후 확인하세요. 이 화면에서는 기존 계산값을 수정하지 않습니다.</p>`;
+}
+document.addEventListener('toggle',e=>{
+  if(e.target?.id==='v1321details'){v1321View.open=e.target.open;if(e.target.open)v1321Refresh();}
+},true);
+document.addEventListener('click',e=>{
+  const b=e.target?.closest?.('[data-v1321]');if(!b)return;
+  const val=b.dataset.v1321;if(['edge','multi'].includes(val))v1321View.mode=val;
+  else if(['short','long'].includes(val))v1321View.axis=val;
+  v1321Refresh();
+});
+const v1321RefreshBase=v137RefreshLive;
+v137RefreshLive=function(){const out=v1321RefreshBase.apply(this,arguments);try{if(tab==='view3d')v1321Refresh();}catch(e){console.warn('[FM1321] profile',e);}return out;};
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -17689,7 +17817,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.20 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.21 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -20689,6 +20817,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.21', d: '2026-12-07', t: '시공업자용 구배 상세도', li: ['4면 종단도·실측 배수판 비교', '가로·세로 5개 단면 동시 비교 및 거리별 높이·평균 구배', '기존 설계·저장값 유지, 읽기 전용 도면'] },
     { v: 'V13.20', d: '2026-12-07', t: '일정 메모 바로 수정', li: ['전체 메모 창에서 기존 메모 수정·저장', '현장 공통·일정·작업일지 메모 각각 원본에 저장', '다른 현장·날짜·계산값 유지'] },
     { v: 'V13.19', d: '2026-12-07', t: '일정 메모 간편 보기', li: ['날짜별 현장 카드에 메모 요약 표시', '카드를 누르면 선택한 현장의 해당 날짜 전체 메모만 표시', '길찾기·날씨·작업일지 및 기존 현장 정보 화면 유지'] },
     { v: 'V13.18', d: '2026-12-07', t: '☁️ 클라우드 동기화 — 아이폰·PC 실시간 양방향 · 오프라인 우선 · 항목별 안전 병합',
