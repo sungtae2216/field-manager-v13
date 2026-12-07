@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.24.1</title>
+<title>운동장 종합관리 V13.25</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1278,6 +1278,25 @@ body.v138-lock{overflow:hidden!important}
 .day-memo-full textarea{min-height:90px;resize:vertical;white-space:pre-wrap}
 .day-memo-full small{display:block;margin:0 0 3px}
 
+/* V13.25: device-only desktop workspace, mobile remains single column. */
+.v1325-viewport,.v1325-controls{min-width:0}
+.v1325-boards{font-size:12px;color:var(--ink);padding:6px 0}
+.v1325-boards>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.v1325-boards span{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:4px 7px;font-variant-numeric:tabular-nums}
+.v1325-print-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px}
+@media(min-width:1100px){
+  html:not([data-fm-layout="mobile"]) .shell{max-width:1800px;width:calc(100% - 32px)}
+  html:not([data-fm-layout="mobile"]) #app.calc{max-width:none;width:100%}
+  html:not([data-fm-layout="mobile"]) #v135main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:16px;align-items:start}
+  html:not([data-fm-layout="mobile"]) #v135main .v135-canvas{height:clamp(420px,64vh,760px);max-height:none}
+  html:not([data-fm-layout="mobile"]) #v1322body .v1322-preview{max-width:1400px;margin:8px auto}
+}
+@media(min-width:820px) and (max-width:1099px){
+  html[data-fm-layout="pc"] .shell{max-width:none;width:calc(100% - 18px)}
+  html[data-fm-layout="pc"] #app.calc{max-width:none}
+  html[data-fm-layout="pc"] #v135main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:12px;align-items:start}
+}
+
 /* ===================== V13.10 ===================== */
 .v1310-sec{margin:0 0 14px}
 .v1310-sh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
@@ -2108,7 +2127,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.24.1</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.25</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -6183,7 +6202,7 @@ const v137EditBase = v135EditHTML;
 const v137MarkBase = v135MarkButtons;
 function v137Toast(m) { try { if (typeof toast === 'function') toast(m); } catch (err) { /* ignore */ } }
 
-const V137_WATER = [['all', '전체 흐름'], ['main', '주요 흐름만'], ['drain', '배수로 방향 강조'], ['pool', '골·물고임만']];
+const V137_WATER = [['all', '전체 흐름'], ['main', '주요 흐름만'], ['drain', '배수로 방향 강조'], ['pool', '물고임만']];
 const V137_SCOPE = [['all', '전체 동일'], ['lr', '좌우 동일'], ['tb', '상하 동일'], ['one', '각 면 개별']];
 
 function v137Blank() {
@@ -6562,7 +6581,7 @@ function v137Paint() {
   const L = g.L, W = g.W;
   const exag = C.exag;
 
-  const N = 30;
+  const N = 60;
   const nx = Math.max(8, Math.round(L >= W ? N : N * L / W));
   const ny = Math.max(8, Math.round(L >= W ? N * W / L : N));
   /* V13.15.1: 카메라(회전·줌·이동)·과장 배율만 바뀔 때는 지형 격자를 다시 계산하지 않는다. */
@@ -6592,10 +6611,10 @@ function v137Paint() {
     if (p.y < by0) by0 = p.y;
     if (p.y > by1) by1 = p.y;
   }
-  const fit = Math.min((cssW - 18) / Math.max(1e-6, bx1 - bx0), (cssH - 18) / Math.max(1e-6, by1 - by0));
+  const fit = Math.min((cssW - Math.min(112, cssW * .22)) / Math.max(1e-6, bx1 - bx0), (cssH - 105) / Math.max(1e-6, by1 - by0));
   const sc = Math.max(1, fit) * C.zoom;
   const ox = cssW / 2 - ((bx0 + bx1) / 2) * sc + C.px * cssW;
-  const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH - cssH * 0.03;
+  const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH - 12;
   const proj = (X, Y, Z) => { const p = raw(X, Y, Z); return { x: ox + p.x * sc, y: oy + p.y * sc, d: p.d }; };
   v137LastProj = (X, Y, h) => { const q = proj(Number(X) || 0, Number(Y) || 0, Zof(Number(h) || 0)); return { x: q.x, y: q.y }; };
   v135LastScale = { xy: sc, z: sc * exag, exag, cssW, cssH };
@@ -6618,14 +6637,14 @@ function v137Paint() {
   const lightAngle = C.yaw - 0.9;
   const LX = Math.cos(lightAngle) * 0.55, LY = Math.sin(lightAngle) * 0.55, LZ = 0.62;
   const shadeAt = (i, j) => {
-    if (!R.tg.shade) return 1;
+    if (!R.tg.shade && !cad) return 1;
     const i0 = Math.max(0, i - 1), i1 = Math.min(nx, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(ny, j + 1);
     const gx = (Hm[j][i1] - Hm[j][i0]) / Math.max(1e-6, (i1 - i0) * spread);
     const gy = (Hm[j1][i] - Hm[j0][i]) / Math.max(1e-6, (j1 - j0) * spread);
-    const nxv = -gx * 6, nyv = -gy * 6;
+    const nxv = -gx * nx * .45, nyv = -gy * ny * .45;
     const len = Math.hypot(nxv, nyv, 1);
     const dot = Math.max(0, (nxv * LX + nyv * LY + LZ) / len);
-    return 0.58 + 0.62 * dot;
+    return 0.55 + 0.80 * dot;
   };
   let shMin = Infinity, shMax = -Infinity;
 
@@ -6644,6 +6663,21 @@ function v137Paint() {
     surf.push(sRow);
   }
 
+  // Smooth vertex colors interpolated across each projected face; no changes to height data.
+  const vertexColor = (i,j,mat=topMat) => {
+    const u=(Hm[j][i]-hmin)/spread;
+    const color=cad ? v137Heat(u) : R.tg.hmap ? v137Heat(u) : v135Shade(v1316HeightTint(mat.color,u),.84+.26*u);
+    return v135Shade(hexOf(color),shadeAt(i,j)*(cad?.77:1));
+  };
+  const smoothFace=(pts,i,j,mat=topMat)=>{
+    const ij=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+    const cs=ij.map(([x,y])=>vertexColor(x,y,mat));
+    const vv=ij.map(([x,y])=>Hm[y][x]);
+    let lo=vv.indexOf(Math.min(...vv)),hi=vv.indexOf(Math.max(...vv));
+    if(lo===hi || Math.hypot(pts[lo].x-pts[hi].x,pts[lo].y-pts[hi].y)<.1)return cs[lo];
+    const gr=ctx.createLinearGradient(pts[lo].x,pts[lo].y,pts[hi].x,pts[hi].y);
+    gr.addColorStop(0,cs[lo]);gr.addColorStop(1,cs[hi]);return gr;
+  };
   /* 각 층 판(plate) 그리기 — 분해도는 층 사이 간격 */
   for (let k = drawLayers.length - 1; k >= 0; k--) {
     const r = drawLayers[k];
@@ -6663,7 +6697,7 @@ function v137Paint() {
           const u = (h2 - hmin) / spread;
           const f = shadeAt(i, j);
           const fill = R.tg.hmap ? v137Heat(u) : v135Shade(r.mat.color, 0.86 + 0.24 * u);
-          addQuad([a, b, c, d], v135Shade(fill.startsWith('#') ? fill : hexOf(fill), f), null, (a.d + b.d + c.d + d.d) / 4);
+          addQuad([a, b, c, d], smoothFace([a,b,c,d],i,j,r.mat), null, (a.d + b.d + c.d + d.d) / 4);
         }
       }
       /* 판 옆면 */
@@ -6699,7 +6733,7 @@ function v137Paint() {
         let baseCol = R.tg.hmap ? v137Heat(u) : v135Shade(v1316HeightTint(topMat.color, u), 0.84 + 0.26 * u);
         const ov = v1312CellColor(i, j, g, P, baseCol);
         if (ov) baseCol = ov;
-        addQuad([a, b, c, d], v135Shade(hexOf(baseCol), f), null, (a.d + b.d + c.d + d.d) / 4);
+        addQuad([a, b, c, d], ov && !cad ? v135Shade(hexOf(baseCol), f) : smoothFace([a,b,c,d],i,j), null, (a.d + b.d + c.d + d.d) / 4);
       }
     }
     /* 옆면 자재 밴드 */
@@ -6791,15 +6825,15 @@ function v137Paint() {
     ctx.moveTo(q.pts[0].x, q.pts[0].y);
     for (let i = 1; i < q.pts.length; i++) ctx.lineTo(q.pts[i].x, q.pts[i].y);
     ctx.closePath();
-    if (!cad) { ctx.fillStyle = q.fill; ctx.fill(); ctx.strokeStyle = q.stroke || q.fill; ctx.lineWidth = q.stroke ? 0.6 : 0.8; ctx.stroke(); }
-    else if (q.stroke) { ctx.strokeStyle = '#7fbac6'; ctx.lineWidth = 0.65; ctx.stroke(); }
+    if (!cad || !q.stroke) { ctx.fillStyle = q.fill; ctx.fill(); ctx.strokeStyle = q.stroke || q.fill; ctx.lineWidth = q.stroke ? 0.6 : 0.75; ctx.stroke(); }
+    else { ctx.strokeStyle = '#7fbac6'; ctx.lineWidth = 0.65; ctx.stroke(); }
   }
 
   /* CAD: 동일한 월드 좌표의 3D 격자, 동일 카메라 */
   if(cad){
-    ctx.save();ctx.setLineDash([]);ctx.strokeStyle='#87b7c8';ctx.lineWidth=0.65;
-    for(let j=0;j<=ny;j++){if((j===0&&rear('bottom'))||(j===ny&&rear('top')))continue;ctx.beginPath();surf[j].forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
-    for(let i=0;i<=nx;i++){if((i===0&&rear('left'))||(i===nx&&rear('right')))continue;ctx.beginPath();for(let j=0;j<=ny;j++){const q=surf[j][i];j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
+    ctx.save();ctx.setLineDash([]);ctx.strokeStyle='rgba(225,248,255,.63)';ctx.lineWidth=0.55;
+    for(let j=0;j<=ny;j++){if(j%2 && j!==ny)continue;ctx.lineWidth=j%10===0?1.25:.55;if((j===0&&rear('bottom'))||(j===ny&&rear('top')))continue;ctx.beginPath();surf[j].forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();}
+    for(let i=0;i<=nx;i++){if(i%2 && i!==nx)continue;ctx.lineWidth=i%10===0?1.25:.55;if((i===0&&rear('left'))||(i===nx&&rear('right')))continue;ctx.beginPath();for(let j=0;j<=ny;j++){const q=surf[j][i];j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
     ctx.restore();
   }
   /* 등고선 (강화) */
@@ -7141,6 +7175,8 @@ function v137Paint() {
   /* 배수판 라벨 — V13.17: 모서리 몇 개가 아니라 ⑥에 등록된 배수판을 전부 표시한다.
      값은 화면의 기준 하나(배수판 0전 / 센터 0전)로만 적는다. */
   const bpts = v1317BoardPoints(g, P);
+  const boardList=document.getElementById('v1325boards');
+  if(boardList){boardList.hidden=!C.tg.drain;boardList.innerHTML='<b>배수판 실측 높이 · '+esc(v1317LegendMode())+'</b><div>'+bpts.map(bp=>'<span>'+esc(bp.name||'배수판')+' '+(bp.measured?F(vZ(bp.h),1)+'전':'미측정')+'</span>').join('')+'</div>';}
   if (C.tg.drain) {
     const refId = v1317RefId();
     const cxT = v131Clamp(g.cx ?? 0.5, 0, 1), cyT = v131Clamp(g.cy ?? 0.5, 0, 1);
@@ -7166,9 +7202,9 @@ function v137Paint() {
         ctx.stroke();
       }
       ctx.restore();
-      if (!R.tg.labels) return;
+      if (!bp.measured) return;
       const lab = bp.measured
-        ? `배수판 ${v135F(vZ(bp.h), 1)}전${isRef ? ' · 기준' : ''}`
+        ? `${bp.name || "배수판"} ${v135F(vZ(bp.h), 1)}전${isRef ? ' · 기준' : ''}`
         : `배수판 ${pname({ id: bp.id })} 미측정`;
       /* 라벨은 면 바깥쪽에 붙여 한 곳에 몰리지 않게 한다. */
       const ax = Math.sign(bp.x - cxT) || (bp.x >= 0.5 ? 1 : -1);
@@ -7334,16 +7370,16 @@ function v137Paint() {
     ctx.restore();
   }
 
-  const risk = R.tg.pools ? v1324RiskCached(grid) : null;
-  if(risk) v1324DrawRisk(ctx,risk,surf,cssW,cssH);
+  const risk = R.tg.pools || R.water === 'pool' ? v1324RiskCached(grid) : null;
+  if(risk) v1324DrawRisk(ctx,risk,surf,cssW,cssH,L,W);
   const riskBox=document.getElementById('v1324risk');
-  if(riskBox){riskBox.hidden=!R.tg.pools; riskBox.textContent=risk?('예상 물고임 '+risk.basins.length+'곳 · 골/배수집중 '+risk.valleys.length+'곳'+(risk.basins.length?' · 최대 수심 약 '+F(Math.max(...risk.basins.map(r=>r.depth)),1)+'전':'')+' · 현재 표시면 기준 모의 분석(현장 실측 아님)'):'';}
+  if(riskBox){riskBox.hidden=!risk; riskBox.textContent=risk?('예상 물고임 '+risk.basins.length+'곳'+(risk.basins.length?' · 최대 수심 약 '+F(Math.max(...risk.basins.map(r=>r.depth)),1)+'cm · 예상 면적 '+F(risk.basins.reduce((a,b)=>a+b.nodes.length,0)*L*W/((risk.nx-1)*(risk.ny-1)),1)+'㎡':'')+' · 현재 표시면 기준 모의 분석(현장 실측 아님)'):'';}
   /* 하단 상태 */
   const ratio = Math.abs(exag - 1) < 1e-9 ? '실제비율 ×1' : `높이 과장 ×${v135F(exag, exag < 10 ? 1 : 0)}`;
   v137Last = {
     handles: R.tg.handles && !cad ? handles : [], shade: R.tg.shade && isFinite(shMin) ? { min: shMin, max: shMax } : null,
     minVis: minVisApplied,
-    flow: { arrows: flow.arrows.length, drawn: flowDrawn.length, pools: risk ? risk.basins.length : 0, valleys: risk ? risk.valleys.length : 0, mode: R.water, flat: !!flow.flat, N: flow.N || 0 },
+    flow: { arrows: flow.arrows.length, drawn: flowDrawn.length, pools: risk ? risk.basins.length : 0, valleys: 0, mode: R.water, flat: !!flow.flat, N: flow.N || 0 },
     flowDetail: flowDrawn,
     heightRange: { min: hmin, max: hmax },
     /* V13.17: 화면이 쓴 기준과 표시값(검증용) */
@@ -7391,6 +7427,7 @@ function v137Paint() {
     ctx.fillStyle = '#f0cf8a';
     ctx.fillText('최소 시각 두께 적용(실제 수치와 별도)', cssW - 8, cssH - 11);
   }
+  if(v1312S().stage==='agg'&&!cad)try{v138Paint3D();}catch(err){console.warn('[FM] aggregate overlay',err);}
 }
 
 /* 자재색 + 높이색(파랑→주황) 18% 혼합 — 자재 구분은 유지하고 높낮이만 읽히게 */
@@ -9777,6 +9814,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------------------------------------------------------- ⑧ 입체면도 골재 구역 */
 function v138Paint3D() {
+  if (v1312S().stage !== 'agg' || v1324UI.mode === 'cad') return;
   const st = v138State();
   if (st.on !== 'yes' || !st.cfg) return;
   if (typeof tab === 'undefined' || tab !== 'view3d') return;
@@ -9792,37 +9830,10 @@ function v138Paint3D() {
   const C = v135Store().view;
   const P = v135Params(g, 'draft');
   const L = g.L, W = g.W, exag = C.exag;
-  const N = 34;
-  const nx = Math.max(8, Math.round(L >= W ? N : N * L / W));
-  const ny = Math.max(8, Math.round(L >= W ? N * W / L : N));
-  let hmin = Infinity, hmax = -Infinity;
-  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-    const hh = v135Surface(i / nx, j / ny, g, P);
-    const val = hh === null ? (g.side || 0) : hh;
-    if (val < hmin) hmin = val;
-    if (val > hmax) hmax = val;
-  }
-  if (!isFinite(hmin)) { hmin = 0; hmax = 0; }
-  const layers = v135Stack(g, P);
-  const thickTotal = layers.reduce((a, r) => a + r.thick, 0);
-  const cyaw = Math.cos(C.yaw), syaw = Math.sin(C.yaw), cp = Math.cos(C.pitch), sp = Math.sin(C.pitch);
-  const Zof = (h) => (h / 100) * exag;
-  const raw = (X, Y, Z) => {
-    const xr = X * cyaw - Y * syaw, yr = X * syaw + Y * cyaw;
-    return { x: xr, y: -(yr * sp + Z * cp), d: yr * cp - Z * sp };
-  };
-  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
-  const zLo = Zof(hmin - thickTotal), zHi = Zof(hmax);
-  for (const X of [-L / 2, L / 2]) for (const Y of [-W / 2, W / 2]) for (const Z of [zLo, zHi, 0]) {
-    const p = raw(X, Y, Z);
-    if (p.x < bx0) bx0 = p.x; if (p.x > bx1) bx1 = p.x;
-    if (p.y < by0) by0 = p.y; if (p.y > by1) by1 = p.y;
-  }
-  const fit = Math.min((cssW - 18) / Math.max(1e-6, bx1 - bx0), (cssH - 18) / Math.max(1e-6, by1 - by0));
-  const sc = Math.max(1, fit) * C.zoom;
-  const ox = cssW / 2 - ((bx0 + bx1) / 2) * sc + C.px * cssW;
-  const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH;
-  const proj = (X, Y, Z) => { const p = raw(X, Y, Z); return { x: ox + p.x * sc, y: oy + p.y * sc, d: p.d }; };
+  // Reuse the exact current camera projection; the aggregate overlay is display-only.
+  if(!v137LastProj)return;
+  const Zof=h=>h;
+  const proj=(X,Y,Z)=>v137LastProj(X,Y,Z);
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.textAlign = 'center';
@@ -9832,7 +9843,7 @@ function v138Paint3D() {
   zones.forEach((z) => {
     const r = v138Rect(z, g);
     const corners = [[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]].map(([x, y]) => {
-      const hv = H(x, y, g);
+      const hv = v1312PaintH(x,y,g,P);
       return proj((x - 0.5) * L, (y - 0.5) * W, Zof((hv === null ? 0 : hv) + 0.35));
     });
     ctx.beginPath();
@@ -9848,7 +9859,7 @@ function v138Paint3D() {
     ctx.setLineDash([]);
     const R = v138Rect(z, g);
     const q = v138ZoneQ(z, R.wm * R.hm, v138RateInfo(st.cfg), st.cfg);
-    const c = proj((z.x + z.w / 2 - 0.5) * L, (z.y + z.h / 2 - 0.5) * W, Zof((H(z.x + z.w / 2, z.y + z.h / 2, g) ?? 0) + 1.6));
+    const c = proj((z.x + z.w / 2 - 0.5) * L, (z.y + z.h / 2 - 0.5) * W, Zof((v1312PaintH(z.x + z.w / 2, z.y + z.h / 2, g,P) ?? 0) + 1.6));
     const label = `${z.id} ${F(q.tAfter, 1)}전`;
     ctx.font = '700 10px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
     const tw = ctx.measureText(label).width + 8;
@@ -9864,7 +9875,7 @@ function v138Paint3D() {
 const v138Paint3DBase = v135Paint;
 v135Paint = function () {
   v138Paint3DBase();
-  try { v138Paint3D(); } catch (err) { console.error('[FM] v138 3d', err); }
+  /* stage-specific overlay is rendered by v137Paint */
 };
 
 /* ---------------------------------------------------------- 기존 패널 대체 */
@@ -12482,7 +12493,7 @@ function v1312PaintH(x, y, g, P) {
 function v1312PaintStack(g, P) {
   const stage = v1312S().stage;
   const base = v135Stack(g, P);
-  if (stage === 'dust') return base;
+  if (stage === 'dust') return base.filter(r => r.key === 'dust');
   const m = v1312StageModel(g, P);
   if (stage === 'fill') return [];
   if (!m.has.agg) return [];
@@ -12661,7 +12672,7 @@ function v1312DispBarHTML() {
   const items = [
     ['rebar', '철근', C.tg], ['contour', '등고선', C.tg], ['drain', '배수로', C.tg],
     ['shade', '명암', R.tg], ['hmap', '높이맵', R.tg], ['slope', '구배선', R.tg],
-    ['water', '물길', R.tg], ['pools', '골·물고임', R.tg], ['labels', '라벨', R.tg],
+    ['water', '물길', R.tg], ['pools', '물고임', R.tg], ['labels', '라벨', R.tg],
     /* V13.16: 센터 기준 배수판 높이 차이 · 센터→배수판 높낮이 흐름 */
     ['centerRel', '센터 기준 높이', R.tg], ['flowDrop', '높낮이 흐름', R.tg],
   ];
@@ -12694,7 +12705,7 @@ function v1312LegendHTML(g, P) {
   const m = v1312StageModel(g, P);
   const items = [];
   if (stage === 'dust') {
-    if (m.info.explicit) (v135Stack(g, P) || []).forEach((r) => items.push(`<span><i style="background:${r.mat.color}"></i>${esc(r.name)} ${v135F(r.thick, 1)}전</span>`));
+    if (m.info.explicit) (v1312PaintStack(g, P) || []).forEach((r) => items.push(`<span><i style="background:${r.mat.color}"></i>${esc(r.name)} ${v135F(r.thick, 1)}전</span>`));
     items.push('<span><i style="background:#b7b0a6"></i>최종 석분 마감면</span>');
   } else if (stage === 'agg') {
     items.push('<span><i style="background:#5b6165"></i>골재 포설 구역</span>');
@@ -12709,7 +12720,7 @@ function v1312LegendHTML(g, P) {
   items.push('<span><i style="background:#4a4038"></i>베스판·바탕면</span>');
   items.push(`<span><i class="dot" style="background:${V135_MAT.center.color}"></i>센터</span>`);
   if (v137Store().tg.water) items.push('<span><i class="v137-arrow"></i>물 흐름</span>');
-  if (v137Store().tg.pools) items.push('<span><i style="background:#38bdf8"></i>예상 물고임</span><span><i style="background:#f59e0b"></i>골·배수집중</span>');
+  if (v137Store().tg.pools) items.push('<span><i style="background:#38bdf8"></i>예상 물고임 · 점선 경계</span>');
   void m;
   return items.join('');
 }
@@ -12768,7 +12779,7 @@ function v1312View() {
   void ex;
   main.innerHTML = `<h2>⑧ 입체면도</h2>
     <div class="panel v135 v137-main v12-hero" id="v135main">
-      <div class="v135-top">
+      <div class="v1325-viewport"><div class="v135-top">
         <div class="v135-title"><b>3D 입체면도</b><span class="v135-badge" id="v135ratio"></span></div>
         <small id="v135viewName"></small>
       </div>
@@ -12782,12 +12793,13 @@ function v1312View() {
       <div id="v137flow" class="v137-flow" data-v137flow hidden></div>
       <p id="v1324risk" class="v12-note" aria-live="polite" hidden></p>
       <div class="v135-hint v12-hint">한 손가락: 회전 · 두 손가락: 확대·이동 · 노란 사각형(폭)/초록 원(높이)을 끌면 사이드 조절. 화면 조작은 덴바 값에 영향을 주지 않습니다.</div>
+      <div id="v1325boards" class="v1325-boards"></div></div><div class="v1325-controls">
       <div id="v1312stage">${v1312StageBarHTML()}</div>
       <div id="v1312disp">${v1312DispBarHTML()}</div>
       <div id="v1312water">${v1312WaterBarHTML()}</div>
       <div class="v135-legend v12-legend" id="v135legend">${v1312LegendHTML(g, P)}</div>
       ${accWrap('v1312view', '시점 · 높이 배율 상세 설정', `${v135RatioText(v135Store().view)} · ${({ diag: '대각선', top: '위에서', long: '긴쪽측면', short: '짧은쪽측면', real: '실제비율', exag: '과장' })[v135Store().view.view] || '직접 회전'}`, v1312ViewInner(g, P))}
-      ${accWrap('v1312more', '기타 상세 설정', '배율·화면·자재층', v1312ViewMore(g, P))}
+      ${accWrap('v1312more', '기타 상세 설정', '배율·화면·자재층', v1312ViewMore(g, P))}</div>
     </div>
     <div id="v1312basis3d">${v1312BasisCardHTML3D()}</div>
     <div id="v1322host"></div>
@@ -14127,11 +14139,13 @@ function v13151HeightGrid(g, P, nx, ny) {
   }
   v13151Stats.gridMiss++;
   const Hm = [];
+  const stageFn=v1312StageFn(g,P);
   let hmin = Infinity, hmax = -Infinity;
   for (let j = 0; j <= ny; j++) {
     const row = [];
     for (let i = 0; i <= nx; i++) {
-      const hh = v1312PaintH(i / nx, j / ny, g, P);   /* V13.12: 성토/골재/석분 단계 면 */
+      const h=stageFn?stageFn(i/nx,j/ny):null;
+      const hh = h===null?v135Surface(i/nx,j/ny,g,P):h;   /* V13.12: 성토/골재/석분 단계 면 */
       const val = hh === null ? (g.side || 0) : hh;
       row.push(val);
       if (val < hmin) hmin = val;
@@ -15423,13 +15437,13 @@ const v1321RefreshBase=v137RefreshLive;
 v137RefreshLive=function(){const out=v1321RefreshBase.apply(this,arguments);try{if(tab==='view3d')v1321Refresh();}catch(e){console.warn('[FM1321] profile',e);}return out;};
 
 /* V13.22: 읽기 전용 CAD 도면 및 업체 전달용 내보내기. */
-const v1322UI={open:false,mode:'cad',az:-45,el:35,ex:10,prepared:null};
+const v1322UI={open:false,mode:'cad',az:-45,el:35,ex:25,prepared:null};
 function v1322Data(){
   const g=geo(),P=v135Params(g,'draft');
   if(!(g.L>0&&g.W>0))throw Error('가로·세로 규격을 먼저 입력해 주세요.');
   const zero=v1317Zero(g,P), stage=v1312StageFn(g,P);
   const height=(x,y)=>{const h=stage?stage(x,y):v135Surface(x,y,g,P);return Number.isFinite(h)?h-zero:null;};
-  const boards=v1312DrainList().map(p=>({...p,h:v139BoardAt(p),measured:v1312StaffOf(p)!==null})).filter(p=>Number.isFinite(p.h)&&p.measured);
+  const boards=v1312DrainList().map(p=>({...p,name:pname(p),h:v139BoardAt(p),measured:v1312StaffOf(p)!==null})).filter(p=>Number.isFinite(p.h)&&p.measured);
   return {g,height,boards,zero,stage:stage?v1312StageName():'최종 설계면',datum:v1317LegendMode(),name:siteName||'미지정 현장',id:siteId||'',date:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
 }
 function v1322Mesh(d,n=20){
@@ -15466,13 +15480,28 @@ function v1322Drawing(d,mode,opt={}){
   const mn=Math.min(...valid.map(p=>p.z)),mx=Math.max(...valid.map(p=>p.z));
   a.push('<rect width="1120" height="790" fill="white"/><g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#132b3a"><rect x="18" y="18" width="1084" height="754" stroke="#132b3a" fill="none" stroke-width="2"/>');
   a.push(text(40,55,titles[mode],28,'font-weight="bold"'),text(40,85,d.name.slice(0,45)+' · '+d.id.slice(0,38),18),text(40,112,d.stage+'  |  '+d.datum+'  |  '+F(g.L,2)+' × '+F(g.W,2)+' m',17),line(18,129,1102,129));
-  if(mode==='cad'){
-    const project=p=>{const x=p.x-g.L/2,y=p.y-g.W/2,z=p.z/100*ex;return [x*Math.cos(az)-y*Math.sin(az),-(x*Math.sin(az)+y*Math.cos(az))*Math.sin(el)-z*Math.cos(el)];};
-    const pp=valid.map(project),xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),s=Math.min(960/Math.max(.001,r-l),420/Math.max(.001,b-t));
-    const XY=p=>{const [x,y]=project(p);return [560+(x-(l+r)/2)*s,388+(y-(t+b)/2)*s];};
-    for(const pts of rows){let path='',pen=false;for(const p of pts){if(!Number.isFinite(p.z)){pen=false;continue;}const [x,y]=XY(p);path+=(pen?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#2a7580" stroke-width="1.2"/>');}
-    for(const [x,y,key] of [[0,0,'좌하'],[1,0,'우하'],[0,1,'좌상'],[1,1,'우상'],[g.cx??.5,g.cy??.5,'센터']]){const z=d.height(x,y);if(!Number.isFinite(z))continue;const [X,Y]=XY({x:x*g.L,y:y*g.W,z});a.push('<circle cx="'+X+'" cy="'+Y+'" r="4" fill="#b45418"/>',text(X+7,Y-9,key+' '+fmt(z)+'전',15,'paint-order="stroke" stroke="white" stroke-width="4"'));}
-    a.push(text(40,651,'표시 높이 배율 ×'+ex+' · 수치는 실제 높이(전=cm) · 투상도(축척 없음)',17));
+  if(mode==='cad'||mode==='solid'){
+    const n=48, mesh=Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>({x:i*g.L/n,y:j*g.W/n,z:d.height(i/n,j/n)})));
+    const pts=mesh.flat().filter(p=>Number.isFinite(p.z));
+    const project=p=>{const x=p.x-g.L/2,y=p.y-g.W/2,z=p.z/100*ex,yr=x*Math.sin(az)+y*Math.cos(az);return [x*Math.cos(az)-y*Math.sin(az),-yr*Math.sin(el)-z*Math.cos(el),yr*Math.cos(el)-z*Math.sin(el)];};
+    const measured=d.boards.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.h)).map(p=>({...p,x:p.x*g.L,y:p.y*g.W,z:p.h-d.zero}));
+    const pp=[...pts,...measured].map(project),xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),scale=Math.min(880/Math.max(.001,r-l),365/Math.max(.001,b-t));
+    const XY=p=>{const [x,y]=project(p);return [560+(x-(l+r)/2)*scale,351+(y-(t+b)/2)*scale];};
+    const low=Math.min(...pts.map(p=>p.z)),high=Math.max(...pts.map(p=>p.z)),span=Math.max(.001,high-low);
+    const color=(z,shade=1)=>{const u=Math.max(0,Math.min(1,(z-low)/span));const stops=[[41,103,158],[87,171,165],[240,206,100],[207,120,44]];const v=u*3,i=Math.min(2,Math.floor(v)),f=v-i;return 'rgb('+stops[i].map((c,k)=>Math.round(Math.min(255,(c+(stops[i+1][k]-c)*f)*shade))).join(',')+')';};
+    const faces=[];
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=[mesh[j][i],mesh[j][i+1],mesh[j+1][i+1],mesh[j+1][i]];if(q.some(p=>!Number.isFinite(p.z)))continue;const z=q.reduce((a,p)=>a+p.z,0)/4,dx=(q[1].z-q[0].z)*ex/100/(g.L/n),dy=(q[3].z-q[0].z)*ex/100/(g.W/n),shade=.72+.42*Math.max(0,(.85-.4*dx+.4*dy)/Math.hypot(dx,dy,1));faces.push({q,z,shade,dep:q.reduce((a,p)=>a+project(p)[2],0)/4});}
+    faces.sort((a,b)=>b.dep-a.dep);
+    // Color + directional shading make small height changes legible in both CAD and solid sheets.
+    for(const f of faces){const c=color(f.z,f.shade),path=f.q.map(p=>XY(p).map(v=>v.toFixed(2)).join(',')).join(' ');a.push('<polygon points="'+path+'" fill="'+c+'" stroke="'+c+'" stroke-width=".65"/>');}
+    if(mode==='cad')for(const axis of [0,1])for(let i=0;i<=n;i+=2){const row=mesh.map((p,j)=>axis?mesh[i][j]:mesh[j][i]);let path='',pen=false;for(const p of row){if(!Number.isFinite(p.z)){pen=false;continue;}const [x,y]=XY(p);path+=(pen?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#173c51" stroke-opacity=".65" stroke-width="'+(i%8===0?1.5:.7)+'"/>');}
+    const center={x:(g.cx??.5)*g.L,y:(g.cy??.5)*g.W,z:d.height(g.cx??.5,g.cy??.5)};
+    const labels=[...measured.map((p,i)=>({...p,label:(p.name||p.id||('배수판 '+(i+1)))+' '+fmt(p.z)+'전'})),{...center,label:'센터 '+fmt(center.z)+'전'}].filter(p=>Number.isFinite(p.z));
+    const used=[];
+    for(const p of labels){const [X,Y]=XY(p);let xx=Math.max(85,Math.min(1035,X)),yy=Math.max(147,Y-12);while(used.some(q=>Math.abs(q[0]-xx)<110&&Math.abs(q[1]-yy)<17)&&yy<590)yy+=18;used.push([xx,yy]);a.push(line(X,Y,xx,yy+3,'#243e4d',.8),'<circle cx="'+X+'" cy="'+Y+'" r="3.8" fill="#b45418" stroke="white"/>',text(xx,yy,p.label,13,'text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="3"'));}
+    a.push(text(40,568,'배수판 실측고 · '+measured.length+'곳 (미측정값 제외)',15,'font-weight="bold"'));
+    measured.forEach((p,i)=>{const col=i%5,row=Math.floor(i/5);if(row<4)a.push(text(40+col*211,588+row*16,(p.name||p.id||('배수판 '+(i+1)))+' '+fmt(p.z)+'전',13));});
+    a.push(text(40,658,'표시 높이 배율 ×'+ex+' · 수치는 실제 높이(전=cm) · 투상도(축척 없음)',17));
   }else if(mode==='plan'){
     const s=Math.min(850/g.L,410/g.W),w=g.L*s,h=g.W*s,x0=560-w/2,y0=380-h/2,X=x=>x0+w*x,Y=y=>y0+h*(1-y);
     a.push('<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#f3f8f8" stroke="#203e51" stroke-width="2"/>');
@@ -15489,7 +15518,7 @@ function v1322Drawing(d,mode,opt={}){
       a.push(line(X0-ux*len,Y0-uy*len,X1,Y1,'#137b62',2),line(X1,Y1,X1-ux*9+uy*5,Y1-uy*9-ux*5,'#137b62',2),line(X1,Y1,X1-ux*9-uy*5,Y1-uy*9+ux*5,'#137b62',2));
       a.push(text(X0+6,Y0+16,F(m,2)+'%',12,'fill="#137b62" paint-order="stroke" stroke="white" stroke-width="3"'));
     }
-    for(const p of d.boards){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;a.push('<rect x="'+(X(p.x)-4)+'" y="'+(Y(p.y)-4)+'" width="8" height="8" fill="#bb641c"/>');}
+    for(const p of d.boards){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;a.push('<rect x="'+(X(p.x)-4)+'" y="'+(Y(p.y)-4)+'" width="8" height="8" fill="#bb641c"/>',text(X(p.x)+7,Y(p.y)+14,fmt(p.h-d.zero)+'전',12,'fill="#854010" paint-order="stroke" stroke="white" stroke-width="3"'));}
     a.push(line(x0,y0-27,x0+w,y0-27),line(x0,y0-32,x0,y0-20),line(x0+w,y0-32,x0+w,y0-20),text(560,y0-34,F(g.L,2)+' m',16,'text-anchor="middle"'),line(x0-28,y0,x0-28,y0+h),line(x0-34,y0,x0-21,y0),line(x0-34,y0+h,x0-21,y0+h),text(x0-35,380,F(g.W,2)+' m',16,'text-anchor="middle" transform="rotate(-90 '+(x0-35)+' 380)"'));
     a.push(text(40,630,'● 설계 계획고(전)   ■ 배수판 입력 위치   → 계산상 하향 방향·국부 구배(%)',17),text(40,654,'센터선 점선 · 현장 좌표(좌하 원점), 방위·실제 측량 좌표 아님 · 출력 축척 미지정',15));
   }else if(mode==='edge'){
@@ -15500,20 +15529,16 @@ function v1322Drawing(d,mode,opt={}){
       a.push(text(bx,by,p.name+'  '+F(p.length,2)+'m',19,'font-weight="bold"'));
       for(let z=range.lo;z<=range.hi+1e-8;z+=range.step){a.push(line(bx,Y(z),X(1),Y(z),z===0?'#577183':'#ccd9de'),text(bx-6,Y(z)+4,F(z,1),11,'text-anchor="end"'));}
       let path='',pen=false;for(const q of p.pts){if(!Number.isFinite(q.h)){pen=false;continue;}path+=(pen?'L':'M')+X(q.t)+' '+Y(q.h);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#137b62" stroke-width="2"/>');
-      for(const q of p.measured)a.push('<circle cx="'+X(q.t)+'" cy="'+Y(q.h)+'" r="4" fill="#bb641c"/>');
+      for(const q of p.measured)a.push('<circle cx="'+X(q.t)+'" cy="'+Y(q.h)+'" r="4" fill="#bb641c"/>',text(X(q.t),Y(q.h)-9,fmt(q.h)+'전',11,'text-anchor="middle" fill="#854010" paint-order="stroke" stroke="white" stroke-width="3"'));
       p.sample.forEach((q,j)=>{if(q&&Number.isFinite(q.h))a.push(text(X(j/4),by+178,F(j*p.length/4,1)+'m',11,'text-anchor="middle"'),text(X(j/4),by+194,fmt(q.h)+'전',12,'text-anchor="middle"'));});
       a.push(text(bx,by+215,'평균 구배 '+fmt(v1321Grade(p.sample[0],p.sample[4],p.length))+'%',14));
     });a.push(text(40,672,'공통 높이·거리 축척(높이 강조) · 녹색: 설계면 / 주황점: 배수판 입력고 · 높이 단위 전',15));
-  }else{
-    if(!opt.image)throw Error('입체면도를 먼저 화면에 표시해 주세요.');
-    a.push('<image x="45" y="150" width="1030" height="480" preserveAspectRatio="xMidYMid meet" href="'+opt.image+'" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="'+opt.image+'"/>',text(40,660,'현재 입체면도 화면 · 화면 배율은 기존 3D 설정 적용',16));
-  }
-  a.push(line(18,690,1102,690),text(40,718,'계산 설계 높이 범위: '+fmt(mn)+' ~ '+fmt(mx)+'전 (격자 표본)  |  작성: '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능 · V13.23',15),text(1080,745,mode.toUpperCase(),14,'text-anchor="end"'),'</g>');
+  }else{throw Error('지원하지 않는 도면입니다.');}
+  a.push(line(18,690,1102,690),text(40,718,'계산 설계 높이 범위: '+fmt(mn)+' ~ '+fmt(mx)+'전 (격자 표본)  |  작성: '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능 · V13.25',15),text(1080,745,mode.toUpperCase(),14,'text-anchor="end"'),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
   const opt={az:v1322UI.az,el:v1322UI.el,ex:v1322UI.ex};
-  if(mode==='solid'){const c=document.getElementById('v135canvas');if(c?.width&&c?.height)opt.image=c.toDataURL('image/png');}
   return opt;
 }
 function v1322Refresh(){
@@ -15525,7 +15550,7 @@ function v1322Refresh(){
     const d=v1322Data(),mode=v1322UI.mode;
     const btn=(k,label,active=false)=>'<button type="button" data-v1322="'+k+'" class="'+(active?'primary':'')+'">'+label+'</button>';
     body.innerHTML='<div class="two">'+[['cad','3D CAD'],['plan','설계 평면도'],['edge','4면 종단도'],['solid','3D 입체면도']].map(([k,l])=>btn(k,l,k===mode)).join('')+'</div>'+
-      (mode==='cad'?'<div class="two v1322-tools">'+btn('turn','회전 ↻')+btn('top','상부/사선')+btn('real','실제 비율 ×1',v1322UI.ex===1)+btn('ex','높이 강조 ×10',v1322UI.ex===10)+'</div>':'')+
+      (['cad','solid'].includes(mode)?'<div class="v1325-print-views v1322-tools">'+btn('turn','회전 ↻')+V1325_PRESETS.map(([k,l])=>btn('view-'+k,l)).join('')+btn('real','실제 비율 ×1',v1322UI.ex===1)+btn('ex','높이 ×10',v1322UI.ex===10)+btn('ex25','높이 ×25',v1322UI.ex===25)+btn('ex50','높이 ×50',v1322UI.ex===50)+'</div>':'')+
       '<div class="v1322-preview">'+v1322Drawing(d,mode,v1322Options(mode))+'</div><div class="two v1322-tools">'+btn('pdf','현재 도면 PDF 저장·공유')+btn('pdfall','전체 도면 PDF 저장·공유')+btn('print','현재 도면 인쇄')+btn('all','전체 도면 인쇄')+btn('png','PNG 이미지 저장')+btn('svg','SVG 벡터 저장')+btn('dxf','CAD DXF 저장')+btn('share','이미지 공유 준비')+'</div><div id="v1322msg" role="status"></div><p class="v1322-help">PDF 저장·공유는 인쇄창 없이 파일을 생성합니다(A4 가로, 2240×1580 고해상도 이미지). 벡터 PDF가 필요하면 인쇄를 이용하세요. 카카오톡·메일에 도면 파일을 첨부할 수 있습니다. DXF는 실제 mm 단위 3D 선과 배수판 실측점이며 CAD에서 편집할 수 있습니다. 도면만 내보내며 현장 메모·개인정보·백업은 포함하지 않습니다.</p>';
     v1322UI.prepared=null;
   }catch(e){body.innerHTML='<p>'+esc(e.message)+'</p>';}
@@ -15582,7 +15607,8 @@ document.addEventListener('click',async e=>{
   const btn=e.target?.closest?.('[data-v1322]');if(!btn)return;
   const key=btn.dataset.v1322;
   if(['cad','plan','edge','solid'].includes(key)){v1322UI.mode=key;v1322Refresh();return;}
-  if(['turn','top','real','ex'].includes(key)){if(key==='turn')v1322UI.az=(v1322UI.az+90)%360;if(key==='top')v1322UI.el=v1322UI.el===90?35:90;if(key==='real')v1322UI.ex=1;if(key==='ex')v1322UI.ex=10;v1322Refresh();return;}
+  if(key.startsWith('view-')){const p=V1325_PRESETS.find(p=>'view-'+p[0]===key);if(p){v1322UI.az=p[2];v1322UI.el=p[3];v1322Refresh();}return;}
+  if(['turn','top','real','ex','ex25','ex50'].includes(key)){if(key==='turn')v1322UI.az=(v1322UI.az+90)%360;if(key==='top')v1322UI.el=v1322UI.el===90?35:90;if(key==='real')v1322UI.ex=1;if(key==='ex')v1322UI.ex=10;if(key==='ex25')v1322UI.ex=25;if(key==='ex50')v1322UI.ex=50;v1322Refresh();return;}
   try{
     if(key==='download'){const f=v1322UI.prepared;if(!f)throw Error('다시 파일을 준비해 주세요.');v1322Save(f,f.name);return;}
     if(key==='send'){
@@ -15613,9 +15639,10 @@ const v1324UI={mode:'solid',hide:false};
 function v1324Angle(a){const t=Math.PI*2;return ((a%t)+t)%t;}
 function v1324Rear(side,yaw,pitch){const x=Math.sin(yaw)*Math.cos(pitch),y=Math.cos(yaw)*Math.cos(pitch);return ({left:-x,right:x,bottom:-y,top:y}[side]||0)>0.06;}
 function v1324RearXY(x,y,rear){const sides=[];if(x<1e-6)sides.push('left');if(x>1-1e-6)sides.push('right');if(y<1e-6)sides.push('bottom');if(y>1-1e-6)sides.push('top');return sides.length>0&&sides.every(rear);}
-function v1324Controls(){return `<div class="v1324-controls"><div class="v1324-modes"><button type="button" data-v1324="solid" aria-pressed="${v1324UI.mode==='solid'}">입체면도</button><button type="button" data-v1324="cad" aria-pressed="${v1324UI.mode==='cad'}">3D CAD 면도</button></div><label class="v1324-check"><input type="checkbox" id="v1324hide" ${v1324UI.hide?'checked':''}> 뒤쪽 변 숨기기</label><div class="v1324-angles"><button type="button" data-v1324="below">밑에서 보기</button><button type="button" data-v1324="yaw">좌우 +90°</button><button type="button" data-v1324="pitch">상하 +90°</button><small id="v1324angle"></small></div></div>`;}
-function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));document.querySelectorAll('[data-action="v137-water"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===v137Store().water)));const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
-document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-v1324]');if(!b)return;const C=v135Cam(),k=b.dataset.v1324;if(k==='solid'||k==='cad')v1324UI.mode=k;else if(k==='below'){C.pitch=3*Math.PI/2;C.view='';C.move=false;}else if(k==='yaw'){C.yaw=v1324Angle(C.yaw+Math.PI/2);C.view='';C.move=false;}else if(k==='pitch'){C.pitch=v1324Angle(C.pitch+Math.PI/2);C.view='';C.move=false;}v1324Sync(C);v13151RequestPaint();});
+const V1325_PRESETS=[['diag','사선',-45,35],['top','상부',0,90],['front','하단 긴변',0,0],['back','상단 긴변',180,0],['left','좌측 짧은변',270,0],['right','우측 짧은변',90,0],['below','밑에서',0,270]];
+function v1324Controls(){return `<div class="v1324-controls"><div class="v1324-modes"><button type="button" data-v1324="solid" aria-pressed="${v1324UI.mode==='solid'}">입체면도</button><button type="button" data-v1324="cad" aria-pressed="${v1324UI.mode==='cad'}">3D CAD 면도</button></div><label class="v1324-check"><input type="checkbox" id="v1324hide" ${v1324UI.hide?'checked':''}> 뒤쪽 변 숨기기</label><div class="v1324-angles">${V1325_PRESETS.map(([k,l])=>`<button type="button" data-v1324="${k}">${l}</button>`).join('')}<button type="button" data-v1324="yaw">좌우 +90°</button><button type="button" data-v1324="pitch">상하 +90°</button><small id="v1324angle"></small></div></div>`;}
+function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));document.querySelectorAll('[data-action="v137-water"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===v137Store().water)));document.querySelectorAll('.v1324-angles [data-v1324]').forEach(b=>{const p=V1325_PRESETS.find(q=>q[0]===b.dataset.v1324);if(p)b.setAttribute('aria-pressed',String(Math.abs(v1324Angle(C.yaw)-v1324Angle(p[2]*Math.PI/180))<.001&&Math.abs(v1324Angle(C.pitch)-v1324Angle(p[3]*Math.PI/180))<.001));});const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
+document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-v1324]');if(!b)return;const C=v135Cam(),k=b.dataset.v1324;if(k==='solid'||k==='cad')v1324UI.mode=k;else if(V1325_PRESETS.some(p=>p[0]===k)){const p=V1325_PRESETS.find(p=>p[0]===k);C.yaw=v1324Angle(p[2]*Math.PI/180);C.pitch=v1324Angle(p[3]*Math.PI/180);C.zoom=1;C.px=0;C.py=0;C.view='';C.move=false;}else if(k==='yaw'){C.yaw=v1324Angle(C.yaw+Math.PI/2);C.view='';C.move=false;}else if(k==='pitch'){C.pitch=v1324Angle(C.pitch+Math.PI/2);C.view='';C.move=false;}v1324Sync(C);v13151RequestPaint();});
 document.addEventListener('change',e=>{if(e.target?.id==='v1324hide'){v1324UI.hide=e.target.checked;v13151RequestPaint();}});
 function v1324RodSig(g){return (g.rods||[]).map(p=>{const r=rec[p.id]||{};return [p.id,p.x,p.y,r.actual,r.manualWork,r.manualTarget].join(':');}).join(',');}
 function v1324FillDesign(g,P,base){
@@ -15633,23 +15660,33 @@ function v1324Risk(H){
   const level=Array(n).fill(Infinity),queue=[],seen=new Uint8Array(n);
   for(let k=0;k<n;k++){const x=k%nx,y=Math.floor(k/nx);if(x===0||y===0||x===nx-1||y===ny-1){level[k]=at(k);seen[k]=1;queue.push(k);}}
   while(queue.length){queue.sort((a,b)=>level[b]-level[a]);const k=queue.pop();for(const q of adj(k)){if(seen[q])continue;seen[q]=1;level[q]=Math.max(at(q),level[k]);queue.push(q);}}
-  const min=0.10, pond=new Uint8Array(n),valley=new Uint8Array(n);
-  for(let k=0;k<n;k++){const x=k%nx,y=Math.floor(k/nx),h=at(k);if(level[k]-h>=min){pond[k]=1;continue;}if(x===0||y===0||x===nx-1||y===ny-1)continue;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){for(const t of [1,2]){const aX=x-dx*t,aY=y-dy*t,bX=x+dx*t,bY=y+dy*t;if(aX<0||aX>=nx||aY<0||aY>=ny||bX<0||bX>=nx||bY<0||bY>=ny)continue;if(H[aY][aX]-h>=min-1e-9&&H[bY][bX]-h>=min-1e-9){valley[k]=1;break;}}if(valley[k])break;}}
-  function groups(mask,basin){const visited=new Uint8Array(n),out=[];for(let k=0;k<n;k++){if(!mask[k]||visited[k])continue;const nodes=[k];visited[k]=1;for(let i=0;i<nodes.length;i++)for(const q of adj(nodes[i]))if(mask[q]&&!visited[q]){visited[q]=1;nodes.push(q);}const best=nodes.reduce((a,b)=>basin?(level[b]-at(b)>level[a]-at(a)?b:a):(at(b)<at(a)?b:a));out.push({nodes,point:best,depth:basin?level[best]-at(best):0});}return out;}
-  return {nx,ny,basins:groups(pond,true),valleys:groups(valley,false)};
+  const pond=new Uint8Array(n);
+  for(let k=0;k<n;k++) if(level[k]-at(k)>=.1)pond[k]=1;
+  const visited=new Uint8Array(n),basins=[];
+  for(let k=0;k<n;k++){if(!pond[k]||visited[k])continue;
+    const nodes=[k];visited[k]=1;
+    for(let i=0;i<nodes.length;i++)for(const q of adj(nodes[i],false))if(pond[q]&&!visited[q]){visited[q]=1;nodes.push(q);}
+    const point=nodes.reduce((a,b)=>level[b]-at(b)>level[a]-at(a)?b:a);
+    const set=new Set(nodes),edges=[];
+    for(const q of nodes){const x=q%nx,y=Math.floor(q/nx);
+      for(const [dx,dy,A,B] of [[0,-1,[x-.5,y-.5],[x+.5,y-.5]],[1,0,[x+.5,y-.5],[x+.5,y+.5]],[0,1,[x+.5,y+.5],[x-.5,y+.5]],[-1,0,[x-.5,y+.5],[x-.5,y-.5]]])if(!set.has((y+dy)*nx+x+dx))edges.push([A,B]);}
+    basins.push({nodes,point,depth:level[point]-at(point),edges});
+  }
+  return {nx,ny,basins,valleys:[]};
 }
 let v1324RiskLast={grid:null,risk:null};
 function v1324RiskCached(grid){if(v1324RiskLast.grid!==grid)v1324RiskLast={grid,risk:v1324Risk(grid.Hm)};return v1324RiskLast.risk;}
-function v1324DrawRisk(ctx,r,surf,w,h){
-  ctx.save();ctx.textAlign='center';ctx.font='800 10px system-ui,-apple-system,sans-serif';const project=k=>surf[Math.floor(k/r.nx)][k%r.nx];
-  for(const [groups,col,label] of [[r.valleys,'#f59e0b','골'],[r.basins,'#38bdf8','물고임']]){
-    groups.forEach(g=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.4;ctx.globalAlpha=.48;
-      for(const k of g.nodes){const p=project(k);ctx.beginPath();ctx.arc(p.x,p.y,3.3,0,Math.PI*2);ctx.fill();}
-      ctx.globalAlpha=1;const p=project(g.point);ctx.beginPath();ctx.arc(p.x,p.y,6.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#071014';ctx.stroke();
-      const text=label+(g.depth?' '+F(g.depth,1)+'전':'');const tw=ctx.measureText(text).width+10;const X=v131Clamp(p.x,tw/2+3,w-tw/2-3),Y=v131Clamp(p.y-15,10,h-42);v137RoundRect(ctx,X-tw/2,Y-8,tw,16,5);ctx.fillStyle='rgba(5,14,20,.92)';ctx.fill();ctx.strokeStyle=col;ctx.stroke();ctx.fillStyle=col;ctx.fillText(text,X,Y);
-    });
-  }
-  ctx.restore();
+function v1324DrawRisk(ctx,r,surf,w,h,L,W){
+  ctx.save();ctx.textAlign='center';ctx.font='800 11px system-ui,-apple-system,sans-serif';
+  const project=(x,y)=>{x=Math.max(0,Math.min(r.nx-1,x));y=Math.max(0,Math.min(r.ny-1,y));const i=Math.min(r.nx-2,Math.floor(x)),j=Math.min(r.ny-2,Math.floor(y)),u=x-i,v=y-j;const p=surf[j][i],q=surf[j][i+1],s=surf[j+1][i],t=surf[j+1][i+1];return {x:(1-v)*(p.x+(q.x-p.x)*u)+v*(s.x+(t.x-s.x)*u),y:(1-v)*(p.y+(q.y-p.y)*u)+v*(s.y+(t.y-s.y)*u)};};
+  r.basins.forEach((g,idx)=>{
+    ctx.fillStyle='rgba(22,140,245,.24)';for(const k of g.nodes){const x=k%r.nx,y=Math.floor(k/r.nx);const q=[[x-.5,y-.5],[x+.5,y-.5],[x+.5,y+.5],[x-.5,y+.5]].map(p=>project(...p));ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();}
+    ctx.strokeStyle='#8ceaff';ctx.lineWidth=1.8;ctx.setLineDash([4,3]);ctx.beginPath();
+    // Join edges into continuous loops so dash phase does not reset per cell.
+    const left=g.edges.slice();while(left.length){let [a,b]=left.pop();let p=project(...a);ctx.moveTo(p.x,p.y);p=project(...b);ctx.lineTo(p.x,p.y);while(b[0]!==a[0]||b[1]!==a[1]){const n=left.findIndex(e=>e[0][0]===b[0]&&e[0][1]===b[1]);if(n<0)break;const edge=left.splice(n,1)[0];b=edge[1];p=project(...b);ctx.lineTo(p.x,p.y);}if(b[0]===a[0]&&b[1]===a[1])ctx.closePath();}ctx.stroke();ctx.setLineDash([]);
+    const p=project(g.point%r.nx,Math.floor(g.point/r.nx));ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle='#bdefff';ctx.fill();
+    const area=g.nodes.length*L*W/((r.nx-1)*(r.ny-1));const label='물고임 '+(idx+1)+' · '+F(g.depth,1)+'cm · 약 '+F(area,1)+'㎡';const tw=ctx.measureText(label).width+12;const X=v131Clamp(p.x,tw/2+3,w-tw/2-3),Y=v131Clamp(p.y-16,12,h-42);v137RoundRect(ctx,X-tw/2,Y-9,tw,18,5);ctx.fillStyle='#081e30';ctx.fill();ctx.strokeStyle='#79d9ff';ctx.stroke();ctx.fillStyle='#bdefff';ctx.fillText(label,X,Y);
+  });ctx.restore();
 }
 
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
@@ -18088,17 +18125,28 @@ async function putImported(site, logs) {
 }
 
 /* ---------------------------------------------------------------- settings */
+// Display preference is per device, never included in the site record or cloud sync.
+function fm1325Layout(mode){
+  if(!['auto','mobile','pc'].includes(mode))mode='auto';
+  document.documentElement.dataset.fmLayout=mode;
+  try{localStorage.setItem('fm1325-layout',mode);}catch(_){}
+  window.dispatchEvent(new Event('resize'));
+}
+try{fm1325Layout(localStorage.getItem('fm1325-layout')||'auto');}catch(_){fm1325Layout('auto');}
+document.addEventListener('change',e=>{if(e.target?.id==='fm1325layout')fm1325Layout(e.target.value);});
 function openSettings(section) {
   openSheet({
     title: '설정 및 안내',
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.24.1 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.25 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
       </div>
+      <h3 style="margin:14px 0 6px">화면 모드</h3>
+      <label class="field"><span>화면 최적화 (이 기기만)</span><select id="fm1325layout" class="input">${[['auto','자동 (화면 크기 기준)'],['mobile','모바일 버전'],['pc','PC 버전 · 넓은 화면']].map(([k,l])=>`<option value="${k}"${document.documentElement.dataset.fmLayout===k?' selected':''}>${l}</option>`).join('')}</select></label>
       <div id="syncSection" style="margin:14px 0 6px">${window.FM1318 ? window.FM1318.panelHTML(true) : ''}</div>
       <h3 style="margin:14px 0 6px" id="paySection">일당·공제 (근무일수)</h3>
       <div class="grid2">
@@ -21094,6 +21142,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.25', d: '2026-12-07', t: '3D·PC 화면 개선', li: ['매끄러운 고밀도 표면과 CAD 명암', '물고임 예상 면적·최대 수심·점선 경계', '시공 단계 골재 표시 분리 및 배수판 높이', 'PC 넓은 화면·고정 시점·독립 출력 도면'] },
     { v: 'V13.24.1', d: '2026-12-07', t: '입체면도·CAD·물고임 개선', li: ['같은 화면 3D CAD 전환 및 상하좌우 자유 회전', '뒤쪽 변 숨기기', '골 및 예상 물고임 독립 표시', '성토 예정면의 목표 덴바 반영'] },
     { v: 'V13.23', d: '2026-12-07', t: 'CAD·PDF 호환성 보완', li: ['인쇄창 없이 A4 PDF 파일 생성·저장·공유', 'DXF 레이어 테이블 식별자 추가', '공유 실패 시 파일 저장 선택 유지'] },
     { v: 'V13.22', d: '2026-12-07', t: 'CAD 설계도면·업체 전달', li: ['3D CAD·계획고 평면도·4면 종단도·입체면도 출력', 'PNG·SVG·DXF 저장, 파일 공유 및 PDF 인쇄', '기존 계산·현장 데이터 유지'] },
@@ -21193,7 +21242,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.24.1</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.25</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
