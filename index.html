@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.18</title>
+<title>운동장 종합관리 V13.19</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1216,6 +1216,13 @@ body.v138-lock{overflow:hidden!important}
 .v138-inline .v138-zrate label{font-size:11px}
 .v138-inline .v138-tabs button{min-height:42px}
 
+/* V13.19 일정 메모 */
+.day-site .ds-memo-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:normal;font-size:13px;line-height:1.45;margin-top:6px;color:var(--ink)}
+.day-site .ds-memo-more{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.day-memo-date{margin-bottom:10px}
+.day-memo-full{margin:8px 0;overflow-wrap:anywhere}
+.day-memo-full p{white-space:pre-wrap;margin:6px 0 0;line-height:1.65}
+
 /* ===================== V13.10 ===================== */
 .v1310-sec{margin:0 0 14px}
 .v1310-sh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
@@ -2046,7 +2053,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.18</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.19</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -16196,6 +16203,46 @@ function renderCalendar() {
   renderDayPanel();
 }
 
+/* V13.19 — 일정에서 현장별 메모만 요약·열람 (저장 구조 변경 없음) */
+function dayMemoEntries(site, iso, logs = State.logs) {
+  const entries = [];
+  const add = (label, value) => {
+    const text = String(value ?? '').trim();
+    if (text && !entries.some((e) => e.label === label && e.text === text)) entries.push({ label, text });
+  };
+  // 현재 선택 날짜에 해당하는 일정 변경 메모만, 다른 날짜의 이력 제외.
+  const plans = siteHistory(site).filter((h) => ['plan', 'delay'].includes(h.type) &&
+    h.to?.start && h.to.start <= iso && (h.to.end || h.to.start) >= iso);
+  const current = plans[plans.length - 1];
+  if (current && current.note !== '일정 등록') add('일정 메모', current.note);
+  for (const l of logs.filter((l) => String(l.siteId) === String(site.siteId) && l.date === iso)) {
+    add('작업 내용', l.work);
+    add('자유 메모', l.memo);
+    add('측량 메모', l.surveyNote);
+    add('특이사항', l.issuesNote);
+    add('조치 내용', l.action);
+    add('다음 계획', l.nextPlan);
+  }
+  add('현장 공통 메모', site.note);
+  return entries;
+}
+function dayMemoPreview(site, iso, logs) {
+  const entries = dayMemoEntries(site, iso, logs);
+  const summary = entries.map((e) => e.text.replace(/\s+/g, ' ')).join(' · ');
+  return `<span class="ds-memo-preview">${esc(summary || '등록된 메모 없음')}</span><span class="ds-memo-more">전체 메모 보기 ›</span>`;
+}
+function openDaySiteMemo(siteId, iso) {
+  const site = State.sites.get(String(siteId));
+  if (!site) return;
+  const entries = dayMemoEntries(site, iso);
+  openSheet({
+    title: `${site.siteName} 메모`,
+    body: `<div class="muted day-memo-date">${esc(dateLong(iso))}</div>` +
+      (entries.length ? entries.map((e) => `<div class="note day-memo-full"><b>${esc(e.label)}</b><p>${esc(e.text)}</p></div>`).join('') : '<div class="empty">등록된 메모가 없습니다.</div>'),
+    actions: [{ label: '닫기', kind: 'ghost' }],
+  });
+}
+
 function renderDayPanel() {
   const iso = State.cal.date;
   const host = $('#dayPanel');
@@ -16212,7 +16259,7 @@ function renderDayPanel() {
         <span>현장 일정 <b>${sites.length}</b></span>
         <span>작업일지 <b>${logs.length}</b></span>
         <span>상태 <b>${states.length ? esc(states.join('·')) : '—'}</b></span>
-        <span>메모 <b>${sites.some((s) => s.note) ? '있음' : '없음'}</b></span>
+        <span>메모 <b>${sites.some((s) => dayMemoEntries(s, iso, logs).length) ? '있음' : '없음'}</b></span>
       </div>
       <div class="day-actions">
         <button class="btn sm primary" type="button" data-dayact="log" data-date="${iso}">이 날짜 일지 쓰기</button>
@@ -16226,9 +16273,10 @@ function renderDayPanel() {
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
-      return `<div class="day-site" role="button" tabindex="0" data-sitedetail="${esc(s.siteId)}">
+      return `<div class="day-site" role="button" tabindex="0" data-daymemo="${esc(s.siteId)}" data-date="${esc(iso)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건</span>
+        ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
@@ -16238,7 +16286,7 @@ function renderDayPanel() {
         <div class="li-head"><b>${esc(siteName(l.siteId))}</b><small class="muted">${esc(fmtStamp(l.updatedAt || l.createdAt))}</small></div>
         <p>${esc(logSummary(l))}</p>
       </article>`).join('') : ''}
-    ${sites.filter((s) => s.note).map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.siteName)} 메모</b><br>${esc(s.note)}</div>`).join('')}`;
+    `;
   try { FM1314.paintCalendar(host); } catch (e) { /* ignore */ }
 }
 
@@ -16255,14 +16303,15 @@ function openDaySheet(iso) {
       <div class="kv"><span>현장 일정</span><b>${sites.length}곳</b></div>
       <div class="kv"><span>작업일지</span><b>${logs.length}건</b></div>
       <div class="kv"><span>상태</span><b>${states.length ? esc(states.join(' · ')) : '—'}</b></div>
-      <div class="kv"><span>메모</span><b>${sites.some((s) => s.note) ? '있음' : '없음'}</b></div>
+      <div class="kv"><span>메모</span><b>${sites.some((s) => dayMemoEntries(s, iso, logs).length) ? '있음' : '없음'}</b></div>
     </div>
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
       return `<div class="day-site" role="button" tabindex="0" data-daysite="${esc(s.siteId)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건${s.note ? ' · 메모 있음' : ''}</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건</span>
+        ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
@@ -16282,10 +16331,15 @@ function openDaySheet(iso) {
     onMount: (sheet, close) => {
       try { FM1314.paintCalendar(sheet); } catch (e) { /* ignore */ }
       sheet.querySelectorAll('[data-dayact]').forEach((b) => b.addEventListener('click', () => { close(); openDayAction(b.dataset.dayact, iso); }));
-      sheet.querySelectorAll('[data-daysite]').forEach((b) => b.addEventListener('click', (ev) => {
-        if (ev.target.closest('[data-nav-go],[data-nav-pick]')) return;
-        close(); openSiteDetail(b.dataset.daysite);
-      }));
+      sheet.querySelectorAll('[data-daysite]').forEach((b) => {
+        b.addEventListener('click', (ev) => {
+          if (ev.target.closest('[data-nav-go],[data-nav-pick]')) return;
+          close(); openDaySiteMemo(b.dataset.daysite, iso);
+        });
+        b.addEventListener('keydown', (ev) => {
+          if (ev.target === b && ['Enter', ' '].includes(ev.key)) { ev.preventDefault(); b.click(); }
+        });
+      });
     },
   });
 }
@@ -17561,7 +17615,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.18 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.19 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -17745,6 +17799,9 @@ function bindGlobal() {
     }, 90);
   }, true);
 
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches?.('[data-daymemo]') && ['Enter', ' '].includes(e.key)) { e.preventDefault(); e.target.click(); }
+  });
   document.addEventListener('click', async (e) => {
     const t = e.target;
     const menu = t.closest('[data-go]');
@@ -17793,6 +17850,8 @@ function bindGlobal() {
       if (l) { State.logsUI.date = l.date; State.logsUI.siteId = l.siteId; State.logsUI.draft = clone(l); go('logs'); }
       return;
     }
+    const dm = t.closest('[data-daymemo]');
+    if (dm && !t.closest('[data-nav-go],[data-nav-pick]')) { openDaySiteMemo(dm.dataset.daymemo, dm.dataset.date || State.cal.date); return; }
     const sd = t.closest('[data-sitedetail]');
     if (sd) { openSiteDetail(sd.dataset.sitedetail); return; }
     if (t.closest('#calPrev')) { shiftMonth(-1); return; }
@@ -20556,6 +20615,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.19', d: '2026-12-07', t: '일정 메모 간편 보기', li: ['날짜별 현장 카드에 메모 요약 표시', '카드를 누르면 선택한 현장의 해당 날짜 전체 메모만 표시', '길찾기·날씨·작업일지 및 기존 현장 정보 화면 유지'] },
     { v: 'V13.18', d: '2026-12-07', t: '☁️ 클라우드 동기화 — 아이폰·PC 실시간 양방향 · 오프라인 우선 · 항목별 안전 병합',
       li: ['설정·백업에 [☁️ 클라우드 동기화] 패널 — Google 로그인 + 이메일/비밀번호 로그인·회원가입',
           '현장·작업일지·설정을 Firebase Firestore(서울)에 기기별로 나눠 저장하고, 바뀌면 즉시 반대 기기에 반영',
