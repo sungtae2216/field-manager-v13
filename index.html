@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.24</title>
+<title>운동장 종합관리 V13.24.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -62,6 +62,9 @@
 .v1324-check input{width:20px;height:20px;accent-color:#19a966;margin:0}
 .v1324-angles small{flex-basis:100%;color:var(--muted,#8fa89a)}
 #v1324risk{font-size:12px;color:var(--muted,#9db6a8);line-height:1.6;margin:8px 0}
+#app.calc .v1324-modes button[aria-pressed=true]{background:#17915a;border-color:#22b072;color:#fff}
+#app.calc .v1324-modes button[aria-pressed=true]::before{content:'✓ ';font-weight:900}
+#app.calc .v12-water .v12-chip-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 </style>
 <style>
@@ -2105,7 +2108,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.24</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.24.1</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -6935,9 +6938,7 @@ function v137Paint() {
     ctx.strokeStyle = 'rgba(240,190,60,0.95)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.closePath();
+    ['bottom','right','top','left'].forEach((side,i)=>{if(rear(side))return;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[(i+1)%4].x,pts[(i+1)%4].y);});
     ctx.stroke();
     ctx.restore();
   }
@@ -6946,6 +6947,7 @@ function v137Paint() {
   if (R.tg.slope) {
     ctx.save();
     V135_DIRS.forEach((d) => {
+      if(rear(d.k))return;
       const p = P.dirs[d.k];
       const c = d.axis === 'long' ? (g.cx ?? 0.5) : (g.cy ?? 0.5);
       const edgeT = d.a === 0 ? 0 : 1;
@@ -7042,9 +7044,7 @@ function v137Paint() {
       ctx.strokeStyle = 'rgba(56,189,248,0.95)';
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(ring[0].x, ring[0].y);
-      for (let i = 1; i < 4; i++) ctx.lineTo(ring[i].x, ring[i].y);
-      ctx.closePath();
+      ['bottom','right','top','left'].forEach((side,i)=>{if(rear(side))return;ctx.moveTo(ring[i].x,ring[i].y);ctx.lineTo(ring[(i+1)%4].x,ring[(i+1)%4].y);});
       ctx.stroke();
     }
     ctx.restore();
@@ -7510,7 +7510,7 @@ function v137Mark() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  document.querySelectorAll('[data-action="v137-water"]').forEach((b) => b.classList.toggle('on', b.dataset.arg === R.water));
+  document.querySelectorAll('[data-action="v137-water"]').forEach((b) => {const on=b.dataset.arg===R.water; b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   document.querySelectorAll('[data-action="v137-scope"]').forEach((b) => {
     const on = b.dataset.arg === R.scope;
     b.classList.toggle('on', on);
@@ -12701,7 +12701,7 @@ function v1312LegendHTML(g, P) {
     items.push('<span><i style="background:#78705f"></i>골재 미적용(성토면)</span>');
     items.push(`<span><i style="background:#b7b0a6"></i>석분(위쪽, 숨김)</span>`);
   } else {
-    items.push('<span><i style="background:#8a7a5f"></i>성토 완료면</span>');
+    items.push('<span><i style="background:#8a7a5f"></i>성토 예정면</span>');
     items.push('<span><i style="background:#b7b0a6"></i>석분·골재(숨김)</span>');
   }
   items.push('<span><i style="background:#9aa0a6"></i>콘크리트 배수로(실측 높이)</span>');
@@ -15614,7 +15614,7 @@ function v1324Angle(a){const t=Math.PI*2;return ((a%t)+t)%t;}
 function v1324Rear(side,yaw,pitch){const x=Math.sin(yaw)*Math.cos(pitch),y=Math.cos(yaw)*Math.cos(pitch);return ({left:-x,right:x,bottom:-y,top:y}[side]||0)>0.06;}
 function v1324RearXY(x,y,rear){const sides=[];if(x<1e-6)sides.push('left');if(x>1-1e-6)sides.push('right');if(y<1e-6)sides.push('bottom');if(y>1-1e-6)sides.push('top');return sides.length>0&&sides.every(rear);}
 function v1324Controls(){return `<div class="v1324-controls"><div class="v1324-modes"><button type="button" data-v1324="solid" aria-pressed="${v1324UI.mode==='solid'}">입체면도</button><button type="button" data-v1324="cad" aria-pressed="${v1324UI.mode==='cad'}">3D CAD 면도</button></div><label class="v1324-check"><input type="checkbox" id="v1324hide" ${v1324UI.hide?'checked':''}> 뒤쪽 변 숨기기</label><div class="v1324-angles"><button type="button" data-v1324="below">밑에서 보기</button><button type="button" data-v1324="yaw">좌우 +90°</button><button type="button" data-v1324="pitch">상하 +90°</button><small id="v1324angle"></small></div></div>`;}
-function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
+function v1324Sync(C){document.querySelectorAll('[data-v1324="solid"],[data-v1324="cad"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1324===v1324UI.mode)));document.querySelectorAll('[data-action="v137-water"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arg===v137Store().water)));const e=document.getElementById('v1324angle');if(e)e.textContent='좌우 '+(Math.round(v1324Angle(C.yaw)*180/Math.PI)%360)+'° · 상하 '+(Math.round(v1324Angle(C.pitch)*180/Math.PI)%360)+'°';}
 document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-v1324]');if(!b)return;const C=v135Cam(),k=b.dataset.v1324;if(k==='solid'||k==='cad')v1324UI.mode=k;else if(k==='below'){C.pitch=3*Math.PI/2;C.view='';C.move=false;}else if(k==='yaw'){C.yaw=v1324Angle(C.yaw+Math.PI/2);C.view='';C.move=false;}else if(k==='pitch'){C.pitch=v1324Angle(C.pitch+Math.PI/2);C.view='';C.move=false;}v1324Sync(C);v13151RequestPaint();});
 document.addEventListener('change',e=>{if(e.target?.id==='v1324hide'){v1324UI.hide=e.target.checked;v13151RequestPaint();}});
 function v1324RodSig(g){return (g.rods||[]).map(p=>{const r=rec[p.id]||{};return [p.id,p.x,p.y,r.actual,r.manualWork,r.manualTarget].join(':');}).join(',');}
@@ -18094,7 +18094,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.24 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.24.1 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -21094,7 +21094,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
-    { v: 'V13.24', d: '2026-12-07', t: '입체면도·CAD·물고임 개선', li: ['같은 화면 3D CAD 전환 및 상하좌우 자유 회전', '뒤쪽 변 숨기기', '골 및 예상 물고임 독립 표시', '성토 예정면의 목표 덴바 반영'] },
+    { v: 'V13.24.1', d: '2026-12-07', t: '입체면도·CAD·물고임 개선', li: ['같은 화면 3D CAD 전환 및 상하좌우 자유 회전', '뒤쪽 변 숨기기', '골 및 예상 물고임 독립 표시', '성토 예정면의 목표 덴바 반영'] },
     { v: 'V13.23', d: '2026-12-07', t: 'CAD·PDF 호환성 보완', li: ['인쇄창 없이 A4 PDF 파일 생성·저장·공유', 'DXF 레이어 테이블 식별자 추가', '공유 실패 시 파일 저장 선택 유지'] },
     { v: 'V13.22', d: '2026-12-07', t: 'CAD 설계도면·업체 전달', li: ['3D CAD·계획고 평면도·4면 종단도·입체면도 출력', 'PNG·SVG·DXF 저장, 파일 공유 및 PDF 인쇄', '기존 계산·현장 데이터 유지'] },
     { v: 'V13.21', d: '2026-12-07', t: '시공업자용 구배 상세도', li: ['4면 종단도·실측 배수판 비교', '가로·세로 5개 단면 동시 비교 및 거리별 높이·평균 구배', '기존 설계·저장값 유지, 읽기 전용 도면'] },
@@ -21193,7 +21193,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.24</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.24.1</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
