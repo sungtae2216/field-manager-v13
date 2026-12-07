@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.21</title>
+<title>운동장 종합관리 V13.22</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -33,6 +33,24 @@
 .v1321-dash{color:#e7a54c}.v1321-values{margin:8px 0;font-size:12px}.v1321-values>summary{cursor:pointer}
 .v1321-values td,.v1321-values th{white-space:normal;font-size:11px}
 @media(min-width:850px){.v1321-gridcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V13.22 CAD sheet preview and print isolation */
+.v1322-panel>summary{font-weight:800;cursor:pointer;padding:8px 0}
+.v1322-panel .two{gap:8px;margin:8px 0}
+.v1322-tools button{font-size:14px;min-height:42px;white-space:normal}
+.v1322-preview{margin:10px 0;border-radius:8px;overflow:hidden;background:white}
+.v1322-preview svg{display:block;width:100%;height:auto}
+.v1322-help,#v1322msg{font-size:13px;line-height:1.5;color:var(--muted,#9aaba4)}
+#v1322print{display:none}
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  body.v1322-printing{background:white!important;color:black!important;display:block!important;overflow:visible!important;height:auto!important;margin:0!important;padding:0!important}
+  body.v1322-printing>:not(#v1322print){display:none!important}
+  #v1322print{display:block!important;position:static!important;width:100%;background:white;color:black}
+  #v1322print section{break-after:page;page-break-after:always;break-inside:avoid;margin:0;padding:0}
+  #v1322print section:last-child{break-after:auto;page-break-after:auto}
+  #v1322print svg{width:auto;height:190mm;max-width:100%;display:block;margin:0 auto}
+}
 
 </style>
 <style>
@@ -2076,7 +2094,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.21</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.22</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -12745,6 +12763,7 @@ function v1312View() {
       ${accWrap('v1312more', '기타 상세 설정', '배율·화면·자재층', v1312ViewMore(g, P))}
     </div>
     <div id="v1312basis3d">${v1312BasisCardHTML3D()}</div>
+    <div id="v1322host"></div>
     <div id="v1321profiles"></div>
     <div id="v137sec" class="v137"></div>
     <div id="v137summary" class="v137"></div>
@@ -15375,6 +15394,155 @@ document.addEventListener('click',e=>{
 const v1321RefreshBase=v137RefreshLive;
 v137RefreshLive=function(){const out=v1321RefreshBase.apply(this,arguments);try{if(tab==='view3d')v1321Refresh();}catch(e){console.warn('[FM1321] profile',e);}return out;};
 
+/* V13.22: 읽기 전용 CAD 도면 및 업체 전달용 내보내기. */
+const v1322UI={open:false,mode:'cad',az:-45,el:35,ex:10,prepared:null};
+function v1322Data(){
+  const g=geo(),P=v135Params(g,'draft');
+  if(!(g.L>0&&g.W>0))throw Error('가로·세로 규격을 먼저 입력해 주세요.');
+  const zero=v1317Zero(g,P), stage=v1312StageFn(g,P);
+  const height=(x,y)=>{const h=stage?stage(x,y):v135Surface(x,y,g,P);return Number.isFinite(h)?h-zero:null;};
+  const boards=v1312DrainList().map(p=>({...p,h:v139BoardAt(p),measured:v1312StaffOf(p)!==null})).filter(p=>Number.isFinite(p.h)&&p.measured);
+  return {g,height,boards,zero,stage:stage?v1312StageName():'최종 설계면',datum:v1317LegendMode(),name:siteName||'미지정 현장',id:siteId||'',date:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
+}
+function v1322Mesh(d,n=20){
+  const lines=[];
+  for(let i=0;i<=n;i++){
+    for(const axis of [0,1]){
+      const pts=[];
+      for(let j=0;j<=n;j++){const x=(axis?j:i)/n,y=(axis?i:j)/n;pts.push({x:x*d.g.L,y:y*d.g.W,z:d.height(x,y)});}
+      lines.push(pts);
+    }
+  }
+  return lines;
+}
+function v1322Dxf(d){
+  // AC1015 ASCII DXF; geometry in millimetres, Z relative to selected datum, never exaggerated.
+  const a=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1015','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70','2'];
+  for(const [name,color] of [['DESIGN_SURFACE',7],['MEASURED_DRAIN',2]])a.push('0','LAYER','2',name,'70','0','62',String(color),'6','CONTINUOUS');
+  a.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
+  const mm=(n,f)=>String(Math.round(n*f*1000)/1000);
+  const coords=(p,c)=>[String(10+c),mm(p.x,1000),String(20+c),mm(p.y,1000),String(30+c),mm(p.z,10)];
+  for(const l of v1322Mesh(d,40))for(let i=1;i<l.length;i++){const p=l[i-1],q=l[i];if(Number.isFinite(p.z)&&Number.isFinite(q.z))a.push('0','LINE','8','DESIGN_SURFACE',...coords(p,0),...coords(q,1));}
+  for(const p of d.boards)if(Number.isFinite(p.x)&&Number.isFinite(p.y))a.push('0','POINT','8','MEASURED_DRAIN',...coords({x:p.x*d.g.L,y:p.y*d.g.W,z:p.h-d.zero},0));
+  a.push('0','ENDSEC','0','EOF');return a.join('\r\n')+'\r\n';
+}
+function v1322Drawing(d,mode,opt={}){
+  const g=d.g, W=1120,H=790, a=[];
+  const text=(x,y,s,size=16,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+esc(s)+'</text>';
+  const line=(x,y,X,Y,stroke='#28485c',width=1,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+  const fmt=z=>Number.isFinite(z)?(z>0?'+':'')+F(z,2):'—';
+  const titles={cad:'3D CAD 와이어프레임',plan:'설계 평면도 · 계획고',edge:'4면 종단 상세도',solid:'3D 입체면도'};
+  const ex=opt.ex??10,az=(opt.az??-45)*Math.PI/180,el=(opt.el??35)*Math.PI/180;
+  const rows=v1322Mesh(d,20), valid=rows.flat().filter(p=>Number.isFinite(p.z));
+  if(!valid.length)throw Error('표시할 설계 높이가 없습니다.');
+  const mn=Math.min(...valid.map(p=>p.z)),mx=Math.max(...valid.map(p=>p.z));
+  a.push('<rect width="1120" height="790" fill="white"/><g font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#132b3a"><rect x="18" y="18" width="1084" height="754" stroke="#132b3a" fill="none" stroke-width="2"/>');
+  a.push(text(40,55,titles[mode],28,'font-weight="bold"'),text(40,85,d.name.slice(0,45)+' · '+d.id.slice(0,38),18),text(40,112,d.stage+'  |  '+d.datum+'  |  '+F(g.L,2)+' × '+F(g.W,2)+' m',17),line(18,129,1102,129));
+  if(mode==='cad'){
+    const project=p=>{const x=p.x-g.L/2,y=p.y-g.W/2,z=p.z/100*ex;return [x*Math.cos(az)-y*Math.sin(az),-(x*Math.sin(az)+y*Math.cos(az))*Math.sin(el)-z*Math.cos(el)];};
+    const pp=valid.map(project),xs=pp.map(p=>p[0]),ys=pp.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),s=Math.min(960/Math.max(.001,r-l),420/Math.max(.001,b-t));
+    const XY=p=>{const [x,y]=project(p);return [560+(x-(l+r)/2)*s,388+(y-(t+b)/2)*s];};
+    for(const pts of rows){let path='',pen=false;for(const p of pts){if(!Number.isFinite(p.z)){pen=false;continue;}const [x,y]=XY(p);path+=(pen?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#2a7580" stroke-width="1.2"/>');}
+    for(const [x,y,key] of [[0,0,'좌하'],[1,0,'우하'],[0,1,'좌상'],[1,1,'우상'],[g.cx??.5,g.cy??.5,'센터']]){const z=d.height(x,y);if(!Number.isFinite(z))continue;const [X,Y]=XY({x:x*g.L,y:y*g.W,z});a.push('<circle cx="'+X+'" cy="'+Y+'" r="4" fill="#b45418"/>',text(X+7,Y-9,key+' '+fmt(z)+'전',15,'paint-order="stroke" stroke="white" stroke-width="4"'));}
+    a.push(text(40,651,'표시 높이 배율 ×'+ex+' · 수치는 실제 높이(전=cm) · 투상도(축척 없음)',17));
+  }else if(mode==='plan'){
+    const s=Math.min(850/g.L,410/g.W),w=g.L*s,h=g.W*s,x0=560-w/2,y0=380-h/2,X=x=>x0+w*x,Y=y=>y0+h*(1-y);
+    a.push('<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#f3f8f8" stroke="#203e51" stroke-width="2"/>');
+    for(let i=1;i<4;i++){a.push(line(X(i/4),Y(0),X(i/4),Y(1),'#b3c8d0'),line(X(0),Y(i/4),X(1),Y(i/4),'#b3c8d0'));}
+    const cx=g.cx??.5,cy=g.cy??.5;
+    a.push(line(X(cx),Y(0),X(cx),Y(1),'#bf711b',1.5,'stroke-dasharray="7 4"'),line(X(0),Y(cy),X(1),Y(cy),'#bf711b',1.5,'stroke-dasharray="7 4"'));
+    for(let i=0;i<=4;i++)for(let j=0;j<=4;j++){const x=i/4,y=j/4,z=d.height(x,y);a.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3" fill="#28485c"/>',text(X(x)+5,Y(y)-5,fmt(z),13,'paint-order="stroke" stroke="white" stroke-width="3"'));}
+    // Local steepest descent; equal metric derivatives in X and Y.
+    for(const x of [.18,.5,.82])for(const y of [.18,.5,.82]){
+      const q=.005,z0=d.height(x-q,y),z1=d.height(x+q,y),z2=d.height(x,y-q),z3=d.height(x,y+q);
+      if(![z0,z1,z2,z3].every(Number.isFinite))continue;
+      const dx=(z0-z1)/(2*q*g.L),dy=(z2-z3)/(2*q*g.W),m=Math.hypot(dx,dy);if(m<.0001)continue;
+      const X0=X(x),Y0=Y(y),ux=dx/m,uy=-dy/m, len=Math.min(26,w/12,h/12),X1=X0+ux*len,Y1=Y0+uy*len;
+      a.push(line(X0-ux*len,Y0-uy*len,X1,Y1,'#137b62',2),line(X1,Y1,X1-ux*9+uy*5,Y1-uy*9-ux*5,'#137b62',2),line(X1,Y1,X1-ux*9-uy*5,Y1-uy*9+ux*5,'#137b62',2));
+      a.push(text(X0+6,Y0+16,F(m,2)+'%',12,'fill="#137b62" paint-order="stroke" stroke="white" stroke-width="3"'));
+    }
+    for(const p of d.boards){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;a.push('<rect x="'+(X(p.x)-4)+'" y="'+(Y(p.y)-4)+'" width="8" height="8" fill="#bb641c"/>');}
+    a.push(line(x0,y0-27,x0+w,y0-27),line(x0,y0-32,x0,y0-20),line(x0+w,y0-32,x0+w,y0-20),text(560,y0-34,F(g.L,2)+' m',16,'text-anchor="middle"'),line(x0-28,y0,x0-28,y0+h),line(x0-34,y0,x0-21,y0),line(x0-34,y0+h,x0-21,y0+h),text(x0-35,380,F(g.W,2)+' m',16,'text-anchor="middle" transform="rotate(-90 '+(x0-35)+' 380)"'));
+    a.push(text(40,630,'● 설계 계획고(전)   ■ 배수판 입력 위치   → 계산상 하향 방향·국부 구배(%)',17),text(40,654,'센터선 점선 · 현장 좌표(좌하 원점), 방위·실제 측량 좌표 아님 · 출력 축척 미지정',15));
+  }else if(mode==='edge'){
+    const ps=v1321Profiles(g,{},'edge','short',(x,y)=>{const z=d.height(x,y);return Number.isFinite(z)?z+d.zero:null;},d.boards,d.zero),range=v1321Extent(ps);
+    if(!range)throw Error('종단도 높이가 없습니다.');
+    const span=range.hi-range.lo,maxLen=Math.max(g.L,g.W);
+    ps.forEach((p,i)=>{const bx=65+(i%2)*540,by=174+Math.floor(i/2)*240,w=465,h=124,X=t=>bx+w*t*p.length/maxLen,Y=z=>by+29+h*(range.hi-z)/span;
+      a.push(text(bx,by,p.name+'  '+F(p.length,2)+'m',19,'font-weight="bold"'));
+      for(let z=range.lo;z<=range.hi+1e-8;z+=range.step){a.push(line(bx,Y(z),X(1),Y(z),z===0?'#577183':'#ccd9de'),text(bx-6,Y(z)+4,F(z,1),11,'text-anchor="end"'));}
+      let path='',pen=false;for(const q of p.pts){if(!Number.isFinite(q.h)){pen=false;continue;}path+=(pen?'L':'M')+X(q.t)+' '+Y(q.h);pen=true;}a.push('<path d="'+path+'" fill="none" stroke="#137b62" stroke-width="2"/>');
+      for(const q of p.measured)a.push('<circle cx="'+X(q.t)+'" cy="'+Y(q.h)+'" r="4" fill="#bb641c"/>');
+      p.sample.forEach((q,j)=>{if(q&&Number.isFinite(q.h))a.push(text(X(j/4),by+178,F(j*p.length/4,1)+'m',11,'text-anchor="middle"'),text(X(j/4),by+194,fmt(q.h)+'전',12,'text-anchor="middle"'));});
+      a.push(text(bx,by+215,'평균 구배 '+fmt(v1321Grade(p.sample[0],p.sample[4],p.length))+'%',14));
+    });a.push(text(40,672,'공통 높이·거리 축척(높이 강조) · 녹색: 설계면 / 주황점: 배수판 입력고 · 높이 단위 전',15));
+  }else{
+    if(!opt.image)throw Error('입체면도를 먼저 화면에 표시해 주세요.');
+    a.push('<image x="45" y="150" width="1030" height="480" preserveAspectRatio="xMidYMid meet" href="'+opt.image+'" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="'+opt.image+'"/>',text(40,660,'현재 입체면도 화면 · 화면 배율은 기존 3D 설정 적용',16));
+  }
+  a.push(line(18,690,1102,690),text(40,718,'계산 설계 높이 범위: '+fmt(mn)+' ~ '+fmt(mx)+'전 (격자 표본)  |  작성: '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능 · V13.22',15),text(1080,745,mode.toUpperCase(),14,'text-anchor="end"'),'</g>');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
+}
+function v1322Options(mode){
+  const opt={az:v1322UI.az,el:v1322UI.el,ex:v1322UI.ex};
+  if(mode==='solid'){const c=document.getElementById('v135canvas');if(c?.width&&c?.height)opt.image=c.toDataURL('image/png');}
+  return opt;
+}
+function v1322Refresh(){
+  const host=document.getElementById('v1322host');if(!host)return;
+  if(!host.firstElementChild)host.innerHTML='<details class="panel v1322-panel" id="v1322details"><summary>CAD 설계도면 · 출력 및 공유</summary><div id="v1322body"></div></details>';
+  const det=host.firstElementChild;det.open=v1322UI.open;if(!det.open)return;
+  const body=host.querySelector('#v1322body');
+  try{
+    const d=v1322Data(),mode=v1322UI.mode;
+    const btn=(k,label,active=false)=>'<button type="button" data-v1322="'+k+'" class="'+(active?'primary':'')+'">'+label+'</button>';
+    body.innerHTML='<div class="two">'+[['cad','3D CAD'],['plan','설계 평면도'],['edge','4면 종단도'],['solid','3D 입체면도']].map(([k,l])=>btn(k,l,k===mode)).join('')+'</div>'+
+      (mode==='cad'?'<div class="two v1322-tools">'+btn('turn','회전 ↻')+btn('top','상부/사선')+btn('real','실제 비율 ×1',v1322UI.ex===1)+btn('ex','높이 강조 ×10',v1322UI.ex===10)+'</div>':'')+
+      '<div class="v1322-preview">'+v1322Drawing(d,mode,v1322Options(mode))+'</div><div class="two v1322-tools">'+btn('print','현재 도면 PDF·인쇄')+btn('all','전체 도면 PDF·인쇄')+btn('png','PNG 이미지 저장')+btn('svg','SVG 벡터 저장')+btn('dxf','CAD DXF 저장')+btn('share','이미지 공유 준비')+'</div><div id="v1322msg" role="status"></div><p class="v1322-help">카카오톡·메일 전달은 PNG 이미지 공유 또는 저장한 PDF 파일을 이용하세요. DXF는 실제 mm 단위 3D 선과 배수판 실측점이며 CAD에서 편집할 수 있습니다. 도면만 내보내며 현장 메모·개인정보·백업은 포함하지 않습니다.</p>';
+    v1322UI.prepared=null;
+  }catch(e){body.innerHTML='<p>'+esc(e.message)+'</p>';}
+}
+function v1322Message(s){const el=document.getElementById('v1322msg');if(el)el.textContent=s;}
+function v1322Save(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function v1322PNG(svg){
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('이미지 변환 실패'));img.src=url;});const c=document.createElement('canvas');c.width=2240;c.height=1580;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('이미지 저장 실패')),'image/png'));}finally{URL.revokeObjectURL(url);}
+}
+function v1322Print(d,modes){
+  const old=document.getElementById('v1322print');if(old)old.remove();
+  const host=document.createElement('div');host.id='v1322print';host.innerHTML=modes.map(m=>'<section>'+v1322Drawing(d,m,v1322Options(m))+'</section>').join('');
+  document.body.appendChild(host);
+  // Print inline: no popup blocked by Safari/PWA. Screen keeps the app as-is.
+  document.body.classList.add('v1322-printing');
+  window.addEventListener('afterprint',()=>{host.remove();document.body.classList.remove('v1322-printing');},{once:true});
+  try{window.print();}catch(e){host.remove();document.body.classList.remove('v1322-printing');throw e;}
+}
+document.addEventListener('toggle',e=>{if(e.target?.id==='v1322details'){v1322UI.open=e.target.open;if(e.target.open)v1322Refresh();}},true);
+document.addEventListener('click',async e=>{
+  const btn=e.target?.closest?.('[data-v1322]');if(!btn)return;
+  const key=btn.dataset.v1322;
+  if(['cad','plan','edge','solid'].includes(key)){v1322UI.mode=key;v1322Refresh();return;}
+  if(['turn','top','real','ex'].includes(key)){if(key==='turn')v1322UI.az=(v1322UI.az+90)%360;if(key==='top')v1322UI.el=v1322UI.el===90?35:90;if(key==='real')v1322UI.ex=1;if(key==='ex')v1322UI.ex=10;v1322Refresh();return;}
+  try{
+    if(key==='send'){
+      const file=v1322UI.prepared;if(!file)throw Error('다시 공유 준비를 눌러 주세요.');
+      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'운동장 설계도면'});v1322Message('공유창을 완료했습니다.');}
+      else{v1322Save(file,file.name);v1322Message('이 기기에서는 파일 공유 대신 다운로드합니다. 저장한 파일을 첨부하세요.');}
+      return;
+    }
+    const d=v1322Data(),m=v1322UI.mode,name=(d.name+'_'+m).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,90);
+    if(key==='print'||key==='all'){v1322Print(d,key==='all'?['solid','cad','plan','edge']:[m]);v1322Message('인쇄창에서 PDF로 저장 또는 프린터를 선택하세요.');return;}
+    if(key==='dxf'){v1322Save(new Blob([v1322Dxf(d)],{type:'application/dxf'}),name+'_3D_mm.dxf');v1322Message('실제 mm 좌표 DXF 다운로드 요청 완료.');return;}
+    const svg=v1322Drawing(d,m,v1322Options(m));
+    if(key==='svg'){v1322Save(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),name+'.svg');v1322Message('벡터 SVG 다운로드 요청 완료.');return;}
+    if(key==='png'||key==='share'){btn.disabled=true;v1322Message('고해상도 이미지 생성 중…');try{const blob=await v1322PNG(svg);if(key==='png'){v1322Save(blob,name+'.png');v1322Message('PNG 이미지 다운로드 요청 완료.');}else{v1322UI.prepared=new File([blob],name+'.png',{type:'image/png'});const msg=document.getElementById('v1322msg');if(msg&&btn.isConnected){msg.innerHTML='이미지 준비 완료. <button type="button" data-v1322="send" class="primary">공유창 열기 / 파일 저장</button>';}}}finally{btn.disabled=false;}}
+  }catch(err){if(err.name!=='AbortError')v1322Message(err.message||'도면 내보내기 실패');}
+});
+const v1322RefreshBase=v137RefreshLive;
+v137RefreshLive=function(){const r=v1322RefreshBase.apply(this,arguments);try{if(tab==='view3d')v1322Refresh();}catch(e){console.warn('[FM1322]',e);}return r;};
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -17817,7 +17985,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.21 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.22 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -20817,6 +20985,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.22', d: '2026-12-07', t: 'CAD 설계도면·업체 전달', li: ['3D CAD·계획고 평면도·4면 종단도·입체면도 출력', 'PNG·SVG·DXF 저장, 파일 공유 및 PDF 인쇄', '기존 계산·현장 데이터 유지'] },
     { v: 'V13.21', d: '2026-12-07', t: '시공업자용 구배 상세도', li: ['4면 종단도·실측 배수판 비교', '가로·세로 5개 단면 동시 비교 및 거리별 높이·평균 구배', '기존 설계·저장값 유지, 읽기 전용 도면'] },
     { v: 'V13.20', d: '2026-12-07', t: '일정 메모 바로 수정', li: ['전체 메모 창에서 기존 메모 수정·저장', '현장 공통·일정·작업일지 메모 각각 원본에 저장', '다른 현장·날짜·계산값 유지'] },
     { v: 'V13.19', d: '2026-12-07', t: '일정 메모 간편 보기', li: ['날짜별 현장 카드에 메모 요약 표시', '카드를 누르면 선택한 현장의 해당 날짜 전체 메모만 표시', '길찾기·날씨·작업일지 및 기존 현장 정보 화면 유지'] },
