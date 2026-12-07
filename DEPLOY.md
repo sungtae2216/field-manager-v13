@@ -1,4 +1,4 @@
-# 운동장 종합관리 V13.16.1 — GitHub Pages 배포 정보
+# 운동장 종합관리 V13.17.1 — GitHub Pages 배포 정보
 
 - **배포 주소**: https://sungtae2216.github.io/field-manager-v13/
 - **저장소**: https://github.com/sungtae2216/field-manager-v13 (public, `main`)
@@ -19,6 +19,7 @@
 - **V13.16 배포**: 캐시 `field-manager-v13-v22` (주소 즉시 좌표·저장 막힘 해제, 성토 기준 물량, ⑧ 4방향/3D 통일)
 - **V13.16.1 배포**: 캐시 `field-manager-v13-v23` (주소→좌표 핫픽스 — 시·도 약칭 주소(충북→충청북도)·예전 좌표 삭제)
 - **V13.17 배포**: 캐시 `field-manager-v13-v24` (⑧ 높이 기준 [배수판]/[센터] · 기준 배수판 0전 · 0전 교차점 · 4방향 평탄 구간 제거 · 시설물 표시)
+- **V13.17.1 배포**: 캐시 `field-manager-v13-v25` (속도 개선 — 화면 한 번에 같은 계산 100만 회 반복 제거, 탭 전환 6~20배·입력 3배 빨라짐)
 - **Pages 설정**: Deploy from a branch / `main` / `/ (root)` (legacy build), `.nojekyll` 포함
 
 ## 올린 파일 (배포 원본 = `work/field-v13/site/`)
@@ -26,7 +27,7 @@
 |---|---|
 | index.html | 단일 HTML 앱 (외부 CDN 없음) |
 | manifest.webmanifest | `start_url: ./index.html`, `scope: ./`, 아이콘 상대경로 → 서브경로 배포 호환 |
-| sw.js | `register('sw.js')` 상대 등록, 캐시 이름 `field-manager-v13-v23` (V13.16.1) |
+| sw.js | `register('sw.js')` 상대 등록, 캐시 이름 `field-manager-v13-v25` (V13.17.1) |
 | icon-192.png / icon-512.png | PWA 아이콘(maskable 포함) |
 | .nojekyll | GitHub Pages Jekyll 처리 끄기 |
 
