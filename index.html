@@ -21385,7 +21385,11 @@ const v1318 = (() => {
       State.sites.set(String(id), obj);
       await rawPut('sites', obj);
       if (String(State.activeSiteId) === String(id) && State.screen === 'calc') {
+        /* 보고 있던 탭은 이 기기 것을 유지한다(상대 기기의 탭으로 튀지 않게). */
+        let keepTab = null;
+        try { keepTab = window.__FM && window.__FM.getTab ? window.__FM.getTab() : null; } catch (e) { keepTab = null; }
         try { activateSite(String(id), false); renderCalcChrome(); } catch (e) { /* ignore */ }
+        try { if (keepTab && window.__FM && window.__FM.setTab) window.__FM.setTab(keepTab); } catch (e) { /* ignore */ }
       }
     } else if (coll === 'logs') {
       const i = State.logs.findIndex((l) => String(l.logId) === String(id));
