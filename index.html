@@ -8664,7 +8664,18 @@ function v138RefreshMain(force = false) {
     return;
   }
   const m = host.querySelector('[data-v138-main]');
-  if (m) m.outerHTML = v138MainBlockHTML();
+  if (m) {
+    /* V13.28: 바닥 빠른 설정 입력칸은 새로 그리지 않고 그대로 옮긴다(입력 중 포커스·커서 유지). */
+    const keep = m.querySelector('[data-v1328-floor]');
+    if (keep) {
+      const box = document.createElement('div');
+      box.innerHTML = v138MainBlockHTML();
+      const fresh = box.firstElementChild;
+      const slot = fresh ? fresh.querySelector('[data-v1328-floor]') : null;
+      if (fresh && slot) { slot.replaceWith(keep); m.replaceWith(fresh); }
+      else m.outerHTML = v138MainBlockHTML();
+    } else m.outerHTML = v138MainBlockHTML();
+  }
   const chip = host.querySelector('[data-v138-chip]');
   if (chip) {
     const res = st.on === 'yes' ? v138CfgCompute() : null;
@@ -16021,35 +16032,55 @@ function v1328FloorHTML(where) {
   </div>`;
 }
 let v1328Timer = 0;
+let v1328Busy = false;
 function v1328Refresh() {
-  try { v131Apply(); } catch (err) { /* ignore */ }
-  const cards = document.querySelector('[data-v1328-cards]');
-  if (cards) cards.innerHTML = v1310CardsInner();
-  document.querySelectorAll('[data-v1328-sum]').forEach((el) => { el.textContent = v1328FloorSumText(); });
-  try { v131PanelRefresh(); } catch (err) { /* ignore */ }
-  try { v131DrawAll(); } catch (err) { /* ignore */ }
-  try { if (document.getElementById('v138modal')) { v138PaintAll(false); v138RefreshMain(); } } catch (err) { /* ignore */ }
-  try { if (tab === 'level') results(); } catch (err) { /* ignore */ }
-  try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
-  try { layerRefresh(); } catch (err) { /* ignore */ }
-  try { persist(); } catch (err) { /* ignore */ }
+  if (v1328Busy) return;                 /* 입력칸이 다시 그려질 때 나는 blur 재진입 방지 */
+  v1328Busy = true;
+  try {
+    try { v131Apply(); } catch (err) { /* ignore */ }
+    if (tab === 'volume') {
+      /* ②는 카드만 다시 그린다 — 입력 중인 바닥 설정 입력칸은 건드리지 않는다. */
+      const cards = document.querySelector('[data-v1328-cards]');
+      if (cards) cards.innerHTML = v1310CardsInner();
+    } else {
+      try { v131PanelRefresh(); } catch (err) { /* ignore */ }
+    }
+    document.querySelectorAll('[data-v1328-sum]').forEach((el) => { el.textContent = v1328FloorSumText(); });
+    try { v131DrawAll(); } catch (err) { /* ignore */ }
+    try { if (tab === 'level') results(); } catch (err) { /* ignore */ }
+    try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
+    try { layerRefresh(); } catch (err) { /* ignore */ }
+    try { persist(); } catch (err) { /* ignore */ }
+  } finally {
+    v1328Busy = false;
+  }
 }
 function v1328SetFloor(key, val) {
   if (key !== 'floorSide' && key !== 'floorCenter') return false;
-  v[key] = val === null || val === undefined ? '' : String(val);
-  return true;
+  const q = v1328Num(val);
+  let s = val === null || val === undefined ? '' : String(val);
+  if (q !== null) {
+    const c = Math.max(-200, Math.min(200, q));
+    if (Math.abs(c - q) > 1e-9) s = String(c);       /* 화면에 보이는 값과 계산값을 같게 유지 */
+  }
+  v[key] = s;
+  return s;
 }
 document.addEventListener('input', (e) => {
   const el = e.target;
   if (!el || !el.dataset || !el.dataset.v1328) return;
-  if (!v1328SetFloor(el.dataset.v1328, el.value)) return;
+  const fixed = v1328SetFloor(el.dataset.v1328, el.value);
+  if (!fixed) return;
+  if (fixed !== el.value) el.value = fixed;
   clearTimeout(v1328Timer);
   v1328Timer = setTimeout(v1328Refresh, 350);
 });
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (!el || !el.dataset || !el.dataset.v1328) return;
-  if (!v1328SetFloor(el.dataset.v1328, el.value)) return;
+  const fixed = v1328SetFloor(el.dataset.v1328, el.value);
+  if (!fixed) return;
+  if (fixed !== el.value) el.value = fixed;
   clearTimeout(v1328Timer);
   v1328Refresh();
 });
