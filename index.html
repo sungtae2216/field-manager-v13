@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.26</title>
+<title>운동장 종합관리 V13.27</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2116,6 +2116,14 @@ body::before {
 .v1318 .kv b{font-weight:650;text-align:right;overflow-wrap:anywhere}
 @media(max-width:360px){.v1318-row{grid-template-columns:1fr}}
 
+/* ===== V13.27 UI 자유 배치 (롱프레스 드래그) ===== */
+.v1327-grab{-webkit-touch-callout:none}
+.v1327-picked{opacity:.32 !important;outline:2px dashed #19a966;outline-offset:2px}
+.v1327-ghost{will-change:left,top}
+html.v1327-dragging,html.v1327-dragging body{user-select:none;-webkit-user-select:none;cursor:grabbing}
+html.v1327-dragging *{touch-action:none !important}
+.v1327-hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
+
 </style>
 </head>
 <body>
@@ -2127,7 +2135,7 @@ body::before {
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.26</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.27</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -15597,7 +15605,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.26',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.27',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16505,6 +16513,42 @@ function openSiteForm(opts = {}) {
     onMount: (sheet) => {
       const auto = sheet.querySelector('#fCodeAuto');
       if (auto) auto.addEventListener('click', () => { sheet.querySelector('#fCode').value = newSiteId(); });
+      /* V13.27: 현장명(학교·현장 이름)만 적어도 좌표·주소를 자동으로 찾는다.
+         이미 좌표가 있거나 사용자가 직접 지정한 경우에는 건드리지 않는다. */
+      const nameEl = sheet.querySelector('#fName');
+      const root = sheet.querySelector('[data-v1311-form]');
+      if (nameEl && root && window.FM1327) {
+        let t = 0;
+        let busy = false;
+        const tryName = async () => {
+          const v = (nameEl.value || '').trim();
+          if (v.length < 3 || busy) return;
+          const latEl = root.querySelector('[data-loc-part="main"][data-loc-key="lat"]');
+          const lngEl = root.querySelector('[data-loc-part="main"][data-loc-key="lng"]');
+          const addrEl = root.querySelector('[data-loc-part="main"][data-loc-key="roadAddr"]');
+          if (!latEl || !lngEl) return;
+          if (latEl.value.trim() || lngEl.value.trim()) return;
+          busy = true;
+          try {
+            const g = await FM1327.byName(v);
+            if (!g) return;
+            if (latEl.value.trim() || lngEl.value.trim()) return;
+            latEl.value = g.lat;
+            lngEl.value = g.lng;
+            const cEl = root.querySelector('[data-loc-part="main"][data-loc-key="conf"]');
+            if (cEl) cEl.value = g.conf;
+            if (addrEl && !addrEl.value.trim() && g.addr) addrEl.value = g.addr;
+            const acc = root.querySelector('[data-loc-acc="main"]');
+            if (acc) acc.textContent = `현장명으로 자동 연동 · ${g.lat}, ${g.lng} · ${FM1327.confLabel(g.conf)}`;
+            const ph = root.querySelector('.v1311-ph .v1311-pc');
+            if (ph) ph.textContent = `${g.lat}, ${g.lng} · ${FM1327.confLabel(g.conf)}`;
+            if (typeof toast === 'function') toast(`현장명으로 위치를 찾았습니다 · ${FM1327.confLabel(g.conf)}`);
+          } catch (e) { /* 못 찾으면 그대로 둔다 */ }
+          finally { busy = false; }
+        };
+        nameEl.addEventListener('input', () => { clearTimeout(t); t = setTimeout(tryName, 1100); });
+        nameEl.addEventListener('blur', () => { clearTimeout(t); tryName(); });
+      }
       setTimeout(() => sheet.querySelector('#fName')?.focus(), 80);
     },
   });
@@ -18206,13 +18250,17 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.26 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.27 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
       </div>
       <h3 style="margin:14px 0 6px">화면 모드</h3>
       <label class="field"><span>화면 최적화 (이 기기만)</span><select id="fm1325layout" class="input">${[['auto','자동 (화면 크기 기준)'],['mobile','모바일 버전'],['pc','PC 버전 · 넓은 화면']].map(([k,l])=>`<option value="${k}"${document.documentElement.dataset.fmLayout===k?' selected':''}>${l}</option>`).join('')}</select></label>
+      <h3 style="margin:14px 0 6px">화면 배치</h3>
+      <p class="muted" style="margin:0 0 8px">홈(날씨·내비·메뉴)·현장 목록·계산기 탭과 카드, 도착지 칩을 <b>0.4초 길게 눌러</b> 끌면 원하는 위치로 옮길 수 있습니다. 바꾼 순서는 이 기기와 클라우드에 저장됩니다.</p>
+      <button class="btn block" type="button" id="btnUiReset">화면 배치 기본값으로 초기화</button>
+      <p class="muted" id="uiLayoutInfo" style="margin:6px 0 0">${window.FM1327_LAYOUT ? FM1327_LAYOUT.infoText() : ''}</p>
       <div id="syncSection" style="margin:14px 0 6px">${window.FM1318 ? window.FM1318.panelHTML(true) : ''}</div>
       <h3 style="margin:14px 0 6px" id="paySection">일당·공제 (근무일수)</h3>
       <div class="grid2">
@@ -18240,6 +18288,13 @@ function openSettings(section) {
     onMount: (sheet, close) => {
       try { FM1311.bindSettings(sheet); } catch (e) { /* ignore */ }
       try { if (window.FM1318) window.FM1318.bind(sheet); } catch (e) { /* ignore */ }
+      const uiReset = sheet.querySelector('#btnUiReset');
+      if (uiReset && window.FM1327_LAYOUT) {
+        uiReset.addEventListener('click', () => {
+          confirmSheet('화면 배치 초기화', '바꾼 카드·탭 순서를 모두 기본 배치로 되돌립니다.\n현장 데이터·측정값·일지는 그대로입니다.', { okLabel: '초기화', danger: true })
+            .then((ok) => { if (ok) FM1327_LAYOUT.reset(); });
+        });
+      }
       const up = sheet.querySelector('#btnUpdateCheck');
       if (up) {
         up.addEventListener('click', async () => {
@@ -18610,9 +18665,10 @@ const FM1311 = (() => {
   };
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const storeUrl = (ios, android) => (isIOS() ? `https://apps.apple.com/kr/app/${ios}` : `https://play.google.com/store/apps/details?id=${android}`);
+  /* V13.27: conf = 좌표 정밀도(precise/road/area/manual). 빈 값은 예전 저장본(미확인)이다. */
   const blankPart = (p) => (p === 'main'
-    ? { roadAddr: '', detailAddr: '', lat: '', lng: '', memo: '' }
-    : { label: PART_LABEL[p], addr: '', lat: '', lng: '', memo: '' });
+    ? { roadAddr: '', detailAddr: '', lat: '', lng: '', memo: '', conf: '' }
+    : { label: PART_LABEL[p], addr: '', lat: '', lng: '', memo: '', conf: '' });
   const str = (v) => String(v === null || v === undefined ? '' : v).trim();
 
   function getSite(siteId) {
@@ -18650,13 +18706,17 @@ const FM1311 = (() => {
     const name = String(s.siteName || '현장') + (p === 'main' ? '' : ' ' + PART_SHORT[p] + ' 진입로');
     return {
       part: p, label: PART_LABEL[p], name, lat: fmtCoord(e.lat), lng: fmtCoord(e.lng), ok: ok.ok, korea: ok.korea,
-      addr: partAddrText(L, p), memo: str(e.memo),
+      addr: partAddrText(L, p), memo: str(e.memo), conf: str(e.conf) || (ok.ok ? 'unknown' : ''),
     };
   }
 
+  /* V13.27: 좌표가 없어도 주소가 있으면 목적지로 쓴다(내비를 주소 검색으로 연다). */
   function destOptions(site) {
-    const L = locOf(site || getSite());
-    return PARTS.filter((p) => validCoord(L[p].lat, L[p].lng).ok).map((p) => destOf(site || getSite(), p));
+    const s = site || getSite();
+    const L = locOf(s);
+    return PARTS.filter((p) => validCoord(L[p].lat, L[p].lng).ok ||
+      !!str(p === 'main' ? [L.main.roadAddr, L.main.detailAddr].filter(Boolean).join(' ') : L[p].addr))
+      .map((p) => destOf(s, p));
   }
 
   function missingParts(site) {
@@ -18670,30 +18730,72 @@ const FM1311 = (() => {
     catch (e) { return encodeURIComponent('field-manager-v13'); }
   }
 
+  /* V13.27: 좌표 정밀도에 따라 길찾기 방식을 나눈다.
+       precise / manual(건물·장소·직접 지정) → 좌표로 바로 길안내(이름도 함께 전달)
+       road / area / unknown(도로 중심·동 단위·미확인) → 지도 앱의 자체 주소·이름 검색으로 연다.
+       좌표가 없어도 주소가 있으면 검색으로 연다(예전에는 '좌표 없음'으로 막혔다). */
+  function navSearchMode(dest) {
+    const conf = str(dest && dest.conf);
+    const ok = validCoord(dest && dest.lat, dest && dest.lng).ok;
+    if (!ok) return true;
+    return conf === 'road' || conf === 'area' || conf === 'unknown' || conf === '';
+  }
   function buildUrl(app, dest) {
     const la = fmtCoord(dest && dest.lat), ln = fmtCoord(dest && dest.lng);
-    if (!validCoord(la, ln).ok) return null;
+    const hasCoord = validCoord(la, ln).ok;
     const name = str(dest && dest.name) || '현장 도착지';
+    const addr = str(dest && dest.addr);
+    const search = navSearchMode(dest);
+    const q = addr || name;
     const en = encodeURIComponent(name);
+    const eq = encodeURIComponent(q);
+    if (!hasCoord && !addr) return null;
     if (app === 'kakao') {
+      if (search) {
+        return {
+          app: `kakaomap://search?q=${eq}${hasCoord ? `&p=${la},${ln}` : ''}`,
+          web: `https://map.kakao.com/?q=${eq}`,
+          store: storeUrl('id362057947', 'com.kakao.yellow'),
+          mode: 'search',
+        };
+      }
       return {
-        app: `kakaomap://route?ep=${la},${ln}&by=car`,
+        app: `kakaomap://route?ep=${la},${ln}&en=${en}&by=car`,
         web: `https://map.kakao.com/link/to/${en},${la},${ln}`,
         store: storeUrl('id362057947', 'com.kakao.yellow'),
+        mode: 'route',
       };
     }
     if (app === 'naver') {
+      if (search) {
+        return {
+          app: `nmap://search?query=${eq}&appname=${appOrigin()}`,
+          web: `https://map.naver.com/p/search/${eq}`,
+          store: storeUrl('id311867728', 'com.nhn.android.nmap'),
+          mode: 'search',
+        };
+      }
       return {
         app: `nmap://navigation?dlat=${la}&dlng=${ln}&dname=${en}&appname=${appOrigin()}`,
         web: `https://map.naver.com/p/directions/-/${ln},${la},${en}/-/car`,
         store: storeUrl('id311867728', 'com.nhn.android.nmap'),
+        mode: 'route',
       };
     }
     if (app === 'tmap') {
+      if (search) {
+        return {
+          app: `tmap://search?name=${eq}`,
+          web: '',
+          store: isIOS() ? 'https://apps.apple.com/kr/app/id431589174' : 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku',
+          mode: 'search',
+        };
+      }
       return {
         app: `tmap://route?goalname=${en}&goalx=${ln}&goaly=${la}`,
         web: '',
         store: isIOS() ? 'https://apps.apple.com/kr/app/id431589174' : 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku',
+        mode: 'route',
       };
     }
     if (app === 'kakaonavi') {
@@ -18701,6 +18803,7 @@ const FM1311 = (() => {
         app: 'kakaonavi://',
         web: '',
         store: storeUrl('id1044364322', 'com.locnall.KimGiSa'),
+        mode: 'open',
       };
     }
     return null;
@@ -18820,15 +18923,19 @@ const FM1311 = (() => {
   /* ---------------------------------------------------------------- 폼(편집) 블록 */
   function statusText(L, p) {
     const v = validCoord(L[p].lat, L[p].lng);
-    if (v.ok) return `${L[p].lat}, ${L[p].lng}${v.korea ? '' : ' · ' + v.reason}`;
-    return '좌표 미등록';
+    const conf = str(L[p] && L[p].conf);
+    const tag = conf && window.FM1327 ? ' · ' + FM1327.confLabel(conf) : '';
+    if (v.ok) return `${L[p].lat}, ${L[p].lng}${v.korea ? '' : ' · ' + v.reason}${tag}`;
+    return conf === 'area' || conf === 'road' ? '좌표 미등록' : '좌표 미등록';
   }
 
   function mainFieldsHTML(site, opts) {
     const L = locOf(site);
     const idAttr = opts && opts.formIds ? ' id="fAddress"' : '';
     return `
-      <label class="field"><span>도로명 주소</span><input class="input"${idAttr} data-loc-part="main" data-loc-key="roadAddr" inputmode="text" value="${esc(L.main.roadAddr)}" placeholder="예: 경기도 이천시 장호원읍 장호원리 123"></label>
+      <input type="hidden" data-loc-part="main" data-loc-key="conf" value="${esc(L.main.conf)}">
+      <label class="field"><span>도로명 주소 또는 현장명</span><input class="input"${idAttr} data-loc-part="main" data-loc-key="roadAddr" inputmode="text" value="${esc(L.main.roadAddr)}" placeholder="경기도 이천시 장호원읍 서동대로8759번길 97-56 / 충북영동미래고"></label>
+      <small class="muted" style="display:block;margin:-2px 0 6px">도로명 주소나 학교·현장 이름을 그대로 적고 다음 칸을 누르면 좌표를 자동으로 찾습니다. 띄어쓰기가 없어도 됩니다.</small>
       <label class="field"><span>상세 주소 <small class="muted">(동·호수, 진입 방향)</small></span><input class="input" data-loc-part="main" data-loc-key="detailAddr" value="${esc(L.main.detailAddr)}" placeholder="예: 테마공원 뒤편, 2번 게이트"></label>
       <div class="v1311-crow">
         <label class="field"><span>위도</span><input class="input" inputmode="decimal" data-loc-part="main" data-loc-key="lat" value="${esc(L.main.lat)}" placeholder="37.123456"></label>
@@ -18848,6 +18955,7 @@ const FM1311 = (() => {
     const L = locOf(site);
     const isTruck = p === 'truckEntry';
     return `
+      <input type="hidden" data-loc-part="${p}" data-loc-key="conf" value="${esc(L[p].conf)}">
       <label class="field"><span>진입로 이름·위치</span><input class="input" data-loc-part="${p}" data-loc-key="label" value="${esc(L[p].label)}" placeholder="${isTruck ? '예: 후문 덤프 진입로 (폭 4m)' : '예: 정문 주차장 옆 진입로'}"></label>
       <label class="field"><span>주소 <small class="muted">(선택)</small></span><input class="input" data-loc-part="${p}" data-loc-key="addr" value="${esc(L[p].addr)}" placeholder="진입로 주소 또는 위치 설명"></label>
       <div class="v1311-crow">
@@ -18955,6 +19063,7 @@ const FM1311 = (() => {
     /* V13.16.1: 주소 검색으로 새 주소를 골랐으니 그 주소의 예전 좌표는 지운다. */
     setPartValue(root, part, 'lat', '');
     setPartValue(root, part, 'lng', '');
+    setPartValue(root, part, 'conf', '');
     clearCoordHead(root, part);
     const af = addrField(root, part);
     if (af && af.dataset.geoAddr) delete af.dataset.geoAddr;
@@ -19056,6 +19165,7 @@ const FM1311 = (() => {
     const sig = el ? (el.dataset.geoAddr || '') : '';
     if (!sig || sig === addrSig(root, part)) return false;
     lat.value = ''; lng.value = '';
+    setPartValue(root, part, 'conf', '');
     clearCoordHead(root, part);
     return true;
   }
@@ -19073,9 +19183,12 @@ const FM1311 = (() => {
       const g = await geocodeApi(addr);
       setPartValue(root, part, 'lat', g.lat);
       setPartValue(root, part, 'lng', g.lng);
+      setPartValue(root, part, 'conf', g.conf || '');
+      if (!str(fieldIn(root, part, 'roadAddr') ? fieldIn(root, part, 'roadAddr').value : '') && part === 'main' && g.addr) setPartValue(root, part, 'roadAddr', g.addr);
       markCoordAddr(root, part);
-      setAcc(root, part, `좌표 확인 · ${g.lat}, ${g.lng}`);
-      if (!opts.silent) toast('주소로 좌표를 찾았습니다. 지도에서 확인해 보세요.');
+      const lbl = g.conf && window.FM1327 ? ' · ' + FM1327.confLabel(g.conf) : '';
+      setAcc(root, part, `좌표 확인 · ${g.lat}, ${g.lng}${lbl}`);
+      if (!opts.silent) toast(g.conf === 'precise' ? '건물·장소 위치로 찾았습니다. 지도에서 확인해 보세요.' : '도로 기준으로 찾았습니다. 정확한 위치는 지도에서 지정해 주세요.', g.conf !== 'precise');
       return true;
     } catch (e) {
       const msg = (e && e.message) || '주소로 좌표를 찾지 못했습니다.';
@@ -19108,6 +19221,7 @@ const FM1311 = (() => {
       const p = await gpsPos();
       setPartValue(root, part, 'lat', p.lat);
       setPartValue(root, part, 'lng', p.lng);
+      setPartValue(root, part, 'conf', 'manual');
       const pc = root && root.querySelector ? root.querySelector('.v1311-ph .v1311-pc') : null;
       if (pc && part === 'main') pc.textContent = `${p.lat}, ${p.lng}`;
       const v = validCoord(p.lat, p.lng);
@@ -19168,7 +19282,8 @@ const FM1311 = (() => {
             if (!validCoord(la, ln).ok) { toast('좌표가 올바르지 않습니다.', true); return true; }
             setPartValue(root, part, 'lat', la);
             setPartValue(root, part, 'lng', ln);
-            setAcc(root, part, `${la}, ${ln}${validCoord(la, ln).korea ? '' : ' · ' + validCoord(la, ln).reason}`);
+            setPartValue(root, part, 'conf', 'manual');
+            setAcc(root, part, `${la}, ${ln}${validCoord(la, ln).korea ? '' : ' · ' + validCoord(la, ln).reason} · 직접 지정`);
             toast('지도에서 고른 위치를 넣었습니다.');
           },
         },
@@ -19402,7 +19517,7 @@ const FM1311 = (() => {
 
   function launch(app, dest, opts = {}) {
     const u = buildUrl(app, dest);
-    if (!u) { toast('목적지 좌표를 확인해 주세요.', true); return null; }
+    if (!u) { toast('목적지 주소나 좌표를 먼저 등록해 주세요.', true); return null; }
     api.lastLaunch = { app, dest: { ...dest }, ...u, at: Date.now() };
     if (app === 'kakaonavi' && settings().kakaoKey) { tryKakaoNavi(dest); return u; }
     if (opts.dry) return u;
@@ -19448,11 +19563,11 @@ const FM1311 = (() => {
     const L = locOf(site);
     const main = L.main;
     const rows = list.map((d) => {
-      const rel = d.part !== 'main' && validCoord(main.lat, main.lng).ok ? ` · 대표에서 ${relText(main, d)}` : '';
+      const rel = d.part !== 'main' && d.ok && validCoord(main.lat, main.lng).ok ? ` · 대표에서 ${relText(main, d)}` : '';
       return `<button class="v1311-destrow" type="button" data-v1311-dest="${d.part}" data-site="${esc(site.siteId)}">
         <b>${esc(d.label)}</b>
         <span>${esc(d.addr || '주소 미등록')}${esc(rel)}</span>
-        <em>${esc(`${d.lat}, ${d.lng}`)}</em>
+        <em>${d.ok ? esc(`${d.lat}, ${d.lng} · ${window.FM1327 ? FM1327.confLabel(d.conf) : ''}`) : '주소로 검색해서 안내'}</em>
       </button>`;
     }).join('');
     const missing = PARTS.filter((p) => !list.some((d) => d.part === p));
@@ -19486,10 +19601,13 @@ const FM1311 = (() => {
     const s = settings();
     openSheet({
       title: '지도 앱 선택',
-      body: `<p class="v1311-note2">${esc(dest ? dest.name : '현장')} · ${esc((dest && dest.lat) || '')}, ${esc((dest && dest.lng) || '')}</p>
+      body: `<p class="v1311-note2">${esc(dest ? dest.name : '현장')} · ${esc((dest && dest.addr) || '')}${dest && dest.lat ? `<br><small>${esc(dest.lat)}, ${esc(dest.lng)}</small>` : ''}</p>
+        <p class="v1311-note2">${navSearchMode(dest)
+          ? '📍 <b>주소·이름으로 앱 안에서 정확히 검색해 엽니다.</b> 좌표가 도로 중심·추정이라 그대로 넘기면 엉뚱한 곳으로 안내될 수 있어 검색으로 엽니다.'
+          : `🎯 ${dest && FM1327 ? esc(FM1327.confLabel(dest.conf)) : '좌표'} 기준으로 바로 길안내를 엽니다.`}</p>
         <div class="v1311-apps">${APP_ORDER.map((a) => `
           <button class="v1311-app" type="button" data-v1311-app="${a}" data-site="${esc(site ? site.siteId : '')}" data-part="${esc(dest ? dest.part : 'main')}">
-            <b>${esc(APPS[a].name)}</b><small>${esc(APPS[a].note)}</small>
+            <b>${esc(APPS[a].name)}</b><small>${esc(a === 'kakaonavi' ? APPS[a].note : (navSearchMode(dest) ? '주소·이름으로 정확히 검색' : APPS[a].note))}</small>
           </button>`).join('')}</div>
         <label class="v1311-check"><input type="checkbox" id="v1311DefaultChk"> 앞으로 이 앱을 기본으로 사용</label>
         <small class="muted" style="display:block;margin-top:4px">기본 앱은 설정(⚙)에서 언제든 바꾸거나 초기화할 수 있습니다.</small>`,
@@ -19499,7 +19617,8 @@ const FM1311 = (() => {
   }
 
   function goWithDest(site, dest, opts = {}) {
-    if (!dest || !validCoord(dest.lat, dest.lng).ok) { openNoCoord(site); return; }
+    if (!dest) { openNoCoord(site); return; }
+    if (!validCoord(dest.lat, dest.lng).ok && !str(dest.addr)) { openNoCoord(site); return; }
     const def = opts.app || settings().defaultApp;
     if (def && !opts.forcePicker) { launch(def, dest); return; }
     openAppPicker(site, dest, opts);
@@ -21126,6 +21245,7 @@ const FM1315 = (() => {
       </div>
       ${infoOpen ? `<div class="v1315-ci-body">
         <div class="kv"><span>대표 주소</span><b>${esc(addr || '미등록')}</b></div>
+        ${main.lat ? `<div class="kv"><span>좌표 정밀도</span><b>${esc(window.FM1327 ? FM1327.confLabel(main.conf) : '')}</b></div>` : ''}
         ${main.memo ? `<div class="kv"><span>진입 메모</span><b>${esc(main.memo)}</b></div>` : ''}
         ${entries.length ? entries.map((x) => `<div class="kv"><span>${esc(FM1311.PART_LABEL[x.k])}</span><b>${esc([x.e.addr, x.e.memo].filter(Boolean).join(' · ') || (x.e.lat ? x.e.lat + ', ' + x.e.lng : '좌표만 등록'))}</b></div>`).join('') : ''}
         <div class="v1315-ci-acts">
@@ -21208,6 +21328,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.27', d: '2026-12-08', t: 'UI 자유 배치(0.4초 롱프레스) · 주소·현장명 정밀 연동 · 내비 오차 수정',
+      li: ['홈(날씨·내비·메뉴 그리드)·현장 목록·계산기 탭과 카드·도착지 칩을 길게 눌러 원하는 위치로 옮기기',
+        '바꾼 순서는 기기(IndexedDB)와 클라우드(Firebase)에 저장 · 설정(⚙)에 화면 배치 기본값으로 초기화',
+        '주소·좌표 오차 원인 수정: Nominatim 결과를 검증 없이 1건만 쓰던 것을 행정구역·도로명·번지 채점 후 채택, countrycodes=kr 적용',
+        '현장명(예: 충북영동미래고)·붙여 쓴 주소도 자동 연동 — 학교 이름 확장(고→고등학교), 시·도 약칭 분리',
+        '좌표 정밀도(정밀·도로 중심·추정·직접 지정)를 저장·표시하고, 정밀도가 낮으면 내비를 좌표 대신 주소·이름 검색으로 열어 엉뚱한 곳 안내 제거',
+        '카카오맵 en=도착지명, 네이버 dname, T맵 goalname으로 이름을 함께 전달'] },
+    { v: 'V13.26', d: '2026-12-08', t: '3D 매끄러운 표면 · CAD 와이어프레임',
+      li: ['3D 표면을 매끄러운 삼각형으로 그리고 공유 정점 색상 사용', '실측 높이·도면 시트 정리'] },
     { v: 'V13.25', d: '2026-12-07', t: '3D·PC 화면 개선', li: ['매끄러운 고밀도 표면과 CAD 명암', '물고임 예상 면적·최대 수심·점선 경계', '시공 단계 골재 표시 분리 및 배수판 높이', 'PC 넓은 화면·고정 시점·독립 출력 도면'] },
     { v: 'V13.24.1', d: '2026-12-07', t: '입체면도·CAD·물고임 개선', li: ['같은 화면 3D CAD 전환 및 상하좌우 자유 회전', '뒤쪽 변 숨기기', '골 및 예상 물고임 독립 표시', '성토 예정면의 목표 덴바 반영'] },
     { v: 'V13.23', d: '2026-12-07', t: 'CAD·PDF 호환성 보완', li: ['인쇄창 없이 A4 PDF 파일 생성·저장·공유', 'DXF 레이어 테이블 식별자 추가', '공유 실패 시 파일 저장 선택 유지'] },
@@ -21308,7 +21437,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.25</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.27</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -21487,11 +21616,14 @@ try {
       const g = await FM1311.geocode([addr, (detail || {}).value || ''].filter(Boolean).join(' '));
       if (lat) lat.value = g.lat;
       if (lng) lng.value = g.lng;
+      const cEl = root.querySelector(`[data-loc-part="${part}"][data-loc-key="conf"]`);
+      if (cEl) cEl.value = g.conf || '';
       input.dataset.v1316GeoFor = addr;
       delete input.dataset.v1316GeoFail;
       v1316MarkCoord(root, part);
       const acc = root.querySelector(`[data-loc-acc="${part}"]`);
-      if (acc) acc.textContent = `좌표 자동 반영 · ${g.lat}, ${g.lng}`;
+      const lbl = g.conf && window.FM1327 ? ' · ' + FM1327.confLabel(g.conf) : '';
+      if (acc) acc.textContent = `좌표 자동 반영 · ${g.lat}, ${g.lng}${lbl}`;
     } catch (err) {
       input.dataset.v1316GeoFail = addr;
       const acc = root.querySelector(`[data-loc-acc="${part}"]`);
@@ -22426,6 +22558,758 @@ window.FMUI = {
     else toast('복사가 제한됩니다. JSON 내보내기를 사용하세요.', true);
   },
 };
+
+/* ===================== V13.27 ① UI 자유 배치 (0.4초 롱프레스 드래그) =====================
+   - 홈: 현재 위치 날씨 카드 · 도착지 바로가기 내비 카드 · 메뉴 그리드 · 최근 작업 현장 블록의 위아래 순서
+   - 메뉴 그리드 안의 각 버튼 카드 순서, 도착지 내비 칩 순서
+   - 현장 리스트의 현장 카드 순서
+   - 계산기: 상단 탭(①~⑧) 순서, 각 탭 안의 카드·패널 순서, ⑧ 입체면도 조작 패널 순서
+   - 터치(iPhone Safari)·마우스(PC Edge) 모두 400ms 길게 누르면 들린 카드가 손가락을 따라오고,
+     놓는 즉시 순서가 바뀌어 저장된다. 짧은 탭·스크롤·입력은 기존과 똑같이 동작한다.
+   - 저장: meta.uiLayout(IndexedDB meta → Firebase 동기화) + localStorage 사본.
+     화면을 다시 그려도(MutationObserver) 저장된 순서를 다시 적용한다.
+*/
+const v1327Layout = (() => {
+  'use strict';
+  const VERSION = '13.27';
+  const LS_KEY = 'fm_v13_ui_layout_v1';
+  const HOLD_MS = 400;       /* 롱프레스 판정 시간 */
+  const MOVE_TOL = 9;        /* 이만큼 움직이면 스크롤로 보고 취소 */
+  let cache = null;
+  let cacheMeta = null;
+  let applying = false;
+  let drag = null;
+  let lastEnd = 0;
+  let holdTimer = 0;
+  let pending = null;
+  let obsTimer = 0;
+
+  /* ---------------------------------------------------------------- 저장/복원 */
+  function L() {
+    const m = State.meta ? State.meta.uiLayout : null;
+    if (cache && cacheMeta === m) return cache;
+    if (m && typeof m === 'object' && m.groups && typeof m.groups === 'object') {
+      cache = { v: 1, groups: { ...m.groups } };
+      cacheMeta = m;
+      return cache;
+    }
+    if (!cache) {
+      cache = { v: 1, groups: {} };
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const o = JSON.parse(raw);
+          if (o && typeof o === 'object' && o.groups && typeof o.groups === 'object') cache = { v: 1, groups: { ...o.groups } };
+        }
+      } catch (e) { /* 사본이 깨져도 기본 배치로 동작 */ }
+    }
+    return cache;
+  }
+  function save() {
+    const o = L();
+    try { State.meta.uiLayout = o; } catch (e) { /* ignore */ }
+    cacheMeta = o;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+    try { idbPut('meta', { key: 'uiLayout', value: o }); } catch (e) { /* 저장 실패해도 이번 화면에는 적용 */ }
+  }
+  function clear() {
+    cache = { v: 1, groups: {} };
+    cacheMeta = null;
+    try { State.meta.uiLayout = cache; } catch (e) { /* ignore */ }
+    try { localStorage.setItem(LS_KEY, JSON.stringify(cache)); } catch (e) { /* ignore */ }
+    try { idbPut('meta', { key: 'uiLayout', value: cache }); } catch (e) { /* ignore */ }
+  }
+  function hasAny() {
+    const g = L().groups || {};
+    return Object.keys(g).some((k) => Array.isArray(g[k]) && g[k].length);
+  }
+
+  /* ---------------------------------------------------------------- 카드 식별자 */
+  function innerIdOf(el) {
+    if (!el || !el.querySelector) return '';
+    const cand = el.querySelector('[id]');
+    return cand && cand.id ? cand.id : '';
+  }
+  function textSig(el) {
+    return String(el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 26);
+  }
+  function autoKey(el) {
+    if (!el || el.nodeType !== 1) return '';
+    if (el.id) return 'id:' + el.id;
+    const iid = innerIdOf(el);
+    if (iid) return 'in:' + iid;
+    const tag = el.tagName;
+    const txt = textSig(el);
+    if (tag === 'H2' || tag === 'H3' || tag === 'P' || tag === 'SMALL' || tag === 'STRONG' || tag === 'B') return 'tx:' + tag + ':' + txt;
+    /* 우리가 붙이는 클래스(v1327-grab)는 식별자에 넣지 않는다 — 키가 흔들리면 순서가 깨진다. */
+    const cls = Array.prototype.filter.call(el.classList, (c) => c !== 'v1327-grab' && c !== 'v1327-picked').slice(0, 2).join('.');
+    return 'c:' + tag + '.' + cls + (txt ? ':' + txt.slice(0, 14) : '');
+  }
+
+  /* ---------------------------------------------------------------- 그룹 정의 */
+  function childrenOf(sel) {
+    const out = [];
+    (Array.isArray(sel) ? sel : [sel]).forEach((s) => {
+      const c = document.querySelector(s);
+      if (c) out.push(c);
+    });
+    return out;
+  }
+  const GROUPS = [
+    {
+      key: 'home.sections',
+      cont: '.home-wrap',
+      itemSel: null,
+      item(el) { return el.matches('.v1314-host, .v1315-dest-host, #homeGrid, .recent.section'); },
+      id(el) { return el.id || (el.classList.contains('recent') ? 'recent' : autoKey(el)); },
+    },
+    {
+      key: 'home.grid',
+      cont: '#homeGrid',
+      itemSel: '.menu-card',
+      item(el) { return el.classList.contains('menu-card'); },
+      id(el) { return 'go:' + (el.dataset.go || ''); },
+    },
+    {
+      key: 'home.chips',
+      cont: ['#v1315DestHome .v1315-chips', '#v1315DestList .v1315-chips'],
+      itemSel: '.v1315-chip',
+      item(el) { return el.classList.contains('v1315-chip'); },
+      id(el) { return el.dataset.chip ? 'chip:' + el.dataset.chip : 'chip:add'; },
+      allowInner: true,
+      onDrop(ids) {
+        /* 도착지 칩 순서 = 저장된 도착지 배열 순서 (메인·목록 두 곳이 함께 바뀐다) */
+        try {
+          if (!window.FM1315 || !FM1315.destinations) return;
+          const list = FM1315.destinations();
+          const order = ids.map((x) => x.replace(/^chip:/, ''));
+          const next = [];
+          order.forEach((id) => { const d = list.find((x) => x.id === id); if (d) next.push(d); });
+          list.forEach((d) => { if (!next.some((x) => x.id === d.id)) next.push(d); });
+          if (next.length && next.length === list.length) FM1315.saveDestinations(next);
+        } catch (e) { /* ignore */ }
+      },
+    },
+    {
+      key: 'list.sites',
+      cont: '#siteList',
+      itemSel: 'article.site-card',
+      item(el) { return el.classList.contains('site-card'); },
+      id(el) { return 'site:' + (el.dataset.site || ''); },
+      allowInner: true,
+    },
+    {
+      key: 'calc.tabs',
+      cont: '#tabbar',
+      itemSel: 'button[data-tab]',
+      item(el) { return el.tagName === 'BUTTON' && el.dataset.tab; },
+      id(el) { return 'tab:' + (el.dataset.tab || ''); },
+      allowInner: true,
+    },
+    {
+      keyFor: () => 'calc.main:' + (typeof tab === 'string' ? tab : ''),
+      cont: '#main',
+      itemSel: null,
+      item(el) { return el.nodeType === 1; },
+      id(el) { return autoKey(el); },
+    },
+    {
+      key: 'calc.3d.controls',
+      cont: ['#v135main .v1325-controls'],
+      itemSel: null,
+      item(el) { return el.nodeType === 1; },
+      id(el) { return autoKey(el); },
+      allowInner: true,
+    },
+  ];
+  function keyOf(g) { return g.keyFor ? g.keyFor() : g.key; }
+  function groupItems(g, cont) {
+    return Array.prototype.filter.call(cont.children, (el) => {
+      try { return g.item(el); } catch (e) { return false; }
+    });
+  }
+
+  /* ---------------------------------------------------------------- 순서 적용 */
+  function applyGroup(g) {
+    const key = keyOf(g);
+    const saved = (L().groups || {})[key];
+    if (!Array.isArray(saved) || !saved.length) return false;
+    let moved = false;
+    childrenOf(g.cont).forEach((cont) => {
+      const els = groupItems(g, cont);
+      if (els.length < 2) return;
+      const keyed = els.map((el) => ({ el, k: g.id(el) || autoKey(el) }));
+      const known = [];
+      const unknown = [];
+      keyed.forEach((x) => { (saved.indexOf(x.k) >= 0 ? known : unknown).push(x); });
+      if (!known.length) return;
+      known.sort((a, b) => saved.indexOf(a.k) - saved.indexOf(b.k));
+      const desired = known.concat(unknown);
+      if (!desired.some((x, i) => els[i] !== x.el)) return;
+      applying = true;
+      try {
+        const anchor = cont;
+        desired.forEach((x) => anchor.appendChild(x.el));
+      } finally { applying = false; }
+      moved = true;
+    });
+    return moved;
+  }
+  function tagItems() {
+    GROUPS.forEach((g) => {
+      childrenOf(g.cont).forEach((cont) => {
+        groupItems(g, cont).forEach((el) => {
+          if (!el.classList.contains('v1327-grab')) el.classList.add('v1327-grab');
+        });
+      });
+    });
+  }
+  function applyAll() {
+    if (applying || drag) return;
+    tagItems();
+    GROUPS.forEach((g) => { try { applyGroup(g); } catch (e) { /* ignore */ } });
+  }
+  function schedule() {
+    clearTimeout(obsTimer);
+    obsTimer = setTimeout(() => { if (!document.hidden) applyAll(); }, 80);
+  }
+
+  /* ---------------------------------------------------------------- 대상 찾기 */
+  function depthOf(el) {
+    let d = 0;
+    let n = el;
+    while (n && n !== document.body) { d++; n = n.parentElement; }
+    return d;
+  }
+  function pickGroup(target) {
+    if (!target || !target.closest) return null;
+    if (target.closest('input, textarea, select, canvas, [contenteditable="true"]')) return null;
+    const out = [];
+    GROUPS.forEach((g) => {
+      childrenOf(g.cont).forEach((cont) => {
+        let item = null;
+        if (g.itemSel) {
+          item = target.closest(g.itemSel);
+          if (item && !cont.contains(item)) item = null;
+        } else {
+          let n = target;
+          while (n && n.parentElement !== cont) n = n.parentElement;
+          item = n && n.parentElement === cont ? n : null;
+        }
+        if (!item || !g.item(item)) return;
+        if (!g.allowInner) {
+          const hit = target.closest('a, button, [role="button"]');
+          if (hit && hit !== item && item.contains(hit)) return;
+        }
+        out.push({ g, item, cont, depth: depthOf(item) });
+      });
+    });
+    if (!out.length) return null;
+    out.sort((a, b) => b.depth - a.depth);
+    return out[0];
+  }
+
+  /* ---------------------------------------------------------------- 드래그 */
+  function startDrag(cand, x, y) {
+    const { g, item, cont } = cand;
+    const r = item.getBoundingClientRect();
+    drag = { g, item, cont, x, y, moved: false, ghost: null, w: r.width, h: r.height, dx: x - r.left, dy: y - r.top };
+    item.classList.add('v1327-picked');
+    document.documentElement.classList.add('v1327-dragging');
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* iOS 미지원 */ }
+    const ghost = item.cloneNode(true);
+    ghost.removeAttribute('id');
+    ghost.className = item.className + ' v1327-ghost';
+    ghost.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;pointer-events:none;z-index:9999;opacity:.95;transform:scale(1.03);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);`;
+    document.body.appendChild(ghost);
+    drag.ghost = ghost;
+    item.style.visibility = 'hidden';
+    if (typeof toast === 'function') { try { toast('놓을 위치로 끌어다 놓으세요.'); } catch (e) { /* ignore */ } }
+  }
+  function moveDrag(x, y) {
+    if (!drag) return;
+    drag.x = x; drag.y = y;
+    const g = drag.g;
+    const item = drag.item;
+    const cont = drag.cont;
+    if (drag.ghost) {
+      drag.ghost.style.left = (x - drag.dx) + 'px';
+      drag.ghost.style.top = (y - drag.dy) + 'px';
+    }
+    /* 화면 끝으로 끌면 스크롤 */
+    const H = window.innerHeight || 800;
+    if (y < 64) window.scrollBy(0, -14);
+    else if (y > H - 64) window.scrollBy(0, 14);
+    const others = groupItems(g, cont).filter((el) => el !== item);
+    if (!others.length) return;
+    let best = null;
+    let bestD = Infinity;
+    others.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const d = Math.hypot(x - cx, y - cy);
+      if (d < bestD) { bestD = d; best = { el, r }; }
+    });
+    if (!best) return;
+    const r = best.r;
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const horizontal = Math.abs(x - cx) > Math.abs(y - cy);
+    const after = horizontal ? x > cx : y > cy;
+    const ref = after ? best.el.nextSibling : best.el;
+    if (ref === item) return;
+    if (after && item.nextSibling === ref) return;
+    const beforeIdx = Array.prototype.indexOf.call(cont.children, item);
+    cont.insertBefore(item, ref);
+    const nowIdx = Array.prototype.indexOf.call(cont.children, item);
+    if (beforeIdx !== nowIdx) drag.moved = true;
+  }
+  function endDrag(cancel) {
+    if (!drag) return;
+    const { g, item, cont } = drag;
+    item.style.visibility = '';
+    item.classList.remove('v1327-picked');
+    if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
+    document.documentElement.classList.remove('v1327-dragging');
+    const moved = drag.moved;
+    drag = null;
+    lastEnd = Date.now();
+    /* 방금 놓은 카드에 한해, 손을 떼며 생기는 클릭(화면 이동)을 잠깐 막는다.
+       다른 버튼 클릭은 막지 않는다. */
+    item.classList.add('v1327-justdropped');
+    setTimeout(() => { try { item.classList.remove('v1327-justdropped'); } catch (e) { /* ignore */ } }, 600);
+    if (cancel) return;
+    const ids = groupItems(g, cont).map((el) => g.id(el)).filter(Boolean);
+    if (!ids.length) return;
+    if (g.onDrop) { try { g.onDrop(ids, cont); } catch (e) { /* ignore */ } return; }
+    const o = L();
+    o.groups[keyOf(g)] = ids;
+    save();
+    if (moved && typeof toast === 'function') { try { toast('화면 배치를 저장했습니다.'); } catch (e) { /* ignore */ } }
+  }
+
+  /* ---------------------------------------------------------------- 입력 처리 */
+  function cancelHold() {
+    clearTimeout(holdTimer);
+    holdTimer = 0;
+    pending = null;
+  }
+  function onPointerDown(e) {
+    if (drag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const cand = pickGroup(e.target);
+    if (!cand) return;
+    pending = { cand, x: e.clientX, y: e.clientY, id: e.pointerId };
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      if (!pending) return;
+      startDrag(pending.cand, pending.x, pending.y);
+      pending = null;
+    }, HOLD_MS);
+  }
+  function onPointerMove(e) {
+    if (drag) {
+      if (e.cancelable) e.preventDefault();
+      moveDrag(e.clientX, e.clientY);
+      return;
+    }
+    if (!pending) return;
+    if (Math.hypot(e.clientX - pending.x, e.clientY - pending.y) > MOVE_TOL) cancelHold();
+  }
+  function onPointerUp() {
+    if (drag) { endDrag(false); return; }
+    cancelHold();
+  }
+  function bind() {
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('pointermove', onPointerMove, { capture: true, passive: false });
+    document.addEventListener('pointerup', onPointerUp, true);
+    document.addEventListener('pointercancel', onPointerUp, true);
+    /* 드래그 중 스크롤·선택 방지 (드래그가 시작된 뒤에만 막는다) */
+    document.addEventListener('touchmove', (e) => {
+      if (drag && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    /* 드래그로 끝난 손가락이 그 카드 클릭(화면 이동)으로 이어지지 않게 한다 */
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t && t.closest && t.closest('.v1327-justdropped')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    /* 화면이 다시 그려져도 저장된 순서를 다시 적용 */
+    const mo = new MutationObserver(() => { if (!applying && !drag) schedule(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(schedule, 120);
+    setTimeout(schedule, 900);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schedule(); });
+  }
+
+  /* ---------------------------------------------------------------- 설정 화면 */
+  function infoText() {
+    if (!hasAny()) return '아직 바꾼 배치가 없습니다 · 기본 배치를 쓰고 있습니다.';
+    const n = Object.keys(L().groups || {}).filter((k) => Array.isArray(L().groups[k]) && L().groups[k].length).length;
+    return `저장된 배치 ${n}곳 · 기기와 클라우드에 함께 저장됩니다.`;
+  }
+  function resetNow() {
+    clear();
+    if (typeof toast === 'function') { try { toast('화면 배치를 기본값으로 되돌립니다.'); } catch (e) { /* ignore */ } }
+    setTimeout(() => {
+      try { Store.flush(); } catch (e) { /* ignore */ }
+      try { location.reload(); } catch (e) { /* ignore */ }
+    }, 500);
+  }
+
+  const api = {
+    version: VERSION,
+    apply: applyAll,
+    schedule,
+    groups: () => GROUPS,
+    layout: () => JSON.parse(JSON.stringify(L())),
+    reset: resetNow,
+    infoText,
+    hasAny,
+    HOLD_MS,
+    bind,
+    _startDragForTest(cand, x, y) { startDrag(cand, x, y); },
+    _endDragForTest(cancel) { endDrag(cancel); },
+  };
+  return api;
+})();
+window.__FM1327_LAYOUT = v1327Layout;
+window.FM1327_LAYOUT = v1327Layout;
+let v1327Bound = false;
+function bindLongPressOnce() {
+  if (v1327Bound) return;
+  v1327Bound = true;
+  try { v1327Layout.bind(); } catch (e) { console.warn('[FM1327] bind', e); }
+}
+
+/* ===================== V13.27 ② 주소·현장명 → 좌표 정밀 연동 =====================
+   무료·키 없는 조합만 쓴다: OpenStreetMap Nominatim(검색·역지오코딩) + 카카오 우편번호(주소 확정).
+   V13.26까지의 오차 원인
+     1) Nominatim 응답 1건(limit=1)을 검증 없이 그대로 사용 → 도로 중심·시·군·구 중심 좌표도 '정답'으로 저장
+     2) countrycodes=kr 이 없어 다른 나라·다른 시의 같은 이름 도로가 1순위로 올 수 있었음
+     3) '충북영동미래고'처럼 띄어쓰기 없는 이름은 후보 생성 단계에서 전부 걸러져 아예 검색조차 못 했음
+     4) 검색 결과의 confidence(정밀도)를 저장하지 않아, 도로 중심 좌표를 정밀 좌표처럼 내비에 넘겼음
+   이 모듈은 ①후보를 여러 개 만들어 순위대로 조회 ②행정구역·도로명·번지 일치 여부로 채점
+   ③confidence(precise/road/area)를 함께 돌려주고 저장 ④실패·저신뢰는 내비에서 '이름·주소 검색'으로 넘긴다. */
+const v1327Geo = (() => {
+  'use strict';
+  const ENDPOINT = 'https://nominatim.openstreetmap.org/search';
+  const CACHE_KEY = 'fm_v13_geo_v2';
+  const CACHE_DAYS = 14;
+  const CACHE_MAX = 80;
+  const MIN_GAP = 1100;      /* Nominatim 이용 정책: 1초에 1회 이하 */
+  const MAX_TRY = 5;
+  const PROV_SHORT = {
+    '서울': '서울특별시', '부산': '부산광역시', '대구': '대구광역시', '인천': '인천광역시',
+    '광주': '광주광역시', '대전': '대전광역시', '울산': '울산광역시', '세종': '세종특별자치시',
+    '경기': '경기도', '강원': '강원특별자치도', '충북': '충청북도', '충남': '충청남도',
+    '전북': '전북특별자치도', '전남': '전라남도', '경북': '경상북도', '경남': '경상남도',
+    '제주': '제주특별자치도',
+  };
+  const PROV_FULL = ['서울특별시', '부산광역시', '대구광역시', '인천광역시', '광주광역시', '대전광역시', '울산광역시',
+    '세종특별자치시', '경기도', '강원특별자치도', '강원도', '충청북도', '충청남도', '전북특별자치도',
+    '전라북도', '전라남도', '경상북도', '경상남도', '제주특별자치도', '제주도'];
+  const CONF_LABEL = {
+    precise: '정밀 · 건물·장소',
+    road: '도로 중심 · 약 ±100m',
+    area: '동·읍면 추정 · 수백 m',
+    manual: '직접 지정·현재 위치',
+    unknown: '정밀도 미확인',
+  };
+  const CONF_HINT = {
+    precise: '건물·장소 단위로 찾았습니다.',
+    road: '도로 중심점입니다. 정확한 건물 위치는 지도에서 지정해 주세요.',
+    area: '동·읍면 중심 추정입니다. 내비는 주소 검색으로 엽니다.',
+    manual: '지도·현재 위치로 직접 지정한 좌표입니다.',
+    unknown: '예전에 저장된 좌표입니다. 필요하면 지도에서 다시 지정해 주세요.',
+  };
+
+  let chain = Promise.resolve();
+  let lastAt = 0;
+
+  const num = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(String(v).replace(',', '.').trim());
+    return Number.isFinite(n) ? n : null;
+  };
+  const fmt = (v) => { const n = num(v); return n === null ? '' : String(Number(n.toFixed(6))); };
+  const inKorea = (la, ln) => {
+    const a = num(la), b = num(ln);
+    return a !== null && b !== null && a >= 31 && a <= 44 && b >= 122 && b <= 133;
+  };
+  function clean(q) {
+    return String(q === null || q === undefined ? '' : q)
+      .replace(/\([^)]*\)/g, ' ').replace(/[,;]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------------------------------------------------------------- 후보 만들기 */
+  function schoolForms(tok) {
+    const t = clean(tok);
+    const out = [];
+    if (!t) return out;
+    if (/(고등학교|중학교|초등학교|대학교)$/.test(t)) return out;
+    if (/여자고$|여고$/.test(t)) out.push(t.replace(/여자고$|여고$/, '여자고등학교'));
+    if (/고교$/.test(t)) out.push(t.replace(/고교$/, '고등학교'));
+    else if (/고$/.test(t) && t.length >= 3) out.push(t + '등학교');
+    if (/중$/.test(t) && t.length >= 3) out.push(t + '학교');
+    if (/초$/.test(t) && t.length >= 3) out.push(t + '등학교');
+    if (/대$/.test(t) && t.length >= 4) out.push(t + '학교');
+    return Array.from(new Set(out));
+  }
+  function splitProvince(s) {
+    const t = clean(s);
+    if (!t) return null;
+    const shorts = Object.keys(PROV_SHORT).sort((a, b) => b.length - a.length);
+    for (const k of shorts) if (t.indexOf(k) === 0 && t.length > k.length + 1) return [k, t.slice(k.length)];
+    const fulls = PROV_FULL.slice().sort((a, b) => b.length - a.length);
+    for (const k of fulls) if (t.indexOf(k) === 0 && t.length > k.length + 1) return [k, t.slice(k.length)];
+    return null;
+  }
+  function roadVariants(raw) {
+    /* 도로명 주소: 도로명+번지 → 도로명 → 읍면동+번지 등 (V13.16 정규화 계승) */
+    try { return typeof v1316AddrVariants === 'function' ? v1316AddrVariants(raw) : []; } catch (e) { return []; }
+  }
+  function variants(query) {
+    const raw = clean(query);
+    if (!raw) return [];
+    const out = [];
+    const push = (v) => {
+      const s = clean(v);
+      if (!s || s.length < 2) return;
+      if (out.indexOf(s) < 0) out.push(s);
+    };
+    const addForms = (toks) => {
+      const t = toks.slice();
+      if (!t.length) return;
+      push(t.join(' '));
+      const head = t[0] || '';
+      if (PROV_SHORT[head]) push([PROV_SHORT[head]].concat(t.slice(1)).join(' '));
+      if ((PROV_SHORT[head] || PROV_FULL.indexOf(head) >= 0) && t.length > 1) push(t.slice(1).join(' '));
+      const last = t[t.length - 1];
+      schoolForms(last).forEach((f) => {
+        push(t.slice(0, -1).concat([f]).join(' '));
+        if (PROV_SHORT[head]) push([PROV_SHORT[head]].concat(t.slice(1, -1), [f]).join(' '));
+        if (t.length > 1) push(t.slice(1, -1).concat([f]).join(' '));
+      });
+    };
+    let toks = raw.split(' ').filter(Boolean);
+    if (toks.length === 1) {
+      const sp = splitProvince(toks[0]);
+      if (sp) {
+        toks = sp;
+        push(sp.join(' '));
+      }
+      schoolForms(toks[toks.length - 1] || toks[0]).forEach(push);
+    }
+    addForms(toks);
+    roadVariants(raw).forEach(push);
+    return out.slice(0, 10);
+  }
+
+  /* ---------------------------------------------------------------- 캐시 */
+  function cacheRead() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return o && o.items && typeof o.items === 'object' ? o : { v: 2, items: {} };
+    } catch (e) { return { v: 2, items: {} }; }
+  }
+  function cacheGet(q) {
+    const o = cacheRead();
+    const it = o.items[q];
+    if (!it) return null;
+    if (Date.now() - (Number(it.at) || 0) > CACHE_DAYS * 86400000) return null;
+    return it;
+  }
+  function cachePut(q, val) {
+    const o = cacheRead();
+    o.items[q] = { at: Date.now(), ...val };
+    const keys = Object.keys(o.items).sort((a, b) => (Number(o.items[b].at) || 0) - (Number(o.items[a].at) || 0));
+    keys.slice(CACHE_MAX).forEach((k) => { delete o.items[k]; });
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(o)); } catch (e) { /* 저장 실패는 무시 */ }
+  }
+
+  /* ---------------------------------------------------------------- 요청(1초 간격) */
+  function request(q) {
+    const run = () => new Promise((resolve, reject) => {
+      const wait = Math.max(0, MIN_GAP - (Date.now() - lastAt));
+      const go = () => {
+        lastAt = Date.now();
+        const url = `${ENDPOINT}?format=jsonv2&limit=5&addressdetails=1&dedupe=1&countrycodes=kr&accept-language=ko&q=${encodeURIComponent(q)}`;
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : 0;
+        fetch(url, { headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+          .then((res) => {
+            if (!res || !res.ok) throw new Error('주소 서버 응답 ' + (res ? res.status : '없음'));
+            return res.json();
+          })
+          .then((list) => resolve(Array.isArray(list) ? list : []))
+          .catch((e) => reject(e))
+          .finally(() => { if (timer) clearTimeout(timer); });
+      };
+      if (wait > 0) setTimeout(go, wait); else go();
+    });
+    const p = chain.then(run, run);
+    chain = p.catch(() => {});
+    return p;
+  }
+
+  /* ---------------------------------------------------------------- 채점 */
+  function evalResult(res, query) {
+    if (!res) return null;
+    const a = res.address && typeof res.address === 'object' ? res.address : {};
+    if (a.country_code && a.country_code !== 'kr') return null;
+    const dn = String(res.display_name || '');
+    const q = clean(query);
+    const toks = q.split(' ').filter(Boolean);
+    const adminTokens = toks.filter((t) => /(도|시|군|구|읍|면|동|리)$/.test(t) && t.length >= 2 && !/(대로|로|길)$/.test(t));
+    const roadTok = toks.filter((t) => /(대로|로|길)$/.test(t)).pop() || '';
+    const numTok = toks.slice().reverse().find((t) => /^\d{1,5}(-\d{1,5})?$/.test(t)) || '';
+    const addrVals = Object.keys(a).filter((k) => k.indexOf('ISO3166') < 0).map((k) => String(a[k] || ''));
+    const hay = addrVals.join(' ') + ' ' + dn;
+    const roadKey = String(a.road || '').replace(/\s/g, '');
+    let adminHit = 0;
+    adminTokens.forEach((t) => {
+      const base = t.replace(/(특별시|광역시|특별자치시|특별자치도|특별자치)$/, '');
+      if (hay.indexOf(base) >= 0 || hay.indexOf(t) >= 0) adminHit++;
+    });
+    const roadHit = !!(roadTok && (roadKey === roadTok.replace(/\s/g, '') || dn.replace(/\s/g, '').indexOf(roadTok.replace(/\s/g, '')) >= 0));
+    const numHit = !!(numTok && (String(a.house_number || '') === numTok || new RegExp('(^|[^0-9])' + numTok.replace('-', '\\-') + '([^0-9]|$)').test(dn)));
+    const nameHit = toks.some((t) => t.length >= 3 && !/^\d/.test(t) && !adminTokens.includes(t) && t !== roadTok &&
+      String(res.name || '').replace(/\s/g, '').indexOf(t.replace(/(고등학교|중학교|초등학교|대학교|학교)$/, '').replace(/\s/g, '')) >= 0);
+    const rank = num(res.place_rank) || 0;
+    const atype = String(res.addresstype || '');
+    const rtype = String(res.type || '');
+    /* 도로 중심선(house number 없음)은 '정밀'이 아니라 '도로 중심'이다. */
+    const roadType = /^highway$/.test(String(res.category || '')) || /^(road|residential|unclassified|service|tertiary|secondary|primary|trunk|footway|cycleway|path|pedestrian|living_street)$/.test(atype) ||
+      /^(road|residential|street|unclassified|service|tertiary|secondary|primary|trunk)$/.test(rtype);
+    const areaType = /^(city|county|state|province|region|town|village|suburb|quarter|borough|neighbourhood|municipality|administrative|postcode)$/.test(rtype) || rank < 24;
+    let conf = 'area';
+    if (numHit) conf = 'precise';
+    else if (roadType) conf = 'road';
+    else if (nameHit && !areaType) conf = 'precise';
+    else if (roadHit) conf = 'road';
+    let score = adminHit * 3 + (roadHit ? 5 : 0) + (numHit ? 6 : 0) + (nameHit ? 4 : 0);
+    if (conf === 'precise') score += 3;
+    if (conf === 'road') score += 1;
+    else if (conf === 'area') score -= 2;
+    if (areaType) score -= 3;
+    if (adminTokens.length && adminHit === 0) score -= 6;
+    if (adminTokens.length && adminHit === adminTokens.length) score += 2;
+    if (!inKorea(res.lat, res.lon)) return null;
+    return {
+      score, conf, adminHit, adminTokens: adminTokens.length, roadHit, numHit, nameHit,
+      lat: fmt(res.lat), lng: fmt(res.lon), display: dn,
+      name: String(res.name || ''), type: String(res.type || ''), addresstype: atype,
+      addr: addressTextOf(a),
+    };
+  }
+
+  function addressTextOf(a) {
+    const parts = [a.province, a.city || a.county, a.borough, a.town || a.village || a.suburb || a.quarter || a.neighbourhood, a.road, a.house_number]
+      .map((x) => String(x || '').trim()).filter(Boolean);
+    const out = [];
+    parts.forEach((p) => { if (!out.some((x) => x === p || x.indexOf(p) >= 0)) out.push(p); });
+    return out.join(' ');
+  }
+
+  /* ---------------------------------------------------------------- 공개 검색 */
+  async function geocode(query) {
+    const raw = clean(query);
+    if (!raw) throw new Error('주소를 먼저 입력해 주세요.');
+    if (navigator.onLine === false) throw new Error('인터넷 연결이 없습니다.');
+    const hit = cacheGet(raw);
+    if (hit) {
+      if (hit.err) throw new Error(hit.err);
+      if (hit.g) return { ...hit.g, tried: 0, cached: true };
+    }
+    const list = variants(raw);
+    if (!list.length) list.push(raw);
+    let best = null;
+    let tries = 0;
+    let lastErr = null;
+    for (const q of list.slice(0, MAX_TRY)) {
+      let arr = [];
+      try {
+        arr = await request(q);
+      } catch (e) {
+        lastErr = e;
+        if (/인터넷 연결|Failed to fetch|NetworkError/.test(String(e && e.message))) break;
+        arr = [];
+      }
+      tries++;
+      arr.forEach((res) => {
+        const sc = evalResult(res, q === raw ? q : `${raw} ${q}`);
+        if (!sc) return;
+        if (!best || sc.score > best.score) best = { ...sc, query: q, tried: tries };
+      });
+      if (best && best.score >= 9) break;      /* 충분히 정확하면 더 찾지 않는다 */
+      if (best && tries >= 2 && best.score >= 6) break;
+    }
+    if (!best) {
+      const msg = lastErr && /인터넷 연결/.test(String(lastErr.message)) ? '인터넷 연결이 없습니다.' : '주소를 찾지 못했습니다.';
+      cachePut(raw, { err: msg });
+      const e = new Error(msg);
+      e.tried = tries;
+      e.cause = lastErr;
+      throw e;
+    }
+    best.tried = tries;
+    cachePut(raw, { g: best });
+    return best;
+  }
+
+  /* 현장명(장소 이름)으로 찾기: 정밀(건물·장소)일 때만 채택 */
+  async function byName(name) {
+    const q = clean(name);
+    if (!q || q.length < 3) return null;
+    let g = null;
+    try { g = await geocode(q); } catch (e) { return null; }
+    if (!g) return null;
+    if (g.conf !== 'precise') return null;
+    if (!g.nameHit) return null;
+    return g;
+  }
+
+  const api = {
+    version: '13.27',
+    geocode,
+    byName,
+    variants,
+    addressOf: addressTextOf,
+    search: geocode,
+    confLabel: (c) => CONF_LABEL[c] || CONF_LABEL.unknown,
+    confHint: (c) => CONF_HINT[c] || CONF_HINT.unknown,
+    normalizeConf: (c) => (CONF_LABEL[c] ? c : 'unknown'),
+    _eval: evalResult,
+  };
+  return api;
+})();
+window.FM1327 = v1327Geo;
+
+
+/* V13.27: 주소→좌표는 새 정밀 엔진을 쓴다(기존 호출부는 그대로 동작). */
+try {
+  if (window.FM1311 && v1327Geo) {
+    FM1311.geocode = v1327Geo.geocode;
+    FM1311.addressVariants = v1327Geo.variants;
+    FM1311.geoConfidence = (siteId, part) => {
+      try {
+        const L = FM1311.loc(siteId);
+        return (L[part || 'main'] || {}).conf || '';
+      } catch (e) { return ''; }
+    };
+  }
+} catch (e) { console.warn('[FM1327] geocode hook', e); }
+
+/* 저장된 배치를 부팅 뒤 한 번 더 적용하고, 롱프레스 드래그를 켠다. */
+try {
+  v1327Layout.schedule();
+  setTimeout(() => { try { v1327Layout.apply(); } catch (e) { /* ignore */ } }, 400);
+  bindLongPressOnce();
+} catch (e) { console.warn('[FM1327] layout boot', e); }
 
 /* ---------------------------------------------------------------- home cards */
 function paintHomeGrid() {
