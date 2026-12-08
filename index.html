@@ -18737,7 +18737,8 @@ const FM1311 = (() => {
   function navSearchMode(dest) {
     const conf = str(dest && dest.conf);
     const ok = validCoord(dest && dest.lat, dest && dest.lng).ok;
-    if (!ok) return true;
+    if (!ok) return true;                          /* 좌표 없음 → 주소 검색으로 연다 */
+    if (!str(dest && dest.addr)) return false;     /* 주소가 없으면 이름 검색이 무의미 → 좌표 길안내 */
     return conf === 'road' || conf === 'area' || conf === 'unknown' || conf === '';
   }
   function buildUrl(app, dest) {
@@ -20967,6 +20968,7 @@ const FM1315 = (() => {
       lat: str(d.lat),
       lng: str(d.lng),
       memo: str(d.memo),
+      conf: str(d.conf),
     }));
   }
   async function saveDests(list) {
@@ -20984,7 +20986,7 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 내비 실행 */
   function destPayload(d) {
-    return { part: 'main', label: '도착지', name: d.name, lat: str(d.lat), lng: str(d.lng), ok: coordOK(d), korea: true, addr: d.addr, memo: d.memo };
+    return { part: 'main', label: '도착지', name: d.name, lat: str(d.lat), lng: str(d.lng), ok: coordOK(d), korea: true, addr: d.addr, memo: d.memo, conf: str(d.conf) };
   }
   function go(id, opts = {}) {
     const d = dests().find((x) => x.id === id);
@@ -21033,7 +21035,7 @@ const FM1315 = (() => {
             }
             const nextId = cur ? cur.id : 'dest-' + Date.now().toString(36);
             const rest = dests().filter((x) => x.id !== nextId);
-            await saveDests([...rest, { id: nextId, name, addr, lat, lng, memo: str(main.memo) }]);
+            await saveDests([...rest, { id: nextId, name, addr, lat, lng, memo: str(main.memo), conf: str(main.conf) }]);
             close();
             toast(lat && lng ? `${name} 저장 · 버튼 한 번으로 내비가 켜집니다.` : `${name} 저장 · 좌표가 없어 길찾기는 주소 등록 후 사용할 수 있습니다.`, !(lat && lng));
             return false;
