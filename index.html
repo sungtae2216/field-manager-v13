@@ -15826,7 +15826,8 @@ function v1328StrictLimits(s) {
 
 function v1328Floor() {
   const a = v1328Num(v.floorSide), b = v1328Num(v.floorCenter);
-  return { side: a === null ? 0 : a, center: b === null ? 0 : b };
+  const cl = (x) => (x === null ? 0 : Math.max(-200, Math.min(200, x)));
+  return { side: cl(a), center: cl(b) };
 }
 function v1328HasFloor(f) {
   const q = f || v1328Floor();
