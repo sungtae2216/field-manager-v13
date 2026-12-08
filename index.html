@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.27</title>
+<title>운동장 종합관리 V13.28</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2124,6 +2124,20 @@ html.v1327-dragging,html.v1327-dragging body{user-select:none;-webkit-user-selec
 html.v1327-dragging *{touch-action:none !important}
 .v1327-hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
 
+/* ===== V13.28 바닥 상태 빠른 설정 · 평균 성토 기준 표시 ===== */
+.v1328-floor{margin:0 0 9px;padding:9px 10px;border:1px solid var(--border);border-radius:12px;
+  background:rgba(25,169,102,.06)}
+.v1328-floorh{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:7px}
+.v1328-floorh b{font-size:13px;color:#bff3d8}
+.v1328-floorh small{font-size:10.5px;color:var(--muted);line-height:1.35;text-align:left}
+.v1328-floorgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v1328-floorgrid label{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.v1328-floorgrid input{width:100%;margin-top:4px;min-height:38px;border-radius:9px;border:1px solid var(--border);
+  background:rgba(0,0,0,.22);color:inherit;padding:6px 8px;font-size:15px;font-weight:700;text-align:right}
+.v1328-floorsum{margin:7px 0 0;font-size:11px;line-height:1.45;color:#9fd8bb}
+.v1328-floor[data-v1328-floor="level"]{margin-top:9px}
+@media(max-width:350px){.v1328-floorgrid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -2135,7 +2149,7 @@ html.v1327-dragging *{touch-action:none !important}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.27</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.28</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2438,7 +2452,7 @@ function renumber(){const nn=num(draftNo);if(!sel||!Number.isInteger(nn)||nn<1||
 function compare(){const host=$('#compare');if(!host)return;const g=geo(),ps=g.points;if(!find(aId,g))aId=(g.rods.find(p=>p.name==='센터')||g.rods[0]||drains[5]).id;if(!find(bId,g)||aId===bId)bId=ps.find(p=>p.id!==aId).id;const a=find(aId,g),b=find(bId,g),ss=segments(a,b,g),path=route(a,b,g),d=distance(a,b,g),dh=diff(a,b,g),ad=actualDiff(a,b);const W=258,Ht=g.rotate?310:225,X=p=>51+W*screen(p,g).sx,Y=p=>31+Ht*screen(p,g).sy,L=g.rotate?g.W:g.L,V=g.rotate?g.L:g.W,rad=Math.max(3,Math.min(11,108/(g.rotate?g.ny+1:g.nx+1),130/(g.rotate?g.nx+1:g.ny+1)));let svg=`<svg viewBox="0 0 360 ${Ht+63}" aria-label="구간별 높이 차 비교"><rect x="51" y="31" width="${W}" height="${Ht}" fill="#89988b" fill-opacity=".12" stroke="#78909c" stroke-width="4"/><text x="180" y="15" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'왼쪽':'상단'} 배수로 · ${F(L)}m</text><text x="180" y="${Ht+54}" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'오른쪽':'하단'} 배수로 · ${F(L)}m</text><text x="13" y="${31+Ht/2}" transform="rotate(-90 13 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'하단':'왼쪽'} ${F(V)}m</text><text x="347" y="${31+Ht/2}" transform="rotate(90 347 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'상단':'오른쪽'} ${F(V)}m</text>`;for(const s of ss){const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/len,uy=(y2-y1)/len,ex=x2-ux*(rad+3),ey=y2-uy*(rad+3),sx=x1+ux*(rad+2),sy=y1+uy*(rad+2),c=stepColor(s.dh);svg+=`<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${ex-6*ux+3*uy} ${ey-6*uy-3*ux}L${ex} ${ey}L${ex-6*ux-3*uy} ${ey-6*uy+3*ux}" stroke="${c}" stroke-width="1.7" fill="none"/>`}
 for(const p of ps){const x=X(p),y=Y(p),isA=p.id===aId,isB=p.id===bId,on=path.some(q=>q.id===p.id),fill=isA?'#16a34a':isB?'#2563eb':p.type==='drain'?'#78909c':'#eab308';svg+=`<g data-cp="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(pname(p))}"><circle cx="${x}" cy="${y}" r="${rad+4}" fill="transparent" pointer-events="all"/>${p.type==='drain'?`<rect x="${x-rad}" y="${y-rad}" width="${2*rad}" height="${2*rad}" rx="3" fill="${fill}"/>`:`<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" ${on?'stroke="#38bdf8" stroke-width="1.5"':''}/>`}<text x="${x}" y="${y+3}" text-anchor="middle" font-size="${Math.min(10,rad)}" font-weight="700" fill="${isA||isB||p.type==='drain'?'white':'#392b07'}" pointer-events="none">${rec[p.id]?.no??'·'}</text>${isA||isB?`<text x="${x}" y="${y-rad-5}" text-anchor="middle" fill="${fill}" font-weight="700" font-size="11" pointer-events="none">${isA?'A':'B'}</text>`:''}${on?`<text x="${x}" y="${y+rad+13}" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" pointer-events="none">T${F(target(p,g),1)}</text>`:isManual(p)?`<text x="${x+rad+2}" y="${y-3}" fill="#a855f7" font-size="11">*</text>`:''}</g>`}
 ss.forEach((s,i)=>{const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,horizontal=Math.abs(x2-x1)>=Math.abs(y2-y1),x=(x1+x2)/2+(horizontal?0:19),y=(y1+y2)/2-(horizontal?25:0),text=len<32?String(i+1):stepLabel(s.dh),bw=Math.max(23,text.length*6+7);svg+=`<g data-seg="${esc(s.a.id+'|'+s.b.id)}" role="button" tabindex="0"><rect x="${x-bw/2}" y="${y-10}" width="${bw}" height="18" rx="4" fill="#16212a" stroke="${stepColor(s.dh)}" stroke-width=".8"/><text x="${x}" y="${y+2}" text-anchor="middle" font-size="10" font-weight="750" fill="${stepColor(s.dh)}" pointer-events="none">${text}</text></g>`});for(const f of facilities(g)){const x=f.edge==='left'?29:f.edge==='right'?331:51+W*f.t,y=f.edge==='top'?22:f.edge==='bottom'?Ht+42:31+Ht*f.t;svg+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="9" fill="${f.color}">${f.k==='entry'?'진입 '+({top:'↓',bottom:'↑',left:'→',right:'←'})[f.edge]:f.short}</text>`}svg+='</svg>';const options=ps.map(p=>[p.id,pname(p)+(rec[p.id]?.no&&p.name!=='센터'?' · '+p.name:'')]),list=ps.filter(p=>p.id!==aId&&(compareMode==='all'?(rec[p.id]?.no||p.type==='drain'):compareMode==='axis'?eq(a.x,p.x)||eq(a.y,p.y):true)).sort((p,q)=>(distance(a,p,g)??Infinity)-(distance(a,q,g)??Infinity)),down=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,s.dh),0):null,up=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,-s.dh),0):null;host.innerHTML=`<div class="two">${select('기준점 A','a',options,aId,'compare')}${select('비교점 B','b',options,bId,'compare')}</div><div class="two" style="margin:6px 0">${btn((compareNext==='A'?'● ':'')+'기준점 선택','compare-next','A',compareNext==='A'?'primary':'')}${btn((compareNext==='B'?'● ':'')+'비교점 선택','compare-next','B',compareNext==='B'?'primary':'')}</div><small>두 지점 선택 → 직선상 중간 철근 자동 연결</small>${svg}<div class="legend"><span style="color:var(--blue)">↓ 내려감</span><span style="color:#f97316">↑ 올라감</span><span style="color:var(--purple)">T 최종 타이</span></div><div class="panel"><b style="color:#16a34a">${esc(pname(a))}</b> ↔ <b style="color:var(--blue)">${esc(pname(b))}</b><div class="two" style="margin-top:7px">${metric('전체 수평거리',F(d)+'m')}<button class="editheight" data-action="edit-diff"><small>전체 목표 높이 차 ✎</small><b>${sign(dh)}전</b><small>터치하여 수정</small></button>${metric('평균 구배',F(d>0&&dh!==null?Math.abs(dh)/d:null,3)+'%')}${metric('실제 지반 높이 차',F(ad===null?null:Math.abs(ad))+'전')}</div><p>${dh===null?'목표값 미계산':Math.abs(dh)<1e-8?'두 목표면 동레벨':esc(pname(dh>0?a:b))+'이(가) '+esc(pname(dh>0?b:a))+'보다 <b>'+F(Math.abs(dh))+'전 높음'}</p><small>A 목표 T ${F(target(a,g))} / B 목표 T ${F(target(b,g))}cm</small><p><small>${ad===null?'실제 지반 차이는 양쪽 지반 실측 후 계산됩니다.':'실제 지반 차 '+stepLabel(ad)}</small></p>${btn('비교점 B 자동 설계 복귀','compare-auto','','full')}</div><h2>구간별 최종 케이블타이 높이</h2><small>진행 방향: ${esc(pname(a))} → ${esc(pname(b))} · 높이 차 숫자 터치 수정</small>${ss.map((s,i)=>`<div class="segment"><div class="names"><b>${i+1}구간 · ${esc(pname(s.a))} → ${esc(pname(s.b))}</b><br><small>T${F(target(s.a,g))} → T${F(target(s.b,g))} · ${F(s.d)}m</small><br><small>기준점 누적 ${stepLabel(s.cum)} · 구배 ${F(s.d>0&&s.dh!==null?Math.abs(s.dh)/s.d:null,3)}%</small></div><button data-action="edit-segment" data-arg="${esc(s.a.id+'|'+s.b.id)}" style="color:${s.dh>0?'var(--blue)':stepColor(s.dh)}">${stepLabel(s.dh)} ✎</button></div>`).join('')}<div class="panel"><small>구간 합계 검산</small><p>내려간 합계 ${F(down)}전 / 올라간 합계 ${F(up)}전</p><b>최종 높이 차 ${stepLabel(dh)} · ${F(d)}m</b><p><small>${ss.length}개 구간 · 직선상 ${Math.max(0,path.length-2)}개 중간 지점 포함</small></p></div><div class="panel">${accWrap('compareTable','기준점에서 각 지점까지 자동 비교','',`${select('비교 범위','mode',[['all','번호 등록점·배수로'],['axis','같은 가로·세로 축'],['every','전체 철근·배수로']],compareMode,'compare')}${table(['비교 지점','거리(m)','목표 차이 ✎','구배(%)'],list.map(p=>{const dd=distance(a,p,g),hh=diff(a,p,g);return[btn(pname(p),'compare-b',p.id),F(dd),btn(sign(hh)+(isManual(p)?'*':'')+' ✎','edit-row',p.id),F(dd>0&&hh!==null?Math.abs(hh)/dd:null,3)]}))}<small>구간 수정은 해당 구간 끝점만 변경합니다. 배수로는 목표 마감면 기준이며 구조물 실측 상단은 변경하지 않습니다.</small>`)}</div>`}
-function settings(){const s=$('#settings');if(!s)return;s.innerHTML=`<h3>기본 구배 · 센터 높이 설정</h3>${select('구배 형태','slope',[['crown','양구배·사방 둥근 구배'],['one','한쪽 구배']],slope,'config')}${select('목표 입력 방식','si',[['percent','기본 구배(%) 기준'],['height','높이(전) 직접 입력']],si,'config')}${slope==='crown'?select('기본 구배 기준 방향','axis',[['short','짧은쪽 기준 (권장)'],['long','긴쪽 기준']]):''}<div class="two">${input('기본 구배(%)','rate')}${input(slope==='crown'?'센터 높이(전) 직접 입력':'양끝 높이 차(전)','center')}</div><small>숫자를 수정하면 해당 입력 방식으로 자동 전환됩니다.</small>${select('기준 높이','reference',[['axisavg','기준 방향 양쪽 배수로 중앙 평균'],['avg','전체 배수로 평균'],['high','가장 높은 배수로'],['low','가장 낮은 배수로'],['point','특정 배수로'],['face','특정 면 평균']])}${v.reference==='point'?select('기준점','refPoint',drains.map(p=>[p.id,p.name])):''}${slope==='one'||v.reference==='face'?select('낮은 쪽 또는 기준 면','low',Object.entries(dirs)):''}${slope==='crown'?select('배수로 마감 방식','edgeMode',[['local','각 배수로 실측 높이 연동'],['common','기존 공통 기준 마감']]):''}${v131SideField()}<div id="levels"></div>`}
+function settings(){const s=$('#settings');if(!s)return;s.innerHTML=`<h3>기본 구배 · 센터 높이 설정</h3>${select('구배 형태','slope',[['crown','양구배·사방 둥근 구배'],['one','한쪽 구배']],slope,'config')}${select('목표 입력 방식','si',[['percent','기본 구배(%) 기준'],['height','높이(전) 직접 입력']],si,'config')}${slope==='crown'?select('기본 구배 기준 방향','axis',[['short','짧은쪽 기준 (권장)'],['long','긴쪽 기준']]):''}<div class="two">${input('기본 구배(%)','rate')}${input(slope==='crown'?'센터 높이(전) 직접 입력':'양끝 높이 차(전)','center')}</div><small>숫자를 수정하면 해당 입력 방식으로 자동 전환됩니다.</small>${select('기준 높이','reference',[['axisavg','기준 방향 양쪽 배수로 중앙 평균'],['avg','전체 배수로 평균'],['high','가장 높은 배수로'],['low','가장 낮은 배수로'],['point','특정 배수로'],['face','특정 면 평균']])}${v.reference==='point'?select('기준점','refPoint',drains.map(p=>[p.id,p.name])):''}${slope==='one'||v.reference==='face'?select('낮은 쪽 또는 기준 면','low',Object.entries(dirs)):''}${slope==='crown'?select('배수로 마감 방식','edgeMode',[['local','각 배수로 실측 높이 연동'],['common','기존 공통 기준 마감']]):''}${v131SideField()}${v1328FloorHTML('level')}<div id="levels"></div>`}
 function section(g,d){const long=d==='long',length=long?g.L:g.W,a=long?'왼쪽':'하단',b=long?'오른쪽':'상단',ends=long?[drains[7],drains[3]]:[drains[1],drains[5]],rods=g.rods.filter(p=>long?eq(p.y,.5):eq(p.x,.5)).sort((a,b)=>long?a.x-b.x:a.y-b.y),all=[ends[0],...rods,ends[1]],h=t=>long?H(t,.5,g):H(.5,t,g),ht=x=>g.ref===null||x===null?null:g.ref-x,th=p=>height(p,g),scale=Math.max(10,Math.abs(g.rise??0),Math.abs(g.side),...all.flatMap(p=>[Math.abs(th(p)??0),Math.abs(ht(ground(p))??0),Math.abs(ht(actual(p))??0)])),X=p=>24+312*(long?p.x:p.y),Y=h=>93-(h??0)*51/scale,line=(ps,fn)=>ps.filter(p=>fn(p)!==null).map((p,i)=>`${i?'L':'M'}${X(p)} ${Y(fn(p))}`).join(' ');let svg=`<svg viewBox="0 0 360 208"><rect x="24" y="93" width="312" height="66" fill="#92979d" opacity=".15"/><path d="M8 93H352" stroke="currentColor" stroke-dasharray="4 4"/><text x="27" y="89" font-size="9" fill="currentColor">0레벨</text>`;ends.forEach((p,i)=>{const y=Y(ht(actual(p)));svg+=`<rect x="${i?336:12}" y="${y}" width="12" height="${159-y}" fill="#78909c"/>`});if(g.rise!==null)svg+=`<path d="${Array.from({length:61},(_,i)=>`${i?'L':'M'}${24+312*i/60} ${Y(h(i/60))}`).join(' ')}" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>`;if(all.some(isManual))svg+=`<path d="${line(all,th)}" stroke="#9333ea" stroke-width="2.5" fill="none"/>`;svg+=`<path d="${line(all,p=>ht(ground(p)))}" stroke="#94674c" stroke-width="2.2" fill="none"/>`;all.filter(p=>ht(ground(p))!==null).forEach(p=>{svg+=`<circle cx="${X(p)}" cy="${Y(ht(ground(p)))}" r="3" fill="#94674c"/>`});rods.forEach((p,i)=>{const x=X(p),t=th(p),w=work(p,g);svg+=`<line x1="${x}" x2="${x}" y1="${Math.min(80,Y(t)-8)}" y2="161" stroke="#687078" stroke-width="1.5"/>`;if(t!==null)svg+=`<rect x="${x-4}" y="${Y(t)-3}" width="8" height="6" fill="#eab308"/>`;if(isManual(p)&&t!==null&&H(p.x,p.y,g)!==null)svg+=`<line x1="${x+6}" x2="${x+6}" y1="${Y(H(p.x,p.y,g))}" y2="${Y(t)}" stroke="#9333ea" stroke-width="2"/>`;if(rods.length<=7)svg+=`<text x="${x}" y="${Math.max(29,Y(t)-13)}" font-size="9" text-anchor="middle" fill="${w===null?'currentColor':color(w)}">${w===null?sign(t):sign(w)}전${isManual(p)?'*':''}</text><text x="${x}" y="${i%2?181:170}" font-size="9" text-anchor="middle" fill="currentColor">${rec[p.id]?.no?rec[p.id].no+'번':p.name==='센터'?'C':long?p.col+'열':p.row+'행'}</text>`});const ch=H(g.cx??.5,g.cy??.5,g);svg+=`<text x="12" y="13" font-size="10" fill="currentColor">${a} 배수로</text><text x="348" y="13" text-anchor="end" font-size="10" fill="currentColor">${b} 배수로</text><text x="180" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">센터 ${sign(ch)}전</text><path d="M24 191H336M24 188V194M180 188V194M336 188V194" stroke="currentColor"/><text x="102" y="205" font-size="10" text-anchor="middle" fill="currentColor">${F(length===null?null:length/2)}m</text><text x="258" y="205" font-size="10" text-anchor="middle" fill="currentColor">${F(length===null?null:length/2)}m</text></svg>`;return `<div class="panel"><div class="row"><b>${long?'긴쪽':'짧은쪽'} 단면도</b><small>${F(length)}m</small></div>${svg}<div class="two">${[0,1].map((t,i)=>{const dd=h(t)===null||h(.5)===null?null:h(.5)-h(t);return metric((i?b:a)+' → 센터 설계',sign(dd)+'전<small>'+F(dd!==null&&length>0?dd/(length/2):null,3)+'%</small>')}).join('')}</div>${table(['철근','자동 작업','최종 작업','타이 T'],rods.map(p=>[esc(pname(p)),sign(autoWork(p,g)),`<b style="color:${color(work(p,g))}">${sign(work(p,g))}${isManual(p)?'*':''}</b>`,`<b style="color:var(--purple)">${F(target(p,g))}</b>`]))}</div>`}
 function insetResults(){const el=$('#insetResults');if(!el)return;const g=model(),o=n('startInset')??0;if(g.L===null||g.nx<1||o<0||o>=g.L){el.textContent='규격 및 보정값을 확인하세요.';return}const L=g.L,dx=g.dx,rev=v.lr==='right',start=v.insetEnd==='right'?L-o:0,low=v.insetEnd==='left'?o:0,high=v.insetEnd==='right'?L-o:L,short=L-o,adjust=x=>x<low-1e-8||x>high+1e-8?null:rev?high-x:x-low;const x0=rev?L:0,positions=Array.from({length:g.nx},(_,i)=>rev?L-dx*(i+1):dx*(i+1));const flipped=v.insetSide==='top';let svg=`<svg viewBox="0 0 340 340" aria-label="줄자 보정 개념도"><text x="170" y="326" font-size="10" text-anchor="middle" fill="currentColor">들어간 쪽: 현장 ${flipped?'상단':'하단'} 긴변 (도면 왼쪽에 표시)</text><path d="M65 ${20+280*low/L} L275 20 V300 L65 ${20+280*high/L}Z" fill="#78909c" fill-opacity=".14" stroke="#78909c" stroke-width="2"/><text x="65" y="12" font-size="11" text-anchor="middle" fill="currentColor">${F(short)}m</text><text x="275" y="12" font-size="11" text-anchor="middle" fill="currentColor">${F(L)}m</text>`;for(let x of positions){let y=20+280*x/L,a=adjust(x);svg+=`<line x1="65" x2="275" y1="${y}" y2="${y}" stroke="#16a34a" stroke-dasharray="4 3"/>${Array.from({length:g.ny},(_,i)=>`<circle cx="${65+210*(i+1)/(g.ny+1)}" cy="${y}" r="4" fill="#eab308"/>`).join('')}<text x="59" y="${y+4}" font-size="11" text-anchor="end" fill="#16a34a">${F(a,1)}</text><text x="281" y="${y+4}" font-size="11" fill="currentColor">${F(Math.abs(x-x0),1)}</text>`}svg+='</svg>';el.innerHTML=`<p>기존 긴쪽 ${F(L)}m / 반대편 ${F(short)}m</p><div class="two">${metric('기존 간격',F(dx,4)+'m')}${metric('첫 공통 철근',F(adjust(positions[0]),4)+'m')}</div>`+svg+table(['철근','기존 긴쪽(m)','들어간 쪽(m)'],positions.map((x,i)=>[i+1,F(Math.abs(x-x0),4),F(adjust(x),4)]));}
 function results(){if(tab!=='level')return;layerRefresh();insetResults();const g=geo(),a=avg(drains),center=H(g.cx??.5,g.cy??.5,g);directionSummary(g);compare();if($('#levels'))$('#levels').innerHTML=`<div class="two">${metric('배수로 평균',F(a)+'cm')}${metric('선택 기준',F(g.ref)+'cm')}${metric('사이드 기준 목표',F(g.ref===null?null:g.ref-g.side)+'cm')}${metric('설계 센터 스타프',F(g.ref===null||center===null?null:g.ref-center)+'cm')}</div><p>설계 목표 ${F(g.rise)}전 · 배수로 ${vals(drains).length}/${drains.length} 측정</p>${slope==='crown'?`<p>공통 기준 긴쪽 구배 <b>${F(g.L&&g.rise!==null?(g.rise-g.side)/(g.L/2):null,3)}%</b> / 짧은쪽 <b>${F(g.W&&g.rise!==null?(g.rise-g.side)/(g.W/2):null,3)}%</b></p>`:`<p>평균 구배 ${F(g.span>0&&g.rise!==null?g.rise/g.span:null,3)}%</p>`}${vals(drains).length>0&&vals(drains).length<drains.length?'<small>일부 측정에 따른 잠정 기준값</small>':''}`;if($('#sections'))$('#sections').innerHTML=section(g,'long')+section(g,'short');if($('#records')){const order=(a,b)=>(rec[a.id]?.no??9999)-(rec[b.id]?.no??9999);$('#records').innerHTML='<h2>배수로 위치별 측정 기록</h2>'+table(['번호·위치','배수로','석분','목표 T','작업량'],[...drains].sort(order).map(p=>[btn(pname(p)+' '+p.name,'select-point',p.id),F(actual(p)),F(ground(p)),F(target(p,g)),sign(work(p,g))]))+(vals(drains).length>=2?`<p>최대 높이 차 ${F(Math.max(...vals(drains))-Math.min(...vals(drains)))}전</p>`:'')+'<h2>철근 측정 기록</h2>'+table(['번호','실측','자동 작업','최종 작업','목표 타이 T'],g.rods.filter(p=>rec[p.id]?.no||actual(p)!==null||isManual(p)).sort(order).map(p=>[btn(pname(p),'select-point',p.id),F(ground(p)),sign(autoWork(p,g)),`<b style="color:${color(work(p,g))}">${sign(work(p,g))}${isManual(p)?'*':''}</b>`,`<b style="color:var(--purple)">${F(target(p,g))}</b>`]))}if($('#distances'))$('#distances').innerHTML='<h2>철근별 누적 줄자 거리</h2>'+[['긴쪽',g.nx,g.dx,g.L,dirs[v.lr]],['짧은쪽',g.ny,g.dy,g.W,dirs[v.sr]]].map(([label,count,step,len,origin])=>`<p><b>${label}</b> · ${origin} 0m 기준</p>`+table(['순서','누적 거리','간격'],step===null?[]:[...Array.from({length:count},(_,i)=>[i+1,F(step*(i+1),3)+'m',F(step,3)+'m']),['끝 배수로',F(len,3)+'m',F(step,3)+'m']])).join('');if($('#optical')){const hi=has('bm','bs')?n('bm')+n('bs'):null;$('#optical').innerHTML=`<p>기계고 ${F(hi,3)}m</p><p>현재 표고 ${F(hi!==null&&has('staff')?hi-n('staff'):null,3)}m</p><p>목표 스타프 ${F(hi!==null&&has('elev')?hi-n('elev'):null,3)}m</p><b>${wt(hi!==null&&has('staff','elev')?(n('elev')-hi+n('staff'))*100:null)}</b>`}}
@@ -2730,7 +2744,7 @@ function v131LiveVolume() {
       ${metric('전체 헤베', F(p.A, 2) + '㎡')}
       ${metric('평균 성토 높이', F(p.h, 2) + '전')}
     </div>
-    <p class="v131-src">근거 <b>${p.src === '실측' ? '⑥ 덴바 실측 평균' : '④ 구배·센터 설계 평균 (배수로 레벨 기준)'}</b> · 실측 ${F(p.actual, 2)}전 / 설계 ${F(p.design, 2)}전</p>
+    <p class="v131-src">근거 <b>${esc(v1328HeightLabel())}</b> · 실측 ${F(p.actual, 2)}전 / 설계 ${F(p.design, 2)}전${v1328HasFloor() ? ` · 바닥 빠른 설정 평균 +${F(v1328FloorMean(), 2)}전` : ''}</p>
     <div class="two">
       ${metric('총 필요 물량', F(p.cur.tq, 2) + '루베')}
       ${metric('석분 필요 물량', F(p.cur.dq, 2) + '루베')}
@@ -2822,7 +2836,7 @@ function v131PanelVolume() {
   const p = v131Plan();
   return `<div class="panel v131" id="v131vol" data-v131-panel><div class="row"><h3>헤베 + 평균 높이 → 석분 자동</h3><small>①면적 연동</small></div>
     <div class="v131-live">${v131LiveVolume()}</div>
-    <div class="two">${select('평균 높이 기준', 'hMode', [['auto', '자동 (실측 우선)'], ['actual', '⑥ 덴바 실측 평균'], ['design', '④ 구배·센터 설계 평균']], v.hMode || 'auto')}</div>
+    <div class="two">${select('평균 높이 기준', 'hMode', [['auto', '자동 (실측 80%↑ 실측 격자)'], ['actual', '⑥ 덴바 실측 격자 평균'], ['design', '④ 구배·센터 설계면 평균']], v.hMode || 'auto')}</div>
     <div class="v131-agg">
       <div class="row"><b>석분 전 골재 추가</b><span class="v131-seg">
         <button type="button" data-action="v131-agg" data-arg="yes" class="${p.add ? 'on' : ''}">추가 ON</button>
@@ -5738,12 +5752,19 @@ function v136Place(s) {
     return out;
   }
   let aq = 0;
+  /* V13.28: 최소 석분 마감·골재 최대 두께를 직접 지정하지 않았으면,
+     설계면 위쪽 한도(cap)로 사용자가 정한 물량을 깎지 않는다. */
+  const strict = v1328StrictLimits(s);
   if (s.mode === 'cars') {
     const cars = Math.max(0, num(s.cars) ?? 0);
     const req = cars * v136LoadAgg(s);
     out.req = req;
     if (req <= 0) {
       G.cells.forEach((c) => { c.t = 0; });
+    } else if (!strict) {
+      out.over = req > G.capVol + 1e-6;
+      G.cells.forEach((c) => { c.t = c.cap; });
+      aq = req;
     } else if (req >= G.capVol) {
       out.over = true;
       G.cells.forEach((c) => { c.t = c.cap; });
@@ -5763,8 +5784,8 @@ function v136Place(s) {
   } else {
     out.t0 = Math.max(0, num(s.agg) ?? 0);
     for (const c of G.cells) {
-      c.t = Math.min(out.t0, c.cap);
-      if (out.t0 - c.t > 1e-6) out.clamped++;
+      c.t = strict ? Math.min(out.t0, c.cap) : out.t0;
+      if (strict && out.t0 - c.t > 1e-6) out.clamped++;
       aq += c.t * G.cellA / 100;
     }
   }
@@ -5998,7 +6019,7 @@ function v136Inner() {
   const c = v136Compute(s);
   return `<div class="row v136-head"><h3>골재 대체 물량 · 포설 범위</h3>${v136Chip(st)}</div>
     ${v136Inputs(s, c)}
-    <div class="two" style="margin-top:9px">${select('평균 높이 기준', 'hMode', [['auto', '자동 (실측 우선)'], ['actual', '⑥ 덴바 실측 평균'], ['design', '④ 구배·센터 설계 평균']], v.hMode || 'auto')}</div>
+    <div class="two" style="margin-top:9px">${select('평균 높이 기준', 'hMode', [['auto', '자동 (실측 80%↑ 실측 격자)'], ['actual', '⑥ 덴바 실측 격자 평균'], ['design', '④ 구배·센터 설계면 평균']], v.hMode || 'auto')}</div>
     <div class="v136-livebox" data-v136-live>${v136WarnHTML(c, s)}${v136Results(c)}</div>
     <div data-v136-compare>${v136Compare(st)}</div>
     <div class="v136-applybar">
@@ -8110,19 +8131,29 @@ function v138Compute(src) {
     const capVol = P.meanCap * area / 100;
     let reqQ = q.q, loose = q.tLoose, applyQ = 0, over = false, overVol = null;
     const mode = z.mode;
+    /* V13.28: 사용자가 구역 두께·물량·차량을 직접 지정했으면 그 값을 그대로 쓴다.
+       설계면 '포설 가능' 한도로 깎는 것은 최소 석분 마감·골재 최대 두께를 직접 지정했을 때만.
+       (일부 철근만 실측된 상태의 국소 보간으로 371루베가 159루베로 반토막 나던 원인 제거) */
+    const strictCap = (maxT !== null && maxT >= 0) || minDust > 1e-9;
+    const wantT = loose !== null ? loose : (area > 0 && reqQ !== null ? reqQ * 100 / area : null);
     if (mode === 'thickness') {
-      if (loose !== null) {
-        const ratio = loose > 0 ? Math.min(1, P.meanCap / loose) : 0;
-        applyQ = reqQ * ratio;
-        over = P.meanCap + 1e-9 < loose;
+      if (loose !== null && reqQ !== null) {
+        applyQ = reqQ;
+        if (strictCap) {
+          const ratio = loose > 0 ? Math.min(1, P.meanCap / loose) : 0;
+          applyQ = reqQ * ratio;
+        } else if (T !== null) {
+          applyQ = Math.min(reqQ, T);
+        }
+        over = applyQ + 1e-6 < reqQ;
       }
-    } else {
-      if (reqQ !== null) {
-        applyQ = Math.min(reqQ, capVol);
-        over = reqQ > capVol + 1e-6;
-      }
+    } else if (reqQ !== null) {
+      applyQ = strictCap ? Math.min(reqQ, capVol) : (T !== null ? Math.min(reqQ, T) : reqQ);
+      over = applyQ + 1e-6 < reqQ;
     }
-    if (reqQ !== null) overVol = Math.max(0, reqQ - applyQ);
+    if (reqQ !== null && applyQ !== null) overVol = Math.max(0, reqQ - applyQ);
+    /* 설계면 평균 허용보다 두꺼운 요청 — 깎지 않고 알림만(실측 지반이 더 깊으면 정상) */
+    const softOver = !strictCap && wantT !== null && P.meanCap + 1e-9 < wantT;
     if (over) anyOver = true;
     const avgLoose = area > 0 && applyQ !== null ? applyQ * 100 / area : null;
     const avgAfter = avgLoose === null ? null : avgLoose * (1 - rate.r);
@@ -8131,9 +8162,9 @@ function v138Compute(src) {
       id: z.id, on: true, mode, rect: r, area, areaRaw: r.areaRaw, overlap: z._overlap || 0,
       gapM: Math.min(r.x0 * L, (1 - r.x1) * L, r.y0 * W, (1 - r.y1) * W),
       x0m: r.x0 * L, y0m: r.y0 * W, x1m: r.x1 * L, y1m: r.y1 * W,
-      wm: r.wm, hm: r.hm, capVol, meanCap: P.meanCap, maxCap: P.maxCap, lowArea: P.lowArea,
+      wm: r.wm, hm: r.hm, capVol, capT: P.meanCap, meanCap: P.meanCap, maxCap: P.maxCap, lowArea: P.lowArea,
       reqT: mode === 'thickness' ? q.tLoose : null, targetAfter: q.tAfter, reqQ, applyQ,
-      over, overVol, avgLoose, avgAfter,
+      over, overVol, softOver, strictCap, avgLoose, avgAfter,
       cars: q.cars, cars17: carsN(reqQ, 17), cars15: carsN(reqQ, 15),
       carsApplied: carsN(applyQ, v138Load(s, 'load')),
       valid: applyQ === null ? null : applyQ * (1 - rate.r),
@@ -8179,7 +8210,8 @@ function v138Compute(src) {
   if (!zones.length) out.warn.push({ k: 'none', t: '포설 구역이 없습니다. 아래 빠른 선택에서 범위를 고르세요.' });
   if (out.overlap > 0.5) out.warn.push({ k: 'overlap', t: `구역 중첩 ${F(out.overlap, 1)}㎡ — ${s.overlap === 'exclude' ? '앞 구역 우선(겹침 제외)' : s.overlap === 'high' ? '높은 두께 우선' : '별도 유지(중복 계산)'}으로 계산했습니다.` });
   out.zones.forEach((z) => {
-    if (z.over) out.warn.push({ k: 'over', t: `${z.id}구역 — 요청 ${F(z.reqQ, 1)}루베가 포설 가능 ${F(z.capVol, 1)}루베(평균 허용 ${F(z.meanCap, 1)}전)를 초과했습니다. 초과 ${F(z.overVol, 1)}루베는 반영하지 않습니다.` });
+    if (z.over) out.warn.push({ k: 'over', t: `${z.id}구역 — 요청 ${F(z.reqQ, 1)}루베가 ${z.strictCap ? '포설 가능' : '전체 설계 물량'} ${F(z.strictCap ? z.capVol : T, 1)}루베(평균 허용 ${F(z.meanCap, 1)}전)를 초과했습니다. 초과 ${F(z.overVol, 1)}루베는 반영하지 않습니다.` });
+    else if (z.softOver) out.warn.push({ k: 'soft', t: `${z.id}구역 — 지정한 평균 ${F(z.avgLoose, 1)}전이 설계면 기준 허용 ${F(z.meanCap, 1)}전보다 두껍습니다. 지정한 물량 ${F(z.applyQ, 1)}루베를 그대로 반영했습니다(실측 지반이 더 깊으면 정상, 바닥 빠른 설정으로 평균을 올릴 수 있습니다).` });
     if (z.lowArea > 0.5) out.warn.push({ k: 'low', t: `${z.id}구역 — 최소 석분 마감(${F(minDust, 1)}전)을 남길 수 없는 면적 ${F(z.lowArea, 0)}㎡는 포설하지 않습니다.` });
   });
   if (T !== null && out.saved.vol !== null && out.saved.vol > T + 0.01) out.warn.push({ k: 'design', t: '골재 유효 물량이 전체 설계 물량을 넘습니다. 석분 필요량은 0루베입니다.' });
@@ -11679,11 +11711,12 @@ function v1310AggInfo() {
   const A = v131Area();
   const type = (() => { try { return v134State().type; } catch (err) { return ''; } })();
   const on = s.on === 'yes' && !!res && res.ok;
-  const dustQ = c ? c.dq : null;
+  /* V13.28: 골재 적용 중에는 구역 합산값을 그대로 써서 위 카드와 아래 구역 카드가 같은 루베·대수가 된다. */
+  const dustQ = on && res ? res.saved.after : (c ? c.dq : null);
   const aggQ = on && res ? res.total.applyQ : 0;
   const totalQ = dustQ === null ? null : dustQ + (aggQ || 0);
   const load = (() => { const l = n('load'); return l !== null && l > 0 ? l : 17; })();
-  const T = c ? c.T : null;
+  const T = on && res && res.T !== null ? res.T : (c ? c.T : null);
   const saved = T !== null && dustQ !== null ? T - dustQ : null;
   const baseCars = v1310Truck(T, load), dustCars = v1310Truck(dustQ, load);
   return {
@@ -11697,9 +11730,10 @@ function v1310AggInfo() {
   };
 }
 
-function v1310VolumeCardsHTML() {
+function v1310CardsInner() {
   const M = v1310AggInfo();
   const A = M.A, h = M.c ? M.c.h : null;
+  const info = v131HeightInfo();
   const load = M.load;
   const big = (l, val, unit) => `<div class="v1310-bigline"><small>${l}</small><b>${val}<em>${unit || ''}</em></b></div>`;
   const kv = (l, val) => `<div class="v1310-kvline"><span>${l}</span><b>${val}</b></div>`;
@@ -11741,9 +11775,14 @@ function v1310VolumeCardsHTML() {
       ${kv('석분 절감률', M.savedRate === null ? '—' : F(M.savedRate, 1) + '%')}
     </div>`;
   return `<div class="v1310-cards" data-v1310cards>${dustCard}${aggCard}${allCard}</div>
-    <p class="v1310-src">설계 기준 · ${M.c && M.c.src === '실측' ? '⑥ 덴바 실측 평균' : '④ 구배·센터 설계 평균'} ${F(h, 2)}전 × ${F(A, 2)}㎡ = <b>전체 설계 필요 물량 ${F(M.T, 2)}루베</b></p>
+    <p class="v1310-src" data-v1328-basis>설계 기준 · <b>${esc(v1328HeightLabel(info))}</b> ${F(h, 2)}전 × ${F(A, 2)}㎡ = <b>전체 설계 필요 물량 ${F(M.T, 2)}루베</b></p>
     <p class="v1310-src">전체 헤베 ${F(A, 2)}㎡ · 평균 성토 높이 ${F(h, 2)}전 · 골재 반영 후 석분 두께 ${F(M.dustAvg, 2)}전</p>
     <p class="v1310-src">‘설계 평균 석분 두께’는 전체 설계면의 평균, ‘골재 적용 후 실제 석분 평균’은 골재를 깐 뒤 남는 석분 두께입니다. 두 값을 섞지 않습니다.</p>`;
+}
+
+/* V13.28: ② 상단에 바닥 상태 빠른 설정을 두고, 그 아래 카드만 다시 그린다(입력 중 포커스 유지). */
+function v1310VolumeCardsHTML() {
+  return `${v1328FloorHTML()}<div data-v1328-cards>${v1310CardsInner()}</div>`;
 }
 
 /* 부분 갱신(v138RefreshMain)이 이 블록만 바꾸므로 카드만 담는다.
@@ -14556,7 +14595,10 @@ function v1316FillInfo() {
   const measured = (g.rods || []).filter((p) => v1310BoardOfPoint(p) !== null).length;
   const st = v139State();
   const boards = V139_SIDES.map((d) => v139N(st.board[d.k])).filter((q) => q !== null);
-  return { mean: c ? s / c : null, min: c ? mn : null, max: c ? mx : null, center, ground, tie, measured, boards, n: c };
+  /* V13.28: 이 줄의 '평균 성토 두께'도 전체 물량과 같은 기준(v131HeightInfo)을 쓴다. */
+  let mean = c ? s / c : null;
+  try { const v0 = v131HeightInfo(); if (v0 && v0.h !== null) mean = v0.h; } catch (err) { /* ignore */ }
+  return { mean, min: c ? mn : null, max: c ? mx : null, center, ground, tie, measured, boards, n: c };
 }
 
 /* 전체 물량의 평균 두께도 '성토량'(지반 위로 채우는 두께)만 평균한다. */
@@ -15605,7 +15647,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.27',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.28',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -15762,6 +15804,278 @@ function v1324DrawRisk(ctx,r,surf,w,h,L,W){
     const area=g.nodes.length*L*W/((r.nx-1)*(r.ny-1));const label='물고임 '+(idx+1)+' · '+F(g.depth,1)+'cm · 약 '+F(area,1)+'㎡';const tw=ctx.measureText(label).width+12;const X=v131Clamp(p.x,tw/2+3,w-tw/2-3),Y=v131Clamp(p.y-16,12,h-42);v137RoundRect(ctx,X-tw/2,Y-9,tw,18,5);ctx.fillStyle='#081e30';ctx.fill();ctx.strokeStyle='#79d9ff';ctx.stroke();ctx.fillStyle='#bdefff';ctx.fillText(label,X,Y);
   });ctx.restore();
 }
+
+/* ===================== V13.28 석분·골재 물량 계산 근본 수정 =====================
+   ① 전체 평균 성토 두께(v131HeightInfo)
+      - 배수로 0전 + 일부 철근 몇 개의 단순 산술평균(예: 2.76전)을 버린다.
+      - 철근 실측이 전체의 80% 미만: 설계면 H(24×24 격자) + 바닥 빠른 설정을 면적 적분한 평균.
+      - 철근 실측이 80% 이상: 실측 철근 전체를 24×24 격자 보간한 면적 가중 평균.
+      - 어느 기준으로 계산됐는지 화면에 표시한다(v1328HeightLabel).
+   ② 바닥 상태 빠른 설정: 사이드/중앙 맨바닥 추가 깊이(전) → v(저장·동기화)에 보관하고 즉시 반영.
+   ③ 골재 구역 물량: 사용자가 지정한 두께·물량·차량을 일부 철근 국소 보간으로 깎지 않는다.
+      (최소 석분 마감·골재 최대 두께를 직접 지정했을 때만 그 한도로 깎고, 전체 설계 물량 초과는 경고) */
+const V1328_FULL = 0.8;
+const V1328_N = 24;
+const v1328Num = (x) => { const q = num(x); return q === null || !Number.isFinite(q) ? null : q; };
+
+function v1328StrictLimits(s) {
+  const mt = v1328Num(s && s.maxThick);
+  const dm = v1328Num(s && s.dustMin);
+  return (mt !== null && mt >= 0) || (dm !== null && dm > 1e-9);
+}
+
+function v1328Floor() {
+  const a = v1328Num(v.floorSide), b = v1328Num(v.floorCenter);
+  return { side: a === null ? 0 : a, center: b === null ? 0 : b };
+}
+function v1328HasFloor(f) {
+  const q = f || v1328Floor();
+  return Math.abs(q.side) > 1e-9 || Math.abs(q.center) > 1e-9;
+}
+function v1328Shape(x, y) {
+  if (slope === 'one') {
+    const t = v.low === 'bottom' ? y : v.low === 'top' ? 1 - y : v.low === 'left' ? x : 1 - x;
+    return v131Clamp(t, 0, 1);
+  }
+  return (1 - (2 * x - 1) ** 2) * (1 - (2 * y - 1) ** 2);
+}
+function v1328FloorAt(x, y, f) {
+  const q = f || v1328Floor();
+  return q.side + q.center * v1328Shape(x, y);
+}
+function v1328FloorMean(f) {
+  const q = f || v1328Floor();
+  let s = 0;
+  for (let i = 0; i < V1328_N; i++) for (let j = 0; j < V1328_N; j++) s += q.side + q.center * v1328Shape((i + 0.5) / V1328_N, (j + 0.5) / V1328_N);
+  return s / (V1328_N * V1328_N);
+}
+function v1328Coverage(g) {
+  const q = g || geo();
+  const rods = q.rods || [];
+  const n = rods.filter((p) => work(p, q) !== null).length;
+  return {
+    n, total: rods.length, cov: rods.length ? n / rods.length : 0,
+    full: rods.length > 0 && n >= Math.max(5, Math.ceil(rods.length * V1328_FULL)),
+  };
+}
+/* 설계면(배수로 0레벨 기준) + 바닥 빠른 설정 = 지금 지반에서 채워야 하는 두께(전) */
+function v1328DesignRaw(x, y, g) {
+  const gg = { ...(g || geo()), edgeMode: 'common', ref: null };
+  const h = H(x, y, gg);
+  return h === null || !Number.isFinite(h) ? null : Math.max(0, h + v1328FloorAt(x, y));
+}
+function v1328DesignMean(g) {
+  const q = g || geo();
+  let s = 0, c = 0;
+  for (let i = 0; i < V1328_N; i++) for (let j = 0; j < V1328_N; j++) {
+    const f = v1328DesignRaw((i + 0.5) / V1328_N, (j + 0.5) / V1328_N, q);
+    if (f === null) continue;
+    s += f; c++;
+  }
+  return c ? s / c : null;
+}
+function v1328MeasPts(g) {
+  const q = g || geo();
+  return (q.rods || []).map((p) => {
+    const f = work(p, q);
+    return f === null || !Number.isFinite(f) ? null : { x: p.x, y: p.y, fill: f };
+  }).filter(Boolean);
+}
+function v1328MeasAt(x, y, g, pts) {
+  const q = g || geo();
+  const L = q.L || 1, W = q.W || 1;
+  const R = Math.max(8, 2.2 * Math.max(L / ((q.nx || 4) + 1), W / ((q.ny || 4) + 1)));
+  let sw = 0, sv = 0, best = null, bd = Infinity;
+  for (const p of pts) {
+    const d = Math.hypot((p.x - x) * L, (p.y - y) * W);
+    if (d < bd) { bd = d; best = p; }
+    if (d >= R) continue;
+    const t = 1 - d / R, w = t * t * (3 - 2 * t);
+    sw += w; sv += w * p.fill;
+  }
+  if (sw > 1e-9) return sv / sw;
+  return best ? best.fill : null;
+}
+function v1328MeasMean(g) {
+  const q = g || geo();
+  const pts = v1328MeasPts(q);
+  if (!pts.length) return null;
+  let s = 0, c = 0;
+  for (let i = 0; i < V1328_N; i++) for (let j = 0; j < V1328_N; j++) {
+    const f = v1328MeasAt((i + 0.5) / V1328_N, (j + 0.5) / V1328_N, q, pts);
+    if (f === null) continue;
+    s += f; c++;
+  }
+  return c ? s / c : null;
+}
+function v1328RodAvg(g) {
+  const pts = v1328MeasPts(g);
+  return pts.length ? pts.reduce((a, p) => a + p.fill, 0) / pts.length : null;
+}
+/* 현재 지반 기준 포설 가능 두께 — 전체 실측이면 실측 격자, 아니면 설계면+빠른 설정 */
+function v1328FillAt(x, y, g, cov, pts) {
+  const q = g || geo();
+  const c = cov || v1328Coverage(q);
+  if (c.full) {
+    const f = v1328MeasAt(x, y, q, pts || v1328MeasPts(q));
+    if (f !== null) return Math.max(0, f);
+  }
+  return v1328DesignRaw(x, y, q);
+}
+const V1328_MODE = {
+  measGrid: '전체 실측 격자 평균',
+  designBlend: '설계면+중앙 보간 평균',
+  designFloor: '설계면+빠른 바닥 설정',
+  design: '설계면 격자 평균',
+  measAvg: '실측 일부 평균',
+};
+function v1328HeightLabel(info) {
+  const hi = info || v131HeightInfo();
+  const c = hi.cov || { n: 0, total: 0 };
+  const base = V1328_MODE[hi.mode] || (hi.src === '실측' ? '실측 평균' : '설계면 격자 평균');
+  return c.total ? `${base} · 철근 ${c.n}/${c.total} 실측` : base;
+}
+/* 계산 1회 안에서 같은 조건으로 여러 번 불러도 한 번만 계산한다(입력값이 바뀌면 자동 새로 계산). */
+let v1328Memo = { key: '', data: null };
+function v1328InfoCore(g) {
+  const rods = g.rods || [];
+  const key = [g.L, g.W, g.rise, g.side, g.cx, g.cy, g.inset, g.ref,
+    v.low, v.axis, v.edgeMode, v.hMode, v.floorSide, v.floorCenter, slope,
+    (g.points || []).map((p) => { const r = rec[p.id] || {}; return (r.actual ?? '') + '/' + (r.stone ?? '') + '/' + (r.manualWork ?? '') + '/' + (r.manualTarget ?? ''); }).join(',')].join('|');
+  if (v1328Memo.key === key && v1328Memo.data) return v1328Memo.data;
+  const cov = v1328Coverage(g);
+  const floor = v1328Floor();
+  /* V13.0~13.27이 쓰던 '모든 측정점(배수로 0전 + 일부 철근) 단순 평균' — 기록용으로만 남긴다. */
+  const oldWs = (g.points || []).map((p) => work(p, g)).filter((x) => x !== null && Number.isFinite(x));
+  const data = {
+    cov, floor, hasFloor: v1328HasFloor(floor),
+    design: v1328DesignMean(g),
+    meas: cov.full ? v1328MeasMean(g) : null,
+    rodAvg: v1328RodAvg(g),
+    oldAvg: oldWs.length ? oldWs.reduce((a, b) => a + b, 0) / oldWs.length : null,
+  };
+  v1328Memo = { key, data };
+  return data;
+}
+
+/* V13.28: 여기서부터 전체 평균 성토 두께는 이 함수가 최종 결정한다.
+   (V13.0~13.27의 '배수로 0전 + 일부 철근 산술평균' 경로는 더 이상 쓰지 않고, 계산 근거만 legacy로 남긴다) */
+v131HeightInfo = function () {
+  const g = geo();
+  const core = v1328InfoCore(g);
+  const { cov, design, meas, rodAvg, floor } = core;
+  const pickMode = () => (core.hasFloor ? 'designFloor' : cov.n ? 'designBlend' : 'design');
+  let h = null, src = '', mode = '';
+  if (v.hMode === 'design') {
+    if (design !== null) { h = design; src = '설계'; mode = pickMode(); }
+  } else if (meas !== null) {
+    h = meas; src = '실측'; mode = 'measGrid';
+  } else if (design !== null) {
+    h = design; src = '설계'; mode = pickMode();
+  } else if (rodAvg !== null) {
+    h = rodAvg; src = '실측'; mode = 'measAvg';
+  }
+  return {
+    h, src, mode, design, actual: meas, actualPartial: rodAvg, cov, floor,
+    hasFloor: core.hasFloor,
+    legacy: { h: core.oldAvg, src: '실측(단순 평균)', design: null, actual: core.oldAvg },
+  };
+};
+
+/* 골재 포설 가능 두께도 같은 필드를 쓴다(일부 철근 국소 보간으로 구역 전체를 깎지 않는다). */
+const v1328CapBase = v138CapAt;
+v138CapAt = function (x, y, g, pts, minDust, maxT) {
+  const q = g || geo();
+  const list = pts || v138FillPoints(q);
+  const cov = v1328Coverage(q);
+  let fill = v1328FillAt(x, y, q, cov, list);
+  if (fill === null && list.length) fill = v1328MeasAt(x, y, q, list);
+  if (fill === null) return v1328CapBase(x, y, q, list, minDust, maxT);
+  let cap = fill - (minDust || 0);
+  if (cap < 0) cap = 0;
+  if (maxT !== null && maxT !== undefined && maxT >= 0) cap = Math.min(cap, maxT);
+  return { fill, cap };
+};
+
+/* ---------------------------------------------------------- 바닥 상태 빠른 설정 UI */
+function v1328FloorSumText(f, hi) {
+  const q = f || v1328Floor();
+  const h = hi || v131HeightInfo();
+  const c = h.cov || { n: 0, total: 0 };
+  const m = v1328FloorMean(q);
+  const bits = [`사이드 ${q.side > 0 ? '+' : ''}${F(q.side, 2)}전 · 중앙 ${q.center > 0 ? '+' : ''}${F(q.center, 2)}전`];
+  bits.push(`면적 평균 반영 ${m >= 0 ? '+' : ''}${F(m, 2)}전`);
+  bits.push(`현재 평균 성토 ${F(h.h, 2)}전 (${V1328_MODE[h.mode] || '—'})`);
+  if (c.total) bits.push(`철근 ${c.n}/${c.total} 실측`);
+  return bits.join(' · ');
+}
+function v1328FloorHTML(where) {
+  return `<div class="v1328-floor" data-v1328-floor="${esc(where || 'volume')}">
+    <div class="v1328-floorh"><b>바닥 상태 빠른 설정</b><small>철근을 다 찍지 않아도 됩니다 · 0 = 배수로 동레벨</small></div>
+    <div class="v1328-floorgrid">
+      <label>사이드 맨바닥 추가 깊이(전)<input type="number" inputmode="decimal" step="any" data-v1328="floorSide" value="${esc(v.floorSide ?? '')}" placeholder="0"></label>
+      <label>중앙 맨바닥 추가 깊이(전)<input type="number" inputmode="decimal" step="any" data-v1328="floorCenter" value="${esc(v.floorCenter ?? '')}" placeholder="0"></label>
+    </div>
+    <p class="v1328-floorsum" data-v1328-sum>${v1328FloorSumText()}</p>
+  </div>`;
+}
+let v1328Timer = 0;
+function v1328Refresh() {
+  try { v131Apply(); } catch (err) { /* ignore */ }
+  const cards = document.querySelector('[data-v1328-cards]');
+  if (cards) cards.innerHTML = v1310CardsInner();
+  document.querySelectorAll('[data-v1328-sum]').forEach((el) => { el.textContent = v1328FloorSumText(); });
+  try { v131PanelRefresh(); } catch (err) { /* ignore */ }
+  try { v131DrawAll(); } catch (err) { /* ignore */ }
+  try { if (document.getElementById('v138modal')) { v138PaintAll(false); v138RefreshMain(); } } catch (err) { /* ignore */ }
+  try { if (tab === 'level') results(); } catch (err) { /* ignore */ }
+  try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
+  try { layerRefresh(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+}
+function v1328SetFloor(key, val) {
+  if (key !== 'floorSide' && key !== 'floorCenter') return false;
+  v[key] = val === null || val === undefined ? '' : String(val);
+  return true;
+}
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!el || !el.dataset || !el.dataset.v1328) return;
+  if (!v1328SetFloor(el.dataset.v1328, el.value)) return;
+  clearTimeout(v1328Timer);
+  v1328Timer = setTimeout(v1328Refresh, 350);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (!el || !el.dataset || !el.dataset.v1328) return;
+  if (!v1328SetFloor(el.dataset.v1328, el.value)) return;
+  clearTimeout(v1328Timer);
+  v1328Refresh();
+});
+
+window.__FM1328 = {
+  version: '13.28',
+  floor() { return v1328Floor(); },
+  setFloor(o) {
+    if (o && 'side' in o) v.floorSide = o.side === null || o.side === undefined ? '' : String(o.side);
+    if (o && 'center' in o) v.floorCenter = o.center === null || o.center === undefined ? '' : String(o.center);
+    try { v1328Refresh(); } catch (err) { /* ignore */ }
+    return this.height();
+  },
+  height() {
+    const hi = v131HeightInfo();
+    const A = v131Area();
+    return {
+      h: hi.h, src: hi.src, mode: hi.mode, design: hi.design, actual: hi.actual, cov: hi.cov,
+      floor: hi.floor, floorMean: v1328FloorMean(), label: v1328HeightLabel(hi),
+      T: A !== null && hi.h !== null ? A * hi.h / 100 : null, legacy: hi.legacy,
+    };
+  },
+  coverage() { return v1328Coverage(); },
+  designMean() { return v1328DesignMean(); },
+  measMean() { return v1328MeasMean(); },
+  floorMean() { return v1328FloorMean(); },
+};
 
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
@@ -18250,7 +18564,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.27 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.28 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -21330,6 +21644,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.28', d: '2026-12-09', t: '석분·골재 물량 계산 근본 수정 · 바닥 상태 빠른 설정',
+      li: ['전체 평균 성토 두께: 배수로 0전 + 일부 철근 몇 개의 단순 산술평균(2.76전)을 버리고 설계면 24×24 격자 면적 평균으로 계산',
+        '철근 실측이 전체 80% 이상이면 실측 격자 평균으로 자동 전환, 화면에 계산 기준(전체 실측 격자 / 설계면+중앙 보간 / 빠른 바닥 설정)과 철근 n/35 실측 수 표시',
+        '② 물량·차량 상단과 ⑥ 덴바 화면에 [바닥 상태 빠른 설정] 추가 — 사이드·중앙 맨바닥 추가 깊이(전)만 넣으면 철근 35개를 찍지 않아도 평균 두께·석분 물량이 바로 계산',
+        '사용자가 지정한 골재 구역 두께·물량·차량(예: A구역 1,856.5㎡ 20전 = 371.3루베·22대)을 일부 철근 국소 보간으로 깎지 않음 — 최소 석분·최대 두께를 직접 지정했을 때만 그 한도 적용',
+        '위 골재 카드·아래 구역 표·석분 카드가 같은 루베·차량으로 일치하고 석분 = 전체 설계 물량 − 골재 대체로 이어짐',
+        '바닥 빠른 설정 값은 기기(IndexedDB)와 클라우드(Firebase)에 함께 저장'] },
     { v: 'V13.27', d: '2026-12-08', t: 'UI 자유 배치(0.4초 롱프레스) · 주소·현장명 정밀 연동 · 내비 오차 수정',
       li: ['홈(날씨·내비·메뉴 그리드)·현장 목록·계산기 탭과 카드·도착지 칩을 길게 눌러 원하는 위치로 옮기기',
         '바꾼 순서는 기기(IndexedDB)와 클라우드(Firebase)에 저장 · 설정(⚙)에 화면 배치 기본값으로 초기화',
@@ -21439,7 +21760,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.27</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.28</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
