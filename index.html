@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.29</title>
+<title>운동장 종합관리 V13.30</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2189,6 +2189,83 @@ html.v1327-dragging *{touch-action:none !important}
   pointer-events:none;box-sizing:border-box;margin:0;padding:0;flex:0 0 auto;align-self:stretch}
 @media(max-width:350px){.v1329q-grid{grid-template-columns:1fr}}
 
+/* ===================== V13.30 PC 2열 · 분할 작업대 ===================== */
+/* 상단 바: 1~4분할 · 🔄 물량·연동 적용 */
+.v1330-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 4px 8px}
+.v1330-modes{display:flex;gap:3px;background:#101a22;border:1px solid #27333d;border-radius:10px;padding:3px}
+.v1330-modes button{border:0;background:transparent;color:#9fb4ad;font-size:12px;font-weight:750;padding:5px 9px;min-height:30px;border-radius:8px}
+.v1330-modes button.on{background:#19a966;color:#04160d}
+.v1330-apply{margin-left:auto;background:#123528;border:1px solid #2f7a56;color:#bff3d8;font-weight:750;font-size:12.5px;min-height:34px;padding:5px 11px;border-radius:10px}
+.v1330-apply:active{background:#19a966;color:#04160d}
+.v1330-short{display:none}
+@media(max-width:460px){
+  .v1330-bar{gap:6px;padding:2px 2px 6px;flex-wrap:nowrap}
+  .v1330-modes{flex:0 0 auto}
+  .v1330-modes button{padding:4px 6px;font-size:11.5px;min-height:28px}
+  .v1330-apply{margin-left:auto;flex:0 0 auto;font-size:11.5px;min-height:30px;padding:4px 8px;white-space:nowrap}
+  .v1330-long{display:none}
+  .v1330-short{display:inline}
+}
+/* 분할 작업대 */
+html.v1330-split-on .shell{max-width:none;width:100%;padding:0 8px}
+#screen-split{display:flex;flex-direction:column;gap:8px;height:100dvh;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#screen-split[hidden]{display:none!important}
+.v1330-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 0}
+.v1330-title{display:flex;flex-direction:column;min-width:0;flex:1 1 150px}
+.v1330-title b{font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v1330-title small{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v1330-grid{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.v1330-grid[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.v1330-grid[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v1330-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.v1330-panel{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--paper)}
+.v1330-ph{display:flex;align-items:center;gap:6px;padding:5px 6px;background:var(--soft);border-bottom:1px solid var(--border)}
+.v1330-pn{width:20px;height:20px;border-radius:6px;background:#19a966;color:#04160d;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.v1330-pv{flex:1;min-width:0;height:30px;font-size:12px;background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:2px 6px}
+.v1330-refresh{min-height:28px;height:28px;padding:0 8px;font-size:13px;border-radius:8px;background:var(--paper);border:1px solid var(--border);flex:0 0 auto}
+.v1330-panel iframe{flex:1;min-height:0;width:100%;border:0;background:#0d141a;display:block}
+.v1330-empty{padding:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.v1330-fail{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;background:#2a1515;color:#ffb4b4;border:1px solid #5a2b2b;border-radius:8px;font-size:11.5px}
+@media(max-width:820px){
+  html.v1330-split-on .shell{padding:0 6px}
+  #screen-split{height:auto}
+  .v1330-grid{display:flex;flex-direction:column;flex:none}
+  .v1330-panel{height:78dvh;min-height:420px}
+}
+/* 분할 패널 안(임베드) */
+html[data-fm-embed="1"] .shell{max-width:none;width:100%;padding:0}
+html[data-fm-embed="1"] .topbar,html[data-fm-embed="1"] .calc-head,html[data-fm-embed="1"] #v1315CalcInfo,
+html[data-fm-embed="1"] #tabbar,html[data-fm-embed="1"] .calc-save,html[data-fm-embed="1"] .v1330-bar,
+html[data-fm-embed="1"] .screen-head{display:none!important}
+html[data-fm-embed="1"] #screen-calc .calc{padding:6px 7px 10px;max-width:none}
+html[data-fm-embed="1"] #main{column-count:1!important}
+html[data-fm-embed="1"] #screen-list,html[data-fm-embed="1"] #screen-calendar{padding:0 2px}
+html[data-fm-embed="1"] .cal-card{margin-top:4px}
+html[data-fm-embed="1"] .toast{font-size:11px}
+html[data-fm-embed="1"] .popup{max-width:340px}
+/* PC(1024px↑) 1분할: 카드 좌·우 2열 컴팩트 */
+@media(min-width:1024px){
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .calc{max-width:1300px;margin:0 auto;padding:0 10px 10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .calc-head,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .v1330-bar,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #v1315CalcInfo,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #tabbar{max-width:1300px;margin-left:auto;margin-right:auto}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main{column-count:2;column-gap:18px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > *{break-inside:avoid;-webkit-column-break-inside:avoid;margin-top:0}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > h2{column-span:all}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v1329plan,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v1310s2,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v1310s3,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v135main,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v135sections,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v131slope,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v139area,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v131cost,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > #v1311areaLoc{column-span:all}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main .panel{padding:11px 12px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main h2{font-size:15px;margin:6px 0 8px}
+}
+
 </style>
 </head>
 <body>
@@ -2200,7 +2277,7 @@ html.v1327-dragging *{touch-action:none !important}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.29</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.30</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2402,6 +2479,22 @@ html.v1327-dragging *{touch-action:none !important}
     </div>
   </section>
 
+  <!-- ================= SPLIT WORKSPACE (V13.30) ================= -->
+  <section id="screen-split" class="screen" hidden>
+    <div class="v1330-top">
+      <button class="back" type="button" data-v1330-home="1">← 메인</button>
+      <div class="v1330-title"><b id="v1330SiteName">현장 없음</b><small id="v1330SiteSub">현장 리스트에서 현장을 선택하세요</small></div>
+      <div class="v1330-modes" role="group" aria-label="화면 분할">
+        <button type="button" data-split="1" aria-pressed="false">1분할</button>
+        <button type="button" data-split="2" aria-pressed="false">2분할</button>
+        <button type="button" data-split="3" aria-pressed="false">3분할</button>
+        <button type="button" data-split="4" aria-pressed="false">4분할</button>
+      </div>
+      <button type="button" class="v1330-apply" data-v1330-apply="1" title="모든 계산 캐시를 지우고 ⑥·②·⑧을 다시 계산해 저장합니다">🔄 <span class="v1330-long">물량·연동 적용</span><span class="v1330-short">연동 적용</span></button>
+    </div>
+    <div id="v1330Grid" class="v1330-grid" data-n="2"></div>
+  </section>
+
   <!-- ================= BACKUP ================= -->
   <section id="screen-backup" class="screen" hidden>
     <div class="screen-head">
@@ -2503,7 +2596,7 @@ function keypad(key){if(popup.hidden)return;let s=raw(),signed=popupMode==='comp
 function renumber(){const nn=num(draftNo);if(!sel||!Number.isInteger(nn)||nn<1||nn>9999)return;const other=model().points.find(p=>p.id!==sel&&rec[p.id]?.no===nn);if(other)rec[other.id].no=rec[sel].no;rec[sel].no=nn;draftNo=String(nn);numberOpen=false;focus='actual';fresh=true;buildMeasure();updatePopup();persist()}
 function compare(){const host=$('#compare');if(!host)return;const g=geo(),ps=g.points;if(!find(aId,g))aId=(g.rods.find(p=>p.name==='센터')||g.rods[0]||drains[5]).id;if(!find(bId,g)||aId===bId)bId=ps.find(p=>p.id!==aId).id;const a=find(aId,g),b=find(bId,g),ss=segments(a,b,g),path=route(a,b,g),d=distance(a,b,g),dh=diff(a,b,g),ad=actualDiff(a,b);const W=258,Ht=g.rotate?310:225,X=p=>51+W*screen(p,g).sx,Y=p=>31+Ht*screen(p,g).sy,L=g.rotate?g.W:g.L,V=g.rotate?g.L:g.W,rad=Math.max(3,Math.min(11,108/(g.rotate?g.ny+1:g.nx+1),130/(g.rotate?g.nx+1:g.ny+1)));let svg=`<svg viewBox="0 0 360 ${Ht+63}" aria-label="구간별 높이 차 비교"><rect x="51" y="31" width="${W}" height="${Ht}" fill="#89988b" fill-opacity=".12" stroke="#78909c" stroke-width="4"/><text x="180" y="15" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'왼쪽':'상단'} 배수로 · ${F(L)}m</text><text x="180" y="${Ht+54}" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'오른쪽':'하단'} 배수로 · ${F(L)}m</text><text x="13" y="${31+Ht/2}" transform="rotate(-90 13 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'하단':'왼쪽'} ${F(V)}m</text><text x="347" y="${31+Ht/2}" transform="rotate(90 347 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'상단':'오른쪽'} ${F(V)}m</text>`;for(const s of ss){const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/len,uy=(y2-y1)/len,ex=x2-ux*(rad+3),ey=y2-uy*(rad+3),sx=x1+ux*(rad+2),sy=y1+uy*(rad+2),c=stepColor(s.dh);svg+=`<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${ex-6*ux+3*uy} ${ey-6*uy-3*ux}L${ex} ${ey}L${ex-6*ux-3*uy} ${ey-6*uy+3*ux}" stroke="${c}" stroke-width="1.7" fill="none"/>`}
 for(const p of ps){const x=X(p),y=Y(p),isA=p.id===aId,isB=p.id===bId,on=path.some(q=>q.id===p.id),fill=isA?'#16a34a':isB?'#2563eb':p.type==='drain'?'#78909c':'#eab308';svg+=`<g data-cp="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(pname(p))}"><circle cx="${x}" cy="${y}" r="${rad+4}" fill="transparent" pointer-events="all"/>${p.type==='drain'?`<rect x="${x-rad}" y="${y-rad}" width="${2*rad}" height="${2*rad}" rx="3" fill="${fill}"/>`:`<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" ${on?'stroke="#38bdf8" stroke-width="1.5"':''}/>`}<text x="${x}" y="${y+3}" text-anchor="middle" font-size="${Math.min(10,rad)}" font-weight="700" fill="${isA||isB||p.type==='drain'?'white':'#392b07'}" pointer-events="none">${rec[p.id]?.no??'·'}</text>${isA||isB?`<text x="${x}" y="${y-rad-5}" text-anchor="middle" fill="${fill}" font-weight="700" font-size="11" pointer-events="none">${isA?'A':'B'}</text>`:''}${on?`<text x="${x}" y="${y+rad+13}" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" pointer-events="none">T${F(target(p,g),1)}</text>`:isManual(p)?`<text x="${x+rad+2}" y="${y-3}" fill="#a855f7" font-size="11">*</text>`:''}</g>`}
-ss.forEach((s,i)=>{const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,horizontal=Math.abs(x2-x1)>=Math.abs(y2-y1),x=(x1+x2)/2+(horizontal?0:19),y=(y1+y2)/2-(horizontal?25:0),text=len<32?String(i+1):stepLabel(s.dh),bw=Math.max(23,text.length*6+7);svg+=`<g data-seg="${esc(s.a.id+'|'+s.b.id)}" role="button" tabindex="0"><rect x="${x-bw/2}" y="${y-10}" width="${bw}" height="18" rx="4" fill="#16212a" stroke="${stepColor(s.dh)}" stroke-width=".8"/><text x="${x}" y="${y+2}" text-anchor="middle" font-size="10" font-weight="750" fill="${stepColor(s.dh)}" pointer-events="none">${text}</text></g>`});for(const f of facilities(g)){const x=f.edge==='left'?29:f.edge==='right'?331:51+W*f.t,y=f.edge==='top'?22:f.edge==='bottom'?Ht+42:31+Ht*f.t;svg+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="9" fill="${f.color}">${f.k==='entry'?'진입 '+({top:'↓',bottom:'↑',left:'→',right:'←'})[f.edge]:f.short}</text>`}svg+='</svg>';const options=ps.map(p=>[p.id,pname(p)+(rec[p.id]?.no&&p.name!=='센터'?' · '+p.name:'')]),list=ps.filter(p=>p.id!==aId&&(compareMode==='all'?(rec[p.id]?.no||p.type==='drain'):compareMode==='axis'?eq(a.x,p.x)||eq(a.y,p.y):true)).sort((p,q)=>(distance(a,p,g)??Infinity)-(distance(a,q,g)??Infinity)),down=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,s.dh),0):null,up=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,-s.dh),0):null;host.innerHTML=`<div class="two">${select('기준점 A','a',options,aId,'compare')}${select('비교점 B','b',options,bId,'compare')}</div><div class="two" style="margin:6px 0">${btn((compareNext==='A'?'● ':'')+'기준점 선택','compare-next','A',compareNext==='A'?'primary':'')}${btn((compareNext==='B'?'● ':'')+'비교점 선택','compare-next','B',compareNext==='B'?'primary':'')}</div><small>두 지점 선택 → 직선상 중간 철근 자동 연결</small>${svg}<div class="legend"><span style="color:var(--blue)">↓ 내려감</span><span style="color:#f97316">↑ 올라감</span><span style="color:var(--purple)">T 최종 타이</span></div><div class="panel"><b style="color:#16a34a">${esc(pname(a))}</b> ↔ <b style="color:var(--blue)">${esc(pname(b))}</b><div class="two" style="margin-top:7px">${metric('전체 수평거리',F(d)+'m')}<button class="editheight" data-action="edit-diff"><small>전체 목표 높이 차 ✎</small><b>${sign(dh)}전</b><small>터치하여 수정</small></button>${metric('평균 구배',F(d>0&&dh!==null?Math.abs(dh)/d:null,3)+'%')}${metric('실제 지반 높이 차',F(ad===null?null:Math.abs(ad))+'전')}</div><p>${dh===null?'목표값 미계산':Math.abs(dh)<1e-8?'두 목표면 동레벨':esc(pname(dh>0?a:b))+'이(가) '+esc(pname(dh>0?b:a))+'보다 <b>'+F(Math.abs(dh))+'전 높음'}</p><small>A 목표 T ${F(target(a,g))} / B 목표 T ${F(target(b,g))}cm</small><p><small>${ad===null?'실제 지반 차이는 양쪽 지반 실측 후 계산됩니다.':'실제 지반 차 '+stepLabel(ad)}</small></p>${btn('비교점 B 자동 설계 복귀','compare-auto','','full')}</div><h2>구간별 최종 케이블타이 높이</h2><small>진행 방향: ${esc(pname(a))} → ${esc(pname(b))} · 높이 차 숫자 터치 수정</small>${ss.map((s,i)=>`<div class="segment"><div class="names"><b>${i+1}구간 · ${esc(pname(s.a))} → ${esc(pname(s.b))}</b><br><small>T${F(target(s.a,g))} → T${F(target(s.b,g))} · ${F(s.d)}m</small><br><small>기준점 누적 ${stepLabel(s.cum)} · 구배 ${F(s.d>0&&s.dh!==null?Math.abs(s.dh)/s.d:null,3)}%</small></div><button data-action="edit-segment" data-arg="${esc(s.a.id+'|'+s.b.id)}" style="color:${s.dh>0?'var(--blue)':stepColor(s.dh)}">${stepLabel(s.dh)} ✎</button></div>`).join('')}<div class="panel"><small>구간 합계 검산</small><p>내려간 합계 ${F(down)}전 / 올라간 합계 ${F(up)}전</p><b>최종 높이 차 ${stepLabel(dh)} · ${F(d)}m</b><p><small>${ss.length}개 구간 · 직선상 ${Math.max(0,path.length-2)}개 중간 지점 포함</small></p></div><div class="panel">${accWrap('compareTable','기준점에서 각 지점까지 자동 비교','',`${select('비교 범위','mode',[['all','번호 등록점·배수로'],['axis','같은 가로·세로 축'],['every','전체 철근·배수로']],compareMode,'compare')}${table(['비교 지점','거리(m)','목표 차이 ✎','구배(%)'],list.map(p=>{const dd=distance(a,p,g),hh=diff(a,p,g);return[btn(pname(p),'compare-b',p.id),F(dd),btn(sign(hh)+(isManual(p)?'*':'')+' ✎','edit-row',p.id),F(dd>0&&hh!==null?Math.abs(hh)/dd:null,3)]}))}<small>구간 수정은 해당 구간 끝점만 변경합니다. 배수로는 목표 마감면 기준이며 구조물 실측 상단은 변경하지 않습니다.</small>`)}</div>`}
+ss.forEach((s,i)=>{const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,horizontal=Math.abs(x2-x1)>=Math.abs(y2-y1),x=(x1+x2)/2+(horizontal?0:(i%2?19:-19)),y=(y1+y2)/2-(horizontal?(i%2?8:26):0),text=len<32?String(i+1):stepLabel(s.dh),bw=Math.max(21,text.length*5.4+6);svg+=`<g data-seg="${esc(s.a.id+'|'+s.b.id)}" role="button" tabindex="0"><rect x="${x-bw/2}" y="${y-10}" width="${bw}" height="18" rx="4" fill="#16212a" stroke="${stepColor(s.dh)}" stroke-width=".8"/><text x="${x}" y="${y+2}" text-anchor="middle" font-size="${text.length>6?8.6:10}" font-weight="750" fill="${stepColor(s.dh)}" pointer-events="none">${text}</text></g>`});for(const f of facilities(g)){const x=f.edge==='left'?29:f.edge==='right'?331:51+W*f.t,y=f.edge==='top'?22:f.edge==='bottom'?Ht+42:31+Ht*f.t;svg+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="9" fill="${f.color}">${f.k==='entry'?'진입 '+({top:'↓',bottom:'↑',left:'→',right:'←'})[f.edge]:f.short}</text>`}svg+='</svg>';const options=ps.map(p=>[p.id,pname(p)+(rec[p.id]?.no&&p.name!=='센터'?' · '+p.name:'')]),list=ps.filter(p=>p.id!==aId&&(compareMode==='all'?(rec[p.id]?.no||p.type==='drain'):compareMode==='axis'?eq(a.x,p.x)||eq(a.y,p.y):true)).sort((p,q)=>(distance(a,p,g)??Infinity)-(distance(a,q,g)??Infinity)),down=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,s.dh),0):null,up=ss.every(s=>s.dh!==null)?ss.reduce((sum,s)=>sum+Math.max(0,-s.dh),0):null;host.innerHTML=`<div class="two">${select('기준점 A','a',options,aId,'compare')}${select('비교점 B','b',options,bId,'compare')}</div><div class="two" style="margin:6px 0">${btn((compareNext==='A'?'● ':'')+'기준점 선택','compare-next','A',compareNext==='A'?'primary':'')}${btn((compareNext==='B'?'● ':'')+'비교점 선택','compare-next','B',compareNext==='B'?'primary':'')}</div><small>두 지점 선택 → 직선상 중간 철근 자동 연결</small>${svg}<div class="legend"><span style="color:var(--blue)">↓ 내려감</span><span style="color:#f97316">↑ 올라감</span><span style="color:var(--purple)">T 최종 타이</span></div><div class="panel"><b style="color:#16a34a">${esc(pname(a))}</b> ↔ <b style="color:var(--blue)">${esc(pname(b))}</b><div class="two" style="margin-top:7px">${metric('전체 수평거리',F(d)+'m')}<button class="editheight" data-action="edit-diff"><small>전체 목표 높이 차 ✎</small><b>${sign(dh)}전</b><small>터치하여 수정</small></button>${metric('평균 구배',F(d>0&&dh!==null?Math.abs(dh)/d:null,3)+'%')}${metric('실제 지반 높이 차',F(ad===null?null:Math.abs(ad))+'전')}</div><p>${dh===null?'목표값 미계산':Math.abs(dh)<1e-8?'두 목표면 동레벨':esc(pname(dh>0?a:b))+'이(가) '+esc(pname(dh>0?b:a))+'보다 <b>'+F(Math.abs(dh))+'전 높음'}</p><small>A 목표 T ${F(target(a,g))} / B 목표 T ${F(target(b,g))}cm</small><p><small>${ad===null?'실제 지반 차이는 양쪽 지반 실측 후 계산됩니다.':'실제 지반 차 '+stepLabel(ad)}</small></p>${btn('비교점 B 자동 설계 복귀','compare-auto','','full')}</div><h2>구간별 최종 케이블타이 높이</h2><small>진행 방향: ${esc(pname(a))} → ${esc(pname(b))} · 높이 차 숫자 터치 수정</small>${ss.map((s,i)=>`<div class="segment"><div class="names"><b>${i+1}구간 · ${esc(pname(s.a))} → ${esc(pname(s.b))}</b><br><small>T${F(target(s.a,g))} → T${F(target(s.b,g))} · ${F(s.d)}m</small><br><small>기준점 누적 ${stepLabel(s.cum)} · 구배 ${F(s.d>0&&s.dh!==null?Math.abs(s.dh)/s.d:null,3)}%</small></div><button data-action="edit-segment" data-arg="${esc(s.a.id+'|'+s.b.id)}" style="color:${s.dh>0?'var(--blue)':stepColor(s.dh)}">${stepLabel(s.dh)} ✎</button></div>`).join('')}<div class="panel"><small>구간 합계 검산</small><p>내려간 합계 ${F(down)}전 / 올라간 합계 ${F(up)}전</p><b>최종 높이 차 ${stepLabel(dh)} · ${F(d)}m</b><p><small>${ss.length}개 구간 · 직선상 ${Math.max(0,path.length-2)}개 중간 지점 포함</small></p></div><div class="panel">${accWrap('compareTable','기준점에서 각 지점까지 자동 비교','',`${select('비교 범위','mode',[['all','번호 등록점·배수로'],['axis','같은 가로·세로 축'],['every','전체 철근·배수로']],compareMode,'compare')}${table(['비교 지점','거리(m)','목표 차이 ✎','구배(%)'],list.map(p=>{const dd=distance(a,p,g),hh=diff(a,p,g);return[btn(pname(p),'compare-b',p.id),F(dd),btn(sign(hh)+(isManual(p)?'*':'')+' ✎','edit-row',p.id),F(dd>0&&hh!==null?Math.abs(hh)/dd:null,3)]}))}<small>구간 수정은 해당 구간 끝점만 변경합니다. 배수로는 목표 마감면 기준이며 구조물 실측 상단은 변경하지 않습니다.</small>`)}</div>`}
 function settings(){const s=$('#settings');if(!s)return;s.innerHTML=`<h3>기본 구배 · 센터 높이 설정</h3>${select('구배 형태','slope',[['crown','양구배·사방 둥근 구배'],['one','한쪽 구배']],slope,'config')}${select('목표 입력 방식','si',[['percent','기본 구배(%) 기준'],['height','높이(전) 직접 입력']],si,'config')}${slope==='crown'?select('기본 구배 기준 방향','axis',[['short','짧은쪽 기준 (권장)'],['long','긴쪽 기준']]):''}<div class="two">${input('기본 구배(%)','rate')}${input(slope==='crown'?'센터 높이(전) 직접 입력':'양끝 높이 차(전)','center')}</div><small>숫자를 수정하면 해당 입력 방식으로 자동 전환됩니다.</small>${select('기준 높이','reference',[['axisavg','기준 방향 양쪽 배수로 중앙 평균'],['avg','전체 배수로 평균'],['high','가장 높은 배수로'],['low','가장 낮은 배수로'],['point','특정 배수로'],['face','특정 면 평균']])}${v.reference==='point'?select('기준점','refPoint',drains.map(p=>[p.id,p.name])):''}${slope==='one'||v.reference==='face'?select('낮은 쪽 또는 기준 면','low',Object.entries(dirs)):''}${slope==='crown'?select('배수로 마감 방식','edgeMode',[['local','각 배수로 실측 높이 연동'],['common','기존 공통 기준 마감']]):''}${v131SideField()}${v1328FloorHTML('level')}<div id="levels"></div>`}
 function section(g,d){const long=d==='long',length=long?g.L:g.W,a=long?'왼쪽':'하단',b=long?'오른쪽':'상단',ends=long?[drains[7],drains[3]]:[drains[1],drains[5]],rods=g.rods.filter(p=>long?eq(p.y,.5):eq(p.x,.5)).sort((a,b)=>long?a.x-b.x:a.y-b.y),all=[ends[0],...rods,ends[1]],h=t=>long?H(t,.5,g):H(.5,t,g),ht=x=>g.ref===null||x===null?null:g.ref-x,th=p=>height(p,g),scale=Math.max(10,Math.abs(g.rise??0),Math.abs(g.side),...all.flatMap(p=>[Math.abs(th(p)??0),Math.abs(ht(ground(p))??0),Math.abs(ht(actual(p))??0)])),X=p=>24+312*(long?p.x:p.y),Y=h=>93-(h??0)*51/scale,line=(ps,fn)=>ps.filter(p=>fn(p)!==null).map((p,i)=>`${i?'L':'M'}${X(p)} ${Y(fn(p))}`).join(' ');let svg=`<svg viewBox="0 0 360 208"><rect x="24" y="93" width="312" height="66" fill="#92979d" opacity=".15"/><path d="M8 93H352" stroke="currentColor" stroke-dasharray="4 4"/><text x="27" y="89" font-size="9" fill="currentColor">0레벨</text>`;ends.forEach((p,i)=>{const y=Y(ht(actual(p)));svg+=`<rect x="${i?336:12}" y="${y}" width="12" height="${159-y}" fill="#78909c"/>`});if(g.rise!==null)svg+=`<path d="${Array.from({length:61},(_,i)=>`${i?'L':'M'}${24+312*i/60} ${Y(h(i/60))}`).join(' ')}" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>`;if(all.some(isManual))svg+=`<path d="${line(all,th)}" stroke="#9333ea" stroke-width="2.5" fill="none"/>`;svg+=`<path d="${line(all,p=>ht(ground(p)))}" stroke="#94674c" stroke-width="2.2" fill="none"/>`;all.filter(p=>ht(ground(p))!==null).forEach(p=>{svg+=`<circle cx="${X(p)}" cy="${Y(ht(ground(p)))}" r="3" fill="#94674c"/>`});rods.forEach((p,i)=>{const x=X(p),t=th(p),w=work(p,g);svg+=`<line x1="${x}" x2="${x}" y1="${Math.min(80,Y(t)-8)}" y2="161" stroke="#687078" stroke-width="1.5"/>`;if(t!==null)svg+=`<rect x="${x-4}" y="${Y(t)-3}" width="8" height="6" fill="#eab308"/>`;if(isManual(p)&&t!==null&&H(p.x,p.y,g)!==null)svg+=`<line x1="${x+6}" x2="${x+6}" y1="${Y(H(p.x,p.y,g))}" y2="${Y(t)}" stroke="#9333ea" stroke-width="2"/>`;if(rods.length<=7)svg+=`<text x="${x}" y="${Math.max(29,Y(t)-13)}" font-size="9" text-anchor="middle" fill="${w===null?'currentColor':color(w)}">${w===null?sign(t):sign(w)}전${isManual(p)?'*':''}</text><text x="${x}" y="${i%2?181:170}" font-size="9" text-anchor="middle" fill="currentColor">${rec[p.id]?.no?rec[p.id].no+'번':p.name==='센터'?'C':long?p.col+'열':p.row+'행'}</text>`});const ch=H(g.cx??.5,g.cy??.5,g);svg+=`<text x="12" y="13" font-size="10" fill="currentColor">${a} 배수로</text><text x="348" y="13" text-anchor="end" font-size="10" fill="currentColor">${b} 배수로</text><text x="180" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">센터 ${sign(ch)}전</text><path d="M24 191H336M24 188V194M180 188V194M336 188V194" stroke="currentColor"/><text x="102" y="205" font-size="10" text-anchor="middle" fill="currentColor">${F(length===null?null:length/2)}m</text><text x="258" y="205" font-size="10" text-anchor="middle" fill="currentColor">${F(length===null?null:length/2)}m</text></svg>`;return `<div class="panel"><div class="row"><b>${long?'긴쪽':'짧은쪽'} 단면도</b><small>${F(length)}m</small></div>${svg}<div class="two">${[0,1].map((t,i)=>{const dd=h(t)===null||h(.5)===null?null:h(.5)-h(t);return metric((i?b:a)+' → 센터 설계',sign(dd)+'전<small>'+F(dd!==null&&length>0?dd/(length/2):null,3)+'%</small>')}).join('')}</div>${table(['철근','자동 작업','최종 작업','타이 T'],rods.map(p=>[esc(pname(p)),sign(autoWork(p,g)),`<b style="color:${color(work(p,g))}">${sign(work(p,g))}${isManual(p)?'*':''}</b>`,`<b style="color:var(--purple)">${F(target(p,g))}</b>`]))}</div>`}
 function insetResults(){const el=$('#insetResults');if(!el)return;const g=model(),o=n('startInset')??0;if(g.L===null||g.nx<1||o<0||o>=g.L){el.textContent='규격 및 보정값을 확인하세요.';return}const L=g.L,dx=g.dx,rev=v.lr==='right',start=v.insetEnd==='right'?L-o:0,low=v.insetEnd==='left'?o:0,high=v.insetEnd==='right'?L-o:L,short=L-o,adjust=x=>x<low-1e-8||x>high+1e-8?null:rev?high-x:x-low;const x0=rev?L:0,positions=Array.from({length:g.nx},(_,i)=>rev?L-dx*(i+1):dx*(i+1));const flipped=v.insetSide==='top';let svg=`<svg viewBox="0 0 340 340" aria-label="줄자 보정 개념도"><text x="170" y="326" font-size="10" text-anchor="middle" fill="currentColor">들어간 쪽: 현장 ${flipped?'상단':'하단'} 긴변 (도면 왼쪽에 표시)</text><path d="M65 ${20+280*low/L} L275 20 V300 L65 ${20+280*high/L}Z" fill="#78909c" fill-opacity=".14" stroke="#78909c" stroke-width="2"/><text x="65" y="12" font-size="11" text-anchor="middle" fill="currentColor">${F(short)}m</text><text x="275" y="12" font-size="11" text-anchor="middle" fill="currentColor">${F(L)}m</text>`;for(let x of positions){let y=20+280*x/L,a=adjust(x);svg+=`<line x1="65" x2="275" y1="${y}" y2="${y}" stroke="#16a34a" stroke-dasharray="4 3"/>${Array.from({length:g.ny},(_,i)=>`<circle cx="${65+210*(i+1)/(g.ny+1)}" cy="${y}" r="4" fill="#eab308"/>`).join('')}<text x="59" y="${y+4}" font-size="11" text-anchor="end" fill="#16a34a">${F(a,1)}</text><text x="281" y="${y+4}" font-size="11" fill="currentColor">${F(Math.abs(x-x0),1)}</text>`}svg+='</svg>';el.innerHTML=`<p>기존 긴쪽 ${F(L)}m / 반대편 ${F(short)}m</p><div class="two">${metric('기존 간격',F(dx,4)+'m')}${metric('첫 공통 철근',F(adjust(positions[0]),4)+'m')}</div>`+svg+table(['철근','기존 긴쪽(m)','들어간 쪽(m)'],positions.map((x,i)=>[i+1,F(Math.abs(x-x0),4),F(adjust(x),4)]));}
@@ -15717,7 +15810,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.29',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.30',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16334,7 +16427,16 @@ window.__FM1329Q = {
   designRaw: (x, y) => v1328DesignRaw(x, y),
 };
 
-window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
+window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+/* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
+   상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
+invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
+applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typeof v1329QuantRefresh==='function')v1329QuantRefresh();}catch(e){}try{persist();}catch(e){}
+  let h=null,T=null,dust=null,agg=null,load=17;
+  try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
+  try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
+  return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
+version:'13.30'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -18826,7 +18928,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.29 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.30 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -21907,6 +22009,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.30', d: '2026-12-09', t: 'PC 2열 작업 화면 · 1~4분할 실시간 연동 · 물량·연동 적용 버튼',
+      li: ['1280px 이상 PC에서 카드가 좌·우 2열로 배치되고, 계산기 폭을 1460px로 잡아 한 줄로 늘어나던 화면을 정리(모바일 375~390px는 그대로)',
+        '상단에 1분할 | 2분할 | 3분할 | 4분할 버튼 — 패널마다 ⑥/②/⑧/①~⑦/현장 리스트/현장 달력을 골라 나란히 본다(분할 수·패널 화면은 기기에 저장)',
+        '어느 패널에서 값을 바꾸거나 현장을 고르거나 달력 일정을 넣어도 저장 즉시 열린 다른 패널이 다시 그려진다(입력 중인 칸은 미룸)',
+        '상단 🔄 물량·연동 적용 — 모든 계산 캐시를 지우고 ⑥·②·⑧을 다시 계산·저장한 뒤 평균 두께·석분·골재와 차량 대수를 알려준다',
+        '⑥에서 철근·배수로 실측, 배수판 앞 마감, 바닥 빠른 설정을 바꾸면 캐시를 즉시 비워 ② 물량·차량과 ⑧ 입체면도가 같은 값으로 맞춰진다',
+        '⑥ 직선 보간의 주황색 단차 배지가 인접 철근에서 겹치지 않도록 크기·위치를 줄였다'] },
     { v: 'V13.29', d: '2026-12-09', t: '통화 요약 → 일정 자동 추출 · ⑥↔② 물량 연동 · ⑥ 블록 세분화 드래그',
       li: ['📞 통화 요약·문자·메모를 붙여넣으면 날짜·시간·현장·작업·담당자를 자동 추출해 수정 가능한 일정 후보로 표시(무료·오프라인)',
         '후보를 확인하면 앱 일정(현장별 · Firebase 실시간 동기화)에 등록하고, 아이폰 캘린더용 .ics 저장/열기 버튼도 함께 제공',
@@ -22030,7 +22139,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.29</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.30</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -22970,6 +23079,8 @@ const v1318 = (() => {
       if (State.screen === 'home') renderHome();
       else if (State.screen === 'list') renderList();
     } catch (e) { /* ignore */ }
+    /* V13.30: 다른 기기에서 온 변경을 열려 있는 분할 패널에도 알린다. */
+    try { if (window.FM1330 && FM1330.embed === false && FM1330.post) FM1330.post('changed'); } catch (e) { /* ignore */ }
   }
 
   /* ------------------------------------------------------------ auth */
@@ -23113,6 +23224,8 @@ const v1318 = (() => {
   const api = {
     version: VERSION,
     panelHTML, bind, mount, openSheet: openSheetUI, lateBoot,
+    /* V13.30: 분할 패널(iframe)이 저장한 내용을 부모 문서가 클라우드로 올릴 때 쓴다. */
+    pushLocal: (store, value) => onLocalWrite(store, value),
     runMerge, planMerge, applyRemote, localMap, msOf, hashObj, errMsg,
     status: () => ({
       status: S.status, label: statusLabel(),
@@ -24657,11 +24770,619 @@ function paintHomeGrid() {
     `<button type="button" class="menu-card${accent ? ' accent' : ''}${g === 'backup' ? ' wide' : ''}" data-go="${g}" aria-label="${esc(label)}">${icon}<span class="menu-txt"><span class="label">${esc(label)}</span>${g === 'workdays' ? '<small class="card-sub" id="homeWorkSub"></small>' : ''}${g === 'backup' ? '<small class="card-sub">JSON 내보내기·불러오기</small>' : ''}</span></button>`).join('');
 }
 
+/* ===================== V13.30 분할 화면 · PC 2열 · ⑥→② 자동 연동 =====================
+   사용자 요구(2026-12-09)
+     ① ⑥ 덴바 입력 → ② 석분·골재 즉시 자동 연동 + 상단 `🔄 물량·연동 적용` 버튼
+     ② 1280px 이상 PC에서 한 줄로 좌우 끝까지 늘어나던 화면을 카드 2열(좌·우) 컴팩트 배치로
+     ③ 1분할 | 2분할 | 3분할 | 4분할 — 패널마다 ⑥/②/⑧/①~⑦/현장 리스트/현장 달력 선택,
+        어느 패널에서 값을 바꿔도 열린 다른 패널이 즉시 최신으로 갱신
+
+   구조를 iframe으로 고른 이유
+     계산기 코어(V12.17~V13.29)는 전역 상태 하나(tab·rec·v)로 #main 전체를 다시 그린다.
+     같은 문서에서 두 탭을 동시에 그리면 #main innerHTML이 서로를 지우고, render()가
+     전역 상태를 공유해 입력 중인 값이 다른 패널 그리기에 덮인다. iframe은 문서·전역 상태·
+     DOM이 완전히 분리되어 같은 화면을 두 번 열어도(⑥+⑥) 충돌하지 않는다.
+     데이터는 같은 IndexedDB를 쓰므로, 저장이 끝나면 BroadcastChannel로 알리고
+     다른 패널은 IndexedDB에서 다시 읽어 자기 화면만 다시 그린다(입력 중이면 미룸).
+
+   저장 위치: 분할 수·패널별 화면 = localStorage 'fm_v1330_split_v1' (기기별 설정)
+*/
+const FM1330 = (() => {
+  'use strict';
+  const VERSION = '13.30';
+  const LS_KEY = 'fm_v1330_split_v1';
+  const CH_NAME = 'fm1330-sync';
+  const VIEWS = [
+    ['level', '⑥ 덴바·평면도'],
+    ['volume', '② 물량·차량'],
+    ['view3d', '⑧ 입체면도'],
+    ['area', '① 현장 규격·면적'],
+    ['compact', '③ 다짐'],
+    ['slope', '④ 구배·센터'],
+    ['pit', '⑤ 파임·보증'],
+    ['cost', '⑦ 견적·수익'],
+    ['list', '📋 현장 리스트(메인)'],
+    ['calendar', '📅 현장 달력'],
+  ];
+  const CALC_VIEWS = ['level', 'volume', 'view3d', 'area', 'compact', 'slope', 'pit', 'cost'];
+  const isView = (v) => VIEWS.some((x) => x[0] === v);
+
+  const qs = new URLSearchParams(location.search);
+  const EMBED = qs.get('embed') === '1';
+  const PANEL = (qs.get('panel') || '').slice(0, 24);
+  const ME = PANEL || 'main';
+  let VIEW = isView(qs.get('view')) ? qs.get('view') : 'level';
+
+  let cfg = { n: 1, views: ['level', 'volume', 'view3d', 'list'] };
+  let ch = null;
+  let lastMsg = '';
+  let quietUntil = 0;
+  let reloadTimer = 0;
+  let reloadTries = 0;
+  let lastChanged = null;
+  const goBase = go;                 /* hookGo가 갈아끼우기 전의 원래 go() */
+
+  /* ---------------------------------------------------------------- 설정 저장 */
+  function loadCfg() {
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') return;
+    const n = [1, 2, 3, 4].includes(Number(o.n)) ? Number(o.n) : 1;
+    const vs = Array.isArray(o.views) ? o.views : [];
+    cfg = { n, views: [0, 1, 2, 3].map((i) => (isView(vs[i]) ? vs[i] : ['level', 'volume', 'view3d', 'list'][i])) };
+  }
+  function saveCfg() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- 메시지 버스
+     BroadcastChannel을 기본으로 쓰고, 없는 브라우저는 localStorage 'storage' 이벤트로 대신한다. */
+  function post(t, extra) {
+    const m = Object.assign({ t, from: ME, id: ME + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) }, extra || {});
+    try { if (ch) ch.postMessage(m); } catch (e) { /* ignore */ }
+    /* BroadcastChannel이 없는 브라우저(iOS 15.4 이전 등)를 위한 사본 */
+    try { localStorage.setItem('fm1330-msg', JSON.stringify(m)); } catch (e) { /* ignore */ }
+  }
+  function handle(m) {
+    if (!m || typeof m !== 'object' || !m.t) return;
+    if (m.from === ME) return;
+    if (m.id && m.id === lastMsg) return;
+    if (m.id) lastMsg = m.id;
+    if (m.t === 'changed') { lastChanged = { store: m.store, key: m.key }; scheduleReload(140); return; }
+    if (m.t === 'site') { onRemoteSite(m.site); return; }
+    if (m.t === 'apply') { scheduleReload(700); return; }
+    if (m.t === 'ready') { if (!EMBED) postState(); return; }
+  }
+  function initBus() {
+    try { ch = new BroadcastChannel(CH_NAME); ch.onmessage = (ev) => handle(ev.data); } catch (e) { ch = null; }
+    window.addEventListener('storage', (ev) => {
+      if (ev.key !== 'fm1330-msg' || !ev.newValue) return;
+      try { handle(JSON.parse(ev.newValue)); } catch (e) { /* ignore */ }
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== location.origin) return;
+      const d = ev.data || {};
+      if (d.t === 'fm1330:view' && EMBED) { setView(d.view); return; }
+      if (d.t === 'fm1330:apply' && EMBED) { doApply(); return; }
+      if (d.t === 'fm1330:site' && EMBED) { setSite(d.site); return; }
+      if (d.t === 'fm1330:ready' && !EMBED) { postState(); return; }
+    });
+  }
+
+  /* ---------------------------------------------------------------- 데이터 다시 읽기 */
+  async function reloadStore() {
+    try {
+      const sites = await idbAll('sites');
+      State.sites.clear();
+      sites.forEach((s) => { if (s && s.siteId) State.sites.set(String(s.siteId), s); });
+      State.logs = await idbAll('logs');
+      if (State.activeSiteId && !State.sites.has(String(State.activeSiteId))) {
+        const fb = latestSite();
+        State.activeSiteId = fb ? fb.siteId : null;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function editingNow() {
+    try {
+      if (Store.pending || Store.mode === 'saving') return true;
+      if (window.__FM && __FM.isOpen && __FM.isOpen()) return true;
+      const a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+      if (a && a.isContentEditable) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function quietFor(ms) { quietUntil = Date.now() + (ms || 1500); }
+
+  /* ---------------------------------------------------------------- 원격 변경 반영 */
+  function scheduleReload(delay) {
+    clearTimeout(reloadTimer);
+    reloadTries = 0;
+    reloadTimer = setTimeout(tickReload, delay == null ? 120 : delay);
+  }
+  async function tickReload() {
+    if (editingNow() && reloadTries < 20) {
+      reloadTries += 1;
+      reloadTimer = setTimeout(tickReload, 700);
+      return;
+    }
+    quietFor(1800);
+    await reloadStore();
+    /* 분할 패널이 저장한 내용은 부모 문서가 클라우드로 올린다(패널은 Firebase에 접속하지 않는다). */
+    if (!EMBED && lastChanged) {
+      try {
+        const obj = lastChanged.store === 'logs'
+          ? State.logs.find((l) => String(l.logId) === String(lastChanged.key))
+          : State.sites.get(String(lastChanged.key));
+        if (obj && window.FM1318 && FM1318.pushLocal) FM1318.pushLocal(lastChanged.store, obj);
+      } catch (e) { /* ignore */ }
+    }
+    try { renderOwnView(); } catch (e) { /* ignore */ }
+    try { if (!EMBED) updateTop(); } catch (e) { /* ignore */ }
+  }
+  function onRemoteSite(site) {
+    if (!site || String(State.activeSiteId) === String(site)) return;
+    if (!State.sites.has(String(site))) return;
+    State.activeSiteId = String(site);
+    State.meta.activeSiteId = String(site);
+    if (DB.db || DB.fallback) idbPut('meta', { key: 'activeSiteId', value: String(site) }).catch(() => {});
+    quietFor(1800);
+    reloadStore().then(() => {
+      try { renderOwnView(); } catch (e) { /* ignore */ }
+      try { if (!EMBED) updateTop(); } catch (e) { /* ignore */ }
+    });
+  }
+  function postState() { post('site', { site: State.activeSiteId || '' }); }
+
+  /* ---------------------------------------------------------------- 내 화면 다시 그리기 */
+  function renderOwnView() {
+    if (EMBED) {
+      if (VIEW === 'list') { renderList(); return; }
+      if (VIEW === 'calendar') { renderCalendar(); return; }
+      const site = State.sites.get(String(State.activeSiteId));
+      if (!site) {
+        const host = $('#main');
+        if (host) host.innerHTML = '<div class="v1330-empty">현장이 없습니다.<br>분할 화면에서 <b>📋 현장 리스트</b>를 열어 현장을 등록·선택해 주세요.</div>';
+        return;
+      }
+      if (!window.__FM) return;
+      __FM.open(clone(site.calc));
+      if (__FM.getTab() !== VIEW) __FM.setTab(VIEW); else __FM.render();
+      try { paintTabs(VIEW); } catch (e) { /* ignore */ }
+      return;
+    }
+    if (State.screen === 'home') { renderHome(); return; }
+    if (State.screen === 'list') { renderList(); return; }
+    if (State.screen === 'calendar') { renderCalendar(); return; }
+  }
+
+  /* ---------------------------------------------------------------- 임베드(패널) */
+  function enterEmbed() {
+    document.documentElement.dataset.fmEmbed = '1';
+    setView(VIEW);
+    document.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-act="calc"]') : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.site;
+      if (!id) return;
+      setSite(id);
+      try { toast('현장을 선택했습니다 · 다른 분할 화면에 바로 반영됩니다.'); } catch (err) { /* ignore */ }
+    }, true);
+    setTimeout(() => post('ready', {}), 300);
+  }
+
+  function setView(v) {
+    if (!isView(v)) v = 'level';
+    VIEW = v;
+    if (!EMBED) return;
+    if (CALC_VIEWS.includes(v)) {
+      if (State.screen !== 'calc') { goBase('calc'); }
+      if (window.__FM) {
+        if (__FM.getTab() !== v) __FM.setTab(v); else __FM.render();
+        try { paintTabs(v); } catch (e) { /* ignore */ }
+      }
+      return;
+    }
+    if (v === 'list') { if (State.screen !== 'list') goBase('list'); else renderList(); return; }
+    if (State.screen !== 'calendar') goBase('calendar'); else renderCalendar();
+  }
+
+  function setSite(id) {
+    if (!id || !State.sites.has(String(id))) return;
+    if (String(State.activeSiteId) === String(id)) { try { renderOwnView(); } catch (e) { /* ignore */ } return; }
+    State.activeSiteId = String(id);
+    State.meta.activeSiteId = String(id);
+    if (DB.db || DB.fallback) idbPut('meta', { key: 'activeSiteId', value: String(id) }).catch(() => {});
+    post('site', { site: String(id) });
+    quietFor(1500);
+    try { renderOwnView(); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- 강제 재계산 */
+  function trucks(q, load) {
+    if (q == null || !isFinite(q)) return '—';
+    const l = load && load > 0 ? load : 17;
+    return Math.ceil(q / l - 1e-9) + '대';
+  }
+  function applyText(r) {
+    const F1 = (x) => (x == null || !isFinite(x) ? '—' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: 1 }));
+    if (!r) return '물량·연동 적용 — 계산기를 열 수 없습니다.';
+    return '물량·연동 적용 완료 · 평균 ' + F1(r.h) + '전 · 석분 ' + F1(r.dust) + '루베(' + trucks(r.dust, r.load) + ')'
+      + ' · 골재 ' + F1(r.agg) + '루베(' + trucks(r.agg, r.load) + ')';
+  }
+  function firstCalcFrame() {
+    for (const id of ['p1', 'p2', 'p3', 'p4']) {
+      const el = $('#v1330Grid [data-panel="' + id + '"]');
+      if (!el) continue;
+      const sel = el.querySelector('[data-pview]');
+      if (!sel || !CALC_VIEWS.includes(sel.value)) continue;
+      const fr = el.querySelector('iframe');
+      if (fr && fr.contentWindow && fr.contentWindow.__FM && fr.contentWindow.__FM.applyQuant) return fr;
+    }
+    return null;
+  }
+  function doApply() {
+    let r = null;
+    /* 분할 작업대에서는 부모 문서의 계산기 상태가 마지막으로 열었던 값이라,
+       첫 번째 계산 패널의 현재 값으로 다시 계산해 저장한다(다른 패널은 알림을 받아 다시 그린다). */
+    if (!EMBED && State.screen === 'split') {
+      const fr = firstCalcFrame();
+      if (fr) { try { r = fr.contentWindow.__FM.applyQuant(); } catch (e) { r = null; } }
+      post('apply', {});
+      return { r, text: applyText(r) };
+    }
+    try { r = window.__FM && __FM.applyQuant ? __FM.applyQuant() : null; } catch (e) { r = null; }
+    if (!EMBED) {
+      $$('#v1330Grid iframe').forEach((f) => { try { f.contentWindow.postMessage({ t: 'fm1330:apply' }, location.origin); } catch (e) { /* ignore */ } });
+    }
+    post('apply', {});
+    return { r, text: applyText(r) };
+  }
+
+  /* ---------------------------------------------------------------- 부모: 작업대 */
+  function updateTop() {
+    const site = State.sites.get(String(State.activeSiteId));
+    const name = $('#v1330SiteName');
+    const sub = $('#v1330SiteSub');
+    if (name) name.textContent = site ? site.siteName : '현장 없음';
+    if (sub) sub.textContent = site ? (site.siteId + ' · ' + normStatus(site.status) + ' · ⑥→② 실시간 연동') : '현장 리스트에서 현장을 선택하세요';
+    $$('#screen-split [data-split]').forEach((b) => {
+      const on = Number(b.dataset.split) === cfg.n;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    $$('#screen-split [data-v1330-refresh]').forEach((b) => { b.disabled = !site; });
+  }
+
+  function frameSrc(view, id) {
+    const base = location.href.split('?')[0].split('#')[0];
+    return base + '?embed=1&view=' + encodeURIComponent(view) + '&panel=' + encodeURIComponent(id) + '&v=' + VERSION;
+  }
+
+  function viewOptions(cur) {
+    return VIEWS.map(([v, label]) => '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + label + '</option>').join('');
+  }
+
+  function panelHTML(id, i) {
+    return '<div class="v1330-panel" data-panel="' + id + '">'
+      + '<div class="v1330-ph"><span class="v1330-pn">' + (i + 1) + '</span>'
+      + '<select class="v1330-pv" data-pview="' + id + '" aria-label="' + (i + 1) + '번 분할 화면 선택">' + viewOptions(cfg.views[i]) + '</select>'
+      + '<button type="button" class="v1330-refresh" data-v1330-refresh="' + id + '" title="물량·연동 적용 (이 화면 강제 재계산)">🔄</button>'
+      + '</div>'
+      + '<iframe data-pframe="' + id + '" title="분할 화면 ' + (i + 1) + '"></iframe>'
+      + '</div>';
+  }
+
+  function buildPanels() {
+    const grid = $('#v1330Grid');
+    if (!grid) return;
+    grid.dataset.n = String(cfg.n);
+    const ids = ['p1', 'p2', 'p3', 'p4'].slice(0, cfg.n);
+    $$('.v1330-panel', grid).forEach((el) => { if (!ids.includes(el.dataset.panel)) el.remove(); });
+    ids.forEach((id, i) => {
+      let el = grid.querySelector('[data-panel="' + id + '"]');
+      if (!el) {
+        grid.insertAdjacentHTML('beforeend', panelHTML(id, i));
+        el = grid.querySelector('[data-panel="' + id + '"]');
+        const fr = el.querySelector('iframe');
+        fr.addEventListener('load', () => { fr.dataset.loaded = '1'; });
+        fr.addEventListener('error', () => {
+          if (!el.querySelector('.v1330-fail')) el.insertAdjacentHTML('beforeend', '<div class="v1330-fail">이 화면을 열지 못했습니다. 1분할에서 확인해 주세요.</div>');
+        });
+        fr.src = frameSrc(cfg.views[i], id);
+      } else {
+        const sel = el.querySelector('[data-pview]');
+        if (sel && sel.value !== cfg.views[i]) sel.value = cfg.views[i];
+        const pn = el.querySelector('.v1330-pn');
+        if (pn) pn.textContent = String(i + 1);
+      }
+      cfg.views[i] = cfg.views[i] || VIEWS[i][0];
+    });
+  }
+
+  function setPanelView(id, view) {
+    const i = ['p1', 'p2', 'p3', 'p4'].indexOf(id);
+    if (i < 0 || i >= cfg.n || !isView(view)) return;
+    cfg.views[i] = view;
+    saveCfg();
+    const el = $('#v1330Grid [data-panel="' + id + '"]');
+    const fr = el ? el.querySelector('iframe') : null;
+    if (!fr) return;
+    if (fr.dataset.loaded === '1') {
+      try { fr.contentWindow.postMessage({ t: 'fm1330:view', view }, location.origin); } catch (e) { fr.src = frameSrc(view, id); }
+    } else {
+      fr.src = frameSrc(view, id);
+    }
+  }
+
+  function setCount(n) {
+    n = [1, 2, 3, 4].includes(Number(n)) ? Number(n) : 1;
+    if (cfg.n === n) return;
+    cfg.n = n;
+    saveCfg();
+    if (n === 1) {
+      reloadStore().then(() => {
+        try { if (State.activeSiteId) activateSite(State.activeSiteId, false); } catch (e) { /* ignore */ }
+        go('calc');
+      });
+      return;
+    }
+    showSplit();
+  }
+
+  function showSplit() {
+    if (EMBED || !State.booted) return;
+    if (State.screen === 'calc' && (State.save.pending || State.save.timer)) { try { Store.flush(); } catch (e) { /* ignore */ } }
+    State.screen = 'split';
+    SCREENS.forEach((s) => { const el = document.getElementById('screen-' + s); if (el) el.hidden = true; });
+    const sw = $('#screen-split');
+    if (sw) sw.hidden = false;
+    document.documentElement.classList.add('v1330-split-on');
+    buildPanels();
+    updateTop();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function hideSplit() {
+    const sw = $('#screen-split');
+    if (sw) sw.hidden = true;
+    document.documentElement.classList.remove('v1330-split-on');
+    /* 작업대를 떠나면 iframe을 비워 메모리를 돌려준다(다시 열면 새로 그린다). */
+    const grid = $('#v1330Grid');
+    if (grid && grid.children.length) grid.innerHTML = '';
+  }
+
+  /* ---------------------------------------------------------------- 부모: 상단 바 */
+  function barHTML() {
+    return '<div class="v1330-bar" id="v1330Bar">'
+      + '<div class="v1330-modes" role="group" aria-label="화면 분할">'
+      + [1, 2, 3, 4].map((n) => '<button type="button" data-split="' + n + '" aria-pressed="false">' + n + '분할</button>').join('')
+      + '</div>'
+      + '<button type="button" class="v1330-apply" id="v1330Apply" title="모든 계산 캐시를 지우고 ⑥·②·⑧을 다시 계산해 저장합니다">🔄 <span class="v1330-long">물량·연동 적용</span><span class="v1330-short">연동 적용</span></button>'
+      + '</div>';
+  }
+
+  function mountBar() {
+    if (EMBED || $('#v1330Bar')) return;
+    const host = $('#screen-calc .calc-head');
+    if (!host) return;
+    host.insertAdjacentHTML('afterend', barHTML());
+    syncBar();
+  }
+  function syncBar() {
+    $$('#v1330Bar [data-split]').forEach((b) => {
+      const on = Number(b.dataset.split) === cfg.n;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function bindUI() {
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const sp = t.closest('[data-split]');
+      if (sp) { e.preventDefault(); setCount(Number(sp.dataset.split)); return; }
+      if (t.closest('#v1330Apply') || t.closest('[data-v1330-apply]')) {
+        e.preventDefault();
+        const out = doApply();
+        try { toast(out.text); } catch (err) { /* ignore */ }
+        return;
+      }
+      if (t.closest('[data-v1330-home]')) { e.preventDefault(); go('home'); return; }
+      const rf = t.closest('[data-v1330-refresh]');
+      if (rf) { e.preventDefault(); applyPanel(rf.dataset.v1330Refresh); return; }
+    }, true);
+    document.addEventListener('change', (e) => {
+      const sel = e.target;
+      if (sel && sel.dataset && sel.dataset.pview) setPanelView(sel.dataset.pview, sel.value);
+    });
+  }
+
+  function frameOf(id) {
+    const el = $('#v1330Grid [data-panel="' + id + '"]');
+    return el ? el.querySelector('iframe') : null;
+  }
+
+  function applyPanel(id) {
+    const fr = frameOf(id);
+    let r = null;
+    try { if (fr && fr.contentWindow && fr.contentWindow.__FM && fr.contentWindow.__FM.applyQuant) r = fr.contentWindow.__FM.applyQuant(); } catch (e) { r = null; }
+    if (!r) {
+      try { fr.contentWindow.postMessage({ t: 'fm1330:apply' }, location.origin); } catch (e) { /* ignore */ }
+      try { toast('이 패널의 물량·연동을 다시 계산했습니다.'); } catch (e) { /* ignore */ }
+      return;
+    }
+    try { toast(applyText(r)); } catch (e) { /* ignore */ }
+    post('apply', {});
+  }
+
+  /* ---------------------------------------------------------------- idbPut 알림 연결 */
+  function hookQueue() {
+    /* 작업대를 보는 동안 부모 문서의 계산기 스냅샷은 오래된 값이다.
+       화면을 닫을 때(pagehide) 그 값이 저장되어 패널의 최신 값을 덮지 않게 막는다. */
+    try {
+      const base = Store.queueSave;
+      Store.queueSave = function (snap) {
+        if (!EMBED && State.screen === 'split') return true;
+        return base.apply(this, arguments);
+      };
+    } catch (e) { /* ignore */ }
+  }
+
+  function hookStore() {
+    try {
+      const base = idbPut;
+      idbPut = function (store, value) {
+        return base.call(this, store, value).then((r) => {
+          try {
+            if ((store === 'sites' || store === 'logs') && Date.now() >= quietUntil) {
+              post('changed', { store, key: String((value && (value.siteId || value.logId)) || '') });
+            }
+          } catch (e) { /* ignore */ }
+          return r;
+        });
+      };
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- go() 연결 */
+  let wrapped = false;
+  function hookGo() {
+    if (wrapped) return;
+    wrapped = true;
+    go = function (screen, opts) {
+      if (EMBED) return goBase(screen, opts);
+      if (screen === 'split') screen = 'calc';
+      if (screen === 'calc' && cfg.n > 1 && State.booted) { showSplit(); return; }
+      hideSplit();
+      return goBase(screen, opts);
+    };
+  }
+
+  /* ---------------------------------------------------------------- ⑥ PC 2열 균형
+     기본 순서(규격 → 기본 구배 → 주변 환경 → 평면도)를 2열로 나누면
+     기본 구배(긴 카드) 옆에 규격(짧은 카드)만 남아 왼쪽이 비어 보인다.
+     주변 환경을 기본 구배 앞으로 옮겨 두 열 높이를 맞춘다.
+     단, 사용자가 ⑥ 블록을 길게 눌러 직접 바꾼 순서가 있으면 그 순서를 그대로 둔다. */
+  function savedOrder(tabName) {
+    try {
+      const raw = localStorage.getItem('fm_v13_ui_layout_v1');
+      const o = raw ? JSON.parse(raw) : null;
+      const g = o && o.groups ? o.groups['calc.main:' + tabName] : null;
+      return Array.isArray(g) ? g : [];
+    } catch (e) { return []; }
+  }
+  function tuneLevelOrder() {
+    if (EMBED || State.screen !== 'calc') return;
+    if (!window.matchMedia || !window.matchMedia('(min-width:1024px)').matches) return;
+    if (document.documentElement.dataset.fmLayout === 'mobile') return;
+    if (document.documentElement.dataset.fmEmbed === '1') return;
+    if (document.documentElement.classList.contains('v1327-dragging')) return;
+    const m = $('#main');
+    if (!m) return;
+    const tabNow = (window.__FM && __FM.getTab) ? __FM.getTab() : '';
+    if (tabNow === 'level') {
+      if (savedOrder(tabNow).length) return;
+      const env = document.getElementById('v1329env');
+      const set = document.getElementById('v1329settings');
+      if (!env || !set || env.parentNode !== m || set.parentNode !== m) return;
+      if (set.compareDocumentPosition(env) & Node.DOCUMENT_POSITION_FOLLOWING) m.insertBefore(env, set);
+      return;
+    }
+    if (tabNow === 'volume') {
+      if (savedOrder(tabNow).length) return;
+      const vol = document.getElementById('v131vol');
+      const simple = document.getElementById('simple');
+      if (!vol || !simple || vol.parentNode !== m || simple.parentNode !== m) return;
+      /* 입력칸 + 총물량 요약을 왼쪽, 석분·골재 카드를 오른쪽 열로 보낸다. */
+      if (vol.compareDocumentPosition(simple) & Node.DOCUMENT_POSITION_FOLLOWING) m.insertBefore(simple, vol);
+      return;
+    }
+  }
+  let tuneTimer = 0;
+  function watchLevelOrder() {
+    if (EMBED) return;
+    const m = $('#main');
+    if (!m) return;
+    try {
+      new MutationObserver(() => {
+        clearTimeout(tuneTimer);
+        tuneTimer = setTimeout(tuneLevelOrder, 140);
+      }).observe(m, { childList: true });
+    } catch (e) { /* ignore */ }
+    window.addEventListener('resize', () => {
+      clearTimeout(tuneTimer);
+      tuneTimer = setTimeout(tuneLevelOrder, 260);
+    });
+  }
+
+  /* ---------------------------------------------------------------- ⑥ 입력 즉시 캐시 무효화 */
+  function watchLevelInputs() {
+    if (EMBED) return;
+    const inv = () => { try { if (window.__FM && __FM.invalidate) __FM.invalidate(); } catch (err) { /* ignore */ } };
+    document.addEventListener('input', (e) => { if (e.target && e.target.closest && e.target.closest('#screen-calc')) inv(); }, true);
+    document.addEventListener('change', (e) => { if (e.target && e.target.closest && e.target.closest('#screen-calc')) inv(); }, true);
+  }
+
+  /* ---------------------------------------------------------------- 부팅 */
+  function start() {
+    loadCfg();
+    initBus();
+    hookStore();
+    hookQueue();
+    hookGo();
+    bindUI();
+    if (EMBED) {
+      let n = 0;
+      const tick = () => {
+        if (State.booted || n++ > 80) { enterEmbed(); return; }
+        setTimeout(tick, 100);
+      };
+      tick();
+    } else {
+      mountBar();
+      watchLevelInputs();
+      watchLevelOrder();
+      updateTop();
+    }
+  }
+
+  const api = {
+    version: VERSION,
+    embed: EMBED,
+    panel: PANEL,
+    config: () => ({ n: cfg.n, views: cfg.views.slice() }),
+    setCount,
+    setView,
+    getView: () => VIEW,
+    setSite,
+    apply: doApply,
+    applyText,
+    reload: reloadStore,
+    showSplit,
+    hideSplit,
+    post,
+    views: () => VIEWS.slice(),
+    buildPanels,
+    mountBar,
+    _quiet: (ms) => quietFor(ms),
+    _debug: () => ({ embed: EMBED, panel: PANEL, view: VIEW, cfg: { n: cfg.n, views: cfg.views.slice() }, editing: editingNow() }),
+  };
+  start();
+  return api;
+})();
+window.FM1330 = FM1330;
+
 /* ---------------------------------------------------------------- start */
 paintHomeGrid();
 bindGlobal();
 boot();
-setTimeout(() => { try { v1318.lateBoot(); } catch (e) { /* ignore */ } }, 900);
+setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot(); } catch (e) { /* ignore */ } }, 900);
 
 })();
 
