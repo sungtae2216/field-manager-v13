@@ -25355,6 +25355,21 @@ const FM1330 = (() => {
     document.addEventListener('change', (e) => { if (e.target && e.target.closest && e.target.closest('#screen-calc')) inv(); }, true);
   }
 
+  /* ---------------------------------------------------------------- 첫 화면 보정
+     앱을 다시 열 때 저장된 탭이 ②이면 '총물량' 요약이 첫 그리기에서 '—'로 남는
+     (V13.29까지 있던) 현상이 있다. 탭을 다시 그리면 정상값이 나오므로,
+     부팅 직후 값이 비어 있을 때만 한 번 다시 그린다(입력 중이면 건드리지 않는다). */
+  function nudgeFirstRender() {
+    setTimeout(() => {
+      try {
+        if (!window.__FM || !__FM.getTab || __FM.getTab() !== 'volume') return;
+        if (__FM.isOpen && __FM.isOpen()) return;
+        const el = document.querySelector('#simple');
+        if (el && /—루베/.test(el.innerText)) __FM.render();
+      } catch (e) { /* ignore */ }
+    }, 1500);
+  }
+
   /* ---------------------------------------------------------------- 부팅 */
   function start() {
     loadCfg();
@@ -25364,6 +25379,7 @@ const FM1330 = (() => {
     hookFlush();
     hookGo();
     bindUI();
+    nudgeFirstRender();
     if (EMBED) {
       let n = 0;
       const tick = () => {
