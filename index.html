@@ -25321,10 +25321,36 @@ const FM1330 = (() => {
     });
   }
 
-  /* ---------------------------------------------------------------- ⑥ 입력 즉시 캐시 무효화 */
+  /* ---------------------------------------------------------------- ⑥ 입력 즉시 캐시 무효화
+     값을 넣거나 고칠 때마다 계산 캐시를 비우고, ⑥ 안의 '② 물량 연동' 카드를 조금 뒤에 다시 그린다.
+     (입력 중인 칸은 v1329QuantRefresh가 건드리지 않는다) */
+  let qTimer = 0;
+  function refreshQuantSoon() {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => {
+      try { if (window.__FM1329Q && __FM1329Q.refresh) __FM1329Q.refresh(); } catch (err) { /* ignore */ }
+    }, 320);
+  }
+  function hookFlush() {
+    /* 숫자 키패드·측정 팝업은 input 이벤트가 없으므로, 저장이 끝날 때도 카드를 맞춘다. */
+    try {
+      const base = Store.flush;
+      Store.flush = function () {
+        const out = base.apply(this, arguments);
+        try {
+          if (out && typeof out.then === 'function') out.then(() => refreshQuantSoon(), () => {});
+          else refreshQuantSoon();
+        } catch (err) { /* ignore */ }
+        return out;
+      };
+    } catch (err) { /* ignore */ }
+  }
   function watchLevelInputs() {
     if (EMBED) return;
-    const inv = () => { try { if (window.__FM && __FM.invalidate) __FM.invalidate(); } catch (err) { /* ignore */ } };
+    const inv = () => {
+      try { if (window.__FM && __FM.invalidate) __FM.invalidate(); } catch (err) { /* ignore */ }
+      refreshQuantSoon();
+    };
     document.addEventListener('input', (e) => { if (e.target && e.target.closest && e.target.closest('#screen-calc')) inv(); }, true);
     document.addEventListener('change', (e) => { if (e.target && e.target.closest && e.target.closest('#screen-calc')) inv(); }, true);
   }
@@ -25335,6 +25361,7 @@ const FM1330 = (() => {
     initBus();
     hookStore();
     hookQueue();
+    hookFlush();
     hookGo();
     bindUI();
     if (EMBED) {
