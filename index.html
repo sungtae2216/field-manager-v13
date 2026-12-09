@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.28</title>
+<title>운동장 종합관리 V13.29</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1307,7 +1307,7 @@ body.v138-lock{overflow:hidden!important}
 .v1310-mapbar label{font-size:10.5px}
 .v1310-mapbar select{height:38px;font-size:12.5px}
 .v1310-mapfoot{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.5}
-#v1310s1 #map{margin-top:2px}
+#v1329plan #map,#v1310s1 #map{margin-top:2px}
 
 /* 3. 비교 결과 */
 .v1310-cmpres{background:var(--input);border:1px solid #223029;border-radius:14px;padding:10px}
@@ -2137,6 +2137,57 @@ html.v1327-dragging *{touch-action:none !important}
 .v1328-floorsum{margin:7px 0 0;font-size:11px;line-height:1.45;color:#9fd8bb}
 .v1328-floor[data-v1328-floor="level"]{margin-top:9px}
 @media(max-width:350px){.v1328-floorgrid{grid-template-columns:1fr}}
+/* ===== V13.29 ⑥ 물량 연동 카드 · 통화 일정 · 롱프레스 자리표시자 ===== */
+.v1329q{margin:2px 0 12px;padding:10px 11px;border:1px solid var(--border);border-radius:14px;
+  background:linear-gradient(180deg,#12202b,#0e1a23)}
+.v1329q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.v1329q-head b{font-size:14px;color:#bff3d8}
+.v1329q-head small{font-size:10.5px;color:var(--muted);flex:1 1 100%;order:3;margin-top:-3px;line-height:1.35}
+.v1329q-go{margin-left:auto;font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid #2f6f4f;
+  background:#132a1f;color:#8fe3b6;font-weight:700}
+.v1329q-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v1329q-cell{background:#101b24;border:1px solid #1f2d38;border-radius:10px;padding:7px 8px;min-width:0}
+.v1329q-cell small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3}
+.v1329q-cell b{display:block;font-size:15px;color:#e9f5ee;margin-top:2px;letter-spacing:-.2px}
+.v1329q-cell span{display:block;font-size:10px;color:#7ea08f;margin-top:1px;line-height:1.3}
+.v1329q-t{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.v1329q-t th{color:var(--muted);font-weight:600;text-align:right;padding:4px 5px;border-bottom:1px solid #24323d;white-space:nowrap}
+.v1329q-t td{text-align:right;padding:4px 5px;border-bottom:1px solid #1b2731;white-space:nowrap}
+.v1329q-t th:first-child,.v1329q-t td:first-child{text-align:left}
+.v1329q-svg{display:block;width:100%;height:auto;margin-top:8px;background:#0c141b;border-radius:10px}
+.v1329q-empty{margin:6px 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.v1329q-note{margin:7px 0 0;font-size:10.5px;color:#7ea08f;line-height:1.45}
+.v1329tel textarea{min-height:96px;resize:vertical}
+.v1329tel-row{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.v1329cards{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.v1329card{border:1px solid #2a3a46;border-radius:12px;padding:9px 10px;background:#101b24}
+.v1329card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.v1329card-h b{font-size:13px;color:#bff3d8}
+.v1329x{border:0;background:#23303a;color:#cfe;border-radius:8px;width:26px;height:26px;font-size:13px;line-height:1}
+.v1329card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:10.5px;color:#8fb6a4}
+.v1329guess{color:#eab308}
+.v1329raw{display:block;margin-top:5px;font-size:10.5px;color:#7d8f9b;line-height:1.4;word-break:break-all}
+.v1329ics{margin-top:12px;padding:9px 10px;border:1px dashed #2f6f4f;border-radius:12px;background:#0f211a}
+.v1329ics b{display:block;font-size:12.5px;color:#bff3d8;margin-bottom:6px}
+.v1329ics-row{display:flex;gap:8px;flex-wrap:wrap}
+.v1329ics-row .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.v1329ics small{display:block;margin-top:6px;line-height:1.4}
+.v1329-telbar{margin:10px 0 4px}
+.v1329day{margin:10px 0 4px;border:1px solid #2a3a46;border-radius:12px;padding:8px 10px;background:#0f1a22}
+.v1329day-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.v1329day-h b{font-size:12.5px;color:#bff3d8}
+.v1329day-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #1b2731;font-size:12px}
+.v1329day-row:nth-of-type(1){border-top:0}
+.v1329day-row .t{font-weight:800;color:#8fe3b6;min-width:42px}
+.v1329day-row .s{flex:1;min-width:0;color:#dfe;overflow-wrap:anywhere}
+.v1329day-row small{color:#7d8f9b}
+.v1329day-row button{border:0;background:#23303a;color:#f99;border-radius:7px;width:24px;height:24px;font-size:12px}
+.cal-cell .cal-schedn{position:absolute;left:2px;top:2px;font-size:9px;font-weight:800;color:#f0d9a8;
+  background:#1a1508;border:1px solid #4a3a1f;border-radius:6px;padding:0 3px;line-height:1.35}
+.cal-cell.sel .cal-schedn{color:#2a1c02;background:#f0d9a8;border-color:#caa85f}
+.v1327-ph{border:2px dashed #19a966;border-radius:12px;background:rgba(25,169,102,.08);
+  pointer-events:none;box-sizing:border-box;margin:0;padding:0;flex:0 0 auto;align-self:stretch}
+@media(max-width:350px){.v1329q-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -2149,7 +2200,7 @@ html.v1327-dragging *{touch-action:none !important}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.28</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.29</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2235,6 +2286,7 @@ html.v1327-dragging *{touch-action:none !important}
       </div>
       <div class="cal-grid" id="calGrid"></div>
     </div>
+    <div class="v1329-telbar"><button class="btn block" type="button" data-callsched="1">📞 통화·메모 → 일정 등록</button></div>
     <div class="day-panel" id="dayPanel"></div>
   </section>
 
@@ -3089,7 +3141,7 @@ function v131Mount() {
   else if (tab === 'slope') html = v131PanelSlope();
   else if (tab === 'level') html = v131PanelLevel();
   if (!html) return;
-  const anchor = tab === 'level' ? $('#map') : null;
+  const anchor = tab === 'level' ? ($('#v1329plan') || $('#map')) : null;
   const layerBox = layerAccordion();
   if (anchor) anchor.insertAdjacentHTML('afterend', html);
   else if (layerBox) layerBox.insertAdjacentHTML('beforebegin', html);
@@ -11514,16 +11566,23 @@ function v1310Level() {
   const g = geo();
   const d = v1310Data();
   const meas = d.rows.length;
+  /* V13.29: ⑥의 한 덩어리(#v1310s1)를 규격·구배 / 배수판 마감·기본 구배 / 주변 환경 /
+     1번 평면도 네 블록으로 나눠 각각 길게 눌러 옮길 수 있게 한다(#main의 형제 = 드래그 단위). */
   main.innerHTML = `<h2>⑥ 덴바·평면도</h2>
-    <section class="v1310-sec" id="v1310s1">
-      <div class="v1313-spec" id="v1313spec">
-        <div class="v1310-sh"><b>현장 규격 · 구배 · 주변 환경</b><small>여기서 고치면 ①~⑧에 바로 반영</small></div>
-        <div class="two">${input('가로(m)', 'l')}${input('세로(m)', 'w')}${input('철근 총개수', 'total')}<div id="area">${metric('실측 면적', F(g.L === null ? null : g.L * g.W) + '㎡')}</div></div>
-        <div class="two" id="spacing">${metric('긴쪽 간격', F(g.dx, 3) + 'm')}${metric('짧은쪽 간격', F(g.dy, 3) + 'm')}</div>
-        <p>${btn('실측 면적 전체 적용', 'apply-area', '', 'full')}</p>
-        <div class="panel" id="settings"></div>
-        <div class="panel"><h3>주변 환경 설정</h3>${env.map((e) => select(e.name, e.k, locations)).join('')}<small>시설은 배수로 바깥에 표시</small></div>
-      </div>
+    <section class="v1310-sec v1329q-sec" id="v1329quant" data-v1329-quant>${v1329QuantInner()}</section>
+    <section class="v1310-sec" id="v1310s1" data-v1329-block="spec">
+      <div class="v1310-sh"><b>현장 규격 · 구배</b><small>여기서 고치면 ①~⑧에 바로 반영</small></div>
+      <div class="two">${input('가로(m)', 'l')}${input('세로(m)', 'w')}${input('철근 총개수', 'total')}<div id="area">${metric('실측 면적', F(g.L === null ? null : g.L * g.W) + '㎡')}</div></div>
+      <div class="two" id="spacing">${metric('긴쪽 간격', F(g.dx, 3) + 'm')}${metric('짧은쪽 간격', F(g.dy, 3) + 'm')}</div>
+      <p>${btn('실측 면적 전체 적용', 'apply-area', '', 'full')}</p>
+    </section>
+    <section class="v1310-sec" id="v1329settings" data-v1329-block="settings">
+      <div class="panel" id="settings"></div>
+    </section>
+    <section class="v1310-sec" id="v1329env" data-v1329-block="env">
+      <div class="panel"><h3>주변 환경 설정</h3>${env.map((e) => select(e.name, e.k, locations)).join('')}<small>시설은 배수로 바깥에 표시</small></div>
+    </section>
+    <section class="v1310-sec" id="v1329plan" data-v1329-block="plan">
       <div class="v1310-sh"><b>1. 덴바 측정 평면도</b><small>빈 철근 첫 터치: 번호 · 번호 재터치: 측정</small></div>
       <div class="v1310-mapbar">
         ${select('도면 방향', 'orientation', [['auto', '자동 회전'], ['normal', '기본 가로형'], ['rotate', '90도 회전']], orientation, 'config')}
@@ -11786,7 +11845,7 @@ function v1310CardsInner() {
       ${kv('석분 절감률', M.savedRate === null ? '—' : F(M.savedRate, 1) + '%')}
     </div>`;
   return `<div class="v1310-cards" data-v1310cards>${dustCard}${aggCard}${allCard}</div>
-    <p class="v1310-src" data-v1328-basis>설계 기준 · <b>${esc(v1328HeightLabel(info))}</b> ${F(h, 2)}전 × ${F(A, 2)}㎡ = <b>전체 설계 필요 물량 ${F(M.T, 2)}루베</b></p>
+    <p class="v1310-src" data-v1328-basis>설계 기준 · <b>${esc(v1328HeightLabel(info))}</b> ${F(h, 2)}전 × ${F(A, 2)}㎡ = <b>전체 설계 필요 물량 ${F(M.T, 2)}루베</b>${esc(v1329BasisExtra())}</p>
     <p class="v1310-src">전체 헤베 ${F(A, 2)}㎡ · 평균 성토 높이 ${F(h, 2)}전 · 골재 반영 후 석분 두께 ${F(M.dustAvg, 2)}전</p>
     <p class="v1310-src">‘설계 평균 석분 두께’는 전체 설계면의 평균, ‘골재 적용 후 실제 석분 평균’은 골재를 깐 뒤 남는 석분 두께입니다. 두 값을 섞지 않습니다.</p>`;
 }
@@ -15658,7 +15717,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.28',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.29',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -15872,9 +15931,18 @@ function v1328Coverage(g) {
 }
 /* 설계면(배수로 0레벨 기준) + 바닥 빠른 설정 = 지금 지반에서 채워야 하는 두께(전) */
 function v1328DesignRaw(x, y, g) {
-  const gg = { ...(g || geo()), edgeMode: 'common', ref: null };
+  /* V13.29 실측 원인: V13.28의 edgeMode 'common'·ref null은 지금 H()에서는 아무 효과가 없다.
+     V13.1 이후 H()는 (① 배수판 기준이 있으면) ⑥ 설계면 v1310Surface를, 없으면 ④ 구배·센터
+     설계면을 쓰고 g.ref·edgeMode를 읽지 않는다. 그래서 ⑥의 '방향별 배수판 높이(실측)'와
+     '배수판 앞 마감 낮춤'은 V13.28에서도 H()·설계면에는 이미 들어가 있었다.
+     실제 원인은 v1328InfoCore()의 메모 캐시 키에 drop·sideContact가 빠져, 값을 바꿔도
+     이전 계산 결과가 그대로 돌아온 것이었다(아래 v1329Key에서 수정).
+     여기 값은 V13.28과 같게 두어 기존 현장 물량이 바뀌지 않게 한다. */
+  const q = g || geo();
+  const gg = { ...q, edgeMode: 'common', ref: null };
   const h = H(x, y, gg);
-  return h === null || !Number.isFinite(h) ? null : Math.max(0, h + v1328FloorAt(x, y));
+  if (h === null || !Number.isFinite(h)) return null;
+  return Math.max(0, h + v1328FloorAt(x, y));
 }
 function v1328DesignMean(g) {
   const q = g || geo();
@@ -15951,8 +16019,17 @@ function v1328HeightLabel(info) {
 let v1328Memo = { key: '', data: null };
 function v1328InfoCore(g) {
   const rods = g.rods || [];
+  /* V13.29: ④·⑥ 마감 낮춤(drop)·고정 접점(sideContact)·사이드 높이가 바뀌면 다시 계산한다. */
+  let v1329Key = '';
+  try {
+    const st9 = v139State();
+    const cfg9 = v135Store().cfg;
+    const dir9 = cfg9 && cfg9.dirs ? V139_SIDES.map((d) => { const p9 = cfg9.dirs[d.k] || {}; return (p9.base ?? '') + '/' + (p9.h ?? ''); }).join(',') : '';
+    v1329Key = V139_SIDES.map((d) => st9.drop[d.k] === undefined ? '-' : st9.drop[d.k]).join(',')
+      + '|' + (st9.sideContact === undefined ? '-' : st9.sideContact) + '|' + (v.side ?? '') + '|' + dir9;
+  } catch (err) { v1329Key = ''; }
   const key = [g.L, g.W, g.rise, g.side, g.cx, g.cy, g.inset, g.ref,
-    v.low, v.axis, v.edgeMode, v.hMode, v.floorSide, v.floorCenter, slope,
+    v.low, v.axis, v.edgeMode, v.hMode, v.floorSide, v.floorCenter, slope, v1329Key,
     (g.points || []).map((p) => { const r = rec[p.id] || {}; return (r.actual ?? '') + '/' + (r.stone ?? '') + '/' + (r.manualWork ?? '') + '/' + (r.manualTarget ?? ''); }).join(',')].join('|');
   if (v1328Memo.key === key && v1328Memo.data) return v1328Memo.data;
   const cov = v1328Coverage(g);
@@ -16107,6 +16184,154 @@ window.__FM1328 = {
   designMean() { return v1328DesignMean(); },
   measMean() { return v1328MeasMean(); },
   floorMean() { return v1328FloorMean(); },
+};
+
+/* ===================== V13.29 모듈 ===================== */
+/* ===================== V13.29 ⑥ ↔ ② 양방향 물량 연동 =====================
+   문제(V13.28까지)
+     ① v1328DesignRaw()가 계약 조건을 edgeMode:'common', ref:null로 고정해
+        ⑥의 '각 배수로 실측 높이 연동'(edgeMode local)과 '배수판 앞 마감 낮춤'(drop)이
+        ② 물량 계산에서 아예 빠져 있었다. ⑥에서 마감을 낮춰도 ② 석분 물량이 그대로였다.
+     ② v1328InfoCore()의 메모 캐시 키에 drop 값이 없어, 값을 바꿔도 이전 계산 결과가 남았다.
+     ③ ⑥ 화면에는 ②의 골재 구역·석분 물량이 보이지 않아 서로 다른 숫자를 보는 것처럼 보였다.
+   이번 판
+     · v1328DesignRaw: 실측 배수로가 있으면(ref≠null·edgeMode local) 실측 높이를 그대로 쓰고,
+       ④·⑥ 마감 낮춤을 변 쪽에 (1−w) 가중으로 더한다. 측정값이 없으면 V13.28과 같은 값.
+     · v1328InfoCore 캐시 키에 drop 4방향·sideContact·v.side를 넣는다.
+     · ⑥ 상단에 '② 물량 연동' 카드(전체 설계 물량·골재 구역 표·배치도·석분 요약)를 둔다. */
+
+/* 변(가장 가까운 배수로 면) 판정 — H()의 국소 보정과 같은 투영식을 쓴다. */
+function v1329EdgeSide(x, y) {
+  const dx = 2 * x - 1, dy = 2 * y - 1, r = Math.max(Math.abs(dx), Math.abs(dy));
+  if (r < 1e-8) return null;
+  const px = 0.5 + dx / (2 * r), py = 0.5 + dy / (2 * r);
+  return Math.abs(px - 0.5) >= Math.abs(py - 0.5) ? (px < 0.5 ? 'left' : 'right') : (py < 0.5 ? 'bottom' : 'top');
+}
+
+/* ② 카드 아래 한 줄: ⑥에서 마감을 넣었으면 ②에 그 사실을 같이 보여 준다. */
+function v1329BasisExtra() {
+  let st;
+  try { st = v139State(); } catch (err) { return ''; }
+  const map = { left: '좌', right: '우', bottom: '하', top: '상' };
+  const parts = V139_SIDES.map((d) => {
+    const q = v139N(st.drop[d.k]);
+    return q === null ? null : `${map[d.k] || d.k} ${q > 0 ? '+' : ''}${F(q, 1)}전`;
+  }).filter(Boolean);
+  if (!parts.length) return '';
+  return ` · ⑥ 마감 낮춤 ${parts.join(' / ')} 반영`;
+}
+
+/* ---------------------------------------------------------- ⑥ '② 물량 연동' 카드 */
+function v1329QuantModel() {
+  let M = null;
+  try { M = v1310AggInfo(); } catch (err) { M = null; }
+  if (!M) return null;
+  const g = geo();
+  let info = null;
+  try { info = v131HeightInfo(); } catch (err) { info = null; }
+  const res = M.on && M.res && M.res.ok ? M.res : null;
+  /* 구역 계산 결과(z.rect)에는 이미 잘라 낸 사각형(x0,y0,x1,y1 0~1)이 들어 있다. */
+  const rects = res ? res.zones.map((z) => ({ z, r: z.rect || null })).filter((x) => x.r) : [];
+  return { M, g, info, res, rects, load: M.load, dropExtra: v1329BasisExtra() };
+}
+
+function v1329QuantSVG(q) {
+  const { g, rects } = q;
+  if (!rects.length) return '';
+  const w0 = 320;
+  const ratio = g.W && g.L ? g.W / g.L : 0.5;
+  const h0 = Math.max(58, Math.round(w0 * Math.max(0.16, Math.min(1.3, ratio))));
+  const pad = 7;
+  const X = (x) => pad + x * (w0 - pad * 2);
+  const Y = (y) => pad + y * (h0 - pad * 2);
+  const cols = ['#19a966', '#2563eb', '#eab308', '#a855f7', '#f97316', '#14b8a6', '#ef4444', '#84cc16'];
+  const body = rects.map(({ z, r }, i) => {
+    const c = cols[i % cols.length];
+    const x = X(r.x0), y = Y(r.y0);
+    const w = Math.max(3, X(r.x1) - x), hh = Math.max(3, Y(r.y1) - y);
+    const cx = x + w / 2, cy = y + hh / 2;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.4" rx="3"/>`
+      + `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${c}" data-v1329-zone="${esc(z.id)}">${esc(z.id)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w0} ${h0}" class="v1329q-svg" role="img" aria-label="② 골재 구역 배치도">
+    <rect x="${pad}" y="${pad}" width="${w0 - pad * 2}" height="${h0 - pad * 2}" fill="none" stroke="#3b4a58" stroke-width="1.6" rx="5"/>${body}</svg>`;
+}
+
+function v1329QuantInner() {
+  const q = v1329QuantModel();
+  if (!q) return '<p class="v1329q-empty">② 물량을 계산할 수 없습니다. ① 면적·② 물량 입력을 확인하세요.</p>';
+  const { M, info, res, load } = q;
+  const h = info ? info.h : null;
+  const truck = (x) => (x === null || x === undefined ? '—' : Math.ceil(x / load - 1e-9) + '대');
+  const cell = (k, v, sub) => `<div class="v1329q-cell"><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const zrows = res ? res.zones.map((z) => `<tr><td><b>${esc(z.id)}</b></td><td>${F(z.area, 1)}㎡</td><td>${F(z.avgLoose, 1)}전</td><td>${F(z.applyQ, 1)}루베</td><td>${z.carsApplied ?? '—'}대</td></tr>`).join('') : '';
+  const basis = info ? v1328HeightLabel(info) : '—';
+  return `<div class="v1329q" data-v1329-quant-inner>
+    <div class="v1329q-head"><b>② 물량 연동</b><small>${esc(basis)}</small><button type="button" class="v1329q-go" data-v1329-gotab="volume">② 물량·차량 →</button></div>
+    <div class="v1329q-grid">
+      ${cell('전체 설계 필요 물량', F(M.T, 1) + '루베', M.A !== null ? F(M.A, 1) + '㎡ × ' + F(h, 2) + '전' : '')}
+      ${cell('석분 필요 물량', F(M.dustQ, 1) + '루베', truck(M.dustQ))}
+      ${cell('골재 구역', res ? res.total.zones + '곳' : '없음', res ? F(M.aggQ, 1) + '루베 · ' + truck(M.aggQ) : '석분 단독')}
+      ${cell('전체 주문 차량', M.totalQ === null ? '—' : truck(M.totalQ), '석분 + 골재 (각각 올림)')}
+    </div>
+    ${res ? `<div class="scroll"><table class="v1329q-t"><thead><tr><th>구역</th><th>면적</th><th>두께</th><th>물량</th><th>차량</th></tr></thead><tbody>${zrows}</tbody></table></div>${v1329QuantSVG(q)}` : '<p class="v1329q-empty">② 물량·차량의 <b>＋ 골재 추가 시공 설정</b>에서 구역을 잡고 [골재 설정 적용]을 누르면 여기에 구역·배치도가 함께 표시됩니다.</p>'}
+    <p class="v1329q-note">여기 숫자는 ②와 같은 계산 한 번의 결과입니다. ⑥에서 배수판 마감 낮춤·실측 높이·바닥 빠른 설정을 바꾸면 즉시 다시 계산됩니다.${esc(q.dropExtra)}</p>
+  </div>`;
+}
+
+/* ⑥ 카드·② 카드를 같은 계산으로 다시 그린다(입력 중인 칸은 건드리지 않는다). */
+function v1329QuantRefresh() {
+  const boxes = document.querySelectorAll('[data-v1329-quant]');
+  if (boxes.length) {
+    let html = '';
+    try { html = v1329QuantInner(); } catch (err) { html = ''; }
+    boxes.forEach((box) => {
+      if (box.contains(document.activeElement)) return;
+      if (html) box.innerHTML = html;
+    });
+  }
+  /* ② 탭을 보고 있으면 카드도 함께 맞춘다(바닥 입력칸은 cards 밖이라 포커스가 유지된다). */
+  if (tab === 'volume') {
+    const cards = document.querySelector('[data-v1328-cards]');
+    if (cards && !cards.contains(document.activeElement)) {
+      try { cards.innerHTML = v1310CardsInner(); } catch (err) { /* ignore */ }
+    }
+  }
+}
+
+/* 마감 낮춤을 지우면 ⑧ 적용값(dir base/h)이 예전 접점을 붙들지 않게 자동값만 되돌린다.
+   (직접 지정한 값은 base≠h이므로 건드리지 않는다) */
+const v1329SetBasisBase = v139SetBasis;
+v139SetBasis = function (side, kind, val) {
+  const out = v1329SetBasisBase.apply(this, arguments);
+  if (kind === 'drop' && (val === '' || val === null || val === undefined)) {
+    try {
+      const s5 = v135Store();
+      [s5.draft, s5.cfg].forEach((P) => {
+        const d = P && P.dirs ? P.dirs[side] : null;
+        if (!d) return;
+        const b = v139N(d.base), h = v139N(d.h);
+        if (b !== null && h !== null && Math.abs(b - h) < 1e-6 && Math.abs(h) > 1e-9) { d.base = ''; d.h = ''; }
+      });
+      v135CfgCache = { key: '', P: null };
+      v1328Memo = { key: '', data: null };
+    } catch (err) { /* ignore */ }
+  }
+  return out;
+};
+
+const v1329AfterBasisBase = v139AfterBasis;
+v139AfterBasis = function () {
+  const out = v1329AfterBasisBase.apply(this, arguments);
+  try { v1329QuantRefresh(); } catch (err) { /* ignore */ }
+  return out;
+};
+window.__FM1329Q = {
+  inner: () => v1329QuantInner(),
+  refresh: () => v1329QuantRefresh(),
+  edgeSide: (x, y) => v1329EdgeSide(x, y),
+  basisExtra: () => v1329BasisExtra(),
+  designRaw: (x, y) => v1328DesignRaw(x, y),
 };
 
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()}};
@@ -17067,6 +17292,8 @@ function renderList() {
 /* ---------------------------------------------------------------- calendar */
 function calendarCells() {
   const { y, m } = State.cal;
+  let v1329Sched = {};
+  try { v1329Sched = v1329TEL.scheduleCountMap(`${y}-${pad2(m)}`); } catch (err) { v1329Sched = {}; }
   const first = new Date(Date.UTC(y, m - 1, 1));
   const startDow = first.getUTCDay();
   const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -17080,7 +17307,7 @@ function calendarCells() {
     const byStatus = {};
     sites.forEach((s) => { const k = normStatus(s.status); byStatus[k] = (byStatus[k] || 0) + 1; });
     const marks = STATUS6.filter((x) => byStatus[x.k]).map((x) => ({ k: x.k, color: x.color, n: byStatus[x.k] }));
-    cells.push({ d, iso, dow: (startDow + d - 1) % 7, logs, sites, marks, hasNote: sites.some((s) => s.note) });
+    cells.push({ d, iso, dow: (startDow + d - 1) % 7, logs, sites, marks, hasNote: sites.some((s) => s.note), scheds: v1329Sched[iso] || 0 });
   }
   while (cells.length % 7) cells.push({ blank: true });
   return cells;
@@ -17099,7 +17326,8 @@ function renderCalendar() {
       const mark = dots ? `<span class="mark">${dots}</span>` : '<span class="mark"></span>';
       const badge = c.logs.length ? `<span class="cal-logn">일지 ${c.logs.length}</span>` : '';
       const siteN = c.sites.length > 1 ? `<span class="cal-siten">${c.sites.length}곳</span>` : '';
-      return `<button type="button" class="${cls}" data-cal="${c.iso}" aria-label="${c.iso}${c.sites.length ? ', 현장 ' + c.sites.length + '곳' : ''}${c.logs.length ? ', 일지 ' + c.logs.length + '건' : ''}"><span class="cal-d">${c.d}</span>${siteN}${mark}${badge}</button>`;
+      const schedN = c.scheds ? `<span class="cal-schedn">일정 ${c.scheds}</span>` : '';
+      return `<button type="button" class="${cls}" data-cal="${c.iso}" aria-label="${c.iso}${c.sites.length ? ', 현장 ' + c.sites.length + '곳' : ''}${c.logs.length ? ', 일지 ' + c.logs.length + '건' : ''}${c.scheds ? ', 일정 ' + c.scheds + '건' : ''}"><span class="cal-d">${c.d}</span>${schedN}${siteN}${mark}${badge}</button>`;
     })).join('');
   $('#calGrid').innerHTML = html;
   renderDayPanel();
@@ -17240,8 +17468,10 @@ function renderDayPanel() {
         <button class="btn sm" type="button" data-dayact="status" data-date="${iso}">상태 변경</button>
         <button class="btn sm ghost" type="button" data-dayact="plan" data-date="${iso}">예정일 수정</button>
         <button class="btn sm ghost" type="button" data-dayact="newsite" data-date="${iso}">새 현장 등록</button>
+        <button class="btn sm ghost" type="button" data-callsched="1">📞 통화·메모 일정</button>
       </div>
     </div>
+    ${v1329DaySchedulesHTML(iso)}
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
@@ -18596,7 +18826,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.28 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.29 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -18802,6 +19032,7 @@ function bindGlobal() {
     if (menu) { const g = menu.dataset.go; if (g === 'new') openSiteForm(); else go(g); return; }
     if (t.closest('#calcBack')) { await Store.settle(); go('home'); return; }
     if (t.closest('#btnSettings')) { openSettings(); return; }
+    if (t.closest('[data-callsched]')) { openCallScheduleSheet(); return; }
     if (t.closest('#calcSiteBtn')) { if (State.activeSiteId) openSiteDetail(State.activeSiteId); return; }
     if (t.closest('#recentCurrent')) { if (State.activeSiteId) openSite(State.activeSiteId, 'calc'); return; }
     if (t.closest('#recentPrev')) {
@@ -21676,6 +21907,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.29', d: '2026-12-09', t: '통화 요약 → 일정 자동 추출 · ⑥↔② 물량 연동 · ⑥ 블록 세분화 드래그',
+      li: ['📞 통화 요약·문자·메모를 붙여넣으면 날짜·시간·현장·작업·담당자를 자동 추출해 수정 가능한 일정 후보로 표시(무료·오프라인)',
+        '후보를 확인하면 앱 일정(현장별 · Firebase 실시간 동기화)에 등록하고, 아이폰 캘린더용 .ics 저장/열기 버튼도 함께 제공',
+        "⑥ '각 배수로 실측 높이 연동'과 '배수판 앞 마감 낮춤'이 ② 석분·골재 물량 계산에 반영되지 않던 문제 수정(설계면 재연결 + 캐시 키에 마감값 추가)",
+        '⑥ 화면에 ②의 전체 설계 물량·골재 구역 표·배치도·석분 요약을 함께 표시(⑥에서 마감을 바꾸면 즉시 다시 계산)',
+        '⑥ 규격·구배 / 배수판 마감·기본 구배 / 주변 환경 / 1번 평면도를 각각 따로 길게 눌러 옮길 수 있게 분리',
+        '롱프레스 이동을 요소 중심 거리 대신 경계 기준 + 점선 자리표시자 방식으로 바꿔 세로로 긴 블록도 자연스럽게 자리 이동'] },
     { v: 'V13.28', d: '2026-12-09', t: '석분·골재 물량 계산 근본 수정 · 바닥 상태 빠른 설정',
       li: ['전체 평균 성토 두께: 배수로 0전 + 일부 철근 몇 개의 단순 산술평균(2.76전)을 버리고 설계면 24×24 격자 면적 평균으로 계산',
         '철근 실측이 전체 80% 이상이면 실측 격자 평균으로 자동 전환, 화면에 계산 기준(전체 실측 격자 / 설계면+중앙 보간 / 빠른 바닥 설정)과 철근 n/35 실측 수 표시',
@@ -21792,7 +22030,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.28</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.29</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -22938,6 +23176,7 @@ const v1327Layout = (() => {
   let holdTimer = 0;
   let pending = null;
   let obsTimer = 0;
+  let ph = null;                 /* V13.29: 끌어 놓을 자리를 비켜 주는 점선 자리표시자 */
 
   /* ---------------------------------------------------------------- 저장/복원 */
   function L() {
@@ -23062,7 +23301,10 @@ const v1327Layout = (() => {
       allowInner: true,
     },
     {
-      keyFor: () => 'calc.main:' + (typeof tab === 'string' ? tab : ''),
+      /* V13.29: 계산기 안에서도 탭마다 배치를 따로 저장한다.
+         (V13.27~13.28은 셸 스코프에 tab이 없어 'calc.main:' 하나에 모든 탭이 섞였고,
+          다른 탭에서 카드를 옮기면 이 탭의 저장 순서가 지워졌다) */
+      keyFor: () => 'calc.main:' + (() => { try { return (window.__FM && window.__FM.getTab) ? window.__FM.getTab() : ''; } catch (e) { return ''; } })(),
       cont: '#main',
       itemSel: null,
       item(el) { return el.nodeType === 1; },
@@ -23077,9 +23319,26 @@ const v1327Layout = (() => {
       allowInner: true,
     },
   ];
+  function v1329MergeOrder(keyed, saved) {
+    const idx = new Map();
+    saved.forEach((k, i) => idx.set(k, i));
+    const known = keyed.filter((x) => idx.has(x.k)).sort((a, b) => idx.get(a.k) - idx.get(b.k));
+    const lead = [];
+    const after = new Map();
+    let anchor = null;
+    keyed.forEach((x) => {
+      if (idx.has(x.k)) { anchor = x.k; return; }
+      if (anchor === null) lead.push(x);
+      else { const a = after.get(anchor) || []; a.push(x); after.set(anchor, a); }
+    });
+    const out = lead.slice();
+    known.forEach((x) => { out.push(x); (after.get(x.k) || []).forEach((y) => out.push(y)); });
+    return out;
+  }
   function keyOf(g) { return g.keyFor ? g.keyFor() : g.key; }
   function groupItems(g, cont) {
     return Array.prototype.filter.call(cont.children, (el) => {
+      if (el === ph) return false;
       try { return g.item(el); } catch (e) { return false; }
     });
   }
@@ -23087,19 +23346,22 @@ const v1327Layout = (() => {
   /* ---------------------------------------------------------------- 순서 적용 */
   function applyGroup(g) {
     const key = keyOf(g);
-    const saved = (L().groups || {})[key];
+    let saved = (L().groups || {})[key];
+    /* V13.29: 예전 판이 'calc.main:' 한 곳에 저장한 순서는 이 탭에 맞는 항목만 골라 이어 쓴다. */
+    if ((!Array.isArray(saved) || !saved.length) && key.indexOf('calc.main:') === 0 && key !== 'calc.main:') {
+      const legacy = (L().groups || {})['calc.main:'];
+      if (Array.isArray(legacy) && legacy.length) saved = legacy;
+    }
     if (!Array.isArray(saved) || !saved.length) return false;
     let moved = false;
     childrenOf(g.cont).forEach((cont) => {
       const els = groupItems(g, cont);
       if (els.length < 2) return;
       const keyed = els.map((el) => ({ el, k: g.id(el) || autoKey(el) }));
-      const known = [];
-      const unknown = [];
-      keyed.forEach((x) => { (saved.indexOf(x.k) >= 0 ? known : unknown).push(x); });
-      if (!known.length) return;
-      known.sort((a, b) => saved.indexOf(a.k) - saved.indexOf(b.k));
-      const desired = known.concat(unknown);
+      if (!keyed.some((x) => saved.indexOf(x.k) >= 0)) return;
+      /* V13.29: 저장된 순서에 없는 새 블록(V13.29에서 나눈 ⑥ 블록 등)은
+         전체 뒤로 밀지 않고, 기본 배치에서 바로 앞에 있던 블록 뒤에 끼워 넣는다. */
+      const desired = v1329MergeOrder(keyed, saved);
       if (!desired.some((x, i) => els[i] !== x.el)) return;
       applying = true;
       try {
@@ -23168,7 +23430,10 @@ const v1327Layout = (() => {
   function startDrag(cand, x, y) {
     const { g, item, cont } = cand;
     const r = item.getBoundingClientRect();
-    drag = { g, item, cont, x, y, moved: false, ghost: null, w: r.width, h: r.height, dx: x - r.left, dy: y - r.top };
+    /* V13.29: 원래 자리는 점선 자리표시자가 차지하고, 카드 자체는 흐름에서 뺀다.
+       (자리표시자를 다른 자리로 옮기면 그 자리만큼 다른 블록이 자연스럽게 비켜 준다) */
+    drag = { g, item, cont, x, y, moved: false, ghost: null, w: r.width, h: r.height, dx: x - r.left, dy: y - r.top,
+      origNext: item.nextElementSibling };
     item.classList.add('v1327-picked');
     document.documentElement.classList.add('v1327-dragging');
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* iOS 미지원 */ }
@@ -23178,8 +23443,32 @@ const v1327Layout = (() => {
     ghost.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;pointer-events:none;z-index:9999;opacity:.95;transform:scale(1.03);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);`;
     document.body.appendChild(ghost);
     drag.ghost = ghost;
-    item.style.visibility = 'hidden';
+    const v1329Box = ensurePh();
+    v1329Box.style.width = '100%';
+    v1329Box.style.height = r.height + 'px';
+    cont.insertBefore(v1329Box, item);
+    item.style.display = 'none';
     if (typeof toast === 'function') { try { toast('놓을 위치로 끌어다 놓으세요.'); } catch (e) { /* ignore */ } }
+  }
+  /* V13.29: 요소 정중앙까지의 거리로 판정하던 것을 경계(Y/X) 기준 삽입 판정으로 바꾼다.
+     세로로 긴 블록(⑥ 평면도 등)도 위아래로 자리를 비켜 주고, 점선 자리표시자가
+     실제로 들어갈 자리를 보여 준 뒤 손을 떼면 그 자리로 옮긴다. */
+  function dominantAxis(rects) {
+    const tops = new Set();
+    const lefts = new Set();
+    rects.forEach((o) => { tops.add(Math.round(o.r.top / 4)); lefts.add(Math.round(o.r.left / 4)); });
+    return tops.size >= lefts.size ? 'y' : 'x';
+  }
+  function ensurePh() {
+    if (ph && ph.parentNode) return ph;
+    ph = document.createElement('div');
+    ph.className = 'v1327-ph';
+    ph.setAttribute('aria-hidden', 'true');
+    return ph;
+  }
+  function dropPh() {
+    if (ph && ph.parentNode) ph.parentNode.removeChild(ph);
+    ph = null;
   }
   function moveDrag(x, y) {
     if (!drag) return;
@@ -23196,39 +23485,64 @@ const v1327Layout = (() => {
     if (y < 64) window.scrollBy(0, -14);
     else if (y > H - 64) window.scrollBy(0, 14);
     const others = groupItems(g, cont).filter((el) => el !== item);
-    if (!others.length) return;
-    let best = null;
-    let bestD = Infinity;
-    others.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (!r.width && !r.height) return;
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const d = Math.hypot(x - cx, y - cy);
-      if (d < bestD) { bestD = d; best = { el, r }; }
-    });
-    if (!best) return;
-    const r = best.r;
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const horizontal = Math.abs(x - cx) > Math.abs(y - cy);
-    const after = horizontal ? x > cx : y > cy;
-    const ref = after ? best.el.nextSibling : best.el;
+    if (!others.length) { dropPh(); return; }
+    const rects = others.map((el) => ({ el, r: el.getBoundingClientRect() })).filter((o) => o.r.width || o.r.height);
+    if (!rects.length) { dropPh(); return; }
+    const axis = dominantAxis(rects);
+    let target = null;
+    let after = false;
+    /* ① 손가락이 요소 안에 있으면 그 요소의 경계(중앙선)로 앞/뒤를 정한다 */
+    for (const o of rects) {
+      if (x >= o.r.left - 0.5 && x <= o.r.right + 0.5 && y >= o.r.top - 0.5 && y <= o.r.bottom + 0.5) {
+        target = o.el;
+        after = axis === 'y' ? y > o.r.top + o.r.height / 2 : x > o.r.left + o.r.width / 2;
+        break;
+      }
+    }
+    /* ② 요소 사이 빈 곳이면 가장 가까운 요소의 경계로 정한다 */
+    if (!target) {
+      let best = null;
+      let bd = Infinity;
+      for (const o of rects) {
+        const dx = Math.max(o.r.left - x, 0, x - o.r.right);
+        const dy = Math.max(o.r.top - y, 0, y - o.r.bottom);
+        const d = Math.hypot(dx, dy);
+        if (d < bd) { bd = d; best = o; }
+      }
+      if (!best) { dropPh(); return; }
+      target = best.el;
+      after = axis === 'y' ? y > best.r.top + best.r.height / 2 : x > best.r.left + best.r.width / 2;
+    }
+    const box = ensurePh();
+    if (axis === 'y') {
+      box.style.width = '100%';
+      box.style.height = drag.h + 'px';
+    } else {
+      box.style.width = drag.w + 'px';
+      box.style.height = drag.h + 'px';
+    }
+    const ref = after ? target.nextElementSibling : target;
+    if (ref === box) return;
+    if (!after && target.previousElementSibling === box) return;
     if (ref === item) return;
-    if (after && item.nextSibling === ref) return;
-    const beforeIdx = Array.prototype.indexOf.call(cont.children, item);
-    cont.insertBefore(item, ref);
-    const nowIdx = Array.prototype.indexOf.call(cont.children, item);
-    if (beforeIdx !== nowIdx) drag.moved = true;
+    cont.insertBefore(box, ref);
   }
   function endDrag(cancel) {
     if (!drag) return;
     const { g, item, cont } = drag;
-    item.style.visibility = '';
+    item.style.display = '';
     item.classList.remove('v1327-picked');
     if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
     document.documentElement.classList.remove('v1327-dragging');
-    const moved = drag.moved;
+    /* V13.29: 자리표시자가 보여 준 자리로 옮긴다. 취소면 원래 자리 그대로 둔다. */
+    let moved = false;
+    if (ph && ph.parentNode) {
+      if (!cancel) {
+        ph.parentNode.insertBefore(item, ph);
+        moved = item.nextElementSibling !== drag.origNext;
+      }
+      dropPh();
+    }
     drag = null;
     lastEnd = Date.now();
     /* 방금 놓은 카드에 한해, 손을 떼며 생기는 클릭(화면 이동)을 잠깐 막는다.
@@ -23658,6 +23972,666 @@ try {
     };
   }
 } catch (e) { console.warn('[FM1327] geocode hook', e); }
+
+/* ===================== V13.29 📞 통화 요약 → 일정 자동 추출 =====================
+   아이폰 통화녹음 요약·에이닷(A.)·익시오·문자·카톡 메모를 그대로 붙여넣으면
+     날짜(내일/모레/다음주 화요일/12월 15일/12-15/12.15) · 시간(오전 10시/오후 2시 30분/14:00)
+     · 현장(등록된 현장명 또는 학교·공원 이름) · 작업·자재(석분/골재/레미콘/배수판/잔디/반입/미팅…)
+     · 담당자·연락처
+   를 규칙(정규식)만으로 뽑아 수정 가능한 일정 후보 카드로 보여 준다.
+   확인하면 ① 앱 일정(현장 schedules — Firebase sites 동기화)에 등록
+             ② 아이폰 캘린더용 .ics 파일 저장 / 캘린더 앱으로 열기
+   외부 API·AI 호출 없음(비용 0, 오프라인 동작). */
+const v1329TEL = (() => {
+  'use strict';
+  const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  const MON = ['', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+  const p2 = (x) => String(x).padStart(2, '0');
+  const isoOf = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`; };
+  const msOf = (iso) => {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+  };
+  const dayMs = 86400000;
+  const addDay = (iso, n) => isoOf(msOf(iso) + n * dayMs);
+  const dowOf = (iso) => new Date(msOf(iso)).getUTCDay();
+  const validIso = (iso) => Number.isFinite(msOf(iso));
+
+  /* ---------- 한글 수사 → 정수 (열한, 이십이, 스무, 두 …) */
+  const D0 = { 영: 0, 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 칠: 7, 팔: 8, 구: 9 };
+  const W1 = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10, 스물: 20, 스무: 20 };
+  function krNum(txt) {
+    const t = String(txt === undefined || txt === null ? '' : txt).replace(/\s+/g, '');
+    if (!t) return null;
+    if (/^\d+$/.test(t)) return Number(t);
+    if (W1[t] !== undefined) return W1[t];
+    if (t === '이십') return 20;
+    if (t === '삼십') return 30;
+    const m = t.match(/^([이삼사오육칠팔구])?십(.*)$/);
+    if (m) {
+      const ten = (m[1] ? D0[m[1]] : 1) * 10;
+      const rest = m[2];
+      if (!rest) return ten;
+      if (D0[rest] !== undefined) return ten + D0[rest];
+      return null;
+    }
+    const m2 = t.match(/^열(한|두|세|네|다섯|여섯|일곱|여덟|아홉)$/);
+    if (m2) return 10 + W1[m2[1]];
+    if (t.length === 2 && t[0] === '스' && t[1] === '물') return 20;
+    if (D0[t] !== undefined) return D0[t];
+    return null;
+  }
+
+  /* ---------- 날짜 표현 찾기: [{index,length,date,kind}] */
+  const WEEKDAY = '월화수목금토일';
+  function findDates(text, baseIso) {
+    const out = [];
+    const push = (index, len, date, kind) => { if (date && validIso(date)) out.push({ index, length: len, date, kind }); };
+    let m;
+    /* 2026년 12월 15일 / 2026-12-15 / 2026.12.15 */
+    const reY = /(\d{4})\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})\s*일?/g;
+    while ((m = reY.exec(text))) {
+      const mm = +m[2], dd = +m[3];
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) push(m.index, m[0].length, `${m[1]}-${p2(mm)}-${p2(dd)}`, 'full');
+    }
+    /* 12월 15일 / 12월 15일(화) */
+    const reMD = /(\d{1,2}|[이삼사오육칠팔구]?십[일이삼사오육칠팔구]?|열[한두세네]|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*월\s*(\d{1,2}|[이삼사오육칠팔구]?십[일이삼사오육칠팔구]?|열[한두세네]|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*일/g;
+    while ((m = reMD.exec(text))) {
+      const mm = krNum(m[1]), dd = krNum(m[2]);
+      if (mm === null || dd === null || mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
+      if (out.some((x) => Math.abs(x.index - m.index) < 2)) continue;
+      push(m.index, m[0].length, withYear(baseIso, mm, dd), 'md');
+    }
+    /* 12/15 (월/일) — 뒤에 숫자·%가 오면 날짜 아님 */
+    const reSlash = /(\d{1,2})\s*\/\s*(\d{1,2})(?![\d%])/g;
+    while ((m = reSlash.exec(text))) {
+      if (m.index > 0 && /\d/.test(text[m.index - 1])) continue;
+      const mm = +m[1], dd = +m[2];
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
+      if (mm === dd && mm > 12) continue;
+      push(m.index, m[0].length, withYear(baseIso, mm, dd), 'slash');
+    }
+    /* 12.15 — 두 자리 월만(3.3 같은 소수·치수 오인 방지) */
+    const reDot = /(\d{2})\s*\.\s*(\d{1,2})(?![\d%.])/g;
+    while ((m = reDot.exec(text))) {
+      if (m.index > 0 && /\d/.test(text[m.index - 1])) continue;
+      const mm = +m[1], dd = +m[2];
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
+      push(m.index, m[0].length, withYear(baseIso, mm, dd), 'dot');
+    }
+    /* 오늘·내일·모레·글피, N일 뒤/후 */
+    const reRel = /(오늘|금일|내일|명일|모레|글피|(\d+)\s*일\s*(뒤|후|이따|있다))/g;
+    while ((m = reRel.exec(text))) {
+      if (m[1] === '오늘' || m[1] === '금일') push(m.index, m[0].length, baseIso, 'rel');
+      else if (m[1] === '내일' || m[1] === '명일') push(m.index, m[0].length, addDay(baseIso, 1), 'rel');
+      else if (m[1] === '모레') push(m.index, m[0].length, addDay(baseIso, 2), 'rel');
+      else if (m[1] === '글피') push(m.index, m[0].length, addDay(baseIso, 3), 'rel');
+      else if (m[2]) push(m.index, m[0].length, addDay(baseIso, +m[2]), 'rel');
+    }
+    /* 이번주/다음주 + X요일, X요일만 */
+    const reWeek = new RegExp('(이번\\s*주|금주|다음\\s*주|담주|차주|저번\\s*주|지난\\s*주)?\\s*([월화수목금토일])\\s*(?:요일|욜|욜날|욜에|요일에)', 'g');
+    while ((m = reWeek.exec(text))) {
+      push(m.index, m[0].length, weekdayDate(baseIso, m[2], m[1]), 'weekday');
+    }
+    /* 같은 위치 중복 제거(긴 표현 우선) */
+    out.sort((a, b) => a.index - b.index || b.length - a.length);
+    const clean = [];
+    out.forEach((x) => { if (!clean.some((y) => x.index < y.index + y.length && x.index >= y.index)) clean.push(x); });
+    return clean;
+  }
+  function withYear(baseIso, mm, dd) {
+    const by = +baseIso.slice(0, 4);
+    let iso = `${by}-${p2(mm)}-${p2(dd)}`;
+    if (msOf(iso) - msOf(baseIso) < -200 * dayMs) iso = `${by + 1}-${p2(mm)}-${p2(dd)}`;
+    return Number.isFinite(msOf(iso)) ? iso : null;
+  }
+  function weekdayDate(baseIso, ch, prefix) {
+    /* WEEKDAY는 월요일 시작(0=월 … 6=일), dowOf는 일요일 시작(0=일)이라 한 번만 맞춘다. */
+    const idx = WEEKDAY.indexOf(ch);
+    if (idx < 0) return null;
+    const cur = (dowOf(baseIso) + 6) % 7;
+    const p = String(prefix || '').replace(/\s+/g, '');
+    if (p === '다음주' || p === '담주' || p === '차주') return addDay(baseIso, (7 - cur) + idx);
+    if (p === '이번주' || p === '금주') return addDay(baseIso, idx - cur);
+    if (p === '지난주' || p === '저번주') return addDay(baseIso, -7 + idx - cur);
+    return addDay(baseIso, (idx - cur + 7) % 7);
+  }
+
+  /* ---------- 시간 표현 */
+  function findTime(text) {
+    let m = text.match(/(오전|오후|아침|점심|점심때|저녁|밤|새벽)\s*(\d{1,2}|[한두세네다섯여섯일곱여덟아홉열]{1,2})\s*시\s*(?:(\d{1,2})\s*분|반)?/);
+    if (m) {
+      let hh = krNum(m[2]);
+      const mi = m[3] ? krNum(m[3]) : (m[4] === '반' || /반/.test(m[0]) ? 30 : 0);
+      if (hh !== null) {
+        if (['오후', '저녁', '밤'].indexOf(m[1]) >= 0 && hh < 12) hh += 12;
+        if (m[1] === '점심때') hh = 12;
+        if (m[1] === '점심' && hh <= 2) hh = 12;
+        if (m[1] === '새벽' && hh === 12) hh = 0;
+        if (m[1] === '오전' && hh === 12) hh = 0;
+        if (hh >= 0 && hh <= 23) return { time: `${p2(hh)}:${p2(mi === null ? 0 : mi)}`, text: m[0] };
+      }
+    }
+    m = text.match(/(\d{1,2}):(\d{2})(?!\d)/);
+    if (m && !(m.index > 0 && /\d/.test(text[m.index - 1]))) {
+      const hh = +m[1], mi = +m[2];
+      if (hh <= 23 && mi <= 59) {
+        let h = hh;
+        if (h < 12 && /(오후|저녁|밤)/.test(text)) h += 12;
+        return { time: `${p2(h)}:${p2(mi)}`, text: m[0] };
+      }
+    }
+    m = text.match(/(\d{1,2}|[한두세네다섯여섯일곱여덟아홉열]{1,2})\s*시\s*(?:(\d{1,2})\s*분|반)?(?!간)/);
+    if (m) {
+      const hh = krNum(m[1]);
+      const mi = m[2] ? krNum(m[2]) : (/반/.test(m[0]) ? 30 : 0);
+      if (hh !== null && hh <= 23) return { time: `${p2(hh)}:${p2(mi)}`, text: m[0] };
+    }
+    if (/정오/.test(text)) return { time: '12:00', text: '정오' };
+    if (/자정/.test(text)) return { time: '00:00', text: '자정' };
+    return { time: '', text: '' };
+  }
+  function findEndTime(text, startTime) {
+    const m = text.match(/(?:~|-|부터|에서)\s*(오전|오후)?\s*(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분)?/);
+    if (!m) return '';
+    let hh = +m[2];
+    if (m[1] === '오후' && hh < 12) hh += 12;
+    if (!m[1] && startTime && startTime !== '' && hh < +startTime.slice(0, 2)) hh += 12;
+    if (hh > 23) return '';
+    return `${p2(hh)}:${p2(m[3] ? +m[3] : 0)}`;
+  }
+
+  /* ---------- 현장 */
+  const PLACE = /([가-힣A-Za-z0-9]{2,20}?(?:초등학교|중학교|고등학교|테마공원|체육공원|근린공원|생활체육공원|운동장|구장|체육관|공원))/;
+  function findSite(text) {
+    const norm = String(text || '').replace(/\s+/g, '');
+    let best = null;
+    try {
+      State.sites.forEach((s) => {
+        const n = String(s.siteName || '').replace(/\s+/g, '');
+        if (!n) return;
+        if (norm.indexOf(n) >= 0) { if (!best || n.length > best.len) best = { siteId: s.siteId, siteName: s.siteName, len: n.length }; return; }
+        const toks = String(s.siteName || '').split(/\s+/).filter((t) => t.length >= 3);
+        toks.forEach((t) => {
+          if (norm.indexOf(t.replace(/\s+/g, '')) >= 0 && (!best || t.length > best.len)) best = { siteId: s.siteId, siteName: s.siteName, len: t.length };
+        });
+      });
+    } catch (err) { /* ignore */ }
+    if (best) return { siteId: String(best.siteId), siteName: best.siteName, guessed: '' };
+    const m = String(text || '').match(PLACE);
+    if (m) return { siteId: '', siteName: m[1], guessed: m[1] };
+    return { siteId: '', siteName: '', guessed: '' };
+  }
+
+  /* ---------- 작업·자재·담당자 */
+  const MATS = ['혼합골재', '석분', '골재', '레미콘', '배수판', '배수로', '잔디', '마사토', '철근', '콘크리트', '경계석', '파쇄석'];
+  const ACTS = ['반입', '운반', '포설', '다짐', '검측', '측량', '미팅', '회의', '검사', '안전교육', '답사', '준공', '시공', '마감', '철거', '타설', '양생', '검수', '상차'];
+  function findTitle(text) {
+    const mats = MATS.filter((x) => text.indexOf(x) >= 0);
+    const acts = ACTS.filter((x) => text.indexOf(x) >= 0);
+    const car = text.match(/(\d{1,3})\s*차/);
+    const parts = [];
+    if (mats.length) parts.push(mats[0]);
+    if (acts.length) parts.push(acts[0]);
+    let t = parts.join(' ');
+    if (!t) {
+      const cut = text.replace(/\s+/g, ' ').trim();
+      t = cut.length > 24 ? cut.slice(0, 24) + '…' : cut;
+    } else if (car) t += ` ${car[1]}차`;
+    else if (mats.length && acts.length && /(반입|운반|포설)/.test(acts[0])) t += ' 일정';
+    return t;
+  }
+  function findPerson(text) {
+    const m = text.match(/([가-힣])\s*(현장소장|소장|반장|과장|팀장|사장|대리|차장|부장|실장|기사|감독|주임)/);
+    const ph = text.match(/(01\d{1}|0\d{1,2})[-\s]?(\d{3,4})[-\s]?(\d{4})/);
+    return {
+      person: m ? `${m[1]}${m[2]}` : '',
+      phone: ph ? `${ph[1]}-${ph[2]}-${ph[3]}` : '',
+    };
+  }
+
+  /* ---------- 한 덩어리 → 후보 */
+  function parseOne(text, baseIso) {
+    const dates = findDates(text, baseIso);
+    if (!dates.length) return null;
+    const d = dates[0];
+    const t = findTime(text);
+    const site = findSite(text);
+    const per = findPerson(text);
+    return {
+      date: d.date,
+      time: t.time,
+      endTime: findEndTime(text, t.time),
+      siteId: site.siteId,
+      siteName: site.siteName,
+      guessedSite: site.guessed,
+      title: findTitle(text),
+      person: per.person,
+      phone: per.phone,
+      note: String(text).replace(/\s+/g, ' ').trim(),
+      dateText: text.substr(d.index, d.length),
+      timeText: t.text,
+    };
+  }
+
+  /* 한 줄에 날짜가 여러 개면 날짜마다 나눈다. */
+  function splitLines(text) {
+    return String(text || '')
+      .replace(/\r/g, '')
+      /* 캡처 그룹을 쓰면 split 결과에 undefined가 섞이므로 전부 비캡처(?:)로 둔다. */
+      .split(/\n|·|그리고\s|또는\s|,\s*(?=\S{0,12}(?:내일|모레|다음|이번|\d{1,2}\s*월|\d{1,2}\s*[\/.]))/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+  }
+
+  function parse(text, opts) {
+    const o = opts || {};
+    const baseIso = validIso(o.base) ? o.base : (() => { try { return kstToday(); } catch (err) { return isoOf(Date.now()); } })();
+    const lines = splitLines(text);
+    const out = [];
+    lines.forEach((line) => {
+      const dates = findDates(line, baseIso);
+      if (dates.length <= 1) {
+        const c = parseOne(line, baseIso);
+        if (c) out.push(c);
+        return;
+      }
+      dates.forEach((d, i) => {
+        const start = i === 0 ? 0 : d.index;
+        const end = i + 1 < dates.length ? dates[i + 1].index : line.length;
+        const part = line.slice(start, end).trim();
+        const c = parseOne(part || line, baseIso);
+        if (c) { c.date = d.date; out.push(c); }
+      });
+    });
+    /* 같은 날짜·시간·제목은 하나로 합친다 */
+    const merged = [];
+    out.forEach((c) => {
+      const k = [c.date, c.time, c.title, c.siteId || c.siteName].join('|');
+      const hit = merged.find((x) => x._k === k);
+      if (hit) { if (c.note && hit.note.indexOf(c.note) < 0) hit.note += ' / ' + c.note; return; }
+      c._k = k;
+      merged.push(c);
+    });
+    merged.forEach((c) => { delete c._k; });
+    merged.sort((a, b) => (a.date + (a.time || '99:99')).localeCompare(b.date + (b.time || '99:99')));
+    return merged;
+  }
+
+  /* ---------- .ics */
+  function icsEsc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  }
+  /* RFC 5545: 한 줄 75옥텟(바이트) 이하. 한글은 3바이트라 글자 수로 자르면 넘친다. */
+  function icsFold(line) {
+    const text = String(line);
+    const out = [];
+    let cur = '';
+    let bytes = 0;
+    for (const ch of text) {
+      const b = new TextEncoder().encode(ch).length;
+      if (bytes + b > 73 && cur) { out.push(cur); cur = ' ' + ch; bytes = 1 + b; }
+      else { cur += ch; bytes += b; }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsStamp(d) {
+    return `${d.getUTCFullYear()}${p2(d.getUTCMonth() + 1)}${p2(d.getUTCDate())}T${p2(d.getUTCHours())}${p2(d.getUTCMinutes())}${p2(d.getUTCSeconds())}Z`;
+  }
+  /* KST(UTC+9) 시각을 UTC로 바꿔 DTSTART를 만든다(시간대 정의 없이 어느 캘린더에서나 동일). */
+  function kstToUtc(iso, time) {
+    const base = msOf(iso);
+    if (!Number.isFinite(base)) return NaN;
+    const t = String(time || '').match(/^(\d{2}):(\d{2})$/);
+    const hh = t ? +t[1] : 0, mi = t ? +t[2] : 0;
+    return base + (hh * 60 + mi) * 60000 - 9 * 3600000;
+  }
+  function toICS(evts) {
+    const now = new Date();
+    const head = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIELD MANAGER V13.29//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    ];
+    const body = [];
+    (evts || []).forEach((e, i) => {
+      if (!e || !validIso(e.date)) return;
+      const allday = !e.time;
+      const siteName = e.siteName || '';
+      const title = String(e.title || '현장 일정') + (siteName ? ' · ' + siteName : '');
+      body.push('BEGIN:VEVENT');
+      body.push(`UID:${e.id || ('v1329-' + Date.now() + '-' + i)}@field-manager-v13`);
+      body.push(`DTSTAMP:${icsStamp(now)}`);
+      if (allday) {
+        body.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`);
+        body.push(`DTEND;VALUE=DATE:${addDay(e.date, 1).replace(/-/g, '')}`);
+      } else {
+        const s = kstToUtc(e.date, e.time);
+        const eMs = e.endTime ? kstToUtc(e.date, e.endTime) : s + 3600000;
+        body.push(`DTSTART:${icsStamp(new Date(s))}`);
+        body.push(`DTEND:${icsStamp(new Date(eMs > s ? eMs : s + 3600000))}`);
+      }
+      body.push(`SUMMARY:${icsEsc(title)}`);
+      if (siteName) body.push(`LOCATION:${icsEsc(siteName)}`);
+      const desc = [e.note || '', e.person ? '담당 ' + e.person : '', e.phone || ''].filter(Boolean).join('\n');
+      if (desc) body.push(`DESCRIPTION:${icsEsc(desc)}`);
+      if (e.phone) body.push(`CONTACT:${icsEsc(e.person ? e.person + ' ' + e.phone : e.phone)}`);
+      body.push('END:VEVENT');
+    });
+    const lines = head.concat(body, ['END:VCALENDAR']);
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+
+  /* ---------- 앱 일정 등록 */
+  function scheduleSiteOf(c, fallbackId) {
+    let site = c.siteId ? State.sites.get(String(c.siteId)) : null;
+    if (!site && fallbackId) site = State.sites.get(String(fallbackId));
+    if (!site && State.activeSiteId) site = State.sites.get(String(State.activeSiteId));
+    if (!site) { const first = Array.from(State.sites.values()).find((s) => !s.archived) || Array.from(State.sites.values())[0]; site = first || null; }
+    return site || null;
+  }
+  async function register(cands, fallbackId) {
+    const list = (cands || []).filter((c) => c && validIso(c.date));
+    let added = 0, dup = 0, skipped = 0;
+    const touched = new Set();
+    for (const c of list) {
+      const site = scheduleSiteOf(c, fallbackId);
+      if (!site) { skipped++; continue; }
+      const arr = Array.isArray(site.schedules) ? site.schedules : (site.schedules = []);
+      const same = arr.some((x) => x && x.date === c.date && (x.time || '') === (c.time || '') && String(x.title || '') === String(c.title || ''));
+      if (same) { dup++; continue; }
+      arr.push({
+        id: uid('sch'), date: c.date, time: c.time || '', endTime: c.endTime || '',
+        title: String(c.title || '현장 일정'), note: String(c.note || ''),
+        person: c.person || '', phone: c.phone || '',
+        siteNameNote: c.guessedSite && c.guessedSite !== site.siteName ? c.guessedSite : '',
+        kind: 'call', createdAt: nowISO(),
+      });
+      arr.sort((a, b) => String(a.date + (a.time || '')).localeCompare(String(b.date + (b.time || ''))));
+      site.updatedAt = nowISO();
+      try { await idbPut('sites', site); } catch (err) { skipped++; arr.pop(); continue; }
+      State.sites.set(String(site.siteId), site);
+      touched.add(String(site.siteId));
+      added++;
+    }
+    return { added, dup, skipped, sites: touched.size };
+  }
+
+  function remove(siteId, schId) {
+    const site = State.sites.get(String(siteId));
+    if (!site || !Array.isArray(site.schedules)) return false;
+    const i = site.schedules.findIndex((x) => x && x.id === schId);
+    if (i < 0) return false;
+    site.schedules.splice(i, 1);
+    site.updatedAt = nowISO();
+    try { idbPut('sites', site); } catch (err) { /* ignore */ }
+    return true;
+  }
+
+  function schedulesOn(iso) {
+    const out = [];
+    try {
+      State.sites.forEach((s) => {
+        (Array.isArray(s.schedules) ? s.schedules : []).forEach((x) => {
+          if (x && x.date === iso) out.push({ ...x, siteId: s.siteId, siteName: s.siteName });
+        });
+      });
+    } catch (err) { /* ignore */ }
+    out.sort((a, b) => String(a.time || '00:00').localeCompare(String(b.time || '00:00')));
+    return out;
+  }
+  function scheduleCountMap(monthPrefix) {
+    const map = {};
+    try {
+      State.sites.forEach((s) => {
+        (Array.isArray(s.schedules) ? s.schedules : []).forEach((x) => {
+          if (!x || !x.date) return;
+          if (monthPrefix && x.date.slice(0, 7) !== monthPrefix) return;
+          map[x.date] = (map[x.date] || 0) + 1;
+        });
+      });
+    } catch (err) { /* ignore */ }
+    return map;
+  }
+
+  function faceText(c) {
+    const d = new Date(msOf(c.date));
+    const w = WEEK[isNaN(d.getTime()) ? 0 : d.getUTCDay()];
+    const t = c.time ? (() => {
+      const hh = +c.time.slice(0, 2);
+      const ap = hh < 12 ? '오전' : '오후';
+      const h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return ` ${ap} ${h12}:${c.time.slice(3)}`;
+    })() : ' 종일';
+    return `${+c.date.slice(5, 7)}월 ${+c.date.slice(8, 10)}일(${w})${t}`;
+  }
+
+  return {
+    version: '13.29',
+    parse, toICS, icsEsc, register, remove, schedulesOn, scheduleCountMap, faceText, findDates, findTime, findSite, krNum,
+    _split: splitLines,
+  };
+})();
+window.__FM1329 = v1329TEL;
+window.FM1329 = v1329TEL;
+
+/* ---------------------------------------------------------- 화면 */
+const v1329TelState = { cands: [], base: '', parsed: false };
+
+function v1329TelSiteOptions(sel) {
+  const list = Array.from(State.sites.values()).filter((s) => !s.archived)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  const cur = String(sel || '');
+  return list.map((s) => `<option value="${esc(s.siteId)}"${String(s.siteId) === cur ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('');
+}
+
+function v1329TelCardHTML(c, i) {
+  const siteOpts = v1329TelSiteOptions(c.siteId || State.activeSiteId);
+  return `<article class="v1329card" data-telcard="${i}">
+    <div class="v1329card-h"><b>일정 ${i + 1}</b><button type="button" class="v1329x" data-tel="del" data-i="${i}" aria-label="이 후보 빼기">✕</button></div>
+    <div class="grid2">
+      <label class="field"><span>날짜</span><input class="input" type="date" data-telf="date" data-i="${i}" value="${esc(c.date)}"></label>
+      <label class="field"><span>시간 (없으면 종일)</span><input class="input" type="time" data-telf="time" data-i="${i}" value="${esc(c.time || '')}"></label>
+    </div>
+    <label class="field"><span>현장</span><select class="input" data-telf="siteId" data-i="${i}"><option value="">현재 현장</option>${siteOpts}</select></label>
+    <label class="field"><span>일정 제목</span><input class="input" type="text" data-telf="title" data-i="${i}" value="${esc(c.title)}"></label>
+    <div class="v1329card-meta">
+      <span>${esc(v1329TEL.faceText(c))}</span>
+      ${c.person ? `<span>담당 ${esc(c.person)}</span>` : ''}
+      ${c.phone ? `<span>${esc(c.phone)}</span>` : ''}
+      ${c.guessedSite ? `<span class="v1329guess">현장 추정 · ${esc(c.guessedSite)}</span>` : ''}
+    </div>
+    <small class="v1329raw">${esc(c.note)}</small>
+  </article>`;
+}
+
+function v1329TelListHTML() {
+  if (!v1329TelState.parsed) return '';
+  if (!v1329TelState.cands.length) {
+    return `<div class="empty">날짜를 찾지 못했습니다. “12/15 오전 10시”, “다음주 화요일”, “12월 15일”처럼 날짜를 넣어 주세요.</div>`;
+  }
+  return `<div class="v1329cards">${v1329TelState.cands.map(v1329TelCardHTML).join('')}</div>`;
+}
+
+function v1329TelIcsHTML() {
+  const cands = v1329TelState.cands.filter((c) => c.date);
+  if (!cands.length) return '';
+  const ics = v1329TEL.toICS(cands.map((c) => ({ ...c, siteName: (State.sites.get(String(c.siteId || State.activeSiteId)) || {}).siteName || c.siteName || c.guessedSite })));
+  const data = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  return `<div class="v1329ics">
+    <b>아이폰 캘린더</b>
+    <div class="v1329ics-row">
+      <a class="btn sm" data-tel="icsdata" href="${esc(data)}" target="_blank" rel="noopener">📲 캘린더 앱으로 열기</a>
+      <button class="btn sm" type="button" data-tel="icsdl">📅 .ics 파일 저장</button>
+    </div>
+    <small class="muted">${cands.length}건 · .ics는 아이폰 파일 앱에 저장된 뒤 열면 캘린더에 추가됩니다.</small>
+  </div>`;
+}
+
+function v1329TelPaint(sheet) {
+  const list = sheet.querySelector('#telList');
+  if (list) list.innerHTML = v1329TelListHTML();
+  const ics = sheet.querySelector('#telIcs');
+  if (ics) { const h = v1329TelIcsHTML(); ics.innerHTML = h; ics.hidden = !h; }
+  const cnt = sheet.querySelector('#telCount');
+  if (cnt) {
+    const n = v1329TelState.cands.length;
+    cnt.textContent = v1329TelState.parsed ? (n ? `후보 ${n}건 · 날짜·시간·현장·제목을 고쳐도 됩니다.` : '후보 없음') : '붙여넣고 [일정 후보 만들기]를 누르세요.';
+  }
+}
+
+function v1329TelSample() {
+  const base = kstToday();
+  const d1 = addDaysISO(base, 2);
+  const d2 = addDaysISO(base, 6);
+  const site = (Array.from(State.sites.values()).find((s) => !s.archived) || {}).siteName || '';
+  return [
+    `${+d1.slice(5, 7)}월 ${+d1.slice(8, 10)}일 오전 10시 ${site ? site + ' ' : ''}석분 반입 5차, 김반장 010-1234-5678`,
+    `${+d2.slice(5, 7)}월 ${+d2.slice(8, 10)}일 오후 2시 배수로 검측 미팅 (이과장)`,
+  ].join('\n');
+}
+
+function openCallScheduleSheet() {
+  v1329TelState.cands = [];
+  v1329TelState.parsed = false;
+  v1329TelState.base = kstToday();
+  openSheet({
+    title: '📞 통화·메모 → 일정',
+    body: `<div class="v1329tel">
+      <label class="field"><span>통화 요약·문자·메모 붙여넣기</span>
+        <textarea class="input" id="telText" rows="5" placeholder="예) 12/15 오전 10시 장호원테마공원 석분 반입 5차 김반장 010-1234-5678"></textarea>
+      </label>
+      <div class="v1329tel-row">
+        <button class="btn sm" type="button" data-tel="sample">예시 문구 넣기</button>
+        <button class="btn sm primary" type="button" data-tel="parse">일정 후보 만들기</button>
+      </div>
+      <p class="muted" id="telCount">붙여넣고 [일정 후보 만들기]를 누르세요.</p>
+      <div id="telList" class="v1329tel-list"></div>
+      <div id="telIcs" class="v1329tel-ics" hidden></div>
+    </div>`,
+    actions: [
+      { label: '닫기', kind: 'ghost' },
+      {
+        label: '앱에 등록', kind: 'primary',
+        onClick: async (close, sheet) => {
+          const cands = v1329TelState.cands.filter((c) => c.date);
+          if (!cands.length) { toast('먼저 일정 후보를 만들어 주세요.', true); return true; }
+          const r = await v1329TEL.register(cands, sheet.querySelector('[data-telf="siteId"]')?.value || State.activeSiteId);
+          if (!r.added && !r.dup) { toast('등록하지 못했습니다. 현장을 확인해 주세요.', true); return true; }
+          close();
+          toast(`일정 ${r.added}건 등록${r.dup ? ` · 중복 ${r.dup}건 건너뜀` : ''}${r.skipped ? ` · 실패 ${r.skipped}건` : ''}`);
+          try { renderCalendar(); renderHome(); } catch (err) { /* ignore */ }
+        },
+      },
+    ],
+    onMount: (sheet) => {
+      const ta = sheet.querySelector('#telText');
+      const parseNow = (text) => {
+        v1329TelState.cands = v1329TEL.parse(text, { base: kstToday() });
+        v1329TelState.parsed = true;
+        v1329TelState.cands.forEach((c) => { if (!c.siteId) c.siteId = String(State.activeSiteId || ''); });
+        v1329TelPaint(sheet);
+      };
+      sheet.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-tel]');
+        if (!b) return;
+        const act = b.dataset.tel;
+        if (act === 'sample') { ta.value = v1329TelSample(); ta.focus(); return; }
+        if (act === 'parse') {
+          const txt = ta.value.trim();
+          if (!txt) { toast('통화 요약이나 메모를 붙여넣어 주세요.', true); ta.focus(); return; }
+          parseNow(txt);
+          return;
+        }
+        if (act === 'del') {
+          const i = +b.dataset.i;
+          v1329TelState.cands.splice(i, 1);
+          v1329TelPaint(sheet);
+          return;
+        }
+        if (act === 'icsdl') {
+          const cands = v1329TelState.cands.filter((c) => c.date);
+          if (!cands.length) return;
+          const ics = v1329TEL.toICS(cands.map((c) => ({ ...c, siteName: (State.sites.get(String(c.siteId || State.activeSiteId)) || {}).siteName || c.siteName || c.guessedSite })));
+          try {
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `운동장일정_${kstToday().replace(/-/g, '')}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+            toast('.ics 파일을 저장했습니다. 파일 앱에서 열면 캘린더에 추가됩니다.');
+          } catch (err) { toast('파일 저장을 지원하지 않는 환경입니다. 캘린더 앱으로 열기를 눌러 주세요.', true); }
+        }
+      });
+      sheet.addEventListener('input', (e) => {
+        const el = e.target;
+        const f = el.dataset && el.dataset.telf;
+        if (!f) return;
+        const i = +el.dataset.i;
+        const c = v1329TelState.cands[i];
+        if (!c) return;
+        c[f] = el.value;
+        if (f === 'date' || f === 'time' || f === 'siteId') {
+          const ics = sheet.querySelector('#telIcs');
+          if (ics) { const h = v1329TelIcsHTML(); ics.innerHTML = h; ics.hidden = !h; }
+          const meta = sheet.querySelector(`[data-telcard="${i}"] .v1329card-meta span`);
+          if (meta) meta.textContent = v1329TEL.faceText(c);
+        }
+      });
+      sheet.addEventListener('change', (e) => {
+        const el = e.target;
+        const f = el.dataset && el.dataset.telf;
+        if (!f) return;
+        const i = +el.dataset.i;
+        const c = v1329TelState.cands[i];
+        if (!c) return;
+        c[f] = el.value;
+        const ics = sheet.querySelector('#telIcs');
+        if (ics) { const h = v1329TelIcsHTML(); ics.innerHTML = h; ics.hidden = !h; }
+      });
+    },
+  });
+}
+
+/* ---------------------------------------------------------- 하루 패널 일정 목록 */
+function v1329DaySchedulesHTML(iso) {
+  let list = [];
+  try { list = v1329TEL.schedulesOn(iso); } catch (err) { list = []; }
+  if (!list.length) return '';
+  return `<div class="v1329day" data-v1329-day>
+    <div class="v1329day-h"><b>📞 일정 ${list.length}건</b><button class="btn sm ghost" type="button" data-callsched="1">추가</button></div>
+    ${list.map((x) => `<div class="v1329day-row">
+      <span class="t">${esc(x.time || '종일')}</span>
+      <span class="s">${esc(x.title)} <small>${esc(x.siteName || '')}${x.person ? ' · ' + esc(x.person) : ''}</small></span>
+      <button type="button" data-delsched="${esc(x.id)}" data-schedsite="${esc(x.siteId)}" aria-label="일정 삭제">✕</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* 일정 삭제 — 현장 schedules에서만 지운다(작업일지·측량값·예정일은 그대로). */
+document.addEventListener('click', async (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-delsched]') : null;
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const ok = await confirmSheet('일정 삭제', '이 일정을 목록에서 지웁니다. 작업일지·측량값은 그대로 남습니다.', { okLabel: '삭제', danger: true });
+  if (!ok) return;
+  const done = v1329TEL.remove(b.dataset.schedsite, b.dataset.delsched);
+  try { toast(done ? '일정을 지웠습니다.' : '이미 없는 일정입니다.', !done); } catch (err) { /* ignore */ }
+  try { renderCalendar(); } catch (err) { /* ignore */ }
+}, true);
+
+/* ⑥ '② 물량 연동' 카드의 이동 버튼 — 계산기 탭을 바꾼다(탭바 표시도 함께). */
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-v1329-gotab]') : null;
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  try { switchTab(b.getAttribute('data-v1329-gotab')); } catch (err) { /* ignore */ }
+}, true);
 
 /* 저장된 배치를 부팅 뒤 한 번 더 적용하고, 롱프레스 드래그를 켠다. */
 try {
