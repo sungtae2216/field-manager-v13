@@ -17415,15 +17415,7 @@ function v1336ZeroOffsets() {
   return true;
 }
 
-/* ④·⑥·⑧ 의 배수판 기준 카드 맨 위에 안내를 붙인다. */
-const v1336BasisCardBase = v139BasisCardHTML;
-v139BasisCardHTML = function () {
-  const html = v1336BasisCardBase.apply(this, arguments);
-  let banner = '';
-  try { banner = v1336OffsetHTML(); } catch (err) { banner = ''; }
-  if (!banner) return html;
-  return String(html).replace(/(<div class="v139-basis" id="v139basis">)/, `$1${banner}`);
-};
+/* ④·⑥·⑧ 가 같은 안내를 보여 주므로, 아코디언 안의 배수판 기준 카드에서는 빠지게 둔다(중복 방지). */
 
 /* ④ 상단(사이드 높이·인셋 상자)에도 같은 안내 — V13.15부터 ④는 배수판 기준 카드 대신 이 상자를 쓴다. */
 const v1336SideBoxBase = v1315SideBoxHTML;
@@ -17434,6 +17426,37 @@ v1315SideBoxHTML = function () {
   if (!banner) return html;
   return String(html).replace(/(<div class="v1315-side" id="v1315side">)/, `$1${banner}`);
 };
+
+/* 아코디언 안에 숨어 있지 않도록 ⑥·⑧ 화면 맨 위에도 같은 안내를 보여 준다. */
+function v1336TopBanner(mark) {
+  try {
+    if (typeof main === 'undefined' || !main) return;
+    const h2 = main.querySelector('h2');
+    if (!h2 || String(h2.textContent).indexOf(mark) < 0) return;
+    const old = main.querySelector('[data-v1336-off]');
+    if (old) old.remove();
+    const banner = v1336OffsetHTML();
+    if (banner) h2.insertAdjacentHTML('afterend', banner);
+  } catch (err) { /* ignore */ }
+}
+const v1336Level0 = v1310Level;
+v1310Level = function () {
+  const out = v1336Level0.apply(this, arguments);
+  v1336TopBanner('⑥');
+  return out;
+};
+/* 탭은 V12.17의 전역 level()을 부른다 — 새 함수를 보게 한다. */
+level = v1310Level;
+const v1336ViewBase = v1312View;
+v1312View = function () {
+  const out = v1336ViewBase.apply(this, arguments);
+  v1336TopBanner('⑧');
+  return out;
+};
+/* v1312View 를 직접 부르지 않고 별칭으로 부르는 곳이 있다 — 별칭도 새 함수를 보게 한다. */
+v135View = v1312View;
+v137View = v1312View;
+v133View = v1312View;
 
 /* ---------------------------------------------------------- 2. 지반 0(설계면) 모드 경고 */
 function v1336DesignInfo() {
