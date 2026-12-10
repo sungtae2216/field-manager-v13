@@ -17417,14 +17417,13 @@ function v1336ZeroOffsets() {
 
 /* ④·⑥·⑧ 가 같은 안내를 보여 주므로, 아코디언 안의 배수판 기준 카드에서는 빠지게 둔다(중복 방지). */
 
-/* ④ 상단(사이드 높이·인셋 상자)에도 같은 안내 — V13.15부터 ④는 배수판 기준 카드 대신 이 상자를 쓴다. */
-const v1336SideBoxBase = v1315SideBoxHTML;
-v1315SideBoxHTML = function () {
-  const html = v1336SideBoxBase.apply(this, arguments);
+/* ④ 화면 맨 위에도 같은 안내 */
+const v1336SlopeBase = v131PanelSlope;
+v131PanelSlope = function () {
+  const html = v1336SlopeBase.apply(this, arguments);
   let banner = '';
   try { banner = v1336OffsetHTML(); } catch (err) { banner = ''; }
-  if (!banner) return html;
-  return String(html).replace(/(<div class="v1315-side" id="v1315side">)/, `$1${banner}`);
+  return banner ? banner + html : html;
 };
 
 /* 아코디언 안에 숨어 있지 않도록 ⑥·⑧ 화면 맨 위에도 같은 안내를 보여 준다. */
