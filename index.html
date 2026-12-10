@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.32</title>
+<title>운동장 종합관리 V13.33</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -831,6 +831,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 /* ================= V13.7 ⑧ 입체면도 확장 · 현장 달력 · 작업일지 ================= */
 /* 상태 6종 칩 */
 .chip.st-plan{color:#cfe3ff;background:#101d2e;border-color:#24405f}
+.chip.st-survey{color:#f1e4ff;background:#231636;border-color:#5a3d85}
 .chip.st-run{color:#b8ffd9;background:#0f2d20;border-color:#1e5138}
 .chip.st-hold{color:#ffe3a8;background:#2a2110;border-color:#5a4520}
 .chip.st-delay{color:#e6d8ff;background:#211735;border-color:#4a3570}
@@ -851,6 +852,36 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 .day-sum span{display:flex;justify-content:space-between;gap:6px;background:var(--input);border:1px solid var(--border);border-radius:9px;padding:6px 8px;font-size:11.5px;color:var(--muted)}
 .day-sum b{color:var(--ink);font-size:12.5px}
 .day-actions{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 4px}
+/* V13.33: 달력 조작 화면 단순화 — 기타 기능 접기 · 새 현장 간편 등록 · 누적 메모 카드 */
+.day-more{margin:0 0 6px}
+.day-more>summary{cursor:pointer;font-size:11.5px;font-weight:750;color:var(--muted);padding:6px 2px;list-style:none}
+.day-more>summary::-webkit-details-marker{display:none}
+.day-more[open]>summary{color:#9fd8b8}
+.sf-more{margin:6px 0 4px;border:1px solid var(--border);border-radius:10px;background:#0b100e;padding:8px 10px}
+.sf-more>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#9fd8b8;list-style:none}
+.sf-more>summary::-webkit-details-marker{display:none}
+.sf-more[open]>summary{padding-bottom:6px;border-bottom:1px solid #1c2320;margin-bottom:8px}
+.sc-modes{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sc-mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.sc-mode input[type="radio"]{width:16px;height:16px;min-height:0;margin:3px 0 0;padding:0;accent-color:#22c55e}
+.sc-mode>span{min-width:0}
+.sc-mode b{display:block;font-size:12.5px;color:var(--ink);font-weight:800}
+.sc-mode small{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.4}
+.sc-mode:has(input:checked){border-color:#22c55e;background:#0f1f16}
+.memo-archive{margin:10px 0 4px;border:1px solid var(--border);border-radius:12px;background:#0b100e;padding:9px 10px}
+.ma-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:6px}
+.ma-head b{font-size:13px}
+.ma-head small{font-size:11px}
+.ma-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+.ma-row{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:start;padding:7px 8px;border-radius:9px;background:var(--card2);border-left:3px solid #2e5c45}
+.ma-row.tone-log{border-left-color:#22c55e}
+.ma-row.tone-plan{border-left-color:#60a5fa}
+.ma-row.tone-status{border-left-color:#f59e0b}
+.ma-row.tone-call{border-left-color:#c084fc}
+.ma-date{font-size:11px;font-weight:800;color:#9fd8b8;white-space:nowrap}
+.ma-kind{font-size:10.5px;font-weight:800;color:#c9d6ce;background:#0d1a13;border:1px solid #1e5138;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.ma-body{font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;color:var(--ink)}
+.ma-wx{font-style:normal;color:#9fb0a6;margin-right:4px}
 .day-actions .btn{flex:1 1 30%;min-width:96px;min-height:36px;font-size:11.5px}
 .day-sites{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
 .day-site{display:block;text-align:left;width:100%;background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:8px 10px}
@@ -2277,7 +2308,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.32</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.33</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2331,6 +2362,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <input class="input wide" id="listSearch" type="search" placeholder="현장명·ID·주소·발주처 검색" aria-label="현장 검색">
       <select class="input" id="listStatus" aria-label="상태 필터">
         <option value="all">전체 상태</option>
+        <option value="현장답사">현장답사</option>
         <option value="예정">예정</option>
         <option value="진행중">진행중</option>
         <option value="보류">보류</option>
@@ -15827,7 +15859,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.32',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.33',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16782,7 +16814,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.32';
+const V1332_VER = '13.33';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17187,7 +17219,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.32'};
+version:'13.33'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -17209,7 +17241,9 @@ const nowISO = () => new Date().toISOString();
 const uid = (p = 'id') => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 const pad2 = (n) => String(n).padStart(2, '0');
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+/* V13.33: 현장답사(답사 단계)를 첫 상태로 추가. 색은 연기(#a78bfa)와 구분되는 밝은 라벤더. */
 const STATUS6 = [
+  { k: '현장답사', color: '#c084fc', tone: 'survey' },
   { k: '예정', color: '#60a5fa', tone: 'plan' },
   { k: '진행중', color: '#22c55e', tone: 'run' },
   { k: '보류', color: '#f59e0b', tone: 'hold' },
@@ -17218,7 +17252,7 @@ const STATUS6 = [
   { k: '취소', color: '#ef4444', tone: 'cancel' },
 ];
 const STATUSES = STATUS6.map((x) => x.k);
-const LEGACY_STATUS = { 진행: '진행중', 진행중: '진행중', 예정: '예정', 보류: '보류', 연기: '연기', 완료: '완료', 취소: '취소' };
+const LEGACY_STATUS = { 현장답사: '현장답사', 답사: '현장답사', 진행: '진행중', 진행중: '진행중', 예정: '예정', 보류: '보류', 연기: '연기', 완료: '완료', 취소: '취소' };
 function normStatus(s) { const x = String(s || '').trim(); return LEGACY_STATUS[x] || '예정'; }
 function statusMeta(s) { const k = normStatus(s); return STATUS6.find((x) => x.k === k) || STATUS6[0]; }
 function statusColor(s) { return statusMeta(s).color; }
@@ -17265,9 +17299,65 @@ function sitePlanRange(s) {
   const end = s.planEnd || s.planDate || s.endDate || start;
   return { start, end };
 }
+/* V13.33: 예정 기간(planStart~planEnd)과 별개로 '이 날짜만' 추가한 일정을 누적한다.
+   scheduleDates: ['2026-12-03','2026-12-11', …] — 기존 예정 기간과 함께 본다.
+   달력에서 일정을 넣을 때 기존에 체크된 날짜를 덮어쓰지 않기 위한 저장 칸이다.
+   (기존 현장에는 이 칸이 없고, 없으면 예정 기간만 본다 → 기존 데이터 100% 호환) */
+function siteScheduleDates(s) {
+  const a = Array.isArray(s && s.scheduleDates) ? s.scheduleDates : [];
+  return a.filter((x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x));
+}
+function dateSpanISO(start, end, cap = 400) {
+  const out = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(start || ''))) return out;
+  const last = end && end >= start ? end : start;
+  let iso = start;
+  while (iso <= last && out.length < cap) { out.push(iso); iso = addDaysISO(iso, 1); }
+  return out;
+}
 function inPlanRange(s, iso) {
+  if (!s || !iso) return false;
   const r = sitePlanRange(s);
-  return !!(r.start && r.start <= iso && r.end && r.end >= iso);
+  if (r.start && r.end && r.start <= iso && iso <= r.end) return true;
+  return siteScheduleDates(s).includes(iso);
+}
+/* 예정 기간 밖에 따로 추가된 날짜만 */
+function siteScheduleExtra(s) {
+  const r = sitePlanRange(s);
+  return siteScheduleDates(s).filter((d) => !(r.start && r.end && r.start <= d && d <= r.end));
+}
+function siteScheduleLabel(s) {
+  const extra = siteScheduleExtra(s);
+  if (!extra.length) return '';
+  const shown = extra.slice(-4).map((d) => d.slice(5).replace('-', '/'));
+  return `추가 ${shown.join('·')}${extra.length > 4 ? ' 외 ' + (extra.length - 4) : ''}`;
+}
+/* 기존 일정을 지우지 않고 날짜만 덧붙인다(이미 있는 날짜는 무시). */
+function addSiteScheduleDates(site, dates, note, kind) {
+  const prev = siteScheduleDates(site);
+  const added = [];
+  (dates || []).forEach((d) => {
+    const x = String(d || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x) && !prev.includes(x)) { prev.push(x); added.push(x); }
+  });
+  prev.sort();
+  site.scheduleDates = prev;
+  site.updatedAt = nowISO();
+  if (added.length) {
+    pushHistory(site, { type: 'plan', kind: kind || 'dates', dates: added, date: added[0],
+      from: sitePlanRange(site), to: sitePlanRange(site), note: note || '일정 추가' });
+  }
+  return added;
+}
+function clearSiteScheduleDates(site, note) {
+  const prev = siteScheduleDates(site);
+  site.scheduleDates = [];
+  site.updatedAt = nowISO();
+  if (prev.length) {
+    pushHistory(site, { type: 'plan', kind: 'dates-clear', dates: prev, date: prev[0],
+      from: sitePlanRange(site), to: sitePlanRange(site), note: note || '추가 날짜 정리' });
+  }
+  return prev;
 }
 function siteHistory(site) { return Array.isArray(site.history) ? site.history : []; }
 function pushHistory(site, rec) {
@@ -17300,7 +17390,10 @@ function historyHTML(site, limit = 6) {
   const h = siteHistory(site).slice(-limit).reverse();
   if (!h.length) return '<div class="hist-empty">변경 이력이 없습니다.</div>';
   return `<div class="hist-list">${h.map((x) => {
-    const label = x.type === 'status' ? `${x.from || '—'} → ${x.to || '—'}` : `예정 ${(x.from && x.from.start) || '—'}~${(x.from && x.from.end) || '—'} → ${(x.to && x.to.start) || '—'}~${(x.to && x.to.end) || '—'}`;
+    const label = x.type === 'status' ? `${x.from || '—'} → ${x.to || '—'}`
+      : (Array.isArray(x.dates)
+        ? `${x.kind === 'dates-clear' ? '추가 날짜 정리' : '+ 일정 추가'} ${x.dates.map((d) => dateShort(d)).join('·')}`
+        : `예정 ${(x.from && x.from.start) || '—'}~${(x.from && x.from.end) || '—'} → ${(x.to && x.to.start) || '—'}~${(x.to && x.to.end) || '—'}`);
     return `<div class="hist-row"><span>${esc(label)}</span><small>${esc(fmtStamp(x.at))}${x.note ? ' · ' + esc(x.note) : ''}</small></div>`;
   }).join('')}</div>`;
 }
@@ -17860,34 +17953,39 @@ function openSiteForm(opts = {}) {
   const startDef = opts.planStart || kstToday();
   const endDef = opts.planEnd || '';
   const stDef = normStatus(opts.status || '예정');
-  openSheet({
-    title: '새 현장 등록',
-    body: `
-      <label class="field"><span>현장명 (필수)</span><input class="input" id="fName" placeholder="예: 장호원 중학교 운동장" autofocus></label>
-      <label class="field"><span>현장 코드 <small class="muted">(자동 생성 가능)</small></span>
+  /* V13.33: 달력에서 열면 compact — 핵심만 먼저 보여 주고 나머지는 '상세 입력 더보기'로 접는다.
+     입력 칸의 id 는 두 모드가 같아서 저장 로직은 하나다(기능 삭제 없음, 화면만 단순화). */
+  const compact = !!opts.compact;
+  const fName = `<label class="field"><span>현장명 (필수)</span><input class="input" id="fName" placeholder="예: 장호원 중학교 운동장" autofocus></label>`;
+  const fCode = `<label class="field"><span>현장 코드 <small class="muted">(자동 생성 가능)</small></span>
         <div class="row" style="gap:6px;flex-wrap:nowrap"><input class="input" id="fCode" value="${newSiteId()}" placeholder="예: S20261204-AB12" style="flex:1 1 auto"><button class="btn sm" type="button" id="fCodeAuto">자동</button></div>
-      </label>
-      <label class="field"><span>발주처</span><input class="input" id="fClient" placeholder="선택"></label>
-      <div class="v1311-newloc">
+      </label>`;
+  const fClient = `<label class="field"><span>발주처</span><input class="input" id="fClient" placeholder="선택"></label>`;
+  const fLoc = `<div class="v1311-newloc">
         <div class="v1311-ph"><b>현장 위치</b><span class="v1311-pc">주소·좌표·진입로 (선택 · 나중에 등록해도 됩니다)</span></div>
         ${FM1311.editorHTML(null, { formIds: true })}
-      </div>
-      <div class="grid2">
-        <label class="field"><span>시작 예정일</span><input class="input" id="fStart" type="date" value="${esc(startDef)}"></label>
-        <label class="field"><span>종료 예정일</span><input class="input" id="fEnd" type="date" value="${esc(endDef)}"></label>
-      </div>
-      <div class="grid2">
-        <label class="field"><span>상태</span><select class="input" id="fStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === stDef ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
-        <label class="field"><span>현장 메모</span><input class="input" id="fMemo" placeholder="간단 메모"></label>
-      </div>
-      <p class="muted" style="margin:2px 0 8px">규격은 선택 입력입니다. 비워 두면 빈 실측으로 시작합니다.</p>
+      </div>`;
+  const fDates = (a, b) => `<div class="grid2">
+        <label class="field"><span>${a}</span><input class="input" id="fStart" type="date" value="${esc(startDef)}"></label>
+        <label class="field"><span>${b}</span><input class="input" id="fEnd" type="date" value="${esc(endDef)}"></label>
+      </div>`;
+  const fStatus = `<label class="field"><span>상태</span><select class="input" id="fStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === stDef ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>`;
+  const fMemo = `<label class="field"><span>현장 메모</span><input class="input" id="fMemo" placeholder="간단 메모"></label>`;
+  const fDims = `<p class="muted" style="margin:2px 0 8px">규격은 선택 입력입니다. 비워 두면 빈 실측으로 시작합니다.</p>
       <div class="grid3">
         <label class="field"><span>가로(m)</span><input class="input" id="fL" inputmode="decimal" placeholder="예: 118.5"></label>
         <label class="field"><span>세로(m)</span><input class="input" id="fW" inputmode="decimal" placeholder="예: 75.2"></label>
         <label class="field"><span>철근 수</span><input class="input" id="fTotal" inputmode="numeric" placeholder="예: 35"></label>
-      </div>
-      <label class="field"><span>일반 특이사항</span><textarea class="input" id="fNote" placeholder="현장 전체에 적용되는 메모 (날짜별 일지와 분리)"></textarea></label>
-      <div class="note" id="formErr" hidden style="color:#ffb4b4"></div>`,
+      </div>`;
+  const fNote = `<label class="field"><span>일반 특이사항</span><textarea class="input" id="fNote" placeholder="현장 전체에 적용되는 메모 (날짜별 일지와 분리)"></textarea></label>`;
+  const fErr = `<div class="note" id="formErr" hidden style="color:#ffb4b4"></div>`;
+  const bodyHTML = compact
+    ? `${fName}${fStatus}${fDates('시작일', '종료일')}${fMemo}
+      <details class="sf-more" data-sf-more="1"><summary>▶ 상세 입력 더보기 (위치·규격·발주처·코드)</summary>${fCode}${fClient}${fLoc}${fDims}${fNote}</details>${fErr}`
+    : `${fName}${fCode}${fClient}${fLoc}${fDates('시작 예정일', '종료 예정일')}<div class="grid2">${fStatus}${fMemo}</div>${fDims}${fNote}${fErr}`;
+  openSheet({
+    title: compact ? '새 현장 등록 (간편)' : '새 현장 등록',
+    body: bodyHTML,
     actions: [
       { label: '취소', kind: 'ghost' },
       {
@@ -17977,6 +18075,59 @@ function openSiteForm(opts = {}) {
     },
   });
 }
+/* V13.33: 이 현장에 여태 달린 메모를 한 곳에 모은다 —
+   날짜별 작업일지(작업 내용·자유 메모·측량·특이사항·조치·다음 계획) + 일정·상태·연기 메모 + 통화·메모 일정. */
+function siteMemoArchiveItems(site) {
+  const out = [];
+  const fields = [['작업 내용', 'work'], ['자유 메모', 'memo'], ['측량 메모', 'surveyNote'], ['특이사항', 'issuesNote'], ['조치 내용', 'action'], ['다음 계획', 'nextPlan']];
+  State.logs.filter((l) => String(l.siteId) === String(site.siteId)).forEach((l) => {
+    const parts = fields.map(([k, key]) => [k, String(l[key] ?? '').trim()]).filter(([, v]) => v);
+    out.push({
+      date: l.date || '', sortKey: `${l.date || '0000-00-00'}|${l.createdAt || ''}`,
+      kind: '작업일지', tone: 'log', weather: String(l.weather || '').trim(),
+      body: parts.length ? parts.map(([k, v]) => `${k}: ${v}`).join(' · ') : '작업일지 (적힌 내용 없음)',
+    });
+  });
+  siteHistory(site).forEach((h) => {
+    const note = String(h.note || '').trim();
+    if (!note || note === '현장 등록') return;
+    const d = h.date || (Array.isArray(h.dates) && h.dates[0]) || (h.to && h.to.start) || (h.at ? String(h.at).slice(0, 10) : '');
+    const label = h.type === 'status'
+      ? `상태 ${h.from || '—'} → ${h.to || '—'}`
+      : (Array.isArray(h.dates)
+        ? `일정 ${h.kind === 'dates-clear' ? '정리' : '추가'} ${h.dates.map((x) => dateShort(x)).join('·')}`
+        : `예정 ${(h.from && h.from.start) || '—'} ~ ${(h.from && h.from.end) || '—'} → ${(h.to && h.to.start) || '—'} ~ ${(h.to && h.to.end) || '—'}`);
+    out.push({
+      date: d, sortKey: `${d || '0000-00-00'}|${h.at || ''}`,
+      kind: h.type === 'status' ? '상태·연기 메모' : '일정 메모', tone: h.type === 'status' ? 'status' : 'plan',
+      weather: '', body: `${label} · ${note}`,
+    });
+  });
+  (Array.isArray(site.schedules) ? site.schedules : []).forEach((x) => {
+    if (!x || !x.date) return;
+    const title = String(x.title || '').trim() || '통화·메모 일정';
+    const note = String(x.note || '').trim();
+    out.push({
+      date: x.date, sortKey: `${x.date}|${x.time || ''}`, kind: '통화·메모 일정', tone: 'call', weather: '',
+      body: `${x.time ? x.time + ' ' : ''}${title}${note ? ' · ' + note : ''}${x.person ? ' · ' + x.person : ''}`,
+    });
+  });
+  out.sort((a, b) => String(b.sortKey).localeCompare(String(a.sortKey)));
+  return out;
+}
+function siteMemoArchiveHTML(site) {
+  const items = siteMemoArchiveItems(site);
+  const logN = items.filter((x) => x.tone === 'log').length;
+  const otherN = items.length - logN;
+  return `<div class="memo-archive" data-memo-archive="1">
+        <div class="ma-head"><b>📝 누적 현장 메모 · 일지 전체</b><small class="muted">일지 ${logN}건 · 일정·상태 ${otherN}건</small></div>
+        ${items.length ? `<div class="ma-list">${items.map((x) => `<div class="ma-row tone-${x.tone}" data-ma-kind="${x.tone}" data-ma-date="${esc(x.date || '')}">
+          <span class="ma-date">${esc(x.date ? dateShort(x.date) : '—')}</span>
+          <span class="ma-kind">${esc(x.kind)}</span>
+          <span class="ma-body">${x.weather ? `<em class="ma-wx">${esc(x.weather)}</em>` : ''}${esc(x.body)}</span>
+        </div>`).join('')}</div>` : '<div class="hist-empty">아직 기록된 날짜별 메모·일지가 없습니다.</div>'}
+      </div>`;
+}
 function openSiteDetail(siteId) {
   const site = State.sites.get(String(siteId));
   if (!site) return;
@@ -17990,7 +18141,7 @@ function openSiteDetail(siteId) {
       <div class="note" style="margin-bottom:10px">
         <div class="kv"><span>현장 ID</span><b>${esc(site.siteId)}</b></div>
         <div class="kv"><span>상태</span><b>${esc(normStatus(site.status))}${site.archived ? ' · 보관됨' : ''}</b></div>
-        <div class="kv"><span>예정 기간</span><b>${esc(plan.start || '—')} ~ ${esc(plan.end || '—')}</b></div>
+        <div class="kv"><span>예정 기간</span><b>${esc(plan.start || '—')} ~ ${esc(plan.end || '—')}${siteScheduleLabel(site) ? ' · ' + esc(siteScheduleLabel(site)) : ''}</b></div>
         <div class="kv"><span>규격</span><b>${esc(site.dims && site.dims.l ? `${site.dims.l} × ${site.dims.w}m · 철근 ${site.dims.total || '—'}개` : '미입력')}</b></div>
         <div class="kv"><span>면적</span><b>${esc(areaValue(site))}</b></div>
         <div class="kv"><span>작업일지</span><b>${logs.length}건</b></div>
@@ -17999,6 +18150,7 @@ function openSiteDetail(siteId) {
       <label class="field"><span>발주처</span><input class="input" id="dClient" value="${esc(site.client || '')}" placeholder="발주처"></label>
       ${FM1311.detailHTML(site)}
       <label class="field"><span>일반 특이사항 (현장 전체)</span><textarea class="input" id="dNote" placeholder="현장 전체 특이사항. 날짜별 일지는 작업일지 화면에서 기록합니다.">${esc(site.note || '')}</textarea></label>
+      ${siteMemoArchiveHTML(site)}
       <div class="grid2">
         <label class="field"><span>예정 시작일</span><input class="input" id="dPlanStart" type="date" value="${esc(plan.start || '')}"></label>
         <label class="field"><span>예정 종료일</span><input class="input" id="dPlanEnd" type="date" value="${esc(plan.end || '')}"></label>
@@ -18194,13 +18346,18 @@ function dayMemoFields(site, iso, logs = State.logs) {
   const history = siteHistory(site);
   let planIndex = -1;
   history.forEach((h,i) => {
-    if (['plan','delay'].includes(h.type) && h.to?.start && h.to.start <= iso && (h.to.end || h.to.start) >= iso) planIndex = i;
+    if (!['plan','delay'].includes(h.type)) return;
+    const inRange = h.to?.start && h.to.start <= iso && (h.to.end || h.to.start) >= iso;
+    const onDate = h.date === iso || (Array.isArray(h.dates) && h.dates.includes(iso));
+    if (inRange || onDate) planIndex = i;
   });
   if (planIndex >= 0) {
     const h = history[planIndex];
+    const scope = Array.isArray(h.dates) && h.dates.length
+      ? h.dates.map((d) => dateShort(d)).join(' · ') + ' 일정'
+      : h.to.start + ' ~ ' + (h.to.end || h.to.start) + ' 일정 공통';
     add('일정 메모', h.note === '일정 등록' ? '' : h.note,
-      { kind:'plan', planIndex, original:h.note, signature:JSON.stringify(h),
-        scope: h.to.start + ' ~ ' + (h.to.end || h.to.start) + ' 일정 공통' });
+      { kind:'plan', planIndex, original:h.note, signature:JSON.stringify(h), scope });
   }
   const selected = logs.filter(l => String(l.siteId) === String(site.siteId) && l.date === iso);
   selected.forEach((l,i) => {
@@ -18315,14 +18472,18 @@ function renderDayPanel() {
         <span>메모 <b>${sites.some((s) => dayMemoEntries(s, iso, logs).length) ? '있음' : '없음'}</b></span>
       </div>
       <div class="day-actions">
-        <button class="btn sm primary" type="button" data-dayact="log" data-date="${iso}">이 날짜 일지 쓰기</button>
-        <button class="btn sm" type="button" data-dayact="schedule" data-date="${iso}">새 일정 등록</button>
-        <button class="btn sm" type="button" data-dayact="pick" data-date="${iso}">현장 선택</button>
+        <button class="btn sm primary" type="button" data-dayact="schedule" data-date="${iso}">일정 추가</button>
+        <button class="btn sm" type="button" data-dayact="newsite" data-date="${iso}">새 현장 등록</button>
+        <button class="btn sm" type="button" data-dayact="log" data-date="${iso}">작업일지 쓰기</button>
         <button class="btn sm" type="button" data-dayact="status" data-date="${iso}">상태 변경</button>
-        <button class="btn sm ghost" type="button" data-dayact="plan" data-date="${iso}">예정일 수정</button>
-        <button class="btn sm ghost" type="button" data-dayact="newsite" data-date="${iso}">새 현장 등록</button>
-        <button class="btn sm ghost" type="button" data-callsched="1">📞 통화·메모 일정</button>
       </div>
+      <details class="day-more"><summary>기타 기능 ▾</summary>
+        <div class="day-actions">
+          <button class="btn sm ghost" type="button" data-dayact="pick" data-date="${iso}">현장 선택</button>
+          <button class="btn sm ghost" type="button" data-dayact="plan" data-date="${iso}">예정일 수정</button>
+          <button class="btn sm ghost" type="button" data-callsched="1">📞 통화·메모 일정</button>
+        </div>
+      </details>
     </div>
     ${v1329DaySchedulesHTML(iso)}
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
@@ -18330,7 +18491,7 @@ function renderDayPanel() {
       const r = sitePlanRange(s);
       return `<div class="day-site" role="button" tabindex="0" data-daymemo="${esc(s.siteId)}" data-date="${esc(iso)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
@@ -18365,20 +18526,24 @@ function openDaySheet(iso) {
       const r = sitePlanRange(s);
       return `<div class="day-site" role="button" tabindex="0" data-daysite="${esc(s.siteId)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')} · 일지 ${n}건</span>
+        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장이 없습니다.</div>'}
     <div class="day-menu">
-      <button class="btn" type="button" data-dayact="pick">기존 현장 선택</button>
+      <button class="btn primary" type="button" data-dayact="schedule">일정 추가</button>
       <button class="btn" type="button" data-dayact="newsite">새 현장 등록</button>
-      <button class="btn" type="button" data-dayact="schedule">일정 등록</button>
-      <button class="btn" type="button" data-dayact="log">작업일지 작성</button>
+      <button class="btn" type="button" data-dayact="log">작업일지 쓰기</button>
       <button class="btn" type="button" data-dayact="status">상태 변경</button>
-      <button class="btn" type="button" data-dayact="plan">예정일 수정</button>
-    </div>`;
+    </div>
+    <details class="day-more"><summary>기타 기능 ▾</summary>
+      <div class="day-menu">
+        <button class="btn" type="button" data-dayact="pick">기존 현장 선택</button>
+        <button class="btn" type="button" data-dayact="plan">예정일 수정</button>
+      </div>
+    </details>`;
   openSheet({
     title: `${dateLong(iso)} 빠른 메뉴`,
     body,
@@ -18400,7 +18565,7 @@ function openDaySheet(iso) {
 }
 
 function openDayAction(act, iso) {
-  if (act === 'newsite') return openSiteForm({ planStart: iso, planEnd: iso });
+  if (act === 'newsite') return openSiteForm({ planStart: iso, planEnd: iso, compact: true });
   if (act === 'pick') return openSitePicker(iso);
   if (act === 'log') {
     State.logsUI.date = iso;
@@ -18440,17 +18605,31 @@ function openSitePicker(iso, opts = {}) {
 function openScheduleSheet(iso) {
   const list = Array.from(State.sites.values()).filter((s) => !s.archived)
     .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-  if (!list.length) { toast('먼저 현장을 등록해 주세요.', true); return openSiteForm({ planStart: iso, planEnd: iso }); }
+  if (!list.length) { toast('먼저 현장을 등록해 주세요.', true); return openSiteForm({ planStart: iso, planEnd: iso, compact: true }); }
+  const first = list.find((s) => s.siteId === State.activeSiteId) || list[0];
+  const curHTML = (site) => {
+    const r = sitePlanRange(site);
+    const extra = siteScheduleLabel(site);
+    if (!r.start && !r.end && !extra) return '<b>현재 일정 없음</b> — 이 날짜로 처음 등록합니다.';
+    return `<b>현재 일정</b> ${esc(r.start || '—')} ~ ${esc(r.end || '—')}${extra ? ' · ' + esc(extra) : ''}`;
+  };
   openSheet({
-    title: '일정 등록',
+    title: `${dateShort(iso)} 일정 등록`,
     body: `
-      <label class="field"><span>현장</span><select class="input" id="scSite">${list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === State.activeSiteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('')}</select></label>
+      <label class="field"><span>현장</span><select class="input" id="scSite">${list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === first.siteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('')}</select></label>
+      <div class="note" id="scCur">${curHTML(first)}</div>
       <div class="grid2">
-        <label class="field"><span>시작 예정일</span><input class="input" id="scStart" type="date" value="${esc(iso)}"></label>
-        <label class="field"><span>종료 예정일</span><input class="input" id="scEnd" type="date" value="${esc(iso)}"></label>
+        <label class="field"><span>시작일</span><input class="input" id="scStart" type="date" value="${esc(iso)}"></label>
+        <label class="field"><span>종료일</span><input class="input" id="scEnd" type="date" value="${esc(iso)}"></label>
       </div>
-      <label class="field"><span>일정 메모</span><input class="input" id="scNote" placeholder="예: 석분 반입 5차, 배수로 검측"></label>
-      <div class="note">등록하면 그 현장의 예정 시작·종료일이 바뀌고 달력·작업일지에 바로 반영됩니다.</div>`,
+      <div class="field"><span>등록 방식</span>
+        <div class="sc-modes">
+          <label class="sc-mode"><input type="radio" name="scMode" value="add" checked><span><b>기존 일정 유지 + 이 날짜 추가</b><small>여태 체크된 날짜는 그대로 두고 이 날짜만 더합니다. (기본)</small></span></label>
+          <label class="sc-mode"><input type="radio" name="scMode" value="extend"><span><b>이전 시작일부터 이어서 기간 연장</b><small>기존 시작일 ~ 새 종료일로 예정 기간을 늘립니다.</small></span></label>
+          <label class="sc-mode"><input type="radio" name="scMode" value="replace"><span><b>기간 새로 지정</b><small>이전에 체크된 날짜를 지우고 이 기간만 남깁니다.</small></span></label>
+        </div>
+      </div>
+      <label class="field"><span>일정 메모 (선택)</span><input class="input" id="scNote" placeholder="예: 석분 반입 5차, 배수로 검측"></label>`,
     actions: [
       { label: '취소', kind: 'ghost' },
       {
@@ -18458,17 +18637,54 @@ function openScheduleSheet(iso) {
           const site = State.sites.get(String(sheet.querySelector('#scSite').value));
           const start = sheet.querySelector('#scStart').value;
           const end = sheet.querySelector('#scEnd').value || start;
-          if (!site || !start) { toast('현장과 시작 예정일을 확인해 주세요.', true); return true; }
-          if (end < start) { toast('종료 예정일은 시작일보다 빠를 수 없습니다.', true); return true; }
-          setSitePlan(site, start, end, sheet.querySelector('#scNote').value.trim() || '일정 등록', 'plan');
+          const modeEl = sheet.querySelector('input[name="scMode"]:checked');
+          const mode = modeEl ? modeEl.value : 'add';
+          const note = sheet.querySelector('#scNote').value.trim();
+          if (!site || !start) { toast('현장과 시작일을 확인해 주세요.', true); return true; }
+          if (end < start) { toast('종료일은 시작일보다 빠를 수 없습니다.', true); return true; }
+          const cur = sitePlanRange(site);
+          let msg = '';
+          if (mode === 'add') {
+            if (!cur.start && !cur.end && !siteScheduleDates(site).length) {
+              setSitePlan(site, start, end, note || '일정 등록', 'plan');
+              msg = `${site.siteName} 일정을 ${start} ~ ${end}로 등록했습니다.`;
+            } else {
+              const added = addSiteScheduleDates(site, dateSpanISO(start, end), note || '일정 추가');
+              if (!added.length) {
+                toast(`${site.siteName}에 이미 체크된 날짜입니다. 기존 일정은 그대로 둡니다.`);
+                close();
+                return;
+              }
+              msg = `${site.siteName} 기존 일정 유지 · ${added.map((d) => dateShort(d)).join('·')} 추가했습니다.`;
+            }
+          } else if (mode === 'extend') {
+            const rs = cur.start && cur.start < start ? cur.start : start;
+            const re = cur.end && cur.end > end ? cur.end : end;
+            setSitePlan(site, rs, re, note || '일정 연장', 'plan');
+            msg = `${site.siteName} 일정을 ${rs} ~ ${re}로 연장했습니다.`;
+          } else {
+            clearSiteScheduleDates(site, note || '기간 새로 지정');
+            setSitePlan(site, start, end, note || '기간 새로 지정', 'plan');
+            msg = `${site.siteName} 일정을 ${start} ~ ${end}로 새로 지정했습니다.`;
+          }
           try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
           close();
-          toast(`${site.siteName} 일정을 ${start} ~ ${end}로 등록했습니다.`);
+          toast(msg);
           renderCalendar(); renderHome();
           if (State.screen === 'logs') renderLogs();
+          if (State.screen === 'list') renderList();
         },
       },
     ],
+    onMount: (sheet) => {
+      const sel = sheet.querySelector('#scSite');
+      const cur = sheet.querySelector('#scCur');
+      const paint = () => {
+        const s = State.sites.get(String(sel.value));
+        if (s && cur) cur.innerHTML = curHTML(s);
+      };
+      if (sel) sel.addEventListener('change', paint);
+    },
   });
 }
 
@@ -19679,7 +19895,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.32 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.33 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -22760,6 +22976,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.33', d: '2026-12-10', t: '현장답사 상태 · 달력 일정 누적(이전 날짜 유지) · 현장 누적 메모 · 달력 화면 단순화',
+      li: ['상태에 현장답사를 추가 — 현장 등록·현장 정보·상태 변경·현장 리스트 필터·달력 점/개수에 모두 나온다(기존 저장값은 그대로 읽힌다)',
+        '달력에서 일정을 넣어도 이전에 체크된 날짜가 지워지지 않는다 — "기존 일정 유지 + 이 날짜 추가"(기본)로 날짜를 누적하고, 기간 연장·기간 새로 지정도 고를 수 있다',
+        '현장 정보를 열면 그 현장에 여태 달린 날짜별 작업일지·일정 메모·상태 메모·통화 메모를 최신순으로 한 번에 본다',
+        '달력 하단·날짜 빠른 메뉴 버튼을 핵심 4개(일정 추가·새 현장 등록·작업일지 쓰기·상태 변경)로 줄이고 나머지는 기타 기능 안으로 접었다',
+        '달력에서 새 현장을 등록할 때는 현장명·상태·시작일·종료일·현장 메모만 보이고, 코드·발주처·위치·규격·특이사항은 상세 입력 더보기 안에 접혀 있다'] },
     { v: 'V13.32', d: '2026-12-10', t: '성토 = 목표 마감면 − 실측 바닥(덴바) · 배수판 높이 차이·센터 낮음 반영',
       li: ['성토 두께를 실제 물리 기준으로 계산한다 — 목표 마감면(⑥ 배수판 접점 0전 → ④ 센터 +g.rise)에서 그 지점의 실측 바닥(덴바) 높이를 뺀다',
         'V13.31은 설계면 두께만 계산해 ⑥ 배수로 실측 높이와 바닥 덴바 차이를 쓰지 않았다 — 배수판끼리 20전 차이, 센터 바닥이 10전 낮은 현장은 두께가 그만큼 빠져 물량이 적게 나왔다',
@@ -22903,7 +23125,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.32</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.33</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -24008,6 +24230,64 @@ window.FM1318 = v1318;
 
 
 /* ---------------------------------------------------------------- exports for core */
+/* V13.33 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 달력·상태·메모를 읽고 심는다) */
+window.__FM1333 = {
+  version: '13.33',
+  statuses: () => STATUS6.map((x) => ({ k: x.k, color: x.color, tone: x.tone })),
+  statusesOf: () => STATUSES.slice(),
+  normStatus: (s) => normStatus(s),
+  inPlanRange: (id, iso) => { const s = State.sites.get(String(id)); return !!(s && inPlanRange(s, iso)); },
+  scheduleDates: (id) => siteScheduleDates(State.sites.get(String(id))),
+  addDates: async (id, dates, note) => {
+    const s = State.sites.get(String(id));
+    if (!s) return null;
+    const added = addSiteScheduleDates(s, dates, note || '검증');
+    await idbPut('sites', s);
+    renderHome(); if (State.screen === 'calendar') renderCalendar(); if (State.screen === 'list') renderList();
+    return added;
+  },
+  site: (id) => { const s = State.sites.get(String(id)); return s ? clone(s) : null; },
+  sites: () => Array.from(State.sites.values()).map((s) => ({ siteId: s.siteId, siteName: s.siteName, status: s.status, planStart: s.planStart, planEnd: s.planEnd, scheduleDates: siteScheduleDates(s) })),
+  calendarCell: (iso) => {
+    const c = calendarCells().find((x) => x.iso === iso);
+    return c ? { sites: c.sites.map((s) => ({ siteId: s.siteId, siteName: s.siteName, status: normStatus(s.status) })), marks: c.marks, logs: c.logs.length } : null;
+  },
+  dayPanelSites: (iso) => Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso)).map((s) => s.siteId),
+  dayActions: () => Array.from(document.querySelectorAll('#dayPanel [data-dayact]')).map((b) => ({ act: b.dataset.dayact, label: b.textContent.trim(), inMore: !!b.closest('details') })),
+  setMonth: (iso) => { State.cal.y = Number(iso.slice(0, 4)); State.cal.m = Number(iso.slice(5, 7)); State.cal.date = iso; renderCalendar(); },
+  openDetail: (id) => openSiteDetail(id),
+  archiveText: () => { const el = document.querySelector('[data-memo-archive]'); return el ? el.textContent : ''; },
+  archiveKinds: () => Array.from(document.querySelectorAll('[data-memo-archive] [data-ma-kind]')).map((x) => x.dataset.maKind),
+  openSchedule: (iso) => openScheduleSheet(iso),
+  openDay: (iso) => openDaySheet(iso),
+  openForm: (opts) => openSiteForm(opts || {}),
+  sheetInfo: () => {
+    const sh = document.querySelector('.sheet');
+    if (!sh) return null;
+    const deep = sh.querySelector('details[data-sf-more]');
+    const visible = Array.from(sh.querySelectorAll('[id]')).filter((el) => !el.closest('details[data-sf-more]') && el.offsetParent !== null).map((el) => el.id);
+    return { title: (sh.querySelector('h3') || {}).textContent || '', visible, moreOpen: deep ? deep.open : null, hasMore: !!deep };
+  },
+  closeSheets: () => closeAllSheets(),
+  seed: async (sites, logs) => {
+    for (const raw of sites || []) {
+      const site = { archived: false, history: [], createdAt: nowISO(), updatedAt: nowISO(), ...raw };
+      site.calc = site.calc || blankCalc(site);
+      await idbPut('sites', site);
+      State.sites.set(String(site.siteId), site);
+    }
+    for (const l of logs || []) { await idbPut('logs', l); State.logs.push(l); }
+    renderHome(); renderCalendar(); renderList();
+    return { sites: State.sites.size, logs: State.logs.length };
+  },
+  reload: async () => {
+    State.sites.clear();
+    (await idbAll('sites')).forEach((s) => State.sites.set(String(s.siteId), s));
+    State.logs = await idbAll('logs');
+    renderHome(); renderCalendar(); renderList();
+    return { sites: State.sites.size, logs: State.logs.length };
+  },
+};
 window.FMStore = Store;
 window.FMConfirm = (title, msg) => confirmSheet(title, msg, { okLabel: '확인' });
 window.FMUI = {
