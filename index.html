@@ -16742,7 +16742,6 @@ v1328HeightLabel = function (info) {
   let base = v1331LabelBase(hi);
   const ct = hi && hi.center ? hi.center : null;
   if (ct && ct.raised > 0.5) base += ` · 실측 최대 ${F(ct.max, 1)}전 → 센터 ${F(ct.center, 1)}전 보정`;
-  if (v1331Flat()) base += ' · 사이드 0전 기준(배수판 높이 무시)';
   return base;
 };
 
