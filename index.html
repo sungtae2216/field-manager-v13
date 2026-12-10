@@ -17911,7 +17911,7 @@ function renderHome() {
   const prev = sorted.find((s) => s.siteId !== cur?.siteId) || null;
   const curRow = $('#recentCurrent');
   const prevRow = $('#recentPrev');
-  const label = (s) => s ? `<b>${esc(s.siteName)}</b><small>${esc(s.status || '')}${s.dims && s.dims.l ? ' · ' + esc(calcAreaText(s)) : ''} · 최근 수정 ${esc(fmtStamp(s.updatedAt))}</small>` : '<b>현재 작업 현장 없음</b><small>새 현장을 등록하면 여기에서 이어서 작업합니다</small>';
+  const label = (s) => s ? `<b>${esc(s.siteName)}</b><small>${esc(normStatus(s.status))}${s.dims && s.dims.l ? ' · ' + esc(calcAreaText(s)) : ''} · 최근 수정 ${esc(fmtStamp(s.updatedAt))}</small>` : '<b>현재 작업 현장 없음</b><small>새 현장을 등록하면 여기에서 이어서 작업합니다</small>';
   if (curRow) {
     curRow.disabled = !cur;
     curRow.querySelector('.txt').innerHTML = label(cur);
