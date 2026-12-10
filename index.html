@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.35</title>
+<title>운동장 종합관리 V13.36</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1948,6 +1948,24 @@ body::before {
 .site-card button, .site-card a, .day-site button, .day-site a,
 .log-item button, .log-item a { touch-action: pan-y; }
 
+/* ---------- V13.36 마감 오프셋 안내 · 지반 0 경고 · 실측 배수판 보조 표기 ---------- */
+.v1336-off{margin:0 0 9px;padding:9px 10px;border-radius:12px;border:1px solid #6b4b12;background:linear-gradient(168deg,#221a08,#171207);color:#ffe7b0}
+.v1336-off-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+.v1336-off-h span{font-size:14px;line-height:1}
+.v1336-off-h b{font-size:13px;font-weight:850;color:#ffd479}
+.v1336-off p{margin:0 0 5px;font-size:11.5px;line-height:1.45;color:#e8d6ae;font-weight:650}
+.v1336-off p.v1336-off-v{color:#bfa87c;font-size:10.5px}
+.v1336-off small{display:block;margin:5px 0 0;font-size:10px;line-height:1.4;color:#a99267}
+.v1336-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:6px 12px;border-radius:9px;border:1px solid #c08a1e;background:#3a2a07;color:#ffe6cf;-webkit-text-fill-color:#ffe6cf;font-size:12px;font-weight:850}
+.v1336-btn:active{background:#4a370c}
+.v1336-design{margin:0 0 9px;padding:9px 10px;border-radius:12px;border:1px solid #7a2f2f;background:linear-gradient(168deg,#241010,#170b0b);color:#ffd9d9;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.v1336-design b{font-size:12.5px;font-weight:850;color:#ffb4b4;line-height:1.35}
+.v1336-design small{display:block;font-size:11px;line-height:1.45;color:#e3bcbc;font-weight:650}
+.v1336-design .v1336-btn{border-color:#d06a6a;background:#5a1414;color:#fff;-webkit-text-fill-color:#fff}
+.v1336-boardnote{margin:5px 0 0;padding:4px 7px;border-radius:8px;background:#171d20;border:1px dashed #3a4a52;font-size:10.5px;font-weight:750;color:#a9c2cc;line-height:1.4}
+.v1336-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:9999;max-width:88vw;padding:10px 14px;border-radius:12px;background:#10241a;border:1px solid #2f7a53;color:#d6ffe8;font-size:12.5px;font-weight:750;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.v1336-toast.on{opacity:1;transform:translate(-50%,0)}
+
 /* 필터 날짜 라벨(빈 회색 상자 방지) */
 .v1315-date{display:flex;flex-direction:column;gap:4px;min-width:0}
 .v1315-date>span{font-size:10.5px;font-weight:800;color:var(--muted,#93a79c);padding-left:3px}
@@ -2340,7 +2358,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.35</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.36</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -5000,6 +5018,10 @@ function v135SecCard(g, P, key) {
     vals.push(d.axis === 'long' ? v135Surface(t, g.cy ?? 0.5, g, P) : v135Surface(g.cx ?? 0.5, t, g, P));
   }
   let mn = Math.min(0, sd, p.base, p.h), mx = Math.max(0, sd, p.base, p.h, P.center);
+  /* V13.36: 그 방향 실측 배수판 높이(p.board)는 목표 마감선과 분리해 별도 바닥 층(회색 막대)으로만 그린다.
+     목표선이 지나면 축척 범위에도 p.board 를 넣어 막대가 그림 밖으로 나가지 않게 한다. */
+  const pBoard = (p.board !== undefined && p.board !== null && Number.isFinite(Number(p.board))) ? Number(p.board) : null;
+  if (pBoard !== null) { if (pBoard < mn) mn = pBoard; if (pBoard > mx) mx = pBoard; }
   vals.forEach((x) => { if (x !== null) { if (x < mn) mn = x; if (x > mx) mx = x; } });
   if (mx - mn < 1) mx = mn + 1;
   const pad = (mx - mn) * 0.16;
@@ -5015,8 +5037,10 @@ function v135SecCard(g, P, key) {
   const fill = has ? `${path}L${X(lastI).toFixed(1)} ${by + bh}L${X(firstI).toFixed(1)} ${by + bh}Z` : '';
   const zeroY = Y(0), sideY = Y(p.h), topY = Y(P.center);
   /* V13.16: 회색 배수판 막대의 상단은 0레벨이 아니라 그 방향 실제 배수판 접점(p.base)이다.
-     ④ 단면도와 같이 초록 곡선 끝이 배수판 상단에 정확히 닿는다. */
-  const barTop = p.base === null || p.base === undefined || !Number.isFinite(Number(p.base)) ? 0 : Number(p.base);
+     V13.36: ⑧ 4방향 측면도는 목표 마감선(초록)을 3D와 같은 공통 접점(0전→센터)으로 그리고,
+     실측 배수판 높이(p.board)는 회색 막대·보조 표기로만 분리해 보여 준다. */
+  const barTop = pBoard !== null ? pBoard
+    : (p.base === null || p.base === undefined || !Number.isFinite(Number(p.base)) ? 0 : Number(p.base));
   const barY = Y(barTop);
   /* V13.17: 0전(기준 배수판) 기준선 · 배수판별 기준 대비 차이 · 0전 교차점(실제 곡선) */
   let v17refMark = '';
@@ -5033,7 +5057,9 @@ function v135SecCard(g, P, key) {
     }
     if (v1315Fin(barTop)) {
       const rel = barTop;   /* 0레벨 = 기준 배수판 상단 */
-      v17metrics += metric('기준 대비', `<b>${rel > 0 ? '+' : ''}${v135F(rel, 1)}전</b>`);
+      /* V13.36: 목표선과 분리한 실측 배수판 막대일 때는 이름을 바꿔 준다. */
+      const blabel = (pBoard !== null && Math.abs(pBoard - (Number(p.base) || 0)) > 0.005) ? '실측 배수판' : '기준 대비';
+      v17metrics += metric(blabel, `<b>${rel > 0 ? '+' : ''}${v135F(rel, 1)}전</b>`);
     }
     const cr = v1317Cross(key, g);
     if (cr && cr.found && v1315Fin(cr.dEdgeToCross)) {
@@ -5073,7 +5099,7 @@ function v135SecCard(g, P, key) {
       <text x="${bx + bw}" y="${by + bh + 15}" text-anchor="end" class="v135-ax">센터</text>
       <text x="${bx + bw - 2}" y="${zeroLy.toFixed(1)}" text-anchor="end" class="v135-ax">${esc(v1317ZeroLineText())}</text>
       ${v17refMark}
-      ${p.off > 0.001 ? `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">띄움 ${F(p.off, 2)}m · ${v135F(p.h, 1)}전</text>` : `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">${Math.abs((p.h ?? 0) - barTop) < 0.05 ? '접점' : '사이드'} ${v135F(p.h, 1)}전</text>`}
+      ${p.off > 0.001 ? `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">띄움 ${F(p.off, 2)}m · ${v135F(p.h, 1)}전</text>` : `<text x="${bx + 3}" y="${sideLy.toFixed(1)}" class="v135-ax">${Math.abs((p.h ?? 0) - (p.base ?? barTop)) < 0.05 ? '접점' : '사이드'} ${v135F(p.h, 1)}전</text>`}
       <text x="${bx + bw - 2}" y="${(topY - 10).toFixed(1)}" text-anchor="end" class="v135-ax">센터 ${v135F(P.center, 1)}전</text>
       <text x="${bx + 3}" y="${by + 8}" class="v135-ax">배수로 ${v135F(p.base, 1)}전</text>
     </svg>
@@ -15891,7 +15917,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.35',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.36',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16609,17 +16635,11 @@ function v1331Key(g) {
 }
 
 /* 설계면 + 센터 보정 + 빠른 바닥 설정 (실측 치환 전)
-   v.fillBasis='flat'이면 ⑥ 배수판 실측 높이를 쓰지 않고 '사이드(0전) → 센터' 구배만으로 만든다. */
-function v1331Flat() { return v.fillBasis === 'flat'; }
+   V13.36: v.fillBasis='flat'(배수판 무시) 분기는 V13.32 공통 접점 모델에 흡수되어 죽은 코드였다.
+   — 남은 값은 아래 V13.36 모듈에서 'boards'로 정리하고, 화면에는 하나의 계산만 남긴다. */
 function v1331ProfileAt(x, y, g, hRaw, ct) {
   const f = (ct && ct.floor) || v1328Floor();
   const raised = ct ? ct.raised : 0;
-  if (v1331Flat()) {
-    const q = g || geo();
-    const side = q.side || 0;                                   /* 배수판 쪽(보통 0전) */
-    const center = ct && ct.base !== null ? ct.base + raised : side;   /* 센터 깊이(실측 최대 보정 포함) */
-    return Math.max(0, side + f.side + (center - side + f.center) * v1328Shape(x, y));
-  }
   const h = hRaw === undefined ? v1331H(x, y, g) : hRaw;
   if (h === null || !Number.isFinite(h)) return null;
   return Math.max(0, h + f.side + (f.center + raised) * v1328Shape(x, y));
@@ -16799,7 +16819,7 @@ window.__FM1331 = {
   },
   fillAt(x, y) { return v1331FillAt(x, y, geo()); },
   setBasis(b) {
-    v.fillBasis = b === 'flat' ? 'flat' : 'boards';
+    v.fillBasis = b === 'local' ? 'local' : 'boards';   /* V13.36: 'flat' 은 V13.32 모델에 흡수 — 남기지 않는다 */
     v1331Memo = { key: '', M: null };
     try { v1328Memo = { key: '', data: null }; } catch (err) { /* ignore */ }
     try { render(); } catch (err) { /* ignore */ }
@@ -16846,7 +16866,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.35';
+const V1332_VER = '13.36';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -16930,6 +16950,9 @@ function v1332GroundAt(x, y, g, S) {
   const near = [];
   for (const p of s) {
     const d2 = ((p.x - x) * L) ** 2 + ((p.y - y) * W) ** 2;
+    /* V13.36: 실측점 바로 위에서는 이웃 점과 섞지 않고 그 점의 원측정값을 그대로 쓴다.
+       (예전에는 커널 가중 때문에 0전 지점이 -0.0015전, -20전 지점이 -19.996전으로 어긋났다) */
+    if (d2 < 1e-6) return p.b;
     near.push({ b: p.b, d2 });
   }
   near.sort((a, b) => a.d2 - b.d2);
@@ -17036,9 +17059,16 @@ function v1332Key(g) {
     try { pb = v139State().pb[p.id] ?? ''; } catch (err) { pb = ''; }
     return (r.actual ?? '') + '/' + (r.stone ?? '') + '/' + (r.manualWork ?? '') + '/' + (r.manualTarget ?? '') + '/' + pb;
   }).join(',');
+  /* V13.36: ⑥ 배수판 높이(board)와 낮춤(drop) 4방향을 캐시 키에 넣는다.
+     이 값이 바뀌면 성토·석분·차량이 반드시 다시 계산되어야 한다. */
+  let bd = '';
+  try {
+    const st6 = v139State();
+    bd = V139_SIDES.map((d) => (st6.board[d.k] ?? '') + ':' + (st6.drop[d.k] ?? '') + ':' + (st6.sideContact ?? '')).join(',');
+  } catch (err) { bd = ''; }
   return [g.L, g.W, g.rise, g.side, g.cx, g.cy, g.inset, g.ref, v.low, v.axis, v.edgeMode, v.hMode, v.fillBasis,
     v.floorSide, v.floorCenter, slope, v.reference, (v.refPoint ?? ''), v.side, v.center, v.rate, v.offset,
-    extra, pts].join('|');
+    extra, bd, pts].join('|');
 }
 
 function v1332Model(g) {
@@ -17269,6 +17299,293 @@ window.__FM1332 = {
 };
 try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
+/* ===================== V13.36 모듈 ===================== */
+/* ===================== V13.36 기준 통일 · 오프셋 안내 · 물량 안전화
+   ① 캐시: v1332Key 에 ⑥ 배수판 높이(board)·낮춤(drop) 4방향을 넣었다(위 수정) — 값이 바뀌면 다시 계산.
+   ② v1332GroundAt: 실측점 바로 위에서는 보간하지 않고 그 점의 원측정값을 그대로 쓴다(위 수정).
+   ③ 0 이 아닌 마감 오프셋(+0.1전 등)은 자동으로 지우지 않는다. ④·⑥·⑧ 상단에 안내와
+      [0전으로 맞추기] 버튼만 둔다 — 사용자가 눌러서 ④ 사이드·⑥ 낮춤·고정 접점을 0으로 정리.
+   ④ 실측 바닥이 있는데 hMode='design'(지반 0)이면 ②·⑥ 카드 상단에 경고와
+      [실측 바닥 반영으로 전환] 버튼만 둔다 — 저장된 hMode 를 몰래 바꾸지 않는다.
+   ⑤ ⑧ 4방향 측면도: 목표 마감선(초록)의 시작·끝·높이 차·구배는 3D 와 같은 v1332Contact
+      (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
+     '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
+   ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
+const V1336_VER = '13.36';
+
+/* ---------------------------------------------------------- 0. 작은 토스트 */
+let v1336ToastEl = null;
+let v1336ToastTimer = 0;
+function v1336Toast(msg) {
+  try {
+    if (!v1336ToastEl) {
+      v1336ToastEl = document.createElement('div');
+      v1336ToastEl.className = 'v1336-toast';
+      v1336ToastEl.setAttribute('role', 'status');
+      document.body.appendChild(v1336ToastEl);
+    }
+    v1336ToastEl.textContent = msg;
+    v1336ToastEl.classList.add('on');
+    clearTimeout(v1336ToastTimer);
+    v1336ToastTimer = setTimeout(() => { try { v1336ToastEl.classList.remove('on'); } catch (err) { /* ignore */ } }, 3400);
+  } catch (err) { /* ignore */ }
+}
+
+/* ---------------------------------------------------------- 1. 마감 오프셋(+0.1전) 안내 */
+function v1336OffTxt(x) {
+  const n = v139N(x);
+  if (n === null) return '—';
+  return (n > 0 ? '+' : '') + F(n, 2) + '전';
+}
+function v1336OffsetInfo() {
+  const st = v139State();
+  const local = v1332BasisMode() === 'local';
+  const sc = v139N(st.sideContact);
+  const sh = v139N(v.side);
+  const sides = V139_SIDES.map((d) => {
+    const drop = v139N(st.drop[d.k]);
+    /* 실제로 마감면에 쓰이는 값: 낮춤 → (방향별 기준이면 고정 접점) → ④ 사이드 */
+    const eff = drop !== null ? drop
+      : (local ? (sc !== null ? sc : (sh === null ? 0 : sh)) : (sh === null ? 0 : sh));
+    return { k: d.k, name: d.name, drop, eff };
+  });
+  const applied = sides.filter((s) => Math.abs(s.eff) > 1e-9);
+  const stored = sides.some((s) => s.drop !== null && Math.abs(s.drop) > 1e-9)
+    || (sc !== null && Math.abs(sc) > 1e-9)
+    || (sh !== null && Math.abs(sh) > 1e-9);
+  return { sides, applied, stored, on: applied.length > 0 || stored, sc, sh, local };
+}
+function v1336OffsetHTML() {
+  let info = null;
+  try { info = v1336OffsetInfo(); } catch (err) { return ''; }
+  if (!info.on) return '';
+  const ap = info.applied;
+  const uniq = ap.length ? [...new Set(ap.map((s) => Math.round(s.eff * 100) / 100))] : [];
+  const head = ap.length
+    ? (uniq.length === 1
+      ? `현재 마감 오프셋 ${v1336OffTxt(uniq[0])} 적용 중`
+      : '현재 마감 오프셋이 방향마다 다릅니다: ' + ap.map((s) => `${s.name} ${v1336OffTxt(s.eff)}`).join(' · '))
+    : '저장된 마감 오프셋이 0전이 아닙니다';
+  const why = ap.length
+    ? `그래서 3D·4방향 측면도·물량의 마감면이 배수구 0전이 아니라 ${uniq.length === 1 ? v1336OffTxt(uniq[0]) : ap.map((s) => `${s.name} ${v1336OffTxt(s.eff)}`).join(' · ')}에 맞춰집니다.`
+    : '지금 마감면에는 쓰이지 않지만, ⑥ 낮춤을 지우면 다시 적용되는 값입니다.';
+  const bits = [];
+  const drops = info.sides.filter((s) => s.drop !== null && Math.abs(s.drop) > 1e-9);
+  if (drops.length) bits.push('⑥ 낮춤 ' + drops.map((s) => `${s.name} ${v1336OffTxt(s.drop)}`).join(' · '));
+  if (info.sh !== null && Math.abs(info.sh) > 1e-9) bits.push(`④ 사이드 ${v1336OffTxt(info.sh)}`);
+  if (info.sc !== null && Math.abs(info.sc) > 1e-9) bits.push(`⑥ 고정 접점 ${v1336OffTxt(info.sc)}`);
+  return `<div class="v1336-off" data-v1336-off>
+    <div class="v1336-off-h"><span>🎯</span><b>${esc(head)}</b></div>
+    <p>${esc(why)}</p>
+    ${bits.length ? `<p class="v1336-off-v">${esc(bits.join(' · '))}</p>` : ''}
+    <button type="button" class="v1336-btn" data-action="v1336-zero" style="background:#3a2a07;border:1px solid #c08a1e;color:#ffe6cf;-webkit-text-fill-color:#ffe6cf">0전으로 맞추기</button>
+    <small>④ 사이드 · ⑥ 낮춤 · 고정 접점을 모두 0으로 정리합니다(실측값·배수판 높이는 그대로).</small>
+  </div>`;
+}
+
+/* 0전으로 맞추기 — 사용자가 누를 때만. 다른 현장의 값은 건드리지 않는다. */
+function v1336ZeroOffsets() {
+  const st = v139State();
+  V139_SIDES.forEach((d) => { st.drop[d.k] = '0'; });
+  st.sideContact = '0';
+  v.side = '0';
+  try {
+    const s5 = v135Store();
+    [s5.cfg, s5.draft].forEach((P) => {
+      if (!P || !P.dirs) return;
+      V135_DIRS.forEach((d) => {
+        const p = P.dirs[d.k];
+        if (!p) return;
+        p.base = '0';
+        p.h = '0';
+      });
+    });
+  } catch (err) { /* ignore */ }
+  try { v1312Reset(); } catch (err) { /* ignore */ }
+  try { v135CfgCache = { key: '', P: null }; } catch (err) { /* ignore */ }
+  try { v1332Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1332SCache = { key: '', S: null }; } catch (err) { /* ignore */ }
+  try { v1331Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1328Memo = { key: '', data: null }; } catch (err) { /* ignore */ }
+  try { render(); } catch (err) { /* ignore */ }
+  try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
+  try { if (typeof v1329QuantRefresh === 'function') v1329QuantRefresh(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+  v1336Toast('마감 오프셋을 0전으로 맞췄습니다 · ④ 사이드 0 · ⑥ 낮춤 0 · 고정 접점 0');
+  return true;
+}
+
+/* ④·⑥·⑧ 의 배수판 기준 카드 맨 위에 안내를 붙인다. */
+const v1336BasisCardBase = v139BasisCardHTML;
+v139BasisCardHTML = function () {
+  const html = v1336BasisCardBase.apply(this, arguments);
+  let banner = '';
+  try { banner = v1336OffsetHTML(); } catch (err) { banner = ''; }
+  if (!banner) return html;
+  return String(html).replace(/(<div class="v139-basis" id="v139basis">)/, `$1${banner}`);
+};
+
+/* ④ 상단(사이드 높이·인셋 상자)에도 같은 안내 — V13.15부터 ④는 배수판 기준 카드 대신 이 상자를 쓴다. */
+const v1336SideBoxBase = v1315SideBoxHTML;
+v1315SideBoxHTML = function () {
+  const html = v1336SideBoxBase.apply(this, arguments);
+  let banner = '';
+  try { banner = v1336OffsetHTML(); } catch (err) { banner = ''; }
+  if (!banner) return html;
+  return String(html).replace(/(<div class="v1315-side" id="v1315side">)/, `$1${banner}`);
+};
+
+/* ---------------------------------------------------------- 2. 지반 0(설계면) 모드 경고 */
+function v1336DesignInfo() {
+  try {
+    const S = v1332Samples(geo());
+    return { on: v.hMode === 'design' && S.length > 0, n: S.length };
+  } catch (err) { return { on: false, n: 0 }; }
+}
+function v1336DesignHTML() {
+  const d = v1336DesignInfo();
+  if (!d.on) return '';
+  return `<div class="v1336-design" data-v1336-design>
+    <b>⚠️ 현재 지반 0 기준(실측 바닥 미반영)으로 계산 중</b>
+    <small>실측 바닥 ${d.n}점이 있는데 <b>④ 구배·센터 설계면 평균</b>을 골라, 성토 두께에서 그 바닥 높이를 빼지 않았습니다. 실제 반입량과 다를 수 있습니다.</small>
+    <button type="button" class="v1336-btn" data-action="v1336-use-ground" style="background:#5a1414;border:1px solid #d06a6a;color:#fff;-webkit-text-fill-color:#fff">실측 바닥 반영으로 전환</button>
+  </div>`;
+}
+function v1336UseGroundMode() {
+  v.hMode = 'auto';
+  try { v1332Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1331Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1328Memo = { key: '', data: null }; } catch (err) { /* ignore */ }
+  try { v135CfgCache = { key: '', P: null }; } catch (err) { /* ignore */ }
+  try { render(); } catch (err) { /* ignore */ }
+  try { if (typeof v1329QuantRefresh === 'function') v1329QuantRefresh(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+  v1336Toast('평균 높이 기준을 자동(실측 바닥 반영)으로 전환했습니다');
+  return v.hMode;
+}
+
+/* ② 물량·차량 카드 상단 */
+const v1336VolCardsBase = v1310VolumeCardsHTML;
+v1310VolumeCardsHTML = function () {
+  const html = v1336VolCardsBase.apply(this, arguments);
+  let badge = '';
+  try { badge = v1336DesignHTML(); } catch (err) { badge = ''; }
+  return badge ? badge + html : html;
+};
+/* ⑥ '② 물량 연동' 카드 상단 */
+const v1336QuantBase = v1329QuantInner;
+v1329QuantInner = function () {
+  const html = v1336QuantBase.apply(this, arguments);
+  let badge = '';
+  try { badge = v1336DesignHTML(); } catch (err) { badge = ''; }
+  if (!badge) return html;
+  return String(html).replace('<div class="v1329q-grid">', `${badge}<div class="v1329q-grid">`);
+};
+
+/* ---------------------------------------------------------- 3. ⑧ 4방향 측면도 기준 통일 */
+/* 목표 마감선 = 3D 와 같은 공통 접점(v1332Contact, 기본 0전) → 센터. */
+function v1336SecGoal(g, P, key) {
+  if (!v1310Basis()) return null;
+  if (v1332BasisMode() === 'local') return null;   /* 방향별 배수판(V13.12)은 그 기준 그대로 */
+  const q = g || geo();
+  const contact = v1332Contact(key, q);
+  if (contact === null || !Number.isFinite(contact)) return null;
+  const center = (q.rise === null || q.rise === undefined) ? contact : Number(q.rise);
+  let board = null;
+  try { board = v1312SideBoard(key, q); } catch (err) { board = null; }
+  if (board !== null && !Number.isFinite(Number(board))) board = null;
+  return { contact, center, board: board === null ? null : Number(board) };
+}
+const v1336SecBase = v135SecCard;
+/* ⑧ 4방향 측면도 안쪽 상세표(V13.12)도 같은 기준 — 실측 배수판은 별도 열, 목표 접점은 공통 접점. */
+function v1336SecDetailHTML(g, key) {
+  let s = null;
+  try { s = v1312Sides(g)[key]; } catch (err) { s = null; }
+  const contact = v1336ContactOf(key, g);
+  const center = (g.rise === null || g.rise === undefined) ? null : Number(g.rise);
+  const gap = contact === null || center === null ? null : center - contact;
+  const rows = (s && s.list ? s.list : []).map((x) => {
+    const b = x.board;
+    const lift = contact === null || b === null ? null : contact - b;
+    return `<tr data-v1312dr="${esc(x.p.id)}"><td>${esc(pname(x.p))}</td><td>${F(x.staff, 1)}</td><td>${F(b, 1)}</td><td><b>${contact === null ? '—' : F(contact, 1) + '전'}</b></td><td>${lift === null ? '—' : F(lift, 1) + '전'}</td></tr>`;
+  }).join('');
+  return `<div class="v12-secdet" data-v1312-sec="${esc(key)}">
+    ${gap === null ? '' : `<p class="v12-note">${s && s.src === 'est' ? '추정' : '목표'} 마감 접점 ${contact === null ? '—' : F(contact, 1) + '전'} → 센터 ${center === null ? '—' : F(center, 1)}전 · 차이 <b>${F(gap, 1)}전</b></p>`}
+    ${rows ? `<div class="scroll v12-mtable"><table><thead><tr><th>배수판</th><th>스태프</th><th>실측 높이</th><th>목표 접점</th><th>실측→목표(성토)</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="v12-note">이 방향에 실측 배수판이 없어 인접 배수판으로 추정했습니다.</p>'}
+  </div>`;
+}
+function v1336ContactOf(key, g) {
+  try { return v1332Contact(key, g || geo()); } catch (err) { return null; }
+}
+v135SecCard = function (g, P, key) {
+  const goal = v1336SecGoal(g, P, key);
+  if (!goal || !P || !P.dirs || !P.dirs[key]) return v1336SecBase.apply(this, arguments);
+  const p0 = P.dirs[key];
+  const dist = v139N(p0.dist);
+  const Q = { ...P, center: goal.center, dirs: { ...P.dirs } };
+  Q.dirs[key] = {
+    ...p0,
+    base: goal.contact,
+    h: goal.contact,
+    board: goal.board,
+    grade: dist && dist > 0 ? (goal.center - goal.contact) / dist : p0.grade,
+  };
+  let html = v1336SecBase(g, Q, key);
+  /* V13.12 상세표를 같은 기준으로 다시 쓴다(실측 배수판은 별도 열) */
+  html = String(html).replace(/<div class="v12-secdet" data-v1312-sec="[^"]*">[\s\S]*<\/div>\s*<\/div>\s*$/, `${v1336SecDetailHTML(g, key)}</div>`);
+  /* 0전 교차가 배수로 끝(0m)일 때는 그림 위쪽 라벨이 '배수로 0전'과 겹치므로 선·점만 남긴다. */
+  if (Math.abs(goal.contact) < 0.005) {
+    html = String(html).replace(/<text[^>]*class="v1317-crosslab"[^>]*>[\s\S]*?<\/text>/, '');
+  }
+  if (goal.board !== null && Math.abs(goal.board - goal.contact) > 0.005) {
+    const note = `<p class="v1336-boardnote" data-v1336-board="${esc(key)}">회색 막대 = 이 방향 실측 배수판 ${v1336OffTxt(goal.board)} · 목표 마감선(${v1336OffTxt(goal.contact)} → 센터 ${v1336OffTxt(goal.center)})과 별도 바닥 층</p>`;
+    html = String(html).replace(/<\/div>\s*$/, `${note}</div>`);
+  }
+  return html;
+};
+
+/* ---------------------------------------------------------- 4. v.fillBasis='flat' 정리 */
+const v1336RestoreBase = restore;
+restore = function () {
+  const out = v1336RestoreBase.apply(this, arguments);
+  try { if (v.fillBasis === 'flat') v.fillBasis = 'boards'; } catch (err) { /* ignore */ }
+  return out;
+};
+
+/* ---------------------------------------------------------- 5. 버튼 */
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!b) return;
+  const a = b.dataset.action;
+  if (a === 'v1336-zero') { e.preventDefault(); try { v1336ZeroOffsets(); } catch (err) { console.error('[FM1336]', err); } return; }
+  if (a === 'v1336-use-ground') { e.preventDefault(); try { v1336UseGroundMode(); } catch (err) { console.error('[FM1336]', err); } }
+});
+
+/* ---------------------------------------------------------- 6. 확인용 API */
+window.__FM1336 = {
+  version: V1336_VER,
+  offset() {
+    const i = v1336OffsetInfo();
+    return { on: i.on, applied: i.applied.map((s) => ({ k: s.k, eff: s.eff })), side: i.sh, sideContact: i.sc };
+  },
+  offsetHTML() { return v1336OffsetHTML(); },
+  zero() { return v1336ZeroOffsets(); },
+  designWarn() { return v1336DesignInfo(); },
+  useGround() { return v1336UseGroundMode(); },
+  groundAt(x, y) { return v1332GroundAt(x, y); },
+  key() { return v1332Key(geo()); },
+  sec(key) {
+    const g = geo();
+    const P = v135Params(g, 'draft');
+    const goal = v1336SecGoal(g, P, key);
+    return goal ? { contact: goal.contact, center: goal.center, board: goal.board, surfaceEdge: v135Surface(0, g.cy ?? 0.5, g, P), surfaceMid: v135Surface(g.cx ?? 0.5, 0, g, P) } : null;
+  },
+  hMode() { return v.hMode; },
+};
+
+try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
+
+
 window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
@@ -17278,7 +17595,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.35'};
+version:'13.36'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -20089,7 +20406,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.35 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.36 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -23170,6 +23487,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.36', d: '2026-12-11', t: '기준 통일 · +0.1전 오프셋 안내 · 물량 모드 안전화',
+      li: ['⑧ 4방향 측면도의 초록 목표 마감선을 위쪽 3D와 같은 기준(배수구 0전 → 센터 27전)으로 통일했다 — 그 방향 실측 배수판이 -20전이어도 -19.9전·-29.9전처럼 목표선이 비틀리지 않는다',
+        '실측 배수판 높이는 목표선과 섞지 않고 회색 막대와 "실측 배수판 -20전" 보조 표기로만 따로 보여 준다(카드 틀·레이아웃은 그대로)',
+        '마감 오프셋(+0.1전 등)이 들어가 있으면 ④·⑥·⑧ 배수판 기준 카드 맨 위에 "현재 마감 오프셋 적용 중" 안내와 [0전으로 맞추기] 버튼을 보여 준다 — 자동으로 지우지 않고 누를 때만 정리한다',
+        '실측 바닥이 있는데 평균 높이 기준이 "설계면(지반 0)"이면 ② 물량·차량과 ⑥ 물량 연동 카드 위에 경고와 [실측 바닥 반영으로 전환] 버튼을 둔다(저장값을 몰래 바꾸지 않음)',
+        '⑥ 배수판 높이·납춤을 바꿔도 성토·석분·차량이 예전 계산을 그대로 보여 주던 캐시 키 누락을 고쳤고, 실측점 바로 위에서는 원충정값을 그대로 쓰도록 가중 보간을 다듬었다'] },
     { v: 'V13.35', d: '2026-12-10', t: '입체면도·3D CAD·높이맵 설계면 복구(4변 반듯한 곡면) · 좌우 스와이프 고정',
       li: ['⑧ 입체면도·3D CAD 면도·높이맵의 설계면이 텐트처럼 일그러지던 문제를 고쳤다 — 배수구 0전 → 센터 27전 곡면이 4변에서는 정확히 0전 직선, 안쪽은 둥근 돔으로 다시 그려진다',
         'V13.32에서 공통 접점 설계면을 방향 블렌딩(ax/(ax+ay))으로 바꾸면서 변 중앙과 모서리 사이가 솟았고, 높이맵이 나비넥타이 모양이 됐다 — 네 방향 접점·띄움이 같으면(기본) 예전 돔 곡면((1-(2x-1)²)(1-(2y-1)²))을 쓰고, 방향별 마감이 다를 때만 변에서 멀어질수록 곡면을 준다',
@@ -23331,7 +23654,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.35</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.36</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -24480,7 +24803,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.35';
+  const VERSION = '13.36';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
