@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.34</title>
+<title>운동장 종합관리 V13.35</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1938,6 +1938,16 @@ body::before {
 .log-extra-details[open]>summary{border-bottom:1px solid #1c2823;margin-bottom:8px}
 .log-extra-details>summary:active{color:#c9ffe3}
 
+/* ---------- V13.35 좌우 스와이프: 브라우저 가로 패닝을 카드에서 끊는다 ----------
+   touch-action 은 동작이 시작될 때 그 자리에서 판단되므로, 스와이프가 잠긴 뒤에 붙는
+   .v1334-swiping 만으로는 늦다. 카드·리스트에 미리 pan-y 를 걸어 두면 가로 이동은
+   JS(pointermove/touchmove)로만 오고 화면·스크롤 영역은 좌우로 끌려가지 않는다.
+   세로 스크롤(pan-y)은 그대로 허용한다. */
+#siteList, #dayPanel, #dayPanel .day-sites, #logList,
+.site-card, .day-site, .log-item { touch-action: pan-y; overscroll-behavior-x: contain; }
+.site-card button, .site-card a, .day-site button, .day-site a,
+.log-item button, .log-item a { touch-action: pan-y; }
+
 /* 필터 날짜 라벨(빈 회색 상자 방지) */
 .v1315-date{display:flex;flex-direction:column;gap:4px;min-width:0}
 .v1315-date>span{font-size:10.5px;font-weight:800;color:var(--muted,#93a79c);padding-left:3px}
@@ -2330,7 +2340,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.34</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.35</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -15881,7 +15891,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.34',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.35',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16836,7 +16846,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.34';
+const V1332_VER = '13.35';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -16948,8 +16958,35 @@ function v1332CommonDesign(x, y, g, P) {
     const base = v1332Contact(d.k, q);
     Q.dirs[d.k] = { off, base, h: base };
   });
+  /* ---------------- V13.35: 4변이 반듯한 돔 곡면 복구 ----------------
+     V13.32는 여기서 v135Blend(x,y,q,Q)(가중치 ax/(ax+ay))를 무조건 썼다.
+     그러면 모서리와 변 중앙만 접점(base)이고 그 사이 변 위에서 0전보다 솟아,
+     3D CAD 면도·높이맵이 텐트/나비 모양으로 일그러졌다.
+     네 방향 접점(base)이 같으면 V13.31 이전 H의 돔
+       side + (rise - side) * (1-(2x-1)^2)(1-(2y-1)^2)
+     과 같은 값을 두 축 프로파일(v135AxisH)의 곱으로 낸다 — 변에서는 정확히 base,
+     띄움(off)이 있으면 변 쪽 평평한 띠 + 둥근 돔이 된다. */
+  const dl = Q.dirs.left, dr = Q.dirs.right, db = Q.dirs.bottom, dt = Q.dirs.top;
+  const hx = v135AxisH(x, q.cx ?? 0.5, q.L, dl, dr, cen);
+  const hy = v135AxisH(y, q.cy ?? 0.5, q.W, db, dt, cen);
+  if (hx === null || hy === null || !Number.isFinite(hx) || !Number.isFinite(hy)) return null;
+  const same = (a, b) => Math.abs(a - b) < 1e-9;
+  if (same(dl.base, dr.base) && same(dl.base, db.base) && same(dl.base, dt.base)) {
+    const S = dl.base, d = cen - S;
+    if (Math.abs(d) < 1e-9) return Number.isFinite(S) ? S : null;
+    const out = S + d * ((hx - S) / d) * ((hy - S) / d);
+    return Number.isFinite(out) ? out : null;
+  }
+  /* 방향별 마감(낮춤)이 서로 다른 현장만 블렌딩을 쓰되, 변에서는 휘지 않도록
+     변에서 멀어질수록(돔 가중치)만 곡면을 얹는다. 4변은 모서리 평균 사이 직선. */
   const v0 = v135Blend(x, y, q, Q);
-  return v0 === null || !Number.isFinite(v0) ? null : v0;
+  if (v0 === null || !Number.isFinite(v0)) return null;
+  const c00 = (dl.base + db.base) / 2, c10 = (dr.base + db.base) / 2;
+  const c01 = (dl.base + dt.base) / 2, c11 = (dr.base + dt.base) / 2;
+  const bs = (1 - x) * (1 - y) * c00 + x * (1 - y) * c10 + (1 - x) * y * c01 + x * y * c11;
+  const w = (1 - (2 * x - 1) ** 2) * (1 - (2 * y - 1) ** 2);
+  const out = bs + (v0 - bs) * w;
+  return Number.isFinite(out) ? out : null;
 }
 
 function v1332Design(x, y, g) {
@@ -17241,7 +17278,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.33'};
+version:'13.35'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -20052,7 +20089,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.34 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.35 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -23133,6 +23170,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.35', d: '2026-12-10', t: '입체면도·3D CAD·높이맵 설계면 복구(4변 반듯한 곡면) · 좌우 스와이프 고정',
+      li: ['⑧ 입체면도·3D CAD 면도·높이맵의 설계면이 텐트처럼 일그러지던 문제를 고쳤다 — 배수구 0전 → 센터 27전 곡면이 4변에서는 정확히 0전 직선, 안쪽은 둥근 돔으로 다시 그려진다',
+        'V13.32에서 공통 접점 설계면을 방향 블렌딩(ax/(ax+ay))으로 바꾸면서 변 중앙과 모서리 사이가 솟았고, 높이맵이 나비넥타이 모양이 됐다 — 네 방향 접점·띄움이 같으면(기본) 예전 돔 곡면((1-(2x-1)²)(1-(2y-1)²))을 쓰고, 방향별 마감이 다를 때만 변에서 멀어질수록 곡면을 준다',
+        '성토·석분 계산식(target − 실측 바닥)과 ⑥ 덴바 표·② 물량은 그대로다 — 같은 설계면 하나로 계산·도면·3D가 함께 움직인다',
+        '현장 리스트·달력 현장 카드·작업일지 카드를 좌우로 밀 때 화면 전체가 같이 움직이던 문제를 고쳤다 — 카드·리스트에 touch-action: pan-y를 걸어 가로 동작을 카드만 받고, 가로 이동이 확정되면 브라우저 스크롤을 막는다(세로 스크롤은 그대로)'] },
     { v: 'V13.34', d: '2026-12-10', t: '메모 삭제 · 날짜별 메모 분리 · 손가락 좌우 스와이프 · 작업일지 간단하게',
       li: ['작업일지·일정 메모를 열면 메모 칸마다 🗑️ 삭제 버튼이 생겼다 — 누르면 확인 후에만 지워지고, 일지에 남는 내용이 없으면 빈 일지도 함께 정리된다',
         '날짜별 메모에는 이제 그 날짜의 일지·일정 메모만 나온다 — 현장 전체 특이사항(site.note)은 섞이지 않고 현장 정보에서만 고친다',
@@ -23289,7 +23331,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.34</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.35</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -24438,7 +24480,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.34';
+  const VERSION = '13.35';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -24641,6 +24683,12 @@ const v1334Swipe = (() => {
   }
 
   function bind() {
+    /* V13.35: 가로 스와이프가 확정된 동안에는 브라우저의 가로 패닝/스크롤을 막는다.
+       (세로로 움직였거나 스와이프가 아니면 손대지 않는다 — 세로 스크롤 그대로) */
+    document.addEventListener('touchmove', (e) => {
+      if (!st || !st.locked) return;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
     if (!window.PointerEvent) {
       document.addEventListener('touchstart', (e) => { const t = e.touches && e.touches[0]; if (!t) return; onDown({ target: e.target, clientX: t.clientX, clientY: t.clientY }); }, { passive: true });
       document.addEventListener('touchmove', (e) => {
