@@ -16809,14 +16809,25 @@ function v1332DrainList(g) {
 function v1332GroundSamples(g) {
   const q = g || geo();
   const out = [];
-  if (q.ref === null || q.ref === undefined || !Number.isFinite(q.ref)) return out;
+  /* 기준 스태프가 없어도 ⑥ 배수판 높이(0레벨 기준 전)는 그대로 바닥 표고로 쓴다. */
   const list = [...v1332DrainList(q), ...(q.rods || [])];
   for (const p of list) {
     if (!p) continue;
-    /* 바닥(덴바) 높이 = ① 지점별 입력 → ② ⑥ 배수판 높이(방향·직접 입력) → ③ 스태프 실측.
-       (v1310BoardOfPoint가 이 순서 그대로 계산한다. 배수판 높이는 '맨바닥 기준' 값이다.) */
+    /* 바닥(덴바) 높이
+       · 배수로: ① 지점별 입력 → ② 방향 배수판 높이(직접 입력) → ③ 스태프 실측
+         (배수로는 변 위에 있으므로 방향 배수판 높이가 곧 그 변의 바닥이다)
+       · 철근: ① 지점별 입력 → ② 그 지점 스태프 실측만. 방향 배수판 높이를 안쪽 철근에
+         대신 쓰면 없는 측정을 만드는 셈이라 쓰지 않는다. */
     let b = null;
-    try { b = v1310BoardOfPoint(p); } catch (err) { b = null; }
+    const isDrain = p.type === 'drain';
+    let own = null;
+    try { own = v139N(v139State().pb[p.id]); } catch (err) { own = null; }
+    if (own !== null && Number.isFinite(own)) b = own;
+    else if (isDrain) { try { b = v1310BoardOfPoint(p); } catch (err) { b = null; } }
+    else if (q.ref !== null && q.ref !== undefined && Number.isFinite(q.ref)) {
+      const st = (() => { try { return v1310StaffGround(p); } catch (err) { return null; } })();
+      if (st !== null) b = q.ref - st;
+    }
     if (b === null || !Number.isFinite(b)) continue;
     out.push({ x: p.x, y: p.y, b, id: p.id, kind: p.type === 'drain' ? '배수로' : '철근' });
   }
