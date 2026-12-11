@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.38</title>
+<title>운동장 종합관리 V13.39</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2383,6 +2383,108 @@ html[data-fm-embed="1"] .popup{max-width:340px}
   html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main h2{font-size:15px;margin:6px 0 8px}
 }
 
+/* ===================== V13.39 창 크기 · PC 달력 자동 최적화 =====================
+   사용자 요청(2026-12-11): "모니터 크기에 맞게 최적화 크기로 자동으로 맞춰주고,
+   창 선택도 추가로 넣어줘 크기별로 안에 아이콘들도 좋게 볼 수 있게"
+   - 달력 칸 높이·글씨·상태 점·일지/일정 배지·요일 글씨를 CSS 변수로 묶어
+     자동/작게/보통/크게 네 단계가 서로 비례해서 커지고 작아진다.
+   - 변수 기본값은 V13.38 값 그대로 → 모바일(≤959px)·모바일 강제·분할 패널(embed)은 픽셀 단위로 같다. */
+.v1339-winsize{display:none;align-items:center;gap:2px;flex:0 0 auto;border:1px solid #27333d;background:#101a22;border-radius:10px;padding:2px}
+.v1339-winsize>span{font-size:10.5px;font-weight:800;color:#8b9a91;padding:0 5px 0 7px;white-space:nowrap}
+.v1339-winsize button{min-height:28px;height:28px;padding:0 9px;font-size:11.5px;font-weight:750;border:0;border-radius:8px;background:transparent;color:#9fb4ad}
+.v1339-winsize button.on{background:#19a966;color:#04160d}
+.v1339-winsize button:active{background:#143a2a;color:#c9ffdf}
+.v1339-winsize button.on:active{background:#19a966;color:#04160d}
+.cal-cell{height:var(--cal-cell-h,auto);aspect-ratio:var(--cal-ratio,1/1.08);font-size:var(--cal-font,16px);gap:var(--cal-gap-i,3px)}
+.cal-cell .cal-d{font-size:var(--cal-dnum,13px)}
+.cal-cell .mark{height:var(--cal-dot-h,6px);gap:var(--cal-dot-gap,2px)}
+.cal-cell .mark i{width:var(--cal-dot,5px);height:var(--cal-dot,5px)}
+.cal-cell .cal-logn,.cal-cell .cal-siten,.cal-cell .cal-schedn{font-size:var(--cal-badge,9px)}
+.cal-grid{gap:var(--cal-gap,6px)}
+.cal-dow{font-size:var(--cal-dow,12px)}
+.wd-cell{min-height:var(--wd-cell-h,54px)}
+.wd-cell .wd-badge{font-size:var(--wd-badge,13px)}
+.v1338-lc-cell{height:var(--lc-cell-h,32px);min-height:var(--lc-cell-h,32px);font-size:var(--lc-font,10.5px)}
+.v1338-lc-cell.has i{width:var(--lc-dot,5px);height:var(--lc-dot,5px)}
+.v1338-lc-dow{font-size:var(--lc-dow,9.5px)}
+.v1338-lc-grid{gap:var(--lc-gap,3px)}
+@media(min-width:960px){
+  /* ---------- 기본(자동): 모니터 높이에 비례해 6주 달력이 한 화면에 들어온다 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]){
+    --fmwin-max:1320px;
+    --cal-cell-h:clamp(54px,7.2vh,84px);--cal-ratio:auto;
+    --cal-font:17px;--cal-dnum:15.5px;--cal-dot:7px;--cal-dot-h:8px;--cal-dot-gap:2px;
+    --cal-badge:10.5px;--cal-dow:12.5px;--cal-gap:6px;
+    --wd-cell-h:58px;--wd-badge:13.5px;
+    --lc-cell-h:34px;--lc-font:10.5px;--lc-dot:5px;--lc-dow:9.5px;--lc-gap:3px}
+  /* ---------- 작게: 컴팩트(모바일처럼 좁게) ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"]{
+    --fmwin-max:760px;
+    --cal-cell-h:clamp(44px,5.4vh,58px);--cal-ratio:auto;
+    --cal-font:15px;--cal-dnum:13px;--cal-dot:6px;--cal-dot-h:7px;--cal-dot-gap:2px;
+    --cal-badge:9.5px;--cal-dow:11.5px;--cal-gap:5px;
+    --wd-cell-h:52px;--wd-badge:12.5px;
+    --lc-cell-h:28px;--lc-font:10px;--lc-dot:4.5px;--lc-dow:9px;--lc-gap:3px}
+  /* ---------- 보통: 표준 폭 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="md"]{
+    --fmwin-max:1160px;
+    --cal-cell-h:clamp(50px,6.4vh,74px);--cal-ratio:auto;
+    --cal-font:16px;--cal-dnum:14.5px;--cal-dot:6.5px;--cal-dot-h:8px;--cal-dot-gap:2px;
+    --cal-badge:10px;--cal-dow:12px;--cal-gap:6px;
+    --wd-cell-h:56px;--wd-badge:13px;
+    --lc-cell-h:32px;--lc-font:10.5px;--lc-dot:5px;--lc-dow:9.5px;--lc-gap:3px}
+  /* ---------- 크게: 넓은 보기(큰 모니터용) ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="lg"]{
+    --fmwin-max:1680px;
+    --cal-cell-h:clamp(62px,8.6vh,102px);--cal-ratio:auto;
+    --cal-font:18.5px;--cal-dnum:17px;--cal-dot:8px;--cal-dot-h:9.5px;--cal-dot-gap:3px;
+    --cal-badge:11.5px;--cal-dow:13px;--cal-gap:7px;
+    --wd-cell-h:64px;--wd-badge:15px;
+    --lc-cell-h:40px;--lc-font:11.5px;--lc-dot:6px;--lc-dow:10px;--lc-gap:4px}
+  /* ---------- 창 크기 버튼은 PC에서만 보인다 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) .v1339-winsize{display:inline-flex}
+  /* ---------- 화면 폭: 모니터 폭을 다 쓰지 않고 읽기 좋은 폭으로 가운데 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-list,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays{
+    max-width:var(--fmwin-max);margin-left:auto;margin-right:auto}
+  /* ---------- 현장 달력: 왼쪽 달력 + 오른쪽 그 날짜 상세/현장 카드 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar{
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);column-gap:16px;align-items:start}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar>.screen-head{grid-column:1/-1;margin-bottom:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar>.cal-card{grid-column:1;grid-row:2}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar>.v1329-telbar{grid-column:1;grid-row:3;margin-top:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calendar>#dayPanel{grid-column:2;grid-row:2/span 2;margin-top:0}
+  /* ---------- 근무일수: 왼쪽 달력 + 오른쪽 정산 요약 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);column-gap:16px;align-items:start}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays>.screen-head{grid-column:1/-1;margin-bottom:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays>.wd-toggle-row{grid-column:1;grid-row:2;margin-bottom:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays>.cal-card{grid-column:1;grid-row:3}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays>#wdSummary{grid-column:2;grid-row:3}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-workdays>#wdPayBox{grid-column:2;grid-row:4}
+  /* ---------- 리스트 위 전용 달력: 달력과 날씨·도착지 카드가 균형을 이룬다 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #v1315ListTop{
+    display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:12px;align-items:start}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #v1338ListCal{margin:0}
+  /* ---------- 작게: 좁은 창에서는 한 열로 되돌린다 ---------- */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-calendar,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-workdays{
+    grid-template-columns:minmax(0,1fr)}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #v1315ListTop{
+    grid-template-columns:minmax(0,1fr)}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-calendar>.cal-card,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-calendar>.v1329-telbar,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-workdays>.wd-toggle-row,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-workdays>.cal-card{
+    grid-column:1;grid-row:auto}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-calendar>#dayPanel{
+    grid-column:1;grid-row:auto;margin-top:12px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-workdays>#wdSummary,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="sm"] #screen-workdays>#wdPayBox{
+    grid-column:1;grid-row:auto}
+}
+
 </style>
 </head>
 <body>
@@ -2394,7 +2496,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.38</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.39</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2435,6 +2537,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
     <div class="screen-head">
       <button class="back" type="button" data-go="home">← 메인</button>
       <h2>현장 리스트</h2>
+      <div class="v1339-winsize" role="group" aria-label="창 크기"><span>창 크기</span><button type="button" data-winsize="auto" title="모니터 크기에 맞춰 자동으로 최적화">자동</button><button type="button" data-winsize="sm" title="컴팩트 · 모바일처럼 좁게">작게</button><button type="button" data-winsize="md" title="표준 폭">보통</button><button type="button" data-winsize="lg" title="넓은 보기 · 큰 모니터">크게</button></div>
       <button class="btn sm primary" type="button" id="btnNewSite">+ 새 현장</button>
     </div>
     <div id="v1315ListTop" class="v1315-listtop">
@@ -2472,6 +2575,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
     <div class="screen-head">
       <button class="back" type="button" data-go="home">← 메인</button>
       <h2>현장 달력</h2>
+      <div class="v1339-winsize" role="group" aria-label="창 크기"><span>창 크기</span><button type="button" data-winsize="auto" title="모니터 크기에 맞춰 자동으로 최적화">자동</button><button type="button" data-winsize="sm" title="컴팩트 · 모바일처럼 좁게">작게</button><button type="button" data-winsize="md" title="표준 폭">보통</button><button type="button" data-winsize="lg" title="넓은 보기 · 큰 모니터">크게</button></div>
       <button class="btn sm" type="button" id="calToday">오늘</button>
     </div>
     <div class="cal-card">
@@ -15954,7 +16058,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.38',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.39',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16907,7 +17011,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.38';
+const V1332_VER = '13.39';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17355,7 +17459,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.38';
+const V1336_VER = '13.39';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -17672,7 +17776,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.38';
+const V1337_VER = '13.39';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -17729,7 +17833,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.38';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.39';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -17738,7 +17842,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.38'};
+version:'13.39'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -20783,19 +20887,55 @@ function fm1325Layout(mode){
 }
 try{fm1325Layout(localStorage.getItem('fm1325-layout')||'auto');}catch(_){fm1325Layout('auto');}
 document.addEventListener('change',e=>{if(e.target?.id==='fm1325layout')fm1325Layout(e.target.value);});
+
+/* ---------------------------------------------------------------- V13.39 창 크기 (PC)
+   "모니터 크기에 맞게 최적화 크기로 자동으로 맞춰주고, 창 선택도 추가로 넣어줘"
+   - html[data-fm-win-size="auto|sm|md|lg"] + localStorage(fm1339-winsize)에 저장한다(이 기기만).
+   - 실제 크기·글씨·점·배지는 CSS 변수(--cal-*)가 맡는다. 여기서는 값만 바꾼다. */
+const FM1339_WIN_KEY = 'fm1339-winsize';
+const FM1339_WIN_LABEL = { auto: '자동', sm: '작게', md: '보통', lg: '크게' };
+function fm1339WinSizeNow() {
+  const v = document.documentElement.dataset.fmWinSize;
+  return ['auto', 'sm', 'md', 'lg'].includes(v) ? v : 'auto';
+}
+function fm1339WinSize(mode, save = true) {
+  if (!['auto', 'sm', 'md', 'lg'].includes(mode)) mode = 'auto';
+  document.documentElement.dataset.fmWinSize = mode;
+  if (save) { try { localStorage.setItem(FM1339_WIN_KEY, mode); } catch (_) { /* 사생활 보호 모드 등 */ } }
+  document.querySelectorAll('[data-winsize]').forEach((b) => b.classList.toggle('on', b.dataset.winsize === mode));
+  const sel = document.getElementById('fm1339winsize');
+  if (sel && sel.value !== mode) sel.value = mode;
+  try { window.dispatchEvent(new Event('resize')); } catch (_) { /* ignore */ }
+  return mode;
+}
+try { fm1339WinSize(localStorage.getItem(FM1339_WIN_KEY) || 'auto', false); } catch (_) { fm1339WinSize('auto', false); }
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-winsize]') : null;
+  if (!b) return;
+  e.preventDefault();
+  fm1339WinSize(b.dataset.winsize);
+  toast('창 크기: ' + (FM1339_WIN_LABEL[fm1339WinSizeNow()] || '자동'));
+});
+document.addEventListener('change', (e) => {
+  if (e.target && e.target.id === 'fm1339winsize') fm1339WinSize(e.target.value);
+});
+
 function openSettings(section) {
   openSheet({
     title: '설정 및 안내',
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.38 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.39 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
       </div>
       <h3 style="margin:14px 0 6px">화면 모드</h3>
       <label class="field"><span>화면 최적화 (이 기기만)</span><select id="fm1325layout" class="input">${[['auto','자동 (화면 크기 기준)'],['mobile','모바일 버전'],['pc','PC 버전 · 넓은 화면']].map(([k,l])=>`<option value="${k}"${document.documentElement.dataset.fmLayout===k?' selected':''}>${l}</option>`).join('')}</select></label>
+      <h3 style="margin:14px 0 6px">창 크기 (PC 화면)</h3>
+      <label class="field"><span>달력·리스트 크기 (이 기기만)</span><select id="fm1339winsize" class="input">${[['auto','자동 — 모니터 크기에 맞춤 (기본)'],['sm','작게 — 컴팩트'],['md','보통'],['lg','크게 — 넓은 보기']].map(([k,l])=>`<option value="${k}"${fm1339WinSizeNow()===k?' selected':''}>${l}</option>`).join('')}</select></label>
+      <p class="muted" style="margin:0 0 8px">PC(넓은 화면)에서만 적용됩니다. 아이폰은 화면 폭에 맞춰 그대로 나옵니다. 고른 값은 이 기기에 저장됩니다.</p>
       <h3 style="margin:14px 0 6px">화면 배치</h3>
       <p class="muted" style="margin:0 0 8px">홈(날씨·내비·메뉴)·현장 목록·계산기 탭과 카드, 도착지 칩을 <b>0.4초 길게 눌러</b> 끌면 원하는 위치로 옮길 수 있습니다. 바꾼 순서는 이 기기와 클라우드에 저장됩니다.</p>
       <button class="btn block" type="button" id="btnUiReset">화면 배치 기본값으로 초기화</button>
@@ -23889,6 +24029,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.39', d: '2026-12-11', t: 'PC 모니터에 맞춘 달력 자동 크기 · 창 크기(자동/작게/보통/크게) 선택',
+      li: ['PC(넓은 화면)에서 달력 한 칸이 가로·세로 250px씩 거대해져 화면을 다 덮던 문제를 고쳤다 — 이제 모니터 높이에 맞춰 6주 달력이 한 화면에 들어오고, 오른쪽에 그 날짜 상세·현장 카드가 나란히 선다',
+        '화면 위 [창 크기] 버튼과 설정에서 **자동 / 작게 / 보통 / 크게** 를 고를 수 있다 — 자동이 기본이고, 고른 값은 이 기기에 저장되어 새로고침해도 그대로다',
+        '크기를 바꾸면 달력 칸 높이·날짜 글씨·상태 점·일지/일정 배지·요일 글씨가 함께 커지고 작아진다(안의 아이콘이 뭉개지지 않게 비례로 조정)',
+        '현장 리스트 위 전용 달력도 PC에서 과하게 늘어나지 않고, 왼쪽 달력 · 오른쪽 날씨·도착지 카드로 균형을 맞췄다',
+        '근무일수 달력도 PC에서 달력 · 정산 요약이 나란히 보이게 정리했다',
+        '아이폰(375px)·모바일 버전·분할 패널 화면은 V13.38과 똑같이 나온다(달력 칸 비율 그대로)'] },
     { v: 'V13.38', d: '2026-12-11', t: '날짜별 상태 따로 저장 · 현장 리스트 상단 전용 달력 · 달력 메모 중복 정리',
       li: ['달력에서 그 날짜의 상태만 바꿀 수 있다 — 오늘(12/11)을 "진행중"으로 바꿔도 어제(12/10) "현장답사"는 그대로 남는다(날짜마다 상태를 따로 저장)',
         '가장 최근 날짜의 상태를 바꾸면 현장 전체 상태도 함께 바뀌고, 지난 날짜들은 그 때 보이던 상태로 고정된다 — 현장 정보·작업일지 화면의 상태 변경은 예전처럼 현장 전체 상태를 바꾼다',
@@ -24068,7 +24215,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.38</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.39</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -25217,7 +25364,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.38';
+  const VERSION = '13.39';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -25588,7 +25735,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.38',
+  version: '13.39',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -25622,6 +25769,44 @@ window.__FM1338 = {
   clearList: () => { const x = document.querySelector('[data-sel-close]'); if (x) x.click(); },
   dayPanel: () => { const el = document.getElementById('dayPanel'); return { text: el ? el.innerText : '', logItems: document.querySelectorAll('#dayPanel .log-item').length }; },
   sheetText: () => { const s = document.querySelector('.sheet'); return s ? s.innerText : ''; },
+};
+/* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
+window.__FM1339 = {
+  version: '13.39',
+  storeKey: FM1339_WIN_KEY,
+  labels: FM1339_WIN_LABEL,
+  current: () => fm1339WinSizeNow(),
+  set: (mode, save) => fm1339WinSize(mode, save !== false),
+  saved: () => { try { return localStorage.getItem(FM1339_WIN_KEY) || ''; } catch (e) { return ''; } },
+  buttons: () => Array.from(document.querySelectorAll('.v1339-winsize')).map((g) => ({
+    on: (g.querySelector('button.on') || {}).dataset ? g.querySelector('button.on').dataset.winsize : '',
+    labels: Array.from(g.querySelectorAll('button')).map((b) => b.textContent.trim()),
+    visible: !!(g.offsetWidth || g.offsetHeight),
+  })),
+  /* 화면에 실제로 그려진 크기 — px */
+  metrics: (sel) => {
+    const box = document.querySelector(sel || '#screen-calendar');
+    if (!box) return null;
+    const cell = box.querySelector('.cal-cell:not(.empty-slot)') || box.querySelector('.v1338-lc-cell:not(.blank)');
+    const grid = box.querySelector('.cal-grid') || box.querySelector('.v1338-lc-grid');
+    const dot = box.querySelector('.cal-cell:not(.empty-slot) .mark i');
+    const badge = box.querySelector('.cal-cell .cal-logn, .cal-cell .cal-siten, .cal-cell .cal-schedn');
+    const num = box.querySelector('.cal-cell:not(.empty-slot) .cal-d');
+    const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 }; };
+    return {
+      screen: r(box), cell: r(cell), grid: r(grid), dot: r(dot),
+      dotCss: dot ? getComputedStyle(dot).width : '', numFont: num ? getComputedStyle(num).fontSize : '',
+      badgeFont: badge ? getComputedStyle(badge).fontSize : '',
+      cols: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0,
+      screenDisplay: getComputedStyle(box).display,
+      page: { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth },
+      cssVar: getComputedStyle(document.documentElement).getPropertyValue('--cal-cell-h').trim(),
+      attr: document.documentElement.dataset.fmWinSize || '',
+    };
+  },
+  /* 리스트 상단 달력·근무일수도 같은 방식으로 읽는다 */
+  listMetrics: () => window.__FM1339.metrics('#screen-list'),
+  wdMetrics: () => window.__FM1339.metrics('#screen-workdays'),
 };
 window.FMStore = Store;window.FMConfirm = (title, msg) => confirmSheet(title, msg, { okLabel: '확인' });
 window.FMUI = {
