@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.40</title>
+<title>운동장 종합관리 V13.41</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2552,7 +2552,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.40</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.41</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -11482,8 +11482,9 @@ function v1310Data() {
   const ref = v1310RefStaff();
   const centerPt = (g.rods || []).find((p) => Math.abs(p.x - (g.cx ?? 0.5)) < 1e-9 && Math.abs(p.y - (g.cy ?? 0.5)) < 1e-9) || null;
   const centerDesign = H(g.cx ?? 0.5, g.cy ?? 0.5, g);
-  /* V13.32: 센터 철근이 있어도 실측/입력이 없으면 같은 바닥 면(거리 가중)을 쓴다. */
-  const centerBoard = (centerPt ? v1310BoardOfPoint(centerPt) : null) ?? v1310BoardAtXY(g.cx ?? 0.5, g.cy ?? 0.5, g);
+  /* V13.32: 센터 철근이 있어도 실측/입력이 없으면 같은 바닥 면(거리 가중)을 쓴다.
+     V13.41: 센터 바닥도 물량과 같은 바닥면을 쓴다 — 부분 측량이면 측량 맨바닥 평균면. */
+  const centerBoard = v1310BoardAtXY(g.cx ?? 0.5, g.cy ?? 0.5, g);
   const dropUse = V1310_SIDES.map((d) => v139N(st.drop[d.k])).find((q) => q !== null) ?? null;
   const dirs = V1310_SIDES.map((d) => {
     const p = (() => { try { const P = v135CfgParams(g) || v135Params(g, 'draft'); return P.dirs[d.k]; } catch (err) { return null; } })();
@@ -16114,7 +16115,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.40',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.41',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16491,7 +16492,10 @@ function v1328FloorSumText(f, hi) {
   const m = v1328FloorMean(q);
   const bits = [`사이드 ${q.side > 0 ? '+' : ''}${F(q.side, 2)}전 · 중앙 ${q.center > 0 ? '+' : ''}${F(q.center, 2)}전`];
   bits.push(`면적 평균 반영 ${m >= 0 ? '+' : ''}${F(m, 2)}전`);
-  bits.push(`현재 평균 성토 ${F(h.h, 2)}전 (${V1328_MODE[h.mode] || '—'})`);
+  const sv = h.survey || {};
+  const mlbl = h.mode === 'design' ? (V1328_MODE.design || '—')
+    : (sv.mode === 'partial' ? '부분 측량 평균 바닥' : (sv.mode === 'none' ? '0레벨(맨바닥 측량 없음)' : (V1328_MODE[h.mode] || '—')));
+  bits.push(`현재 평균 성토 ${F(h.h, 2)}전 (${mlbl})`);
   if (c.total) bits.push(`철근 ${c.n}/${c.total} 실측`);
   return bits.join(' · ');
 }
@@ -17067,7 +17071,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.40';
+const V1332_VER = '13.41';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17094,31 +17098,58 @@ function v1332DrainList(g) {
   return (q.points || []).filter((p) => p && p.type === 'drain');
 }
 
+/* ---------------------------------------------------------- 1-1. V13.41 순수 맨바닥(지반) 측량
+   석분·성토 물량의 바닥은 '석분·골재를 넣기 전 맨바닥 측량'만 쓴다.
+   · 철근: ① 지점별 직접 입력(st.pb) → ② 지반 스태프(actual)
+   · 배수로: ① 지점별 직접 입력(st.pb) → ② 안쪽 맨바닥 스태프(stone)
+   배수판 상단 스태프(actual)와 ⑥ 배수판 높이(st.board)는 배수판(구조물) 높이라
+   맨바닥으로 쓰지 않는다 — 안쪽 맨바닥과 테두리 배수판 높이가 한데 섞이던 원인.
+   0레벨(측량된 가장 높은 배수판) 스태프에서 빼서 배수판 0레벨 기준 전(0.1cm)으로 만든다.
+   (V13.40까지는 배수로에 v1310BoardOfPoint=배수판 상단 높이를, 철근에는 배수판 평균
+    스태프 q.ref 를 써서 두 기준이 섞였다.) */
+function v1332GroundHeight(p) {
+  if (!p) return null;
+  let own = null;
+  try { own = v139N(v139State().pb[p.id]); } catch (err) { own = null; }
+  let rel = 0;
+  try { rel = v1310Reloc(p) || 0; } catch (err) { rel = 0; }
+  if (own !== null && Number.isFinite(own)) return own + rel;
+  const staff = p.type === 'drain' ? read(p, 'stone') : actual(p);
+  if (staff === null || !Number.isFinite(staff)) return null;
+  let ref = null;
+  try { ref = v1310RefStaff(); } catch (err) { ref = null; }
+  if (ref === null) return null;
+  let off = 0;
+  try { off = v1312Offset() || 0; } catch (err) { off = 0; }
+  const b = ref - (staff + off) + rel;
+  return Number.isFinite(b) ? b : null;
+}
+
+/* 전체 측량 판정: 전체 철근(안쪽 측량점) 대비 맨바닥 실측 비율이 80% 이상이면 실측 바닥
+   면을 그대로 보간하고, 그보다 적으면 측량된 맨바닥의 산술 평균을 운동장 전체 바닥면으로
+   쓴다("전체적으로 측량을 안 했다면 측량된 기준을 평균으로 잡아서" — 2026-12-11 사용자). */
+const V1341_FULL = 0.8;
+
 function v1332GroundSamples(g) {
   const q = g || geo();
   const out = [];
-  /* 기준 스태프가 없어도 ⑥ 배수판 높이(0레벨 기준 전)는 그대로 바닥 표고로 쓴다. */
-  const list = [...v1332DrainList(q), ...(q.rods || [])];
+  const rods = q.rods || [];
+  const list = [...v1332DrainList(q), ...rods];
   for (const p of list) {
     if (!p) continue;
-    /* 바닥(덴바) 높이
-       · 배수로: ① 지점별 입력 → ② 방향 배수판 높이(직접 입력) → ③ 스태프 실측
-         (배수로는 변 위에 있으므로 방향 배수판 높이가 곧 그 변의 바닥이다)
-       · 철근: ① 지점별 입력 → ② 그 지점 스태프 실측만. 방향 배수판 높이를 안쪽 철근에
-         대신 쓰면 없는 측정을 만드는 셈이라 쓰지 않는다. */
-    let b = null;
-    const isDrain = p.type === 'drain';
-    let own = null;
-    try { own = v139N(v139State().pb[p.id]); } catch (err) { own = null; }
-    if (own !== null && Number.isFinite(own)) b = own;
-    else if (isDrain) { try { b = v1310BoardOfPoint(p); } catch (err) { b = null; } }
-    else if (q.ref !== null && q.ref !== undefined && Number.isFinite(q.ref)) {
-      const st = (() => { try { return v1310StaffGround(p); } catch (err) { return null; } })();
-      if (st !== null) b = q.ref - st;
-    }
+    const b = v1332GroundHeight(p);
     if (b === null || !Number.isFinite(b)) continue;
     out.push({ x: p.x, y: p.y, b, id: p.id, kind: p.type === 'drain' ? '배수로' : '철근' });
   }
+  let rodN = 0, sum = 0;
+  out.forEach((x) => { if (x.kind === '철근') rodN++; sum += x.b; });
+  const total = rods.length;
+  const enough = total > 0 ? rodN / total >= V1341_FULL : out.length >= 3;
+  out.mode = out.length ? (enough ? 'full' : 'partial') : 'none';
+  out.mean = out.length ? sum / out.length : null;
+  out.rodN = rodN;
+  out.rodTotal = total;
+  out.drainN = out.length - rodN;
   return out;
 }
 
@@ -17150,6 +17181,9 @@ function v1332GroundAt(x, y, g, S) {
   const q = g || geo();
   const s = S || v1332Samples(q);
   if (!s.length) return 0;
+  /* V13.41 부분 측량: 몇 점만 찍고 보간으로 없는 바닥을 만들지 않고, 측량된 맨바닥들의
+     산술 평균을 운동장 전체 바닥면으로 쓴다. 전체 측량(80%↑)이면 아래 실측 보간을 쓴다. */
+  if (s.mode === 'partial') return s.mean;
   const L = q.L || 1, W = q.W || 1;
   const near = [];
   for (const p of s) {
@@ -17314,7 +17348,8 @@ function v1332Model(g) {
   const gc = gs.length ? v1332GroundAt(cx, cy, q, gs) : 0;
   M.center = tc === null ? { design: null, ground: null, fill: null, floor: fc } : {
     design: tc, floor: fc, ground: gs.length ? gc : null,
-    fill: Math.max(0, tc + fc - (gs.length ? gc : 0)),
+    /* V13.41: hMode='design'(바닥 미반영)이면 센터도 설계면 그대로 — v1332FillAt 과 같은 값. */
+    fill: mode === 'design' ? Math.max(0, tc + fc) : Math.max(0, tc + fc - (gs.length ? gc : 0)),
   };
   /* 실측 지점 평균 성토(표시·검증용) */
   let ms = 0, mcount = 0, mmax = -Infinity;
@@ -17332,6 +17367,13 @@ function v1332Model(g) {
     rod: gs.filter((p) => p.kind === '철근').length,
     drainTotal: v1332DrainList(q).length,
     rodTotal: (q.rods || []).length,
+  };
+  /* V13.41: 이 물량이 어떤 바닥면(전체 측량 보간 / 부분 측량 평균 / 측량 없음)으로
+     계산됐는지 화면·검증이 같은 값으로 읽도록 모델에 남긴다. */
+  M.survey = {
+    mode: gs.mode || 'none', mean: gs.mean === undefined ? null : gs.mean,
+    rodN: gs.rodN || 0, rodTotal: gs.rodTotal === undefined ? (q.rods || []).length : gs.rodTotal,
+    drainN: gs.drainN || 0, n: gs.length,
   };
   v1332Memo = { key, M };
   return M;
@@ -17392,7 +17434,7 @@ v131HeightInfo = function () {
     design: M.designMean, ground: M.groundMean, actual: M.measMean, actualPartial: M.measMean,
     cov, floor: M.floor, hasFloor: v1328HasFloor(M.floor),
     center: M.center, fillMean: M.fillMean, designMean: M.designMean, groundMean: M.groundMean,
-    samples: M.counts, measMax: M.measMax, fillMin: M.fillMin, fillMax: M.fillMax,
+    samples: M.counts, survey: M.survey, measMax: M.measMax, fillMin: M.fillMin, fillMax: M.fillMax,
     legacy: { h: M.measMean, src: '실측(단순 평균)', design: null, actual: M.measMean },
   };
 };
@@ -17422,8 +17464,20 @@ v1328HeightLabel = function (info) {
   const hi = info || v131HeightInfo();
   const c = hi.cov || { n: 0, total: 0 };
   const s = hi.samples || {};
+  const sv = hi.survey || {};
   const bits = [V1328_MODE[hi.mode] || (hi.src === '실측' ? '실측 평균' : '설계면 격자 평균')];
-  if (hi.mode !== 'design' && s.drain) bits.push(`배수로 ${s.drain}/${s.drainTotal || s.drain} 실측`);
+  /* V13.41: 지금 어떤 바닥면으로 계산하는지 먼저 밝힌다. */
+  if (hi.mode !== 'design' && sv.mode === 'partial') {
+    bits[0] = '부분 측량 평균 바닥 기준';
+    bits.push(`측량 맨바닥 평균 ${sv.mean >= 0 ? '+' : ''}${F(sv.mean, 1)}전(${sv.rodN}/${sv.rodTotal}곳${sv.drainN ? ' + 배수로 ' + sv.drainN + '곳' : ''})`);
+  } else if (hi.mode !== 'design' && sv.mode === 'full') {
+    bits.push(`전체 측량 바닥 보간(${sv.rodN}/${sv.rodTotal}곳)`);
+  } else if (hi.mode !== 'design' && sv.mode === 'none') {
+    bits.push('맨바닥 측량 없음 → 0레벨 기준');
+  } else if (hi.mode === 'design' && sv.mode === 'none' && v1310Basis()) {
+    bits.push('맨바닥 측량 없음 → 0레벨 기준(⑥ 배수판 높이는 바닥이 아님)');
+  }
+  if (hi.mode !== 'design' && s.drain) bits.push(`배수로 안쪽 ${s.drain}/${s.drainTotal || s.drain} 실측`);
   if (c.total) bits.push(`철근 ${c.n}/${c.total} 실측`);
   if (hi.mode !== 'design' && hi.center && hi.center.fill !== null && hi.center.fill !== undefined) {
     bits.push(`센터 성토 ${F(hi.center.fill, 1)}전`);
@@ -17440,10 +17494,10 @@ v139MeasureTableHTML = function () {
   const rows = [];
   const add = (p) => {
     const staff = p.type === 'drain' ? actual(p) : ground(p);
-    const gr = (() => { try { return v1310StaffGround(p); } catch (err) { return null; } })();
+    /* V13.41: 바닥(전)은 순수 맨바닥 측량만 — 배수판 상단 높이를 바닥으로 쓰지 않는다. */
+    const gv = (() => { try { return v1332GroundHeight(p); } catch (err) { return null; } })();
     const target = (() => { try { return v1332Design(p.x, p.y, g); } catch (err) { return null; } })();
-    if (staff === null && gr === null && target === null) return;
-    const gv = gr === null || ref === null ? null : ref - gr;
+    if (staff === null && gv === null && target === null) return;
     const fill = gv === null || target === null ? null : target - gv;
     rows.push({ p, staff, ground: gv, target, fill });
   };
@@ -17460,7 +17514,7 @@ v139MeasureTableHTML = function () {
   return `<div class="v139-mtable" data-v139-mtable>
     <div class="v139-bhead"><b>덴바 실측 ↔ 목표 마감면</b><small>전 = 배수판 0레벨 기준 · 스태프는 클수록 낮음</small></div>
     <div class="scroll"><table><thead><tr><th>측정점</th><th>스태프</th><th>바닥(전)</th><th>목표(전)</th><th>성토</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="v139-src">바닥 = 기준 스태프 ${ref === null ? '—' : F(ref, 1)} − 입력 스태프. 목표 = ⑥ 배수판 접점 → ④ 센터 곡선. 성토 = 목표 − 바닥. 예) 마감 센터 +27전 · 센터 바닥 −10전 → 성토 37전.</p>
+    <p class="v139-src">바닥 = 기준 스태프 ${ref === null ? '—' : F(ref, 1)} − 맨바닥 스태프(철근 지반 · 배수로 안쪽 석분). 배수판 상단 높이는 바닥이 아닙니다. 목표 = ⑥ 배수판 접점 → ④ 센터 곡선. 성토 = 목표 − 바닥. 예) 마감 센터 +27전 · 센터 바닥 −10전 → 성토 37전.${v1341SurveyNote()}</p>
   </div>`;
 };
 
@@ -17479,6 +17533,14 @@ window.__FM1331.setBasis = function (b) {
 };
 
 /* ---------------------------------------------------------- 9. 확인용 API */
+/* V13.41: 부분 측량이면 물량이 평균 바닥 기준임을 표 아래에 밝힌다(표의 성토는 지점별 실측). */
+function v1341SurveyNote() {
+  let S = null;
+  try { S = v1332Samples(geo()); } catch (err) { return ''; }
+  if (!S || S.mode !== 'partial') return '';
+  return ` <b>부분 측량</b>이라 물량은 측량된 맨바닥 평균 ${S.mean >= 0 ? '+' : ''}${F(S.mean, 1)}전을 전체 바닥면으로 계산합니다(위 성토는 지점별 실측값).`;
+}
+
 window.__FM1332 = {
   version: V1332_VER,
   basis() { return v1332BasisMode(); },
@@ -17487,7 +17549,7 @@ window.__FM1332 = {
     return {
       fillMean: M.fillMean, designMean: M.designMean, groundMean: M.groundMean, cells: M.cells,
       mode: M.mode, center: M.center, counts: M.counts, measMean: M.measMean, measMax: M.measMax,
-      fillMin: M.fillMin, fillMax: M.fillMax,
+      fillMin: M.fillMin, fillMax: M.fillMax, survey: M.survey,
     };
   },
   fillAt(x, y) { return v1332FillAt(x, y, geo()); },
@@ -17503,6 +17565,34 @@ window.__FM1332 = {
 };
 try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
+/* V13.41 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 바닥 측량·평균·성토를 읽는다) */
+window.__FM1341 = {
+  version: '13.41',
+  survey() {
+    const S = v1332Samples(geo());
+    return { mode: S.mode, mean: S.mean === undefined ? null : S.mean, n: S.length,
+      rodN: S.rodN || 0, rodTotal: S.rodTotal || 0, drainN: S.drainN || 0 };
+  },
+  samples() { return v1332Samples(geo()).map((p) => ({ id: p.id, kind: p.kind, x: p.x, y: p.y, b: p.b })); },
+  groundAt(x, y) { return v1332GroundAt(x, y, geo()); },
+  fillAt(x, y) { return v1332FillAt(x, y, geo()); },
+  designAt(x, y) { return v1332Design(x, y, geo()); },
+  center() {
+    const M = v1332Model(geo());
+    return { design: M.center.design, ground: M.center.ground, fill: M.center.fill, survey: M.survey };
+  },
+  height() {
+    const hi = v131HeightInfo();
+    const A = v131Area();
+    return { h: hi.h, mode: hi.mode, label: v1328HeightLabel(hi), survey: hi.survey,
+      T: A !== null && hi.h !== null ? A * hi.h / 100 : null };
+  },
+  table() {
+    const e = document.querySelector('[data-v139-mtable]');
+    return e ? e.innerText.split(String.fromCharCode(10)).join(' | ') : '';
+  },
+};
+
 /* ===================== V13.36 모듈 ===================== */
 /* ===================== V13.36 기준 통일 · 오프셋 안내 · 물량 안전화
    ① 캐시: v1332Key 에 ⑥ 배수판 높이(board)·낮춤(drop) 4방향을 넣었다(위 수정) — 값이 바뀌면 다시 계산.
@@ -17515,7 +17605,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.40';
+const V1336_VER = '13.41';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -17832,7 +17922,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.40';
+const V1337_VER = '13.41';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -17889,7 +17979,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.40';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.41';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -17898,7 +17988,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.40'};
+version:'13.41'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -20984,7 +21074,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.40 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.41 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -24087,6 +24177,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.41', d: '2026-12-11', t: '석분·성토 바닥을 맨바닥 측량 기준으로 · 부분 측량은 평균 바닥',
+      li: ['석분 물량의 바닥을 **석분·골재를 넣기 전 맨바닥(지반) 측량**만으로 잡는다 — 배수판 상단 높이(⑥ 배수판 높이·배수로 구조물 스태프)를 바닥으로 섞지 않는다',
+        '배수로는 **안쪽 맨바닥 스태프(석분 실측)** 를, 철근은 **지반 스태프** 를 바닥으로 쓴다(지점별 직접 입력이 있으면 그 값)',
+        '전체 철근을 다 측량하지 못했으면(80% 미만) 몇 점을 보간해 없는 바닥을 만들지 않고, **측량된 맨바닥들의 평균**을 운동장 전체 바닥면으로 쓴다 — 배수판 0전·센터 목표 27전·맨바닥 평균 -10전이면 센터 성토 37전·석분 17전(골재 20전)',
+        '철근 80% 이상을 측량했으면 지금처럼 실측 지점 사이를 보간한 실측 바닥 면을 그대로 쓴다',
+        '맨바닥 측량이 하나도 없으면 예전처럼 0레벨을 바닥으로 보고, 기준 줄에 **"맨바닥 측량 없음 → 0레벨 기준"** 이라고 밝힌다',
+        '기준 표시에 **"부분 측량 평균 바닥 기준 · 측량 맨바닥 평균 -10.0전(3/15곳)"** 처럼 지금 어떤 바닥면으로 계산하는지 보인다',
+        '⑥ 덴바 표의 바닥·성토는 지점별 실측값 그대로 두고, 부분 측량일 때 물량이 평균 바닥 기준이라는 안내를 표 아래에 붙였다',
+        '기존 현장·저장 데이터·화면 구성은 그대로다(계산식의 바닥 기준만 바뀐다)'] },
     { v: 'V13.40', d: '2026-12-11', t: 'PC 와이드 계산기 · ⑧ 4방향 단면도 4열 나란히',
       li: ['PC 모니터에서 계산기 화면 좌우에 남던 빈 여백을 없앴다 — 창 크기 [자동]이면 모니터 폭을 거의 다 쓰고(최대 1800px), [크게]는 1880px까지 넓어진다',
         '⑧ 입체면도 아래 4방향 단면도(긴쪽 왼쪽·오른쪽·짧은쪽 하단·상단)가 PC 넓은 화면에서 2개씩 두 줄이 아니라 **4개가 한 줄에 나란히** 들어간다',
@@ -24281,7 +24380,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.40</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.41</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -25430,7 +25529,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.40';
+  const VERSION = '13.41';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -25801,7 +25900,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.40',
+  version: '13.41',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -25838,7 +25937,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.40',
+  version: '13.41',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -25876,7 +25975,7 @@ window.__FM1339 = {
 };
 /* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
 window.__FM1340 = {
-  version: '13.40',
+  version: '13.41',
   screen: () => document.documentElement.dataset.fmScreen || '',
   layout: () => {
     const q = (s) => {
