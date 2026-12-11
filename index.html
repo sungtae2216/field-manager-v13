@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.37</title>
+<title>운동장 종합관리 V13.38</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -1916,6 +1916,42 @@ body::before {
 .site-card.v1315-card{padding:11px 12px;margin-bottom:8px}
 @media(min-width:980px){#screen-list .site-list .v1315-card{margin:0}}
 
+/* ---------- V13.38 리스트 상단 전용 달력 · 날짜별 상태 ---------- */
+.v1338-lc-host{margin:0 0 9px}
+.v1338-lc{background:linear-gradient(170deg,#0c1210 0%,#101614 70%);border:1px solid #274235;border-radius:14px;padding:9px 10px 8px}
+.v1338-lc-head{display:flex;align-items:center;gap:6px;margin:0 0 7px;flex-wrap:wrap}
+.v1338-lc-head b{font-size:13px;color:#eafff3;white-space:nowrap}
+.v1338-lc-nav{width:30px;height:30px;min-height:30px;border-radius:9px;border:1px solid #2a3a32;background:#131a16;color:#bfe9d2;font-size:15px;font-weight:800;line-height:1;display:inline-grid;place-items:center;padding:0}
+.v1338-lc-site{flex:1 1 auto;min-width:0;font-size:10.5px;color:#93a79c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.v1338-lc-site b{color:#bfe9d2;font-size:11.5px}
+.v1338-lc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.v1338-lc-dow{text-align:center;font-size:9.5px;font-weight:800;color:#7f9188;padding:1px 0}
+.v1338-lc-dow.sun{color:#ff8a8a}
+.v1338-lc-dow.sat{color:#8fc0ff}
+.v1338-lc-cell{position:relative;height:32px;min-height:32px;border-radius:7px;border:1px solid #1b2721;background:#080d0a;color:#b9c8bf;font-size:10.5px;font-weight:700;padding:0;display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums}
+.v1338-lc-cell.blank{border-color:transparent;background:transparent}
+.v1338-lc-cell.sun{color:#ff9b9b}
+.v1338-lc-cell.sat{color:#9cc7ff}
+.v1338-lc-cell.today{outline:1.2px solid #2e5c45;outline-offset:-1px}
+.v1338-lc-cell.has{color:#f2fff8;border-width:1.4px;font-weight:800;padding-bottom:5px}
+.v1338-lc-cell.has i{position:absolute;left:50%;transform:translateX(-50%);bottom:2.5px;width:5px;height:5px;border-radius:50%;background:var(--st,#60a5fa);display:block}
+.v1338-lc-cell:disabled{opacity:.55}
+.v1338-lc-legend{display:flex;flex-wrap:wrap;gap:3px 9px;margin:7px 0 0;font-size:9.5px;color:#8fa096}
+.v1338-lc-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.v1338-lc-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.v1338-lc-empty{margin:6px 0 0;font-size:10.5px;color:#8fa096}
+.v1338-pick{font-size:9.5px;font-weight:800;color:#7f9488;border:1px solid #2a3a32;border-radius:999px;padding:1px 6px;white-space:nowrap;margin-left:auto}
+.v1338-pick.on{color:#04160d;background:#19a966;border-color:#19a966}
+.ds-acts{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.ds-acts .btn{font-size:10.5px;min-height:28px;padding:3px 8px}
+.v1338-dnote{margin:0 0 9px;font-size:11.5px;line-height:1.45}
+.v1338-stgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v1338-dayst{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11.5px}
+.v1338-dayst b{font-size:14px;font-weight:900;color:#04160d;background:var(--st,#60a5fa);border-radius:999px;padding:2px 12px}
+.v1338-clear{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#e2c8a0;background:#1a1508;border:1px solid #4a3d1a;border-radius:10px;padding:7px 9px;margin:0 0 9px}
+.v1338-clear span{flex:1 1 auto;line-height:1.35}
+.v1338-clear input{width:18px;min-height:18px;height:18px;margin:0;flex:0 0 auto;accent-color:#22c55e}
+
 /* ---------- V13.34 좌우 스와이프 · 메모 카드 · 작업일지 추가 기록 접기 ---------- */
 .v1334-swipe-host{position:relative;overflow:hidden}
 .v1334-hint{position:absolute;top:0;bottom:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.2px;border-radius:12px;pointer-events:none;z-index:0;overflow:hidden;white-space:nowrap}
@@ -2358,7 +2394,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.37</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.38</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2402,6 +2438,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <button class="btn sm primary" type="button" id="btnNewSite">+ 새 현장</button>
     </div>
     <div id="v1315ListTop" class="v1315-listtop">
+      <div id="v1338ListCal" class="v1338-lc-host"></div>
       <div id="v1315ListDefault">
         <div id="v1314WxList" class="v1314-host compact"></div>
         <div id="v1315DestList" class="v1315-dest-host" data-dest-host="list"></div>
@@ -15917,7 +15954,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.37',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.38',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16870,7 +16907,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.37';
+const V1332_VER = '13.38';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17318,7 +17355,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.37';
+const V1336_VER = '13.38';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -17635,7 +17672,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.37';
+const V1337_VER = '13.38';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -17692,7 +17729,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.37';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.38';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -17701,7 +17738,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.37'};
+version:'13.38'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -17739,6 +17776,77 @@ function normStatus(s) { const x = String(s || '').trim(); return LEGACY_STATUS[
 function statusMeta(s) { const k = normStatus(s); return STATUS6.find((x) => x.k === k) || STATUS6[0]; }
 function statusColor(s) { return statusMeta(s).color; }
 function statusChip(s) { const m = statusMeta(s); return `<span class="chip st-${m.tone}">${m.k === '완료' ? '✓ ' : ''}${esc(m.k)}</span>`; }
+
+/* ===================== V13.38 날짜별 상태 (scheduleStatusByDate) =====================
+   site.scheduleStatusByDate = { 'YYYY-MM-DD': '현장답사', ... }
+   - 달력에서 그 날짜의 상태만 바꿀 때 이 칸에만 쓴다. 다른 날짜는 건드리지 않는다.
+   - 값이 없는 날짜는 현장 전체 상태(site.status)를 그대로 보여 준다 → 이 칸이 없던 예전 현장도 100% 호환.
+   - 가장 최근 날짜의 상태를 바꾸면 현장 전체 상태(site.status)도 같이 바뀌고,
+     지난 날짜들은 바꾸기 직전에 보이던 상태로 고정한다(과거 기록이 오늘 상태를 따라가지 않게).
+   - 저장 구조: sites 객체에 그대로 들어가 IndexedDB · Firebase · 백업 JSON에 자연히 포함된다. */
+function siteStatusMap(site) {
+  const m = site && site.scheduleStatusByDate;
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return {};
+  return m;
+}
+/* 그 날짜에 보여 줄 상태: 날짜별 지정값 → 현장 전체 상태 */
+function siteStatusForDate(site, iso) {
+  if (!site) return normStatus('');
+  const key = String(iso || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return normStatus(site.status);
+  const map = siteStatusMap(site);
+  const v = map[key];
+  return v ? normStatus(v) : normStatus(site.status);
+}
+/* 이 현장에 일정이 잡힌 날짜 목록(예정 기간 + 추가 날짜 + 일지가 있는 날) */
+function siteScheduledDates(site, logs) {
+  const out = new Set();
+  if (!site) return [];
+  const r = sitePlanRange(site);
+  dateSpanISO(r.start, r.end).forEach((d) => out.add(d));
+  siteScheduleDates(site).forEach((d) => out.add(d));
+  (logs || State.logs || []).forEach((l) => {
+    if (l && String(l.siteId) === String(site.siteId) && /^\d{4}-\d{2}-\d{2}$/.test(String(l.date || ''))) out.add(String(l.date));
+  });
+  Object.keys(siteStatusMap(site)).forEach((d) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.add(d); });
+  return Array.from(out).sort();
+}
+function latestSiteDate(site, logs) {
+  const a = siteScheduledDates(site, logs);
+  return a.length ? a[a.length - 1] : '';
+}
+/* 그 날짜 하나의 상태만 저장. 반환값 = 실제로 바뀌었는지 */
+function setSiteStatusForDate(site, iso, to, note) {
+  const key = String(iso || '');
+  if (!site || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+  const next = normStatus(to);
+  const from = siteStatusForDate(site, key);
+  const before = siteStatusMap(site);
+  const prevSite = normStatus(site.status);
+  const latest = latestSiteDate(site);
+  const isLatest = !latest || key >= latest;
+  const map = { ...before };
+  let siteMoved = false;
+  if (isLatest && next !== prevSite) {
+    /* 가장 최근 날짜 → 현장 전체 상태도 이 상태로. 지난 날짜는 지금 보이던 상태로 고정. */
+    siteScheduledDates(site).forEach((d) => { if (d < key && !map[d]) map[d] = prevSite; });
+    site.status = next;
+    if (next === '완료' && !site.endDate) site.endDate = kstToday();
+    delete map[key];
+    siteMoved = true;
+  } else if (next === prevSite) {
+    delete map[key];
+  } else {
+    map[key] = next;
+  }
+  const mapChanged = JSON.stringify(before) !== JSON.stringify(map);
+  if (!siteMoved && !mapChanged && next === from) return false;
+  Object.keys(map).forEach((k) => { if (!map[k]) delete map[k]; });
+  site.scheduleStatusByDate = map;
+  pushHistory(site, { type: 'status', date: key, from, to: next, note: note || '' });
+  site.updatedAt = nowISO();
+  return true;
+}
 
 const kstToday = () => {
   const p = new Intl.DateTimeFormat('en-CA', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -17872,7 +17980,7 @@ function historyHTML(site, limit = 6) {
   const h = siteHistory(site).slice(-limit).reverse();
   if (!h.length) return '<div class="hist-empty">변경 이력이 없습니다.</div>';
   return `<div class="hist-list">${h.map((x) => {
-    const label = x.type === 'status' ? `${x.from || '—'} → ${x.to || '—'}`
+    const label = x.type === 'status' ? `${x.date ? dateShort(x.date) + ' ' : ''}${x.from || '—'} → ${x.to || '—'}`
       : (Array.isArray(x.dates)
         ? `${x.kind === 'dates-clear' ? '추가 날짜 정리' : '+ 일정 추가'} ${x.dates.map((d) => dateShort(d)).join('·')}`
         : `예정 ${(x.from && x.from.start) || '—'}~${(x.from && x.from.end) || '—'} → ${(x.to && x.to.start) || '—'}~${(x.to && x.to.end) || '—'}`);
@@ -18037,6 +18145,8 @@ const State = {
   booted: false,
   storageError: null,
   cal: { y: 0, m: 0, date: kstToday() },
+  /* V13.38: 현장 리스트 상단 전용 달력 — y/m = 그 달력의 달, siteId = 고른 현장(그 현장 일정만 표시) */
+  listCal: { y: 0, m: 0, siteId: '' },
   work: { y: 0, m: 0, date: kstToday() },
   workDays: {},
   workExcl: {},          // V13.8 자동 연동 제외: { 'YYYY-MM-DD': { at, logIds } }
@@ -18671,6 +18781,9 @@ function openSiteDetail(siteId) {
           try { await idbPut('sites', site); } catch (e) { toast('저장에 실패했습니다.', true); return true; }
           if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
           close(); toast('현장 정보를 저장했습니다.'); FM1311.paintAll(site);
+          /* V13.38: 목록 상단 전용 달력·달력 화면도 바로 새 상태로 */
+          try { renderCalendar(); } catch (e) { /* ignore */ }
+          if (State.screen === 'list') { try { renderList(); } catch (e) { /* ignore */ } }
         },
       },
     ],
@@ -18792,7 +18905,8 @@ function calendarCells() {
     const logSites = new Set(logs.map((l) => l.siteId));
     const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
     const byStatus = {};
-    sites.forEach((s) => { const k = normStatus(s.status); byStatus[k] = (byStatus[k] || 0) + 1; });
+    /* V13.38: 그 날짜의 상태(날짜별 지정 → 현장 전체) 기준으로 점을 찍다 */
+    sites.forEach((s) => { const k = siteStatusForDate(s, iso); byStatus[k] = (byStatus[k] || 0) + 1; });
     const marks = STATUS6.filter((x) => byStatus[x.k]).map((x) => ({ k: x.k, color: x.color, n: byStatus[x.k] }));
     cells.push({ d, iso, dow: (startDow + d - 1) % 7, logs, sites, marks, hasNote: sites.some((s) => s.note), scheds: v1329Sched[iso] || 0 });
   }
@@ -19073,7 +19187,8 @@ function renderDayPanel() {
   const logSites = new Set(logs.map((l) => l.siteId));
   const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
   const siteName = (id) => State.sites.get(String(id))?.siteName || '삭제된 현장';
-  const states = sites.map((s) => normStatus(s.status)).filter((x, i, a) => a.indexOf(x) === i);
+  /* V13.38: 상태는 그 날짜 기준(날짜별 지정 → 현장 전체) */
+  const states = sites.map((s) => siteStatusForDate(s, iso)).filter((x, i, a) => a.indexOf(x) === i);
   host.innerHTML = `
     <div class="day-head">
       <div class="sec-head"><h2>${esc(dateLong(iso))}</h2><span class="muted">현장 ${sites.length}곳 · 일지 ${logs.length}건</span></div>
@@ -19102,18 +19217,14 @@ function renderDayPanel() {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
       return `<div class="day-site" role="button" tabindex="0" data-daymemo="${esc(s.siteId)}" data-date="${esc(iso)}">
-        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(siteStatusForDate(s, iso))}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
+        ${n ? `<div class="ds-acts"><button class="btn sm ghost" type="button" data-daylogs="${esc(s.siteId)}" data-date="${esc(iso)}">이 날짜 작업일지 ${n}건 열기 ›</button></div>` : ''}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
       </div>`;
     }).join('')}</div>` : '<div class="empty">이 날짜에 잡힌 현장 일정이 없습니다. 새 일정을 등록하거나 현장을 선택하세요.</div>'}
-    ${logs.length ? `<div class="sec-head" style="margin-top:12px"><h3>이 날짜 작업일지</h3></div>` + logs.map((l) => `
-      <article class="log-item" data-openlog="${esc(l.logId)}">
-        <div class="li-head"><b>${esc(siteName(l.siteId))}</b><small class="muted">${esc(fmtStamp(l.updatedAt || l.createdAt))}</small></div>
-        <p>${esc(logSummary(l))}</p>
-      </article>`).join('') : ''}
     `;
   try { FM1314.paintCalendar(host); } catch (e) { /* ignore */ }
 }
@@ -19125,7 +19236,7 @@ function openDaySheet(iso) {
   const logs = State.logs.filter((l) => l.date === iso);
   const logSites = new Set(logs.map((l) => l.siteId));
   const sites = Array.from(State.sites.values()).filter((s) => inPlanRange(s, iso) || logSites.has(s.siteId));
-  const states = sites.map((s) => normStatus(s.status)).filter((x, i, a) => a.indexOf(x) === i);
+  const states = sites.map((s) => siteStatusForDate(s, iso)).filter((x, i, a) => a.indexOf(x) === i);
   const body = `
     <div class="note day-sheet-sum">
       <div class="kv"><span>현장 일정</span><b>${sites.length}곳</b></div>
@@ -19137,7 +19248,7 @@ function openDaySheet(iso) {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
       const r = sitePlanRange(s);
       return `<div class="day-site" role="button" tabindex="0" data-daysite="${esc(s.siteId)}" data-date="${esc(iso)}">
-        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(s.status)}${FM1311.navBtnHTML(s, { mini: true })}</span>
+        <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(siteStatusForDate(s, iso))}${FM1311.navBtnHTML(s, { mini: true })}</span>
         <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
@@ -19190,7 +19301,7 @@ function openDayAction(act, iso) {
     return;
   }
   if (act === 'schedule') return openScheduleSheet(iso);
-  if (act === 'status') return openSitePicker(iso, { title: '상태를 바꿀 현장 선택', then: (id) => openStatusSheet(id) });
+  if (act === 'status') return openSitePicker(iso, { title: '상태를 바꿀 현장 선택', then: (id) => openStatusSheet(id, iso) });
   if (act === 'plan') return openSitePicker(iso, { title: '예정일을 바꿀 현장 선택', then: (id) => openPlanSheet(id, iso) });
 }
 
@@ -19300,24 +19411,38 @@ function openScheduleSheet(iso) {
   });
 }
 
-function openStatusSheet(siteId) {
+function openStatusSheet(siteId, iso) {
   const site = State.sites.get(String(siteId));
   if (!site) return;
-  const cur = normStatus(site.status);
+  /* V13.38: iso가 있으면 그 날짜의 상태만 바꾼다(달력에서 날짜를 고르고 상태 변경).
+     iso가 없으면 예전과 똑같이 현장 전체 상태를 바꾼다(현장 정보·작업일지·현장 카드). */
+  const dayKey = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? String(iso) : '';
+  const cur = dayKey ? siteStatusForDate(site, dayKey) : normStatus(site.status);
   const plan = sitePlanRange(site);
   const base = plan.start || kstToday();
+  const mapN = Object.keys(siteStatusMap(site)).filter((k) => siteStatusMap(site)[k]).length;
+  const isLatest = dayKey ? (dayKey >= (latestSiteDate(site) || dayKey)) : false;
+  const headNote = dayKey
+    ? `<div class="note v1338-dnote"><b>${esc(dateLong(dayKey))}</b> — 이 날짜의 상태만 저장됩니다. 다른 날짜(어제·내일) 상태는 그대로입니다.${isLatest ? '<br>이 날짜가 가장 최근 일정이라 <b>현장 전체 상태</b>도 함께 바뀝니다.' : ''}</div>`
+    : (mapN ? `<div class="note v1338-dnote">날짜별로 따로 지정한 상태 <b>${mapN}일</b>이 있습니다. 지금 상태를 바꾸어도 그 날짜들은 그대로 남습니다.</div>` : '');
   openSheet({
-    title: `${site.siteName} 상태 변경`,
+    title: dayKey ? `${site.siteName} · ${dateShort(dayKey)} 상태` : `${site.siteName} 상태 변경`,
     body: `
+      ${headNote}
       <div class="status-big" id="stBig" style="--st:${statusColor(cur)}">${cur}</div>
       <div class="status-grid">${STATUS6.map((x) => `<button type="button" class="status-opt${x.k === cur ? ' on' : ''}" data-stopt="${x.k}" style="--st:${x.color}">${x.k === '완료' ? '✓ ' : ''}${x.k}</button>`).join('')}</div>
-      <div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
-        연기로 바꾸면 새 예정일을 입력합니다. 원래 예정 ${esc(plan.start || '—')} ~ ${esc(plan.end || '—')} 은(는) 이력에 남습니다.
-        <div class="grid2" style="margin-top:8px">
-          <label class="field"><span>새 예정 시작일</span><input class="input" id="stStart" type="date" value="${esc(addDaysISO(base, 7))}"></label>
-          <label class="field"><span>새 예정 종료일</span><input class="input" id="stEnd" type="date" value="${esc(addDaysISO(plan.end || base, 7))}"></label>
-        </div>
-      </div>
+      ${dayKey
+        ? `<div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
+            <b>연기</b>는 이 날짜에만 표시됩니다. 예정일 자체를 올기려면 달력의 <b>예정일 수정</b>이나 현장 정보에서 바꾸세요.
+          </div>`
+        : `<div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
+            연기로 바꾸면 새 예정일을 입력합니다. 원래 예정 ${esc(plan.start || '—')} ~ ${esc(plan.end || '—')} 은(는) 이력에 남습니다.
+            <div class="grid2" style="margin-top:8px">
+              <label class="field"><span>새 예정 시작일</span><input class="input" id="stStart" type="date" value="${esc(addDaysISO(base, 7))}"></label>
+              <label class="field"><span>새 예정 종료일</span><input class="input" id="stEnd" type="date" value="${esc(addDaysISO(plan.end || base, 7))}"></label>
+            </div>
+          </div>`}
+      ${(!dayKey && mapN) ? `<label class="field v1338-clear"><span>날짜별로 따로 지정한 상태 ${mapN}일도 이 상태로 바꿈기</span><input type="checkbox" id="stClearMap"></label>` : ''}
       <label class="field"><span>메모</span><input class="input" id="stNote" placeholder="상태 변경 사유 (예: 우천으로 순연)"></label>
       <div class="field"><span>변경 이력</span>${historyHTML(site)}</div>`,
     actions: [
@@ -19327,6 +19452,24 @@ function openStatusSheet(siteId) {
           const pick = sheet.querySelector('.status-opt.on');
           const next = pick ? pick.dataset.stopt : cur;
           const note = sheet.querySelector('#stNote').value.trim();
+          if (dayKey) {
+            if (next === cur && !note) { close(); return; }
+            let ok = false;
+            if (note && next === cur) {          /* 상태는 그대로, 메모만 남기는 경우 */
+              pushHistory(site, { type: 'status', date: dayKey, from: cur, to: next, note });
+              site.updatedAt = nowISO();
+              ok = true;
+            } else {
+              ok = setSiteStatusForDate(site, dayKey, next, note);
+            }
+            if (!ok) { close(); return; }
+            try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
+            close();
+            toast(`${site.siteName} ${dateShort(dayKey)} 상태를 ${normStatus(siteStatusForDate(site, dayKey))}로 저장했습니다.`);
+            renderCalendar(); renderHome(); renderList();
+            if (State.screen === 'logs') renderLogs();
+            return;
+          }
           if (next === '연기') {
             const s1 = sheet.querySelector('#stStart').value;
             const e1 = sheet.querySelector('#stEnd').value || s1;
@@ -19338,6 +19481,8 @@ function openStatusSheet(siteId) {
             if (next === cur && !note) { close(); return; }
             setSiteStatus(site, next, note);
           }
+          const clr = sheet.querySelector('#stClearMap');
+          if (clr && clr.checked) site.scheduleStatusByDate = {};
           try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
           if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
           close();
@@ -19395,6 +19540,138 @@ function openPlanSheet(siteId, iso) {
     ],
   });
 }
+/* ===================== V13.38 현장 리스트 상단 전용 달력 =====================
+   - 리스트 맨 위에 그 달의 작은 달력을 두고, 리스트에서 고른 현장 하나의 일정만 보여 준다.
+     (현장 A를 고르면 A 날짜만, B를 고르면 A 표시는 바로 사라지고 B 날짜만)
+   - 날짜 칸 색·점 = 그 날짜의 상태(siteStatusForDate) 색. 아래에 상태 색 범례.
+   - 날짜를 누르면 그 날짜 상태를 바로 바꾸고 메모·작업일지로 넘어가는 시트가 열린다. */
+function v1338HexA(hex, a) {
+  const h = String(hex || '').replace('#', '');
+  const full = h.length === 3 ? h.split('').map((x) => x + x).join('') : h;
+  const n = parseInt(full, 16);
+  if (!full || isNaN(n)) return 'rgba(96,165,250,' + a + ')';
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function listCalEnsure() {
+  const lc = State.listCal;
+  if (!lc.y || !lc.m) { const [y, m] = kstToday().split('-').map(Number); lc.y = y; lc.m = m; }
+  return lc;
+}
+/* 그 현장 일정이 이 달에 하나도 없으면 일정이 있는 달로 옮겨 준다. */
+function jumpListCalToSite(site) {
+  if (!site) return;
+  const lc = listCalEnsure();
+  const dates = siteScheduledDates(site);
+  if (!dates.length) return;
+  const monthKey = `${lc.y}-${pad2(lc.m)}`;
+  if (dates.some((d) => d.slice(0, 7) === monthKey)) return;
+  const today = kstToday();
+  const target = dates.find((d) => d >= today) || dates[dates.length - 1];
+  lc.y = Number(target.slice(0, 4));
+  lc.m = Number(target.slice(5, 7));
+}
+function shiftListCalMonth(delta) {
+  const lc = listCalEnsure();
+  let m = lc.m + delta, y = lc.y;
+  while (m < 1) { m += 12; y -= 1; }
+  while (m > 12) { m -= 12; y += 1; }
+  lc.y = y; lc.m = m;
+  renderListMiniCal();
+}
+function renderListMiniCal() {
+  const host = $('#v1338ListCal');
+  if (!host) return;
+  const lc = listCalEnsure();
+  const site = lc.siteId ? State.sites.get(String(lc.siteId)) : null;
+  if (lc.siteId && !site) lc.siteId = '';
+  const y = lc.y, m = lc.m;
+  const monthKey = `${y}-${pad2(m)}`;
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const startDow = first.getUTCDay();
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const today = kstToday();
+  const dayMap = {};
+  let nDates = 0;
+  if (site) siteScheduledDates(site).forEach((d) => {
+    if (d.slice(0, 7) !== monthKey) return;
+    dayMap[d] = siteStatusForDate(site, d);
+    nDates++;
+  });
+  const head = `<div class="v1338-lc-head">
+      <button class="v1338-lc-nav" type="button" data-lccal="-1" aria-label="이전 달">‹</button>
+      <b>${y}년 ${m}월</b>
+      <button class="v1338-lc-nav" type="button" data-lccal="1" aria-label="다음 달">›</button>
+      <span class="v1338-lc-site">${site ? `<b>${esc(site.siteName)}</b> · 이 달 일정 ${nDates}일` : '현장을 고르면 그 현장 일정만 보입니다'}</span>
+    </div>`;
+  const dow = DOW.map((d, i) => `<div class="v1338-lc-dow${i === 0 ? ' sun' : ''}${i === 6 ? ' sat' : ''}">${d}</div>`).join('');
+  const cells = [];
+  for (let i = 0; i < startDow; i++) cells.push('<div class="v1338-lc-cell blank"></div>');
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${monthKey}-${pad2(d)}`;
+    const st = dayMap[iso];
+    const meta = st ? statusMeta(st) : null;
+    const ddw = (startDow + d - 1) % 7;
+    const cls = ['v1338-lc-cell', ddw === 0 ? 'sun' : '', ddw === 6 ? 'sat' : '', iso === today ? 'today' : '', st ? 'has' : ''].filter(Boolean).join(' ');
+    const stl = st ? ` style="--st:${meta.color};background:${v1338HexA(meta.color, 0.22)};border-color:${meta.color}"` : '';
+    cells.push(`<button type="button" class="${cls}"${stl} data-lcdate="${iso}"${st ? ` data-lcstate="${esc(meta.k)}"` : ''} aria-label="${esc(dateShort(iso))}${st ? ' ' + esc(meta.k) : ''}"${site ? '' : ' disabled'}>${d}${st ? '<i></i>' : ''}</button>`);
+  }
+  while (cells.length % 7) cells.push('<div class="v1338-lc-cell blank"></div>');
+  const legend = `<div class="v1338-lc-legend">${STATUS6.map((x) => `<span><i style="background:${x.color}"></i>${esc(x.k)}</span>`).join('')}</div>`;
+  const empty = (site && !nDates) ? '<div class="v1338-lc-empty">이 달에는 이 현장 일정이 없습니다. ‹ › 로 달을 옮겨 보세요.</div>' : '';
+  host.innerHTML = `<div class="v1338-lc">${head}<div class="v1338-lc-grid">${dow}${cells.join('')}</div>${empty}${legend}</div>`;
+}
+/* 작업일지 화면을 그 날짜·현장으로 열기 */
+function openLogForDate(siteId, iso) {
+  const first = State.logs.filter((l) => String(l.siteId) === String(siteId) && l.date === iso)
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))[0];
+  State.logsUI.date = iso;
+  State.logsUI.siteId = siteId;
+  State.logsUI.draft = first ? clone(first) : emptyLog(siteId, iso);
+  State.logsUI.dirty = false;
+  go('logs');
+}
+/* 리스트 상단 달력의 날짜를 눌렀을 때 — 그 날짜 상태 변경 + 메모·일지 바로가기 */
+function openListDaySheet(siteId, iso) {
+  const site = State.sites.get(String(siteId));
+  if (!site || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return;
+  const cur = siteStatusForDate(site, iso);
+  const entries = dayMemoEntries(site, iso);
+  const logs = State.logs.filter((l) => String(l.siteId) === String(site.siteId) && l.date === iso);
+  const inPlan = inPlanRange(site, iso);
+  openSheet({
+    title: `${site.siteName} · ${dateShort(iso)}`,
+    body: `
+      <div class="muted" style="margin:0 0 8px">${esc(dateLong(iso))}${inPlan ? '' : ' · 이 날짜는 현장 예정에 없습니다(일정을 넣으면 달력에 표시됩니다)'}</div>
+      <div class="v1338-dayst"><span class="muted">이 날짜 상태</span><b id="v1338DayChip" style="--st:${statusColor(cur)}">${esc(cur)}</b></div>
+      <div class="status-grid v1338-stgrid" id="v1338DaySt">${STATUS6.map((x) => `<button type="button" class="status-opt${x.k === cur ? ' on' : ''}" data-lcst="${x.k}" style="--st:${x.color}">${x.k === '완료' ? '✓ ' : ''}${x.k}</button>`).join('')}</div>
+      <div class="note">이 날짜 상태만 바뀝니다 — 다른 날짜 상태는 그대로입니다.</div>
+      <div class="field"><span>메모</span>
+        <div class="note">${entries.length ? entries.map((e) => `<div><b>${esc(e.label)}</b> · ${esc(e.text)}</div>`).join('') : '<span class="muted">이 날짜에 등록된 메모가 없습니다.</span>'}</div>
+      </div>
+      <div class="field"><span>작업일지</span><div class="note">${logs.length ? `이 날짜 작업일지 ${logs.length}건` : '<span class="muted">이 날짜 일지가 없습니다.</span>'}</div></div>`,
+    actions: [
+      { label: '닫기', kind: 'ghost' },
+      { label: '메모 보기·수정', kind: 'ghost', onClick: (close) => { close(); openDaySiteMemo(site.siteId, iso); } },
+      { label: logs.length ? '일지 열기' : '일지 쓰기', kind: 'primary', onClick: (close) => { close(); openLogForDate(site.siteId, iso); } },
+    ],
+    onMount: (sheet) => {
+      sheet.querySelectorAll('[data-lcst]').forEach((b) => b.addEventListener('click', async () => {
+        const next = b.dataset.lcst;
+        const changed = setSiteStatusForDate(site, iso, next);
+        if (changed) {
+          try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return; }
+        }
+        const now = siteStatusForDate(site, iso);
+        sheet.querySelectorAll('[data-lcst]').forEach((x) => x.classList.toggle('on', x.dataset.lcst === now));
+        const chip = sheet.querySelector('#v1338DayChip');
+        if (chip) { chip.textContent = now; chip.style.setProperty('--st', statusColor(now)); }
+        toast(changed ? `${dateShort(iso)} 상태를 ${now}(으)로 저장했습니다.` : '변경된 상태가 없습니다.');
+        renderHome(); renderCalendar(); renderList();
+      }));
+    },
+  });
+}
+
 function logSummary(l) {
   const parts = [];
   if (l.work) parts.push(String(l.work).split('\n')[0]);
@@ -20512,7 +20789,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.37 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.38 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -20738,6 +21015,13 @@ function bindGlobal() {
       if (act === 'newlog') { State.logsUI.date = siteAct.dataset.date || State.cal.date; State.logsUI.siteId = State.activeSiteId || ''; State.logsUI.draft = emptyLog(State.logsUI.siteId, State.logsUI.date); go('logs'); return; }
       if (act === 'openlogdate') { State.logsUI.date = siteAct.dataset.date || State.cal.date; go('logs'); return; }
     }
+    const lcNav = t.closest('[data-lccal]');
+    if (lcNav) { shiftListCalMonth(Number(lcNav.dataset.lccal) || 0); return; }
+    const lcDay = t.closest('[data-lcdate]');
+    if (lcDay) {
+      if (State.listCal.siteId) openListDaySheet(State.listCal.siteId, lcDay.dataset.lcdate);
+      return;
+    }
     const cal = t.closest('[data-cal]');
     if (cal) { openDaySheet(cal.dataset.cal); return; }
     const dayAct = t.closest('[data-dayact]');
@@ -20761,6 +21045,8 @@ function bindGlobal() {
       if (l) { State.logsUI.date = l.date; State.logsUI.siteId = l.siteId; State.logsUI.draft = clone(l); go('logs'); }
       return;
     }
+    const dLogs = t.closest('[data-daylogs]');
+    if (dLogs) { openLogForDate(dLogs.dataset.daylogs, dLogs.dataset.date || State.cal.date); return; }
     const dm = t.closest('[data-daymemo]');
     if (dm && !t.closest('[data-nav-go],[data-nav-pick]')) { openDaySiteMemo(dm.dataset.daymemo, dm.dataset.date || State.cal.date); return; }
     const sd = t.closest('[data-sitedetail]');
@@ -23366,8 +23652,8 @@ const FM1315 = (() => {
   function cardHTML(s) {
     const p = sitePlanRange(s);
     const on = selId && String(selId) === String(s.siteId);
-    return `<article class="site-card v1315-card${on ? ' on' : ''}" data-site="${esc(s.siteId)}" data-sel="${esc(s.siteId)}" role="button" tabindex="0" aria-pressed="${on ? 'true' : 'false'}" aria-label="${esc(s.siteName)} 상세 보기">
-      <div class="v1315-ctop"><h3>${esc(s.siteName)}</h3>${statusChip(s.status)}</div>
+    return `<article class="site-card v1315-card${on ? ' on' : ''}" data-site="${esc(s.siteId)}" data-sel="${esc(s.siteId)}" role="button" tabindex="0" aria-pressed="${on ? 'true' : 'false'}" aria-label="${esc(s.siteName)} 선택 — 위 달력에 이 현장 일정 표시">
+      <div class="v1315-ctop"><h3>${esc(s.siteName)}</h3>${statusChip(s.status)}<span class="v1338-pick${on ? ' on' : ''}">${on ? '✓ 달력에 표시 중' : '○ 누르면 달력에 표시'}</span></div>
       <div class="v1315-cmeta">
         <span class="sid">${esc(s.siteId)}</span>
         <span>${esc(p.start || '예정일 —')} ~ ${esc(p.end || '—')}</span>
@@ -23415,7 +23701,7 @@ const FM1315 = (() => {
       <div class="v1315-selacts">
         <button class="btn sm primary" type="button" data-act="calc" data-site="${esc(s.siteId)}">계산기</button>
         <button class="btn sm" type="button" data-act="logs" data-site="${esc(s.siteId)}">일지</button>
-        <button class="btn sm" type="button" data-act="detail" data-site="${esc(s.siteId)}">현장 정보</button>
+        <button class="btn sm" type="button" data-act="detail" data-site="${esc(s.siteId)}">상세 보기</button>
         <button class="btn sm ghost" type="button" data-act="archive" data-site="${esc(s.siteId)}">${s.archived ? '보관 해제' : '보관'}</button>
         ${ok ? FM1311.navBtnHTML(s, { big: true }) : `<button class="btn sm" type="button" data-loc-edit="${esc(s.siteId)}">위치 등록</button>`}
       </div>
@@ -23442,12 +23728,18 @@ const FM1315 = (() => {
     const s = State.sites.get(String(id));
     if (!s) return false;
     selId = s.siteId;
+    /* V13.38: 위 전용 달력도 이 현장으로 바꿔 다시 그린다(이전 현장 표시는 바로 사라짐). */
+    State.listCal.siteId = s.siteId;
+    try { jumpListCalToSite(s); } catch (e) { /* ignore */ }
     document.querySelectorAll('.v1315-card').forEach((c) => {
       const on = c.dataset.site === s.siteId;
       c.classList.toggle('on', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const pick = c.querySelector('.v1338-pick');
+      if (pick) { pick.classList.toggle('on', on); pick.textContent = on ? '✓ 달력에 표시 중' : '○ 누르면 달력에 표시'; }
     });
     topPanel();
+    try { renderListMiniCal(); } catch (e) { /* ignore */ }
     try { FM1314.setListSite(s.siteId); } catch (e) { /* 날씨 카드 실패는 무시 */ }
     const box = document.getElementById('v1315ListTop');
     if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* ignore */ } }
@@ -23455,6 +23747,8 @@ const FM1315 = (() => {
   }
   function clearSel() {
     selId = '';
+    State.listCal.siteId = '';
+    try { renderListMiniCal(); } catch (e) { /* ignore */ }
     const sel = document.getElementById('v1315ListSel');
     if (sel) { sel.hidden = true; sel.innerHTML = ''; }
     const def = document.getElementById('v1315ListDefault');
@@ -23483,8 +23777,10 @@ const FM1315 = (() => {
       host.innerHTML = arr.map(cardHTML).join('');
     }
     /* 선택한 현장이 필터에서 빠지면 선택을 푼다. */
-    if (selId && !arr.some((s) => String(s.siteId) === String(selId))) selId = '';
+    if (selId && !arr.some((s) => String(s.siteId) === String(selId))) { selId = ''; State.listCal.siteId = ''; }
+    if (selId) State.listCal.siteId = selId;
     topPanel();
+    try { renderListMiniCal(); } catch (e) { /* ignore */ }
     paintDests();
     if (!selId) { try { FM1314.paint('list'); } catch (e) { /* 날씨 카드 실패는 목록에 영향 없음 */ } }
     else { try { FM1314.setListSite(selId); } catch (e) { /* ignore */ } }
@@ -23593,6 +23889,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.38', d: '2026-12-11', t: '날짜별 상태 따로 저장 · 현장 리스트 상단 전용 달력 · 달력 메모 중복 정리',
+      li: ['달력에서 그 날짜의 상태만 바꿀 수 있다 — 오늘(12/11)을 "진행중"으로 바꿔도 어제(12/10) "현장답사"는 그대로 남는다(날짜마다 상태를 따로 저장)',
+        '가장 최근 날짜의 상태를 바꾸면 현장 전체 상태도 함께 바뀌고, 지난 날짜들은 그 때 보이던 상태로 고정된다 — 현장 정보·작업일지 화면의 상태 변경은 예전처럼 현장 전체 상태를 바꾼다',
+        '현장 리스트 맨 위에 그 현장 하나만 보는 작은 달력이 생겼다 — 리스트에서 현장을 고르면 그 현장 일정만 상태 색으로 뜨고, 다른 현장을 고르면 이전 현장 표시는 바로 사라진다',
+        '작은 달력 날짜를 누르면 그 날짜의 상태를 바로 바꾸고 메모·일지로 넘어갈 수 있다(색상 범례 포함)',
+        '달력 화면 아래에 두 번 나오던 "이 날짜 작업일지" 목록을 없앴다 — 날짜별 기록은 현장 카드 한 곳(상태 칩·메모 미리보기·일지 열기 버튼)에서 보고, 일지·인원·품수·단가·정산은 작업일지·근무일수 화면에서 그대로 쓴다'] },
     { v: 'V13.37', d: '2026-12-11', t: '배수로 맞춤 기본화 — 마감선이 각 방향 실제 배수판 높이까지 내려간다',
       li: ['계산 기준 기본값을 "방향별 배수판"으로 바꿨다 — ⑧ 4방향 측면도의 초록 마감선이 0전 점선에서 멈추지 않고, 하단 0전·상단 −20전·왼쪽 −30전·오른쪽 −16전처럼 **각 방향 배수판 막대 상단에 딱 붙어서 끝난다**',
         '같은 기준으로 3D CAD 면도·높이맵·⑥ 평면도·② 물량의 목표 마감면도 배수판 높이를 따라 내려간다 — 화면마다 기준이 갈리지 않는다',
@@ -23766,7 +24068,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.37</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.38</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -24915,7 +25217,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.37';
+  const VERSION = '13.38';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -25284,8 +25586,44 @@ window.__FM1333 = {
     return { sites: State.sites.size, logs: State.logs.length };
   },
 };
-window.FMStore = Store;
-window.FMConfirm = (title, msg) => confirmSheet(title, msg, { okLabel: '확인' });
+/* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
+window.__FM1338 = {
+  version: '13.38',
+  statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
+  mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
+  latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
+  scheduledDates: (id) => siteScheduledDates(State.sites.get(String(id))),
+  setDateStatus: async (id, iso, st) => {
+    const s = State.sites.get(String(id));
+    if (!s) return null;
+    const changed = setSiteStatusForDate(s, iso, st);
+    if (changed) { try { await idbPut('sites', s); } catch (e) { /* ignore */ } }
+    renderHome(); renderCalendar(); if (State.screen === 'list') renderList();
+    return { changed, status: siteStatusForDate(s, iso), siteStatus: normStatus(s.status), map: clone(siteStatusMap(s)) };
+  },
+  setWholeStatus: async (id, st) => {
+    const s = State.sites.get(String(id));
+    if (!s) return null;
+    const changed = setSiteStatus(s, st, '검증');
+    if (changed) { try { await idbPut('sites', s); } catch (e) { /* ignore */ } }
+    renderHome(); renderCalendar(); if (State.screen === 'list') renderList();
+    return { changed, status: normStatus(s.status), map: clone(siteStatusMap(s)) };
+  },
+  openStatus: (id, iso) => openStatusSheet(id, iso),
+  openDay: (iso) => openDaySheet(iso),
+  openListDay: (id, iso) => openListDaySheet(id, iso),
+  /* 리스트 상단 전용 달력 */
+  listCal: () => ({ y: State.listCal.y, m: State.listCal.m, siteId: State.listCal.siteId }),
+  listCalMonth: (iso) => { State.listCal.y = Number(iso.slice(0, 4)); State.listCal.m = Number(iso.slice(5, 7)); renderListMiniCal(); },
+  listCalMarked: () => Array.from(document.querySelectorAll('#v1338ListCal [data-lcdate].has')).map((b) => ({ iso: b.dataset.lcdate, status: b.dataset.lcstate || '', color: b.style.getPropertyValue('--st') || '' })),
+  listCalLegend: () => Array.from(document.querySelectorAll('#v1338ListCal .v1338-lc-legend span')).map((x) => x.textContent.trim()),
+  listCalText: () => { const el = document.getElementById('v1338ListCal'); return el ? el.innerText : ''; },
+  selectList: (id) => { const c = document.querySelector(`#siteList .v1315-card[data-site="${id}"]`); if (c) c.click(); return !!c; },
+  clearList: () => { const x = document.querySelector('[data-sel-close]'); if (x) x.click(); },
+  dayPanel: () => { const el = document.getElementById('dayPanel'); return { text: el ? el.innerText : '', logItems: document.querySelectorAll('#dayPanel .log-item').length }; },
+  sheetText: () => { const s = document.querySelector('.sheet'); return s ? s.innerText : ''; },
+};
+window.FMStore = Store;window.FMConfirm = (title, msg) => confirmSheet(title, msg, { okLabel: '확인' });
 window.FMUI = {
   saveState(t, error) {
     if (error) { Store.mode = 'error'; paintSave(); }
