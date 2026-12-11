@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.39</title>
+<title>운동장 종합관리 V13.40</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2485,6 +2485,62 @@ html[data-fm-embed="1"] .popup{max-width:340px}
     grid-column:1;grid-row:auto}
 }
 
+/* ===================== V13.40 PC 와이드 계산기 · 4방향 단면도 4열 =====================
+   사용자 요청(2026-12-11): "옆에 공간도 여뱍도 아쉬워 두개씩 아니라 4개가 나란히 있을정도로 사이즈조정"
+   - 계산기 화면(#screen-calc)만 창 크기 모드에 따라 최대 폭을 넓힌다. 달력·리스트의 --fmwin-max 와 별개다.
+   - 변수 기본값은 V13.39 와 같은 1300px → 1023px 이하·모바일 강제·분할 패널(embed)은 픽셀 그대로다. */
+@media(min-width:1024px){
+  html{--fmcalc-max:min(1800px,calc(100vw - 32px))}
+  html[data-fm-win-size="sm"]{--fmcalc-max:760px}
+  html[data-fm-win-size="md"]{--fmcalc-max:1280px}
+  html[data-fm-win-size="lg"]{--fmcalc-max:min(1880px,calc(100vw - 24px))}
+  /* 계산기 화면에서는 셸의 1800px 제한을 풀어 모니터 폭을 더 쓴다(분할 작업대는 V13.30 규칙 그대로) */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]):not(.v1330-split-on)[data-fm-screen="calc"] .shell{
+    max-width:none;width:100%;padding-left:12px;padding-right:12px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .calc,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .calc-head,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc .v1330-bar,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #v1315CalcInfo,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #tabbar{
+    max-width:var(--fmcalc-max,1300px);margin-left:auto;margin-right:auto}
+  /* ⑧ 상단: 3D는 넓게, 조작 패널은 과하게 벌어지지 않게 */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-screen="calc"] #v135main{
+    grid-template-columns:minmax(0,1.9fr) minmax(290px,470px)}
+}
+/* ---------- ⑧ 4방향 단면도: PC 넓은 화면에서 4개가 한 줄 ----------
+   [작게]·[보통]처럼 창을 좁게 고른 경우는 2열을 유지한다(V13.39 그대로).
+   1024~1279px 구간도 2열이다. */
+@media(min-width:1280px){
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]):not([data-fm-win-size="sm"]):not([data-fm-win-size="md"]) #app.calc .v135-secs{
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  /* 4열 카드는 폭이 좁아지므로 안쪽 글씨·여백을 그 폭에 맞춰 줄인다(잘림·겹침 방지) */
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]):not([data-fm-win-size="sm"]):not([data-fm-win-size="md"]) #app.calc .v135-secs .v135-sec{
+    padding:8px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec-h b{font-size:12px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec-h small{font-size:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec .v135-sec-m{gap:4px;margin-top:5px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec .v135-sec-m .metric{padding:4px 5px;border-radius:8px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec-m .metric small{font-size:9px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec-m .metric b{font-size:12px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v135-sec-m .metric b small{font-size:9px;margin-left:2px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v139-secchip{gap:4px;padding:3px 4px 0}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v139-secchip span{font-size:9.5px;padding:2px 6px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-secdet{margin-top:5px;padding-top:5px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-note{font-size:10px;line-height:1.4;margin-top:4px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-mtable table{font-size:10px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-mtable th{font-size:9px}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-mtable th,
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v12-mtable td{padding:3px 3px;letter-spacing:-.02em}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #app.calc .v135-secs .v1336-boardnote{font-size:9.5px;line-height:1.35;margin-top:4px}
+}
+/* ---------- 현장 리스트: 넓은 화면에서 현장 카드를 3~4열로 ---------- */
+@media(min-width:1440px){
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-list .site-list{
+    grid-template-columns:repeat(3,minmax(0,1fr))}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"])[data-fm-win-size="lg"] #screen-list .site-list{
+    grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -2496,7 +2552,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.39</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.40</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -16058,7 +16114,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.39',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.40',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -17011,7 +17067,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.39';
+const V1332_VER = '13.40';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17459,7 +17515,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.39';
+const V1336_VER = '13.40';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -17776,7 +17832,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.39';
+const V1337_VER = '13.40';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -17833,7 +17889,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.39';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.40';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -17842,7 +17898,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.39'};
+version:'13.40'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -18583,6 +18639,8 @@ function go(screen, { push = true } = {}) {
   }
   if (sheetStack.length) closeAllSheets();
   State.screen = screen;
+  /* V13.40: 계산기 화면에서는 셸 폭 제한을 풀어 모니터 폭을 넓게 쓴다(CSS 가 폭·4열을 맡는다). */
+  try { document.documentElement.dataset.fmScreen = screen; } catch (e) { /* ignore */ }
   SCREENS.forEach((s) => { const el = document.getElementById('screen-' + s); if (el) el.hidden = s !== screen; });
   if (screen === 'home') renderHome();
   if (screen === 'list') renderList();
@@ -20926,7 +20984,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.39 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.40 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -24029,6 +24087,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.40', d: '2026-12-11', t: 'PC 와이드 계산기 · ⑧ 4방향 단면도 4열 나란히',
+      li: ['PC 모니터에서 계산기 화면 좌우에 남던 빈 여백을 없앴다 — 창 크기 [자동]이면 모니터 폭을 거의 다 쓰고(최대 1800px), [크게]는 1880px까지 넓어진다',
+        '⑧ 입체면도 아래 4방향 단면도(긴쪽 왼쪽·오른쪽·짧은쪽 하단·상단)가 PC 넓은 화면에서 2개씩 두 줄이 아니라 **4개가 한 줄에 나란히** 들어간다',
+        '4열일 때 카드 안의 제목·수치 칸·배수판 표가 좁아져 글자가 잘리지 않도록 글씨·여백을 그 폭에 맞게 줄였다(표는 가로 스크롤 없이 한눈에)',
+        '계산기 상단 1분할·2분할 줄에 [창 크기 자동·작게·보통·크게] 버튼을 넣었다 — 달력·리스트·계산기 어디서든 같은 값으로 바뀐다',
+        '⑧ 상단 3D 입체면도와 오른쪽 조작 패널도 넓은 화면에서 3D가 더 크게, 조작 패널은 과하게 벌어지지 않게 균형을 맞췄다',
+        '현장 리스트는 넓은 화면에서 현장 카드가 3열(크게는 4열)까지 늘어나 여백을 덜 남긴다',
+        '아이폰(375px)·모바일 버전·분할 패널 화면은 V13.39와 똑같이 나온다(계산기 폭·단면도 1~2열 그대로)'] },
     { v: 'V13.39', d: '2026-12-11', t: 'PC 모니터에 맞춘 달력 자동 크기 · 창 크기(자동/작게/보통/크게) 선택',
       li: ['PC(넓은 화면)에서 달력 한 칸이 가로·세로 250px씩 거대해져 화면을 다 덮던 문제를 고쳤다 — 이제 모니터 높이에 맞춰 6주 달력이 한 화면에 들어오고, 오른쪽에 그 날짜 상세·현장 카드가 나란히 선다',
         '화면 위 [창 크기] 버튼과 설정에서 **자동 / 작게 / 보통 / 크게** 를 고를 수 있다 — 자동이 기본이고, 고른 값은 이 기기에 저장되어 새로고침해도 그대로다',
@@ -24215,7 +24281,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.39</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.40</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -25364,7 +25430,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.39';
+  const VERSION = '13.40';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -25735,7 +25801,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.39',
+  version: '13.40',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -25772,7 +25838,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.39',
+  version: '13.40',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -25807,6 +25873,51 @@ window.__FM1339 = {
   /* 리스트 상단 달력·근무일수도 같은 방식으로 읽는다 */
   listMetrics: () => window.__FM1339.metrics('#screen-list'),
   wdMetrics: () => window.__FM1339.metrics('#screen-workdays'),
+};
+/* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
+window.__FM1340 = {
+  version: '13.40',
+  screen: () => document.documentElement.dataset.fmScreen || '',
+  layout: () => {
+    const q = (s) => {
+      const el = document.querySelector(s);
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height),
+        sw: el.scrollWidth, cw: el.clientWidth };
+    };
+    const wrap = document.querySelector('#app.calc .v135-secs');
+    const cards = Array.from(document.querySelectorAll('#app.calc .v135-secs .v135-sec'));
+    return {
+      mode: fm1339WinSizeNow(),
+      calc: q('#screen-calc .calc'), head: q('#screen-calc .calc-head'), bar: q('#screen-calc .v1330-bar'),
+      info: q('#screen-calc #v1315CalcInfo'), tabbar: q('#screen-calc #tabbar'),
+      main: q('#main'), v135main: q('#v135main'), canvas: q('#v135canvas'),
+      secWrap: wrap ? { ...q('#app.calc .v135-secs') } : null,
+      secCols: wrap ? getComputedStyle(wrap).gridTemplateColumns.split(' ').length : 0,
+      secs: cards.map((c) => {
+        const b = c.getBoundingClientRect();
+        return { dir: c.dataset.v135Dir || '', x: Math.round(b.left), y: Math.round(b.top),
+          w: Math.round(b.width), h: Math.round(b.height), sw: c.scrollWidth, cw: c.clientWidth };
+      }),
+      page: { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth },
+      calcMax: getComputedStyle(document.documentElement).getPropertyValue('--fmcalc-max').trim(),
+      winSizeButtons: Array.from(document.querySelectorAll('#screen-calc .v1339-winsize')).length,
+    };
+  },
+  /* 카드 안에서 잘리거나 넘치는 글자(잎 노드)와 배수판 표 — 4열에서도 읽히는지 */
+  cardOverflow: () => Array.from(document.querySelectorAll('#app.calc .v135-secs .v135-sec')).map((card) => {
+    const bad = [];
+    card.querySelectorAll('*').forEach((el) => {
+      if (el.ownerSVGElement || el.tagName === 'svg') return;
+      if (el.children.length) return;
+      if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1) {
+        bad.push((el.className && el.className.toString().slice(0, 22) || el.tagName) + ' ' + el.scrollWidth + '>' + el.clientWidth);
+      }
+    });
+    const tabs = Array.from(card.querySelectorAll('.v12-mtable, .scroll')).map((w) => ({ sw: w.scrollWidth, cw: w.clientWidth }));
+    return { dir: card.dataset.v135Dir || '', bad: bad.slice(0, 8), tabs };
+  }),
 };
 window.FMStore = Store;window.FMConfirm = (title, msg) => confirmSheet(title, msg, { okLabel: '확인' });
 window.FMUI = {
@@ -27726,6 +27837,10 @@ const FM1330 = (() => {
       + '<div class="v1330-modes" role="group" aria-label="화면 분할">'
       + [1, 2, 3, 4].map((n) => '<button type="button" data-split="' + n + '" aria-pressed="false">' + n + '분할</button>').join('')
       + '</div>'
+      /* V13.40: 계산기에서도 창 크기를 바로 바꾼다(V13.39 와 같은 값·같은 저장소, PC에서만 보임) */
+      + '<div class="v1339-winsize" role="group" aria-label="창 크기"><span>창 크기</span>'
+      + [['auto', '자동'], ['sm', '작게'], ['md', '보통'], ['lg', '크게']].map(([k, l]) => '<button type="button" data-winsize="' + k + '">' + l + '</button>').join('')
+      + '</div>'
       + '<button type="button" class="v1330-apply" id="v1330Apply" title="모든 계산 캐시를 지우고 ⑥·②·⑧을 다시 계산해 저장합니다">🔄 <span class="v1330-long">물량·연동 적용</span><span class="v1330-short">연동 적용</span></button>'
       + '</div>';
   }
@@ -27736,6 +27851,8 @@ const FM1330 = (() => {
     if (!host) return;
     host.insertAdjacentHTML('afterend', barHTML());
     syncBar();
+    /* 새로 붙인 [창 크기] 버튼에 지금 모드를 표시한다 */
+    try { fm1339WinSize(fm1339WinSizeNow(), false); } catch (err) { /* ignore */ }
   }
   function syncBar() {
     $$('#v1330Bar [data-split]').forEach((b) => {
