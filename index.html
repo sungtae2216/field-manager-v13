@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.36</title>
+<title>운동장 종합관리 V13.37</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2358,7 +2358,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.36</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.37</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -15917,7 +15917,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.36',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.37',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -16309,7 +16309,7 @@ function v1328FloorHTML(where) {
       <small style="color:#8fa49b;font-size:11.5px">계산 기준</small>
       <button type="button" data-v1331-basis="boards" class="${v1332BasisMode() === 'local' ? '' : 'on'}" aria-pressed="${v1332BasisMode() === 'local' ? 'false' : 'true'}" style="min-height:28px;padding:3px 9px;border-radius:8px;border:1px solid ${v1332BasisMode() === 'local' ? '#27333d' : '#19a966'};background:${v1332BasisMode() === 'local' ? 'transparent' : '#123528'};color:${v1332BasisMode() === 'local' ? '#9fb4ad' : '#bff3d8'};font-size:11.5px;font-weight:750">배수구 0전 마감</button>
       <button type="button" data-v1331-basis="local" class="${v1332BasisMode() === 'local' ? 'on' : ''}" aria-pressed="${v1332BasisMode() === 'local' ? 'true' : 'false'}" style="min-height:28px;padding:3px 9px;border-radius:8px;border:1px solid ${v1332BasisMode() === 'local' ? '#19a966' : '#27333d'};background:${v1332BasisMode() === 'local' ? '#123528' : 'transparent'};color:${v1332BasisMode() === 'local' ? '#bff3d8' : '#9fb4ad'};font-size:11.5px;font-weight:750">방향별 배수판</button>
-      <small style="flex:1 0 100%;color:#7f948a;font-size:10.5px;line-height:1.35">성토 = <b>목표 마감면(배수구 0전 → 센터) + 바닥 깊이 − ⑥ 실측 바닥(덴바)</b>. 배수판이 낮은 쪽도 마감을 거기 맞추는 현장만 <b>방향별 배수판</b>을 고르세요.</small>
+      <small style="flex:1 0 100%;color:#7f948a;font-size:10.5px;line-height:1.35">기본은 <b>방향별 배수판</b> — 마감선이 각 방향 실제 배수판 높이(배수로)까지 내려가 딱 붙습니다. 성토 = <b>목표 마감면 + 바닥 깊이 − ⑥ 실측 바닥(덴바)</b>. 배수로 높이와 상관없이 배수구 0전에 수평으로 마감하는 현장만 <b>배수구 0전 마감</b>을 고르세요.</small>
     </div>
     <p class="v1328-floorsum" data-v1328-sum>${v1328FloorSumText()}</p>
   </div>`;
@@ -16667,7 +16667,7 @@ function v1331FillAt(x, y, g) {
 
 function v1331Model(g) {
   const q = g || geo();
-  const key = v1331Key(q) + '|' + (v.fillBasis || 'boards');
+  const key = v1331Key(q) + '|' + (v.fillBasis || 'local');
   if (v1331Memo.key === key && v1331Memo.M) return v1331Memo.M;
   const cov = v1328Coverage(q);
   const stats = v1331MeasStats(q);
@@ -16818,7 +16818,7 @@ window.__FM1331 = {
   },
   fillAt(x, y) { return v1331FillAt(x, y, geo()); },
   setBasis(b) {
-    v.fillBasis = b === 'local' ? 'local' : 'boards';   /* V13.36: 'flat' 은 V13.32 모델에 흡수 — 남기지 않는다 */
+    v.fillBasis = b === 'boards' ? 'boards' : 'local';   /* V13.37: 기본 local · 'flat' 은 남기지 않는다 */
     v1331Memo = { key: '', M: null };
     try { v1328Memo = { key: '', data: null }; } catch (err) { /* ignore */ }
     try { render(); } catch (err) { /* ignore */ }
@@ -16854,8 +16854,13 @@ window.__FM1331 = {
      배수구 0전에서 센터 +g.rise로 올라가는 한 면이다.
      (V13.12~31은 방향별 접점 = 그 방향 배수판 실측 높이 + 낮춤 으로 설계면을 만들었다.
       그러면 배수판이 낮은 쪽은 마감도 같이 내려가 성토 두께가 0이 되어, 배수판끼리
-      20전 차이·센터 10전 낮음이 물량에서 통째로 빠졌다. → V13.32 기본값은 공통 접점.)
-     방향별 접점으로 마감해야 하는 현장은 '방향별 배수판' 기준을 고르면 V13.12 그대로다.
+      20전 차이·센터 10전 낮음이 물량에서 통째로 빠지는 계산이 나온다.
+      V13.32~36은 그래서 공통 접점을 기본으로 두었다.
+      → V13.37: 기본을 다시 '방향별 배수판'으로 돌린다. 마감선은 배수로로 떨어져야 한다는
+        현장 기준(2026-12-11 사용자 확정: "무조건 배수가 낮든 높든 배수로에는 맞춰야 해")에
+        따라, 배수판 낮은 쪽은 마감도 그 높이까지 내려가 배수로에 딱 붙는다.
+        배수로 높이와 상관없이 배수구 0전에 수평으로 마감하는 현장만 '배수구 0전 마감'을 고른다.)
+     방향별 접점 = 그 방향 배수판 실측 높이 + ⑥ 낮춤 (V13.12 그대로). 기본값이다.
    · 실측 바닥 높이(전) = 기준 스태프 − 그 지점 스태프. 스태프는 숫자가 클수록 바닥이 낮다.
      (v1310StaffGround: 배수로는 안쪽 석분 실측 → 배수로 상단, 철근은 지반 실측)
      ⑥ 배수판 높이를 직접 넣었으면 그 값이 우선한다(기존 규칙 그대로).
@@ -16865,13 +16870,16 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.36';
+const V1332_VER = '13.37';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
 /* ---------------------------------------------------------- 0. 계산 기준 */
 function v1332BasisMode() {
-  return v.fillBasis === 'local' ? 'local' : 'boards';
+  /* V13.37: 기본은 '방향별 배수판'(local) — 마감선이 각 방향 실제 배수판 높이(배수로)로 떨어진다.
+     '배수구 0전 마감'(boards)은 사용자가 ② 물량·차량에서 버튼을 눌러 고른 경우에만 쓴다.
+     (V13.32~36은 반대였다: 명시적으로 'local'일 때만 방향별, 나머지는 전부 boards.) */
+  return v.fillBasis === 'boards' ? 'boards' : 'local';
 }
 function v1332Contact(side, g) {
   const q = g || geo();
@@ -17261,7 +17269,7 @@ v139MeasureTableHTML = function () {
 
 /* ---------------------------------------------------------- 8. 계산 기준 전환 */
 window.__FM1331.setBasis = function (b) {
-  v.fillBasis = b === 'local' ? 'local' : 'boards';
+  v.fillBasis = b === 'boards' ? 'boards' : 'local';   /* V13.37: local이 기본 */
   v1331Memo = { key: '', M: null };
   v1332Memo = { key: '', M: null };
   v1332SCache = { key: '', S: null };
@@ -17310,7 +17318,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.36';
+const V1336_VER = '13.37';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -17366,7 +17374,9 @@ function v1336OffsetHTML() {
       : '현재 마감 오프셋이 방향마다 다릅니다: ' + ap.map((s) => `${s.name} ${v1336OffTxt(s.eff)}`).join(' · '))
     : '저장된 마감 오프셋이 0전이 아닙니다';
   const why = ap.length
-    ? `그래서 3D·4방향 측면도·물량의 마감면이 배수구 0전이 아니라 ${uniq.length === 1 ? v1336OffTxt(uniq[0]) : ap.map((s) => `${s.name} ${v1336OffTxt(s.eff)}`).join(' · ')}에 맞춰집니다.`
+    ? (info.local
+      ? `그래서 3D·4방향 측면도·물량의 마감선이 방향별 실측 배수판 높이${uniq.length === 1 ? '에 ' + v1336OffTxt(uniq[0]) + '이 더해진 곳' : '에 방향마다 다른 오프셋이 더해진 곳'}에 맞춰집니다.`
+      : `그래서 3D·4방향 측면도·물량의 마감면이 배수구 0전이 아니라 ${uniq.length === 1 ? v1336OffTxt(uniq[0]) : ap.map((s) => `${s.name} ${v1336OffTxt(s.eff)}`).join(' · ')}에 맞춰집니다.`)
     : '지금 마감면에는 쓰이지 않지만, ⑥ 낮춤을 지우면 다시 적용되는 값입니다.';
   const bits = [];
   const drops = info.sides.filter((s) => s.drop !== null && Math.abs(s.drop) > 1e-9);
@@ -17569,7 +17579,14 @@ v135SecCard = function (g, P, key) {
 const v1336RestoreBase = restore;
 restore = function () {
   const out = v1336RestoreBase.apply(this, arguments);
-  try { if (v.fillBasis === 'flat') v.fillBasis = 'boards'; } catch (err) { /* ignore */ }
+  /* V13.37: 기본 기준이 '방향별 배수판'(local)로 바뀌었다.
+     · fillBasis가 아예 없던 현장(예전 기본값으로 저장된 현장 포함) → 'local'
+     · 옛 'flat'은 배수판 기준을 두지 않던 죽은 모드라 'local'로 정리
+     · 'boards'는 사용자가 ②에서 [배수구 0전 마감]을 눌러 저장한 값이므로 그대로 유지
+     · 그 밖의 알 수 없는 값도 기본값 'local'로 맞춘다. */
+  try {
+    if (v.fillBasis !== 'boards' && v.fillBasis !== 'local') v.fillBasis = 'local';
+  } catch (err) { /* ignore */ }
   return out;
 };
 
@@ -17606,8 +17623,76 @@ window.__FM1336 = {
 
 try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
 
+/* ===================== V13.37 모듈 ===================== */
+/* ===================== V13.37 배수로 맞춤 기본화
+   사용자 확정(2026-12-11): "배수로로 떨어져야 하는데 배수기준선에서 끝내면 안 돼.
+   무조건 배수가 낮든 높든 배수로에는 맞춰야 해"
+   ① 계산 기준 기본값 = '방향별 배수판'(local). 마감선(초록)·3D 면·높이맵·물량이
+      각 방향 실제 배수판 높이(하단 0전 · 상단 -20전 · 왼쪽 -30전 · 오른쪽 -16전)까지
+      내려가 배수로에 딱 붙는다. 회색 배수판 막대와 곡선 끝점이 같은 높이다.
+   ② '배수구 0전 마감'(boards)은 ② 물량·차량 상단 버튼을 누른 현장만 — V13.32~36 동작 그대로.
+   ③ 저장된 현장 호환: fillBasis가 없거나 옛 값('flat' 등)이면 'local'로 해석한다.
+      'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
+   ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
+      local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
+const V1337_VER = '13.37';
 
-window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+/* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
+function v1337SideInfo(g, key) {
+  const q = g || geo();
+  let contact = null, board = null;
+  try { contact = v1312SideContact(key, q); } catch (err) { contact = null; }
+  try { board = v1312SideBoard(key, q); } catch (err) { board = null; }
+  let drop = null;
+  try { drop = v139N(v139State().drop[key]); } catch (err) { drop = null; }
+  return { k: key, basis: v1332BasisMode(), contact, board, drop };
+}
+
+/* 기준을 고르면 ⑧·④·3D·② 를 같은 조건으로 다시 그린다(계산 캐시 전부 비우기) */
+function v1337SetBasis(b) {
+  v.fillBasis = b === 'boards' ? 'boards' : 'local';
+  try { v1331Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1332Memo = { key: '', M: null }; } catch (err) { /* ignore */ }
+  try { v1332SCache = { key: '', S: null }; } catch (err) { /* ignore */ }
+  try { v1328Memo = { key: '', data: null }; } catch (err) { /* ignore */ }
+  try { v135CfgCache = { key: '', P: null }; } catch (err) { /* ignore */ }
+  try { v1312Reset(); } catch (err) { /* ignore */ }
+  try { render(); } catch (err) { /* ignore */ }
+  try { if (tab === 'view3d') v137RefreshLive(); } catch (err) { /* ignore */ }
+  try { if (typeof v1329QuantRefresh === 'function') v1329QuantRefresh(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+  try {
+    v1336Toast(v.fillBasis === 'boards'
+      ? '마감 기준 = 배수구 0전 마감 · 4변이 0전 수평'
+      : '마감 기준 = 방향별 배수판 · 각 방향 배수로 높이에 맞춤');
+  } catch (err) { /* ignore */ }
+  return v.fillBasis;
+}
+/* ② 버튼은 기존 핸들러(__FM1331.setBasis)를 그대로 쓰되, 토스트를 한 줄 남긴다. */
+const v1337BasisOuter = window.__FM1331.setBasis;
+window.__FM1331.setBasis = function (b) {
+  const r = v1337BasisOuter.apply(this, arguments);
+  try {
+    v1336Toast(v.fillBasis === 'boards'
+      ? '마감 기준 = 배수구 0전 마감 · 4변이 0전 수평'
+      : '마감 기준 = 방향별 배수판 · 각 방향 배수로 높이에 맞춤');
+  } catch (err) { /* ignore */ }
+  return r;
+};
+
+window.__FM1337 = {
+  version: V1337_VER,
+  basis() { return v1332BasisMode(); },
+  setBasis(b) { return v1337SetBasis(b); },
+  side(key) { return v1337SideInfo(geo(), key); },
+  sides() { return V139_SIDES.map((d) => v1337SideInfo(geo(), d.k)); },
+  /* 설계면·3D 면·물량 목표면이 같은 함수를 지나는지 확인 */
+  surface(x, y) { return v1332Design(x, y, geo()); },
+  surf3d(x, y) { return v135Surface(x, y, geo(), v135Params(geo(), 'draft')); },
+  fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
+};
+
+window.__FM1331.version='13.37';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -17616,7 +17701,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.36'};
+version:'13.37'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -20427,7 +20512,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.36 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.37 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -23508,6 +23593,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.37', d: '2026-12-11', t: '배수로 맞춤 기본화 — 마감선이 각 방향 실제 배수판 높이까지 내려간다',
+      li: ['계산 기준 기본값을 "방향별 배수판"으로 바꿨다 — ⑧ 4방향 측면도의 초록 마감선이 0전 점선에서 멈추지 않고, 하단 0전·상단 −20전·왼쪽 −30전·오른쪽 −16전처럼 **각 방향 배수판 막대 상단에 딱 붙어서 끝난다**',
+        '같은 기준으로 3D CAD 면도·높이맵·⑥ 평면도·② 물량의 목표 마감면도 배수판 높이를 따라 내려간다 — 화면마다 기준이 갈리지 않는다',
+        '"배수구 0전 마감"(4변을 0전 수평으로 막는 기준)은 ② 물량·차량 안의 버튼을 누른 현장만 — 그 현장은 V13.36 동작 그대로다',
+        '저장된 현장 중 기준을 고르지 않았거나 예전 값(flat)이 남아 있으면 방향별 배수판으로 해석한다(실측값·배수판 높이는 그대로)',
+        '마감 오프셋 안내도 기준에 맞게 바뀐다 — 방향별 배수판 기준에서는 "방향별 실측 배수판 높이에 +0.1전" 처럼 보여 준다'] },
     { v: 'V13.36', d: '2026-12-11', t: '기준 통일 · +0.1전 오프셋 안내 · 물량 모드 안전화',
       li: ['⑧ 4방향 측면도의 초록 목표 마감선을 위쪽 3D와 같은 기준(배수구 0전 → 센터 27전)으로 통일했다 — 그 방향 실측 배수판이 -20전이어도 -19.9전·-29.9전처럼 목표선이 비틀리지 않는다',
         '실측 배수판 높이는 목표선과 섞지 않고 회색 막대와 "실측 배수판 -20전" 보조 표기로만 따로 보여 준다(카드 틀·레이아웃은 그대로)',
@@ -23675,7 +23766,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.36</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.37</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -24824,7 +24915,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.36';
+  const VERSION = '13.37';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;

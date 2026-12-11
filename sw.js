@@ -1,6 +1,6 @@
-/* 운동장 종합관리 V13.36 — 오프라인 우선 서비스 워커
+/* 운동장 종합관리 V13.37 — 오프라인 우선 서비스 워커
    앱 셸과 로컬 리소스만 캐시합니다. IndexedDB(현장 데이터)는 건드리지 않습니다. */
-const CACHE = 'field-manager-v13-v45';
+const CACHE = 'field-manager-v13-v46';
 const ASSETS = [
   './',
   './index.html',
