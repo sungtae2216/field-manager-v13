@@ -17037,7 +17037,7 @@ v139EdgeH = function (side, g) {
   return v1332Contact(side, g || geo());
 };
 
-/* 설계면(H·v135Surface)도 같은 기준으로 — 공통 접점이 기본, '방향별 배수판'은 V13.12 그대로 */
+/* 설계면(H·v135Surface)도 같은 기준으로 — V13.37부터 '방향별 배수판'(V13.12)이 기본, 공통 접점은 '배수구 0전 마감' */
 const v1332SurfaceBase = v1310Surface;
 v1310Surface = function (x, y, g, P) {
   const q = g || geo();
