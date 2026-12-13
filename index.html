@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.47</title>
+<title>운동장 종합관리 V13.48</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2639,7 +2639,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.47</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.48</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -8862,13 +8862,17 @@ function v138MainNumbers() {
 /* ---------------------------------------------------------- V13.47 석분 다짐 여유(반입 환산)
    사용자 지적(2026-12-14): "다짐 전 물량과 다짐 후 물량이 둘 다 59.45루베로 동일" —
    다짐률을 직접 넣지 않으면 0%(1:1)로 계산되어 반입량을 따로 보여 주지 않았다.
-   현장 감각: 8전을 깔면 2~3전 내려앉음 → **기본 20%**(체적 감소율)로 반입량을 함께 보인다.
-   · 저장값 v.dustLoss 가 없으면 20% (기존 현장 데이터·백업 그대로 호환)
+   현장 감각: 다짐하면 2~3전 내려앉음 → **기본 8%**(체적 감소율)로 반입량을 함께 보인다.
+   V13.48: 현장 기본 20 → 8%. 두 현장 정답지에 맞춘 값 —
+   · 이천 장호원: 석분 1,011.6루베 → 반입 1,099.6루베 = 17루베 65대(예전 60대)
+                 골재   371.98루베 → 반입   404.3루베 = 17루베 24대(예전 22대)
+   · 대전 내동중: 석분 143.5루베 → 반입 156.0루베 = 17루베 10대
+   · 저장값 v.dustLoss 가 없으면 8% (기존 현장 데이터·백업 그대로 호환)
    · 0%를 고르면 예전처럼 다짐 전 = 다짐 후
    · 다짐 후(설계) 물량은 그대로 — 반입 = 설계 / (1 − 감소율) */
 function v1347LossPct() {
   const q = v139N(v.dustLoss);
-  if (q === null || !Number.isFinite(q)) return 20;
+  if (q === null || !Number.isFinite(q)) return 8;
   return Math.max(0, Math.min(45, q));
 }
 function v1347LossInfo() {
@@ -8877,14 +8881,14 @@ function v1347LossInfo() {
   const explicit = v139N(v.dustLoss) !== null;
   const loose = (x) => (x === null || x === undefined || !Number.isFinite(Number(x))) ? null
     : (r > 0 && r < 1 ? Number(x) / (1 - r) : Number(x));
-  return { pct, r, explicit, loose, src: !explicit ? '현장 기본 20%' : (pct > 0 ? '직접 설정' : '다짐 여유 없음') };
+  return { pct, r, explicit, loose, src: !explicit ? '현장 기본 8%' : (pct > 0 ? '직접 설정' : '다짐 여유 없음') };
 }
 function v1347LossChipsHTML() {
   const L = v1347LossInfo();
   const chip = (q) => `<button type="button" class="v1347-chip${Math.abs(L.pct - q) < 1e-9 ? ' on' : ''}" data-v1347-loss="${q}" aria-pressed="${Math.abs(L.pct - q) < 1e-9}">${q}%</button>`;
   return `<div class="v1347-loss" data-v1347-lossbox>
-      <div class="v1347-loss-h"><b>석분 다짐 여유</b><small>다짐하면 2~3전 내려앉습니다 · 반입은 그만큼 더 깝니다</small></div>
-      <div class="v1347-chips">${[0, 15, 20, 25].map(chip).join('')}</div>
+      <div class="v1347-loss-h"><b>석분·골재 다짐 여유</b><small>다짐하면 2~3전 내려앉습니다 · 반입은 그만큼 더 깝니다</small></div>
+      <div class="v1347-chips">${[0, 5, 8, 10, 15, 20, 25].map(chip).join('')}</div>
       <p class="v138-src">체적 감소율 <b>${F(L.pct, 0)}%</b> (${esc(L.src)}) · 0%면 다짐 전 = 다짐 후로 계산합니다.</p>
     </div>`;
 }
@@ -12383,16 +12387,23 @@ function v1310CardsInner() {
      (설계 평균 두께가 구 계산을 따라가 11.5전처럼 어긋나던 문제 제거). */
   const h = (M.T !== null && M.T !== undefined && A) ? M.T * 100 / A : (M.c ? M.c.h : (info ? info.h : null));
   const load = M.load;
-  /* V13.47: 다짐 전(반입) = 다짐 후(설계) / (1 − 체적 감소율) — 현장 기본 20%, 0%면 예전 그대로 */
+  /* V13.47: 다짐 전(반입) = 다짐 후(설계) / (1 − 체적 감소율) — 현장 기본 8%(V13.48), 0%면 예전 그대로 */
   const LS = v1347LossInfo();
   const dustLoose = LS.loose(M.dustQ);
   const hLoose = LS.loose(h);
+  /* V13.48: 골재도 같은 다짐 여유로 반입(주문) 물량을 낸다. 구역에 자체 다짐률(v138 rate)이
+     이미 있으면 그 값이 다짐 전 두께를 만들었으므로 두 번 곱하지 않는다. */
+  const aggOwn = M.res && M.res.rate && M.res.rate.r > 0 ? M.res.rate.r : 0;
+  const aggLoose = M.aggQ === null || M.aggQ === undefined ? null : (aggOwn > 0 ? M.aggQ : LS.loose(M.aggQ));
+  const aggThickLoose = M.res && M.res.total && M.res.total.avgLoose !== null && M.res.total.avgLoose !== undefined
+    ? (aggOwn > 0 ? M.res.total.avgLoose : LS.loose(M.res.total.avgLoose)) : null;
   const big = (l, val, unit) => `<div class="v1310-bigline"><small>${l}</small><b>${val}<em>${unit || ''}</em></b></div>`;
   const kv = (l, val) => `<div class="v1310-kvline"><span>${l}</span><b>${val}</b></div>`;
   const dustCard = `<div class="v1310-card dust" data-v1310card="dust">
       <div class="v1310-cardh"><b>석분</b><span>${M.on ? '골재 적용 후' : '석분 단독'}</span></div>
       ${big('석분 필요 물량', F(M.dustQ, 2), '루베')}
       ${big('석분 필요 차량', M.dustQ === null ? '—' : String(v1310Truck(M.dustQ, load) ?? '—'), '대')}
+      ${kv('석분 주문 차량(다짐 전)', (v1310Truck(dustLoose, load) ?? '—') + '대')}
       ${kv(M.on ? '골재 적용 후 실제 석분 평균 두께' : '실제 석분 평균 두께', M.dustAvg === null ? '—' : F(M.dustAvg, 2) + '전')}
       ${kv('17루베 기준', (v1310Truck(M.dustQ, 17) ?? '—') + '대')}
       ${kv('15루베 기준', (v1310Truck(M.dustQ, 15) ?? '—') + '대')}
@@ -12401,31 +12412,34 @@ function v1310CardsInner() {
       ${kv('다짐 전 물량(반입)', F(dustLoose, 2) + '루베')}
       ${kv('다짐 후 물량(설계)', F(M.dustQ, 2) + '루베')}
       ${kv('반입 17루베 기준', (v1310Truck(dustLoose, 17) ?? '—') + '대')}
+      ${kv('반입 15루베 기준', (v1310Truck(dustLoose, 15) ?? '—') + '대')}
       ${kv('다짐 여유(체적 감소)', F(LS.pct, 0) + '% · ' + esc(LS.src))}
       ${v1347LossChipsHTML()}
       ${kv('다짐 후(마감) → 다짐 전(반입) 두께', F(h, 2) + '전 → ' + F(hLoose, 2) + '전')}
     </div>`;
   const aggCard = M.on ? `<div class="v1310-card agg" data-v1310card="agg">
       <div class="v1310-cardh"><b>골재</b><span>${esc(M.aggTypeName)}</span></div>
-      ${big('골재 필요 물량', F(M.aggQ, 2), '루베')}
-      ${big('골재 필요 차량', String(v1310Truck(M.aggQ, load) ?? '—'), '대')}
+      ${big('골재 필요 물량(다짐 후)', F(M.aggQ, 2), '루베')}
+      ${big('골재 주문 차량(다짐 전)', String(v1310Truck(aggLoose, load) ?? '—'), '대')}
       ${kv('골재 종류', esc(M.aggTypeName))}
       ${kv('포설 구역 개수', (M.res ? M.res.total.zones : 0) + '개')}
       ${kv('포설 면적', M.res ? F(M.res.total.area, 2) + '㎡' : '—')}
-      ${kv('목표 포설 두께', M.res ? F(M.res.total.avgLoose, 2) + '전' : '—')}
-      ${kv('다짐 전 물량', F(M.aggQ, 2) + '루베')}
-      ${kv('다짐 후 물량', M.res ? F(M.res.total.valid, 2) + '루베' : '—')}
-      ${kv('17루베 기준', (v1310Truck(M.aggQ, 17) ?? '—') + '대')}
-      ${kv('15루베 기준', (v1310Truck(M.aggQ, 15) ?? '—') + '대')}
+      ${kv('목표 포설 두께(다짐 후)', M.res && M.res.total ? F(M.res.total.avgLoose, 2) + '전' : '—')}
+      ${kv('다짐 전(반입) 두께', aggThickLoose === null ? '—' : F(aggThickLoose, 2) + '전')}
+      ${kv('다짐 전 물량(반입)', F(aggLoose, 2) + '루베')}
+      ${kv('다짐 후 물량(설계)', M.res ? F(M.aggQ, 2) + '루베' : '—')}
+      ${kv('반입 17루베 기준', (v1310Truck(aggLoose, 17) ?? '—') + '대')}
+      ${kv('반입 15루베 기준', (v1310Truck(aggLoose, 15) ?? '—') + '대')}
     </div>` : '';
   const allCard = `<div class="v1310-card all" data-v1310card="all">
       <div class="v1310-cardh"><b>전체 자재 합계</b><span>${M.on ? '석분 + 골재' : '석분만'}</span></div>
       ${big('총 물량', F(M.totalQ, 2), '루베')}
-      ${big('전체 주문 차량', M.totalQ === null ? '—' : String((v1310Truck(M.dustQ, load) ?? 0) + (v1310Truck(M.aggQ, load) ?? 0)), '대')}
-      ${kv('석분 차량 + 골재 차량', `${v1310Truck(M.dustQ, load) ?? '—'} + ${v1310Truck(M.aggQ, load) ?? '—'} (각각 올림)`) }
-      ${kv('17루베 합계', M.totalQ === null ? '—' : String((v1310Truck(M.dustQ, 17) ?? 0) + (v1310Truck(M.aggQ, 17) ?? 0)) + '대')}
-      ${kv('15루베 합계', M.totalQ === null ? '—' : String((v1310Truck(M.dustQ, 15) ?? 0) + (v1310Truck(M.aggQ, 15) ?? 0)) + '대')}
-      ${kv('지정 ' + F(load, 2) + '루베 합계', M.totalQ === null ? '—' : String((v1310Truck(M.dustQ, load) ?? 0) + (v1310Truck(M.aggQ, load) ?? 0)) + '대')}
+      ${big('전체 주문 차량', M.totalQ === null ? '—' : String((v1310Truck(dustLoose, load) ?? 0) + (v1310Truck(aggLoose, load) ?? 0)), '대')}
+      ${kv('석분 차량 + 골재 차량', `${v1310Truck(dustLoose, load) ?? '—'} + ${v1310Truck(aggLoose, load) ?? '—'} (다짐 전 반입·각각 올림)`) }
+      ${kv('주문 물량(반입)', F((dustLoose ?? 0) + (aggLoose ?? 0), 2) + '루베')}
+      ${kv('17루베 합계', M.totalQ === null ? '—' : String((v1310Truck(dustLoose, 17) ?? 0) + (v1310Truck(aggLoose, 17) ?? 0)) + '대')}
+      ${kv('15루베 합계', M.totalQ === null ? '—' : String((v1310Truck(dustLoose, 15) ?? 0) + (v1310Truck(aggLoose, 15) ?? 0)) + '대')}
+      ${kv('지정 ' + F(load, 2) + '루베 합계', M.totalQ === null ? '—' : String((v1310Truck(dustLoose, load) ?? 0) + (v1310Truck(aggLoose, load) ?? 0)) + '대')}
       ${kv('석분 절감 물량', M.saved === null ? '—' : F(M.saved, 2) + '루베')}
       ${kv('석분 절감 차량', M.savedCars === null ? '—' : M.savedCars + '대')}
       ${kv('석분 절감률', M.savedRate === null ? '—' : F(M.savedRate, 1) + '%')}
@@ -16388,7 +16402,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.47',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.48',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -17236,15 +17250,40 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   e.preventDefault();
   const q = v139N(b.dataset.v1347Loss);
-  v.dustLoss = String(q === null ? 20 : Math.max(0, Math.min(45, q)));
+  v.dustLoss = String(q === null ? 8 : Math.max(0, Math.min(45, q)));
   try { v138RefreshMain(true); } catch (err) { /* ignore */ }
   try { persist(); } catch (err) { /* ignore */ }
   try { if (typeof toast === 'function') toast(`석분 다짐 여유 ${v1347LossPct()}% · 반입 물량을 다시 계산했습니다`); } catch (err) { /* ignore */ }
 });
 
+/* V13.48 검증용 API — V13.47 API 를 그대로 이어받고, 바닥 감쇠 지수·다짐 여유를 함께 읽는다. */
+window.__FM1348 = {
+  version: '13.48',
+  linePow() { return V1348_LINE_POW; },
+  loss() { return window.__FM1347.loss(); },
+  /* 다짐 여유 환산 — 테스트가 임의의 설계 물량을 앱과 같은 식으로 환산한다 */
+  loose(x) { return v1347LossInfo().loose(x); },
+  truck(x, load) { return v1310Truck(x, load); },
+  setLoss(q) { return window.__FM1347.setLoss(q); },
+  dust() { return window.__FM1347.dust(); },
+  center() { return window.__FM1347.center(); },
+  side(k) { return window.__FM1347.side(k); },
+  row(a) { return window.__FM1347.row(a); },
+  preview(a, b) { return window.__FM1347.preview(a, b); },
+  /* 골재 반입(주문) 물량·차수 — V13.48 */
+  agg() {
+    const M = v1310AggInfo();
+    const LS = v1347LossInfo();
+    const own = M.res && M.res.rate && M.res.rate.r > 0 ? M.res.rate.r : 0;
+    const loose = M.aggQ === null || M.aggQ === undefined ? null : (own > 0 ? M.aggQ : LS.loose(M.aggQ));
+    return { after: M.aggQ, loose, pct: LS.pct, own, carsAfter17: v1310Truck(M.aggQ, 17),
+      carsLoose17: v1310Truck(loose, 17), carsLoose15: v1310Truck(loose, 15), load: M.load };
+  },
+};
+
 /* V13.47 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1347 = {
-  version: '13.47',
+  version: '13.48',
   loss() { const L = v1347LossInfo(); return { pct: L.pct, src: L.src, explicit: L.explicit }; },
   setLoss(q) {
     v.dustLoss = String(q);
@@ -17423,7 +17462,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.47';
+const V1332_VER = '13.48';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17594,6 +17633,16 @@ function v1332LineSparse(s) {
   return null;
 }
 
+/* V13.48 사용자 지적(2026-12-14, 대전 내동중): 안 다진 상태에서 최종 14전보다 2~3전 올려
+   깔고(석분 10대) 다짐 후 14전에 맞추는데, V13.47 앱은 다짐 후 92.49루베(6대)로 작게 잡았다.
+   원인은 한 줄 측정 바닥의 감쇠가 (1−t²)^1.5 로 완만해, 중앙 줄의 높은 맨바닥(+5~7전)이
+   위·아래 빈 구역까지 넓은 띠로 끌려가며 **빈 구역 성토를 깎은** 것.
+   고침: 지수를 20 으로 올려 실측 줄에서 벗어난 거리에 따라 곧바로 배수판 경계(0전) 면으로
+   내려가게 한다 = "줄에서 6m 안쪽만 실측 바닥을 따르고, 그 밖은 배수판 0전에서 채운다".
+   → 대전 내동중 다짐 후 4.13 → 6.35전(143.5루베), 8% 여유 반입 156루베 = 17루베 10대.
+   적은 측량(V13.43 센터 하나 기준)·전체 측량(철근 4개 이상 2차원)은 그대로 쓴다. */
+const V1348_LINE_POW = 20;
+
 function v1332LineGroundAt(x, y, g, s, ln) {
   const q = g || geo();
   const L = q.L || 1, W = q.W || 1;
@@ -17604,9 +17653,9 @@ function v1332LineGroundAt(x, y, g, s, ln) {
   const across = alongX ? y : x;                /* 줄에서 벗어난 좌표(0~1) */
   const edge = Math.max(Math.abs(ln.at), Math.abs(1 - ln.at)) || 0.5;
   const t = (across - ln.at) / edge;
-  /* 줄에서 1 · 먼 쪽 변에서 0. 가운데만 볼록한 둥근 바닥(1−t²)^1.5 —
-     사용자 현장 감각(센터 성토 8전 → 평균 4~5전)에 맞춘다. */
-  const fall = Math.pow(Math.max(0, 1 - t * t), 1.5);
+  /* 줄에서 1 · 먼 쪽 변에서 0. V13.48: 지수 1.5 → 20 (V1348_LINE_POW).
+     줄 근처만 실측 바닥을 따르고, 줄에서 벗어나면 곧바로 배수판 경계면으로 내려간다. */
+  const fall = Math.pow(Math.max(0, 1 - t * t), V1348_LINE_POW);
   /* 경계(배수로 안쪽 맨바닥) 면 — 측정된 배수로가 없으면 0레벨(배수판 0전) */
   const baseAt = (ax, ay) => {
     if (!drains.length) return 0;
@@ -17751,7 +17800,7 @@ v1310Surface = function (x, y, g, P) {
      자연스럽게 이어지게 한다 — 역거리 가중(v1345Bump)으로 두 지점 사이를 부드럽게 잇는다.
    · 물량(v1332Design)·입체면도(v135Surface)·⑥ 표·설계 T(design/H)가 모두 같은 면을 쓴다.
    배수판 0레벨 기준(ref)이 없는 현장은 스태프 cm ↔ 전 환산이 안 되므로 보정하지 않는다. */
-const V1345_VER = '13.47';
+const V1345_VER = '13.48';
 var v1345Mute = 0;              /* 1 이상이면 보정값을 빼고 원 설계면만 계산(재귀 방지) */
 var v1345Memo = null;           /* { key, pts } — 수정 지점·0 기준점 목록 캐시 */
 
@@ -18095,7 +18144,7 @@ v1328HeightLabel = function (info) {
     bits.push(`측량 맨바닥 평균 ${sv.mean >= 0 ? '+' : ''}${F(sv.mean, 1)}전(${sv.rodN}/${sv.rodTotal}곳${sv.drainN ? ' + 배수로 ' + sv.drainN + '곳' : ''})`);
   } else if (hi.mode !== 'design' && sv.mode === 'full') {
     /* V13.47: 철근이 한 줄뿐인 측정 → 배수판 0전과 센터 사이를 둥글게 잇는다. */
-    if (sv.line) bits.push(`철근 한 줄만 측정(${sv.rodN}곳) → 배수판 0전~센터 둥근 바닥면`);
+    if (sv.line) bits.push(`철근 한 줄만 측정(${sv.rodN}곳) → 줄 주변 실측 바닥 · 그 밖은 배수판 0전 둥근 바닥면`);
     else bits.push(`전체 측량 바닥 보간(${sv.rodN}/${sv.rodTotal}곳)`);
   } else if (hi.mode !== 'design' && sv.mode === 'none') {
     bits.push('맨바닥 측량 없음 → 0레벨 기준');
@@ -18211,7 +18260,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
 /* V13.41 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 바닥 측량·평균·성토를 읽는다) */
 window.__FM1341 = {
-  version: '13.47',
+  version: '13.48',
   survey() {
     const S = v1332Samples(geo());
     return { mode: S.mode, mean: S.mean === undefined ? null : S.mean, n: S.length,
@@ -18248,7 +18297,7 @@ window.__FM1341 = {
    ㉰ 입력: ⑥ 상단 [맨바닥 측량] [시공 후 덴바 검측] 과 지점 입력 창의 두 블록.
    ㉱ 표시: ⑥ 평면도 셀 `검105` 배지(목표 T 대비 오차) · ⑥ 덴바 표 검측 열.
    기존 계산식·저장 구조(actual/stone/pb)·화면 구성은 바꾸지 않고 칸과 표시만 더한다. */
-const V1342_VER = '13.47';
+const V1342_VER = '13.48';
 const V1342_TOL = 0.5;   /* 허용 오차(전) — 케이블타이 ±5mm */
 
 function v1342EntryMode() { return v.v1342mode === 'inspect' ? 'inspect' : 'ground'; }
@@ -18346,7 +18395,7 @@ document.addEventListener('click', (e) => {
 
 /* V13.42 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1342 = {
-  version: '13.47',
+  version: '13.48',
   entryMode() { return v1342EntryMode(); },
   setMode(m) { return v1342SetEntryMode(m); },
   info(id) {
@@ -18392,7 +18441,7 @@ window.__FM1342 = {
    마지막에 만진 하나만 남는다 — write() 가 서로를 지운다.
    작업량 = 맨바닥 − target() 이므로 목표 T 를 고치면 성토·절토·②물량·⑥표·⑧입체면도가
    같은 값으로 다시 계산된다(저장·동기화는 기존 snapshot 경로 그대로). */
-const V1344_VER = '13.47';
+const V1344_VER = '13.48';
 
 /* V13.44 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1344 = {
@@ -18493,7 +18542,7 @@ window.__FM1345 = {
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.47';
+const V1336_VER = '13.48';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -18810,7 +18859,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.47';
+const V1337_VER = '13.48';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -18867,7 +18916,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.47';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.48';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -18876,7 +18925,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.47'};
+version:'13.48'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -22003,7 +22052,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.47 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.48 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -25108,6 +25157,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.48', d: '2026-12-14', t: '② 석분 한 줄 측정 바닥 보정 · 석분·골재 다짐 여유 8% · 반입(주문) 물량 현실화',
+      li: ['② 석분 물량: 철근이 한 줄(3열×1행)만 측정됐을 때 중앙 줄의 높은 맨바닥이 위·아래 빈 구역까지 넓게 끌려가 성토가 깎이던 문제를 고쳤습니다 — 줄 주변만 실측 바닥을 따르고 그 밖은 배수판 0전에서 채웁니다(대전 내동중 다짐 후 4.13전·93.4루베 → 6.35전·143.5루베)',
+        '② 석분 다짐 여유 기본값 20% → 8% — 다짐 전(반입) 물량 = 설계 / (1−0.08). 대전 내동중 반입 156루베 = 17루베 10대',
+        '② 골재도 같은 다짐 여유로 주문 물량을 냅니다 — 이천 장호원 골재 371.98루베 → 반입 404.3루베 = 17루베 24대(석분은 1,011.6 → 1,099.6루베 = 65대)',
+        '② 카드에 [석분 주문 차량(다짐 전)]·[골재 주문 차량(다짐 전)]·[주문 물량(반입)]과 반입 17/15루베 기준을 넣었습니다. 다짐 여유 칩은 0/5/8/10/15/20/25%',
+        ] },
     { v: 'V13.47', d: '2026-12-14', t: '⑧ 센터 기준 0전 = 최종 덴바 · 단면 물결 제거·높이 과장 완화 · 석분 한 줄 측정 바닥면 · 다짐 전(반입) 물량',
       li: ['⑧ [센터 기준]의 0전을 ④ 설계 센터(12전)가 아니라 최종 덴바(보정 후 실제 센터, 예: 14전)로 바꿨습니다 — 센터가 항상 0전, 안내문은 0전 = 센터 14전(배수판 기준)',
         '⑧ 아래 4방향 측면도·표의 센터 12전 · 접점→센터 11전 · 높이 차 · 연결 구배 · 센터 설계 높이가 모두 최종 덴바로 함께 움직입니다',
@@ -25358,7 +25413,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.47</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.48</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -26507,7 +26562,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.47';
+  const VERSION = '13.48';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -26878,7 +26933,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.47',
+  version: '13.48',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -26915,7 +26970,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.47',
+  version: '13.48',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -26953,7 +27008,7 @@ window.__FM1339 = {
 };
 /* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
 window.__FM1340 = {
-  version: '13.47',
+  version: '13.48',
   screen: () => document.documentElement.dataset.fmScreen || '',
   layout: () => {
     const q = (s) => {
@@ -29220,7 +29275,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.47';
+  const VERSION = '13.48';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
