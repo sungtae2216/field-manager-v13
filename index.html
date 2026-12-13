@@ -23990,10 +23990,18 @@ const FM1314 = (() => {
     return s && typeof s === 'object' && s.items && typeof s.items === 'object' ? s : { v: 1, items: {} };
   };
   function wxPrune(store) {
-    const keys = Object.keys(store.items);
-    keys.sort((a, b) => (num(store.items[b].at) || 0) - (num(store.items[a].at) || 0));
-    keys.slice(14).forEach((k) => { delete store.items[k]; });
-    keys.forEach((k) => { if (Date.now() - (num(store.items[k].at) || 0) > 5 * 24 * 60 * 60 * 1000) delete store.items[k]; });
+    /* V13.49: 날씨 캐시 정리 버그 — 예전에는 keys.slice(14) 로 지운 키까지 같은 keys 배열로
+       다시 읽어(store.items[k].at) 'undefined is not an object' 오류가 나고 날씨 조회가
+       통째로 멈췄다(홈 화면 앱 V13.48 실기기 화면). 고침:
+       · 객체가 아닌(손상된) 항목을 먼저 걷어내고
+       · 정렬·만료 검사는 살아 있는 항목만(atOf), 삭제 뒤에는 Object.keys() 를 다시 읽는다. */
+    if (!store || typeof store !== 'object') return { v: 1, items: {} };
+    if (!store.items || typeof store.items !== 'object') store.items = {};
+    const items = store.items;
+    const atOf = (k) => { const it = items[k]; return it && typeof it === 'object' ? (num(it.at) || 0) : 0; };
+    Object.keys(items).forEach((k) => { if (!items[k] || typeof items[k] !== 'object') delete items[k]; });
+    Object.keys(items).sort((a, b) => atOf(b) - atOf(a)).slice(14).forEach((k) => { delete items[k]; });
+    Object.keys(items).forEach((k) => { if (Date.now() - atOf(k) > 5 * 24 * 60 * 60 * 1000) delete items[k]; });
     return store;
   }
   function cacheGet(key) {
@@ -24885,7 +24893,7 @@ const FM1314 = (() => {
     refresh, toggle, toggleMore, openDetail, openPicker, invalidate,
     setService, serviceDefault, serviceUrl, serviceName,
     alertsOf, dayWeather, weatherText,
-    cacheKey, cacheGet, clearCache, stats, logState,
+    cacheKey, cacheGet, cacheSet, pruneCache: wxPrune, clearCache, stats, logState,
     _views: views,
     todayISO, addDays,
   };
@@ -25301,6 +25309,7 @@ const FM1315 = (() => {
         '⑧ 안내 문구·색 범례·최고·최저·센터 값이 고른 단계(성토/골재/석분)의 높이로 함께 바뀝니다',
         '⑧ 입체면도·3D CAD 면도·높이맵을 옆에서(상하 0°) 볼 때 비어 보이던 4개 측면을 불투명 벽으로 채웠습니다 — 뒤쪽 등고선이 비치지 않고 블록처럼 보입니다(뒤쪽 변 숨기기 그대로)',
         '맨바닥 측량값이 하나도 없는 현장은 예전처럼 설계면 − 자재층으로 표시하고 그 사실을 안내문에 적습니다',
+        '홈 화면 앱에서 날씨 조회가 통째로 멈추던 오류(undefined is not an object · store.items[k].at)를 고쳤습니다 — 저장된 날씨 캐시를 정리하는 코드가 이미 지운 항목을 다시 읽던 문제로, 이제 오래된·손상된 캐시가 쌓여 있어도 날씨가 계속 뜹니다',
         ] },
     { v: 'V13.48', d: '2026-12-14', t: '② 석분 한 줄 측정 바닥 보정 · 석분·골재 다짐 여유 8% · 반입(주문) 물량 현실화',
       li: ['② 석분 물량: 철근이 한 줄(3열×1행)만 측정됐을 때 중앙 줄의 높은 맨바닥이 위·아래 빈 구역까지 넓게 끌려가 성토가 깎이던 문제를 고쳤습니다 — 줄 주변만 실측 바닥을 따르고 그 밖은 배수판 0전에서 채웁니다(대전 내동중 다짐 후 4.13전·93.4루베 → 6.46전·146.0루베)',
