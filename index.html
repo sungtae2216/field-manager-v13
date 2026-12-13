@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.45</title>
+<title>운동장 종합관리 V13.46</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2578,6 +2578,48 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 .popup button#popTarget.active{color:#6d28d9}
 .popup .v1344stage{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#0f766e;line-height:1.3}
 .popup .v1344stage[hidden]{display:none!important}
+/* ---------- V13.46 일정 자동 진행 · 공지(상단 한 줄·팝업·공지함) / 최근 일정 우선 표기 ---------- */
+.v1346-acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.topbar .brand{flex:1 1 auto}
+.v1346-bell{position:relative}
+.v1346-bellic{font-size:19px;line-height:1}
+.v1346-bell .v1346-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;display:none}
+.v1346-bell.has .v1346-badge{display:block}
+.v1346-barbox{margin:0 0 10px}
+.v1346-barbox[hidden]{display:none!important}
+.v1346-bar{display:flex;align-items:stretch;gap:6px;border:1px solid #6b5514;background:#2a2410;border-radius:11px;overflow:hidden}
+.v1346-bar.today{border-color:#1e9e6a;background:#0f2a1e}
+.v1346-bar.delay{border-color:#7c5cf0;background:#1f1838}
+.v1346-barmain{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:0;background:transparent;text-align:left;padding:9px 10px;font-size:13px;font-weight:750;color:#ffe6a8}
+.v1346-bar.today .v1346-barmain{color:#c9ffdf}
+.v1346-bar.delay .v1346-barmain{color:#e6dcff}
+.v1346-bartxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v1346-barx{flex:0 0 auto;border:0;background:transparent;color:inherit;font-size:14px;padding:0 10px;min-height:36px}
+.v1346-list{display:flex;flex-direction:column;gap:7px}
+.v1346-row{border:1px solid var(--border);border-radius:10px;padding:8px 9px;background:var(--soft)}
+.v1346-row.unread{border-color:#d6a538;box-shadow:inset 3px 0 0 #d6a538}
+.v1346-row.read{opacity:.72}
+.v1346-row h4{margin:0 0 3px;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v1346-tag{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:#4a3608;color:#ffe6a8}
+.v1346-tag.today{background:#166534;color:#dcfce7}
+.v1346-tag.delay{background:#5b21b6;color:#ede9fe}
+.v1346-tag.tomorrow{background:#92400e;color:#fef3c7}
+.v1346-meta{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.v1346-acts2{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.v1346-acts2 .btn{min-height:30px;font-size:11.5px;padding:4px 8px}
+.v1346-filters{display:flex;gap:5px;margin:0 0 8px}
+.v1346-filters button{flex:1;font-size:12px;min-height:32px}
+.v1346-filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.v1346-boxfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.v1346-lsb{flex-direction:column;align-items:stretch;gap:5px}
+.v1346-lsb-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.v1346-lsb-name{font-size:14.5px;color:var(--ink);font-weight:800}
+.v1346-lsb-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;width:100%}
+.v1346-lsb-plan{color:var(--ink);font-weight:700}
+.v1346-lsb-prev{font-size:10.5px;color:var(--muted);font-weight:600;margin-left:6px}
+.v1346-lsb-prev::before{content:'· ';opacity:.7}
+.v1346-lsb-upd{margin-left:auto;font-size:10.5px;color:var(--muted)}
+.v1346-ds-meta b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2589,13 +2631,15 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.45</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.46</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
+      <button class="icon-btn v1346-bell" type="button" data-v1346-bell data-v1346-open="box" aria-label="공지함"><span class="v1346-bellic" aria-hidden="true">🔔</span><span class="v1346-badge" hidden>0</span></button>
       <button class="icon-btn" id="btnSettings" type="button" aria-label="설정 및 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg></button>
     </div>
 
+    <div id="v1346BarHome" class="v1346-barbox" hidden></div>
     <div class="home-wrap">
       <div id="v1314WxHome" class="v1314-host"></div>
       <div id="v1315DestHome" class="v1315-dest-host" data-dest-host="home"></div>
@@ -2669,9 +2713,11 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <button class="back" type="button" data-go="home">← 메인</button>
       <h2>현장 달력</h2>
       <div class="v1339-winsize" role="group" aria-label="창 크기"><span>창 크기</span><button type="button" data-winsize="auto" title="모니터 크기에 맞춰 자동으로 최적화">자동</button><button type="button" data-winsize="sm" title="컴팩트 · 모바일처럼 좁게">작게</button><button type="button" data-winsize="md" title="표준 폭">보통</button><button type="button" data-winsize="lg" title="넓은 보기 · 큰 모니터">크게</button></div>
+      <button class="icon-btn v1346-bell" type="button" data-v1346-bell data-v1346-open="box" aria-label="공지함"><span class="v1346-bellic" aria-hidden="true">🔔</span><span class="v1346-badge" hidden>0</span></button>
       <button class="btn sm" type="button" id="calToday">오늘</button>
     </div>
     <div class="cal-card">
+      <div id="v1346BarCal" class="v1346-barbox" hidden></div>
       <div class="cal-head">
         <button class="cal-nav" type="button" id="calPrev" aria-label="이전 달">‹</button>
         <b id="calTitle">2026년 12월</b>
@@ -19239,6 +19285,7 @@ async function boot() {
   paintSave();
   paintOffline();
   go('home', { push: false });
+  try { v1346.start(); } catch (e) { /* V13.46 공지·자동 진행 실패는 앱 동작에 영향 없음 */ }
   registerSW();
 }
 
@@ -19658,6 +19705,7 @@ function renderList() {
   }
   host.innerHTML = arr.map((s) => {
     const logs = State.logs.filter((l) => l.siteId === s.siteId).length;
+    const pv = sitePlanView(s);
     return `<article class="site-card" data-site="${esc(s.siteId)}">
       <h3>${esc(s.siteName)}</h3>
       <div class="meta">
@@ -19665,7 +19713,7 @@ function renderList() {
         <span class="sid">${esc(s.siteId)}</span>
       </div>
       <div class="meta" style="margin-top:6px">
-        <span>${esc(sitePlanRange(s).start || '예정일 —')} ~ ${esc(sitePlanRange(s).end || '—')}</span>
+        <span>${esc(pv.label)} ${esc(pv.primary)}${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''}</span>
         <span>${esc(calcAreaText(s))}</span>
         <span>일지 ${logs}건</span>
         <span>수정 ${esc(fmtStamp(s.updatedAt))}</span>
@@ -19725,6 +19773,7 @@ function renderCalendar() {
     })).join('');
   $('#calGrid').innerHTML = html;
   renderDayPanel();
+  try { v1346.touch(); } catch (e) { /* V13.46 공지 배너 */ }
 }
 
 /* V13.20 — 일정 메모 편집: 각 원본 레코드의 메모 필드만 수정 */
@@ -20008,10 +20057,10 @@ function renderDayPanel() {
     ${v1329DaySchedulesHTML(iso)}
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
-      const r = sitePlanRange(s);
+      const pv = sitePlanView(s, iso);
       return `<div class="day-site" role="button" tabindex="0" data-daymemo="${esc(s.siteId)}" data-date="${esc(iso)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(siteStatusForDate(s, iso))}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
+        <span class="ds-meta v1346-ds-meta">${esc(pv.label)} <b>${esc(pv.primary)}</b>${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
         ${n ? `<div class="ds-acts"><button class="btn sm ghost" type="button" data-daylogs="${esc(s.siteId)}" data-date="${esc(iso)}">이 날짜 작업일지 ${n}건 열기 ›</button></div>` : ''}
         ${FM1311.daySiteExtra(s)}
@@ -20039,10 +20088,10 @@ function openDaySheet(iso) {
     </div>
     ${sites.length ? `<div class="day-sites">${sites.map((s) => {
       const n = logs.filter((l) => l.siteId === s.siteId).length;
-      const r = sitePlanRange(s);
+      const pv = sitePlanView(s, iso);
       return `<div class="day-site" role="button" tabindex="0" data-daysite="${esc(s.siteId)}" data-date="${esc(iso)}">
         <span class="ds-top"><b>${esc(s.siteName)}</b>${statusChip(siteStatusForDate(s, iso))}${FM1311.navBtnHTML(s, { mini: true })}</span>
-        <span class="ds-meta">${esc(r.start || '—')} ~ ${esc(r.end || '—')}${siteScheduleLabel(s) ? ' · ' + esc(siteScheduleLabel(s)) : ''} · 일지 ${n}건</span>
+        <span class="ds-meta v1346-ds-meta">${esc(pv.label)} <b>${esc(pv.primary)}</b>${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''} · 일지 ${n}건</span>
         ${dayMemoPreview(s, iso, logs)}
         ${FM1311.daySiteExtra(s)}
         ${FM1314.calendarHTML(s.siteId, iso)}
@@ -20189,6 +20238,7 @@ function openScheduleSheet(iso) {
           renderCalendar(); renderHome();
           if (State.screen === 'logs') renderLogs();
           if (State.screen === 'list') renderList();
+          try { v1346.soon(); } catch (e) { /* ignore */ }
         },
       },
     ],
@@ -20226,7 +20276,8 @@ function openStatusSheet(siteId, iso) {
       <div class="status-grid">${STATUS6.map((x) => `<button type="button" class="status-opt${x.k === cur ? ' on' : ''}" data-stopt="${x.k}" style="--st:${x.color}">${x.k === '완료' ? '✓ ' : ''}${x.k}</button>`).join('')}</div>
       ${dayKey
         ? `<div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
-            <b>연기</b>는 이 날짜에만 표시됩니다. 예정일 자체를 올기려면 달력의 <b>예정일 수정</b>이나 현장 정보에서 바꾸세요.
+            <b>연기</b>는 이 날짜에만 표시됩니다. 예정일 자체를 옳기려면 달력의 <b>예정일 수정</b>이나 현장 정보에서 바꾸세요.
+            <label class="field" style="margin-top:8px"><span>연기 후 진행 예정일 (선택 — 그 날짜가 오면 자동으로 진행중)</span><input class="input" id="stNext" type="date" value=""></label>
           </div>`
         : `<div class="note" id="stDelay"${cur === '연기' ? '' : ' hidden'}>
             연기로 바꾸면 새 예정일을 입력합니다. 원래 예정 ${esc(plan.start || '—')} ~ ${esc(plan.end || '—')} 은(는) 이력에 남습니다.
@@ -20256,11 +20307,18 @@ function openStatusSheet(siteId, iso) {
               ok = setSiteStatusForDate(site, dayKey, next, note);
             }
             if (!ok) { close(); return; }
+            if (next === '연기') {
+              /* V13.46: 연기 후 진행 예정일을 바로 잡아 두면 그 날짜가 오면 자동으로 진행중이 된다. */
+              const nx = sheet.querySelector('#stNext');
+              const nd = nx ? String(nx.value || '') : '';
+              if (/^\d{4}-\d{2}-\d{2}$/.test(nd) && nd > dayKey) addSiteScheduleDates(site, [nd], '연기 후 예정일', 'delay');
+            }
             try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
             close();
             toast(`${site.siteName} ${dateShort(dayKey)} 상태를 ${normStatus(siteStatusForDate(site, dayKey))}로 저장했습니다.`);
             renderCalendar(); renderHome(); renderList();
             if (State.screen === 'logs') renderLogs();
+            try { v1346.soon(); } catch (e) { /* ignore */ }
             return;
           }
           if (next === '연기') {
@@ -20283,6 +20341,7 @@ function openStatusSheet(siteId, iso) {
           renderCalendar(); renderHome();
           if (State.screen === 'list') renderList();
           if (State.screen === 'logs') renderLogs();
+          try { v1346.soon(); } catch (e) { /* ignore */ }
         },
       },
     ],
@@ -20328,6 +20387,7 @@ function openPlanSheet(siteId, iso) {
           toast(`예정일을 ${s1} ~ ${e1}로 바꿨습니다.`);
           renderCalendar(); renderHome();
           if (State.screen === 'logs') renderLogs();
+          try { v1346.soon(); } catch (e) { /* ignore */ }
         },
       },
     ],
@@ -20543,9 +20603,9 @@ function siteDayInfo(siteId, date) {
   return { idx: date ? uniq.indexOf(date) + 1 : 0, cumulative: uniq.length };
 }
 
-function siteStage(site) {
+function siteStage(site, stArg) {
   if (!site) return '—';
-  const st = normStatus(site.status);
+  const st = normStatus(stArg || site.status);
   if (st === '완료' || st === '취소' || st === '보류' || st === '연기' || st === '예정') return st === '예정' ? '시작 예정' : st;
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   if (!logs.length) return '착수 전';
@@ -20576,15 +20636,17 @@ function logSummaryHTML(d) {
   const eqNames = (d.equip || []).map((e) => String(e.name || '').trim()).filter(Boolean);
   const machineNames = (calc?.machines || []).map((m) => String(m.name || '').trim()).filter(Boolean);
   const chips = (arr) => arr.length ? arr.slice(0, 10).map((n) => `<span class="chip2">${esc(n)}</span>`).join('') : '<span class="muted">없음</span>';
+  /* V13.46: 상태·일정은 '이 일지의 날짜' 기준(날짜별 상태 → 현장 전체). 최근 일정을 대표로 보여 준다. */
+  const dayStatus = site ? siteStatusForDate(site, d.date) : '';
+  const planView = sitePlanView(site, d.date);
   return `<div class="log-sum" id="logSummary">
     <div class="row between"><h4>실시간 연동 요약</h4><small class="muted">입력하면 바로 갱신</small></div>
     <div class="ls-row"><span>현장</span><b>${site ? esc(site.siteName) : '<span class="muted">현장을 선택하세요</span>'}</b></div>
     <div class="ls-row"><span>날짜·근무</span><b>${d.date ? esc(dateLong(d.date)) : '—'}${info.idx ? ` · <em>${info.idx}일차</em> / 누적 ${info.cumulative}일` : ''}</b></div>
-    <div class="ls-row"><span>현장 상태</span><b>${site ? statusChip(site.status) : '—'}</b></div>
-    <div class="ls-row"><span>예정 시작일</span><b>${site ? esc(sitePlanRange(site).start || '—') : '—'}</b></div>
-    <div class="ls-row"><span>예정 종료일</span><b>${site ? esc(sitePlanRange(site).end || '—') : '—'}</b></div>
+    <div class="ls-row"><span>현장 상태</span><b>${site ? statusChip(dayStatus) : '—'}${site && dayStatus !== normStatus(site.status) ? ` <small class="muted">전체 ${esc(normStatus(site.status))}</small>` : ''}</b></div>
+    <div class="ls-row"><span>일정</span><b>${site ? `${esc(planView.label)} ${esc(planView.primary)}` : '—'}${site && planView.prev ? ` <small class="muted">이전 ${esc(planView.prev)}</small>` : ''}</b></div>
     <div class="ls-row"><span>누적 작업일수</span><b>${site ? `${info.cumulative}일` : '—'}</b></div>
-    <div class="ls-row"><span>현재 진행 단계</span><b>${site ? esc(siteStage(site)) : '—'}</b></div>
+    <div class="ls-row"><span>현재 진행 단계</span><b>${site ? esc(siteStage(site, dayStatus)) : '—'}</b></div>
     <div class="ls-row"><span>헤베</span><b>${A != null ? `${fmtNum(A, 1)}㎡${l && w ? ` <small>(${fmtNum(l, 1)}×${fmtNum(w, 1)}m)</small>` : ''}` : '미입력'}</b></div>
     <div class="ls-row"><span>석분 계획</span><b>${plan ? `${fmtNum(plan.dq)}루베 · ${dustCars}차(${fmtNum(load, 0)}루베)` : '<span class="muted">계산기에서 물량을 계산하면 표시</span>'}</b></div>
     <div class="ls-row"><span>석분 반입</span><b>현장 누적 ${fmtNum(siteDust.m3)}루베 · 이 일지 ${fmtNum(dayDust.m3)}루베</b></div>
@@ -20668,15 +20730,27 @@ function renderLogs() {
 function renderLogStatus() {
   const box = $('#logStatusBig');
   if (!box) return;
-  const id = State.logsUI.siteId || State.activeSiteId || '';
+  const U = State.logsUI;
+  const id = U.siteId || State.activeSiteId || '';
   const site = State.sites.get(String(id));
-  if (!site) { box.innerHTML = '<div class="log-status-bar"><span class="muted">현장을 선택하면 상태와 예정일이 표시됩니다.</span></div>'; return; }
-  const r = sitePlanRange(site);
-  box.innerHTML = `<div class="log-status-bar">
-    <span class="lsb-status" style="--st:${statusColor(site.status)}">${normStatus(site.status)}</span>
-    <span class="lsb-plan">예정 ${esc(r.start || '—')} ~ ${esc(r.end || '—')}</span>
-    <span class="lsb-upd">수정 ${esc(fmtStamp(site.updatedAt))}</span>
-    <span class="lsb-stage">${esc(siteStage(site))}</span>
+  if (!site) { box.innerHTML = '<div class="log-status-bar"><span class="muted">현장을 선택하면 상태와 일정이 표시됩니다.</span></div>'; return; }
+  /* V13.46: 지나간 최초 등록일(planStart)을 크게 보여 주지 않고,
+     선택한 날짜의 상태 + (그 날짜의 일정 → 없으면 가장 가까운) 일정을 대표로 보여 준다. */
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(U.date || '')) ? U.date : kstToday();
+  const st = siteStatusForDate(site, date);
+  const whole = normStatus(site.status);
+  const pv = sitePlanView(site, date);
+  const info = siteDayInfo(site.siteId, date);
+  box.innerHTML = `<div class="log-status-bar v1346-lsb">
+    <div class="v1346-lsb-t">
+      <span class="lsb-status" style="--st:${statusColor(st)}">${esc(st)}</span>
+      <b class="v1346-lsb-name">${esc(site.siteName)}</b>
+      <span class="v1346-lsb-upd">수정 ${esc(fmtStamp(site.updatedAt))}</span>
+    </div>
+    <div class="v1346-lsb-b">
+      <span class="v1346-lsb-plan">${esc(pv.label)} <b>${esc(pv.primary)}</b>${pv.prev ? `<small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''}${whole !== st ? `<small class="v1346-lsb-prev">전체 ${esc(whole)}</small>` : ''}</span>
+      <span class="lsb-stage">${esc(siteStage(site, st))}${info.cumulative ? ` · 누적 ${info.cumulative}일` : ''}</span>
+    </div>
     ${FM1311.logLineHTML(site)}
   </div>`;
 }
@@ -20746,7 +20820,12 @@ function renderLogEditor() {
   const hasExtra = [d.surveyNote, d.issuesNote, d.action, d.nextPlan].some((x) => String(x || '').trim()) || (d.issues || []).length > 0;
   host.innerHTML = `
     ${logSummaryHTML(d)}
-    <div class="log-edit-status" style="--st:${statusColor(siteOfD(d).status)}">${siteOfD(d) ? `<b>${normStatus(siteOfD(d).status)}</b><small>${esc(siteOfD(d).siteName)} · 예정 ${esc(sitePlanRange(siteOfD(d)).start || '—')} ~ ${esc(sitePlanRange(siteOfD(d)).end || '—')}</small>` : '<b>현장 미선택</b>'}</div>
+    ${(() => {
+      const s = siteOfD(d);
+      if (!s) return '<div class="log-edit-status"><b>현장 미선택</b></div>';
+      const st = siteStatusForDate(s, d.date);
+      return `<div class="log-edit-status" style="--st:${statusColor(st)}"><b>${esc(st)}</b><small>${esc(dateLong(d.date))} · ${esc(s.siteName)}</small></div>`;
+    })()}
     <div class="sec-head"><h3>${isNew ? '새 작업일지' : '작업일지 수정'}</h3><span class="muted">${isNew ? '입력하면 자동 저장됩니다' : '수정 ' + esc(fmtStamp(d.updatedAt))}</span></div>
     <div class="grid2">
       <label class="field"><span>대상 날짜</span><input class="input" type="date" data-field="date" value="${esc(d.date)}"></label>
@@ -21615,7 +21694,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.45 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.46 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -24480,12 +24559,13 @@ const FM1315 = (() => {
   /* ---------------------------------------------------------------- 현장 카드(짧게) */
   function cardHTML(s) {
     const p = sitePlanRange(s);
+    const pv = sitePlanView(s);
     const on = selId && String(selId) === String(s.siteId);
     return `<article class="site-card v1315-card${on ? ' on' : ''}" data-site="${esc(s.siteId)}" data-sel="${esc(s.siteId)}" role="button" tabindex="0" aria-pressed="${on ? 'true' : 'false'}" aria-label="${esc(s.siteName)} 선택 — 위 달력에 이 현장 일정 표시">
       <div class="v1315-ctop"><h3>${esc(s.siteName)}</h3>${statusChip(s.status)}<span class="v1338-pick${on ? ' on' : ''}">${on ? '✓ 달력에 표시 중' : '○ 누르면 달력에 표시'}</span></div>
       <div class="v1315-cmeta">
         <span class="sid">${esc(s.siteId)}</span>
-        <span>${esc(p.start || '예정일 —')} ~ ${esc(p.end || '—')}</span>
+        <span>${esc(pv.label)} ${esc(pv.primary)}${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''}</span>
         <span>${esc(calcAreaText(s))}</span>
       </div>
       <div class="acts v1315-cacts">
@@ -24508,6 +24588,7 @@ const FM1315 = (() => {
       return !!(str(e.addr) || str(e.lat));
     }).map((p) => FM1311.PART_LABEL[p]);
     const p = sitePlanRange(s);
+    const pv = sitePlanView(s);
     const logs = State.logs.filter((l) => l.siteId === s.siteId).length;
     const ok = FM1311.validCoord(main.lat, main.lng).ok;
     return `<div class="v1315-sel" data-sel-card="${esc(s.siteId)}">
@@ -24522,7 +24603,7 @@ const FM1315 = (() => {
       <div class="v1315-selinfo">
         <div class="kv"><span>대표 주소</span><b>${esc(addr || '위치 미등록')}</b></div>
         <div class="kv"><span>진입로</span><b>${entries.length ? esc(entries.join(' · ')) : '미등록'}</b></div>
-        <div class="kv"><span>기간</span><b>${esc(p.start || '—')} ~ ${esc(p.end || '—')} · 일지 ${logs}건</b></div>
+        <div class="kv"><span>일정</span><b>${esc(pv.label)} ${esc(pv.primary)}${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''} · 일지 ${logs}건</b></div>
         <div class="kv"><span>면적</span><b>${esc(calcAreaText(s).replace(/^면적\s*/, ''))}</b></div>
         ${s.note ? `<div class="kv"><span>메모</span><b>${esc(String(s.note).slice(0, 120))}${String(s.note).length > 120 ? '…' : ''}</b></div>` : ''}
         ${ok ? '' : '<p class="v1315-selwarn">위치 좌표가 없어 길찾기를 쓰려면 위치 등록이 필요합니다.</p>'}
@@ -24718,6 +24799,16 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.46', d: '2026-12-13', t: '일정이 당일이 되면 자동으로 진행중 · 전날/당일 공지(팝업·상단 한 줄·공지함) · 최근 일정 우선 표기',
+      li: ['오늘 일정이 있는 현장은 그 날짜 상태가 **예정**이면 앱을 열 때(또는 그 날짜가 바뀔 때) **자동으로 진행중**으로 바뀍니다 — 연기한 일정도 연기 후 새 진행 날짜가 오면 진행중이 된다',
+        '자동으로 바꾸 날짜는 기기에 기록해 두므로 사용자가 그 날짜를 **완료·보류·취소**로 직접 바꾸면 다시 진행중으로 덮어쓰지 않는다',
+        '상태 변경 창에서 **연기**를 고르면 **연기 후 진행 예정일**을 바로 넣을 수 있다(그 날짜가 오면 자동 진행 + 공지)',
+        '**전날 공지(내일 예정)** 와 **당일 공지(오늘 진행 / 연기 일정 도래)** 를 만들어 공지함에 쌓는다 — 같은 날짜·현장·유형은 중복 생성하지 않는다',
+        '메인·달력 상단에 **한 줄 공지 배너**(오늘·내일 공지, ✕로 닫으면 새 공지가 올 때까지 접힘), 앱을 열었을 때 읽지 않은 공지가 있으면 **중앙 공지 창**(읽음 확인·닫기·해당 날짜로 이동)',
+        '상단 **🔔 공지함**(안 읽은 건수 배지)에서 전체·오늘·내일·지난 공지를 모아 보고 읽음·삭제·정리·해당 날짜 이동 — 공지는 기기 간 동기화에도 함께 싱크된다',
+        '**작업일지·메모**의 상단 카드·실시간 연동 요약·하단 상태 바가 지나간 최초 등록일만 크게 보여 주던 것을 정리했다 — 선택한 날짜의 **상태**와 **가까운 일정(선택일 → 최근/다가오는)** 을 대표로 보여 주고, 이전 일정은 작게 `이전 2026-12-03` 으로만 붙인다',
+        '**달력 현장 카드**도 `2026-12-03 ~ 2026-12-03 · 추가 12/13·12/14` 대신 **일정 종류와 최근 일정 범위**를 바로 보여 준다(선택일 상태 칩은 그대로)',
+        '기존 저장 구조(planStart·planEnd·scheduleDates·scheduleStatusByDate·일지·메모·Firebase 동기화)와 계산·화면은 그대로다(새 칸 autoPromoted·공지함만 더한다)'] },
     { v: 'V13.45', d: '2026-12-13', t: '고친 최종 덴바(목표 T)를 목표 마감면·석분 물량·⑧ 입체면도에 반영 · 3D 대각선 능선 제거',
       li: ['지점 입력 창에서 **최종 케이블타이 덴바(목표 T)** 또는 **성토·절토(작업량)**를 고치면, 이제 그 지점의 **목표 마감면**이 바뀐다 — 보정값 `delta = 설계 T − 고친 목표 T`(전, +면 더 높게 성토)를 주변으로 부드럽게 잇는 보정 곡면을 얹는다',
         '그래서 **② 물량·차량(석분 루베·대수·평균 성토)** 과 **⑧ 입체면도·등고선·4방향 단면**, **⑥ 상단 물량 연동**, **④ 구배·센터** 가 모두 같은(고친) 목표 마감면으로 계산된다 — 지점의 `T144*` 처럼 별표가 붙은 값과 ② 물량이 이제 서로 맞는다',
@@ -24950,7 +25041,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.45</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.46</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -28770,6 +28861,439 @@ const FM1330 = (() => {
   return api;
 })();
 window.FM1330 = FM1330;
+
+/* ===================== V13.46 일정 자동 진행 · 공지(팝업·상단 한 줄·공지함) =====================
+   요청: "예정이었는데 당일 되면 알아서 진행으로 넘어가게 … 연기를 해도 연기 이후 진행 날짜에 다다르면
+        공지나 알림 올려주고 진행으로 바뀌어주면 … 전날 다음 예정현장 알림을 상단에 한줄로 띄우거나
+        읽거나 닫기 전까지 중간에 창이 뜨는 식으로. 그리고 공지를 따로 볼 수 있게."
+   - 자동 전환: 오늘 일정이 잡힌 날짜의 상태가 `예정`(또는 `연기`)이면 `진행중`으로 바꾼다.
+     바꾼 날짜는 site.autoPromoted[날짜] 에 남겨 두 번 덮어쓰지 않는다(수동 완료·보류·취소는 그대로).
+   - 공지: meta.fm1346Notices — 같은 날짜·현장·유형은 다시 만들지 않는다(지운 공지도 다시 만들지 않음).
+   - 보이는 곳: 앱을 열 때 중앙 팝업 / 메인·달력 상단 한 줄 배너 / 🔔 공지함(안 읽은 배지).
+   기존 저장 구조(sites·logs·meta)·계산·화면은 그대로다(새 칸만 더한다). */
+
+/* V13.46: 화면에 읽히는 '대표 일정' — 선택 날짜(또는 오늘)가 낀 일정, 없으면 가장 가까운(다가오는 → 최근).
+   최초 등록일(planStart)만 크게 보이던 문제를 고친다. 저장 데이터는 읽기만 한다. */
+function siteScheduleSet(site) {
+  const out = new Set();
+  if (!site) return out;
+  const r = sitePlanRange(site);
+  dateSpanISO(r.start, r.end).forEach((d) => out.add(d));
+  siteScheduleDates(site).forEach((d) => out.add(d));
+  return out;
+}
+function sitePlanView(site, iso) {
+  const today = kstToday();
+  const base = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? String(iso) : today;
+  const set = siteScheduleSet(site);
+  const arr = Array.from(set).sort();
+  const r = site ? sitePlanRange(site) : { start: '', end: '' };
+  const md = (d) => String(d || '').slice(5);
+  if (!arr.length) return { base, label: '일정', primary: '미등록', prev: '', has: false, start: '', end: '', set };
+  const has = set.has(base);
+  const anchor = has ? base : (arr.find((d) => d > base) || arr[arr.length - 1]);
+  let s = anchor, e = anchor, n = 0;
+  while (set.has(addDaysISO(s, -1)) && n++ < 400) s = addDaysISO(s, -1);
+  n = 0;
+  while (set.has(addDaysISO(e, 1)) && n++ < 400) e = addDaysISO(e, 1);
+  const prev = (r.start && r.start < s) ? r.start : '';
+  const label = has ? (base === today ? '오늘 일정' : '선택일 일정') : (anchor > base ? '다가오는 일정' : '최근 일정');
+  return { base, label, primary: (e === s ? s : `${s} ~ ${md(e)}`), prev, has, start: s, end: e, set };
+}
+
+const v1346 = (() => {
+  'use strict';
+  const VERSION = '13.46';
+  const KEY = 'fm1346Notices';
+  const BARKEY = 'fm1346_bar_closed_v1';
+  const MAX = 240;
+  const TAG = { today: '오늘 진행', delay: '연기 일정 도래', tomorrow: '내일 예정' };
+  const S = { day: '', busy: false, popupShown: false, timer: 0, soonTimer: 0, sig: '', box: null, filter: 'all', runs: 0, last: null };
+
+  /* ---------- 저장/읽기 ---------- */
+  function notices() {
+    const raw = State.meta[KEY];
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((n) => n && typeof n === 'object' && n.key);
+  }
+  function save(list) {
+    State.meta[KEY] = list;
+    try { const p = idbPut('meta', { key: KEY, value: list }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+  }
+  function barClosed() {
+    try { const b = JSON.parse(localStorage.getItem(BARKEY) || 'null'); return (b && b.day) ? b : null; } catch (e) { return null; }
+  }
+  function setBarClosed(v) {
+    try { localStorage.setItem(BARKEY, JSON.stringify(v)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- 문구 ---------- */
+  function siteNameOf(site) { return String((site && site.siteName) || '') || ('현장 ' + String((site && site.siteId) || '')); }
+  function addrOf(site) {
+    const a = String((site && site.address) || '').trim();
+    const c = String((site && site.client) || '').trim();
+    return [a, c].filter(Boolean).join(' · ');
+  }
+  function memoSnippet(site) {
+    const n = String((site && site.note) || '').replace(/\s+/g, ' ').trim();
+    return n.length > 42 ? n.slice(0, 42) + '…' : n;
+  }
+  const rank = (n) => n.type === 'today' ? 0 : n.type === 'delay' ? 1 : n.type === 'tomorrow' ? 2 : 3;
+
+  /* ---------- 1) 자동 진행 전환 ---------- */
+  function needPromote(site, iso) {
+    const from = siteStatusForDate(site, iso);
+    if (from !== '예정' && from !== '연기') return '';
+    const ap = (site.autoPromoted && typeof site.autoPromoted === 'object') ? site.autoPromoted : null;
+    if (ap && ap[iso]) return '';            /* 이미 자동 전환한 날짜 — 다시 덮어쓰지 않는다 */
+    return from;
+  }
+  function doPromote(site, iso, from) {
+    const note = from === '연기' ? '연기 일정 도래 — 자동 진행 전환' : '예정일 도래 — 자동 진행 전환';
+    const ok = setSiteStatusForDate(site, iso, '진행중', note);
+    if (!ok) return false;
+    const ap = (site.autoPromoted && typeof site.autoPromoted === 'object') ? { ...site.autoPromoted } : {};
+    ap[iso] = { from, to: '진행중', at: nowISO() };
+    site.autoPromoted = ap;
+    site.updatedAt = nowISO();
+    return true;
+  }
+
+  /* ---------- 2) 공지 ---------- */
+  function pushNotice(list, site, type, iso, extra) {
+    const key = type + '|' + String(site.siteId) + '|' + iso;
+    if (list.some((n) => n.key === key)) return false;
+    list.push({
+      id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      key, type, siteId: String(site.siteId), siteName: siteNameOf(site), date: iso,
+      from: (extra && extra.from) || '', to: (extra && extra.to) || '',
+      addr: addrOf(site), memo: memoSnippet(site),
+      at: nowISO(), read: false, hidden: false,
+    });
+    return true;
+  }
+  async function tick() {
+    if (!State.booted || S.busy) return { added: 0, moved: 0 };
+    S.busy = true;
+    try {
+      const today = kstToday();
+      const tomorrow = addDaysISO(today, 1);
+      const list = notices().slice();
+      const sites = Array.from(State.sites.values()).filter((s) => s && !s.archived);
+      let moved = 0, added = 0;
+      const dirty = [];
+
+      sites.forEach((site) => {
+        if (!inPlanRange(site, today)) return;
+        const from = needPromote(site, today);
+        if (!from) return;
+        if (!doPromote(site, today, from)) return;
+        dirty.push(site); moved += 1;
+      });
+      for (const site of dirty) { try { await idbPut('sites', site); } catch (e) { /* ignore */ } }
+
+      sites.forEach((site) => {
+        if (inPlanRange(site, today) && siteStatusForDate(site, today) === '진행중') {
+          const ap = site.autoPromoted && site.autoPromoted[today];
+          const type = (ap && ap.from === '연기') ? 'delay' : 'today';
+          if (pushNotice(list, site, type, today, { from: ap ? ap.from : '', to: '진행중' })) added += 1;
+        }
+        if (inPlanRange(site, tomorrow)) {
+          const st = siteStatusForDate(site, tomorrow);
+          if (st === '예정' || st === '현장답사' || st === '연기') {
+            if (pushNotice(list, site, 'tomorrow', tomorrow, { from: st })) added += 1;
+          }
+        }
+      });
+
+      while (list.length > MAX) {
+        const i = list.findIndex((n) => n.read || n.hidden);
+        list.splice(i >= 0 ? i : 0, 1);
+      }
+      if (added) save(list);
+      S.day = today;
+      S.runs += 1;
+      S.last = { at: nowISO(), added, moved };
+      if (moved) repaintScreens();
+      paint(true);
+      return { added, moved };
+    } finally { S.busy = false; }
+  }
+  function repaintScreens() {
+    try { renderHome(); } catch (e) { /* ignore */ }
+    try { if (State.screen === 'calendar') renderCalendar(); } catch (e) { /* ignore */ }
+    try { if (State.screen === 'list') renderList(); } catch (e) { /* ignore */ }
+  }
+  function soon(ms) {
+    clearTimeout(S.soonTimer);
+    S.soonTimer = setTimeout(() => { tick().catch(() => {}); }, ms || 300);
+  }
+  function touch() {
+    if (!State.booted) return;
+    if (kstToday() !== S.day) { soon(80); return; }
+    paint();
+  }
+
+  /* ---------- 3) 화면 ---------- */
+  function paint(force) {
+    const today = kstToday(), tomorrow = addDaysISO(today, 1);
+    const all = notices().filter((n) => !n.hidden);
+    const un = all.filter((n) => !n.read);
+    const sig = JSON.stringify([today, all.map((n) => [n.id, n.read, n.type, n.siteName, n.date]), barClosed()]);
+    if (!force && sig === S.sig) return;
+    S.sig = sig;
+
+    document.querySelectorAll('[data-v1346-bell]').forEach((b) => {
+      const n = un.length;
+      b.classList.toggle('has', n > 0);
+      const bd = b.querySelector('.v1346-badge');
+      if (bd) { bd.textContent = n > 99 ? '99+' : String(n); bd.hidden = !n; }
+      b.setAttribute('aria-label', n ? ('공지함 · 안 읽은 공지 ' + n + '건') : '공지함');
+    });
+
+    const hosts = [document.getElementById('v1346BarHome'), document.getElementById('v1346BarCal')].filter(Boolean);
+    const live = all.filter((n) => n.date === today || n.date === tomorrow)
+      .sort((a, b) => rank(a) - rank(b) || String(a.at).localeCompare(String(b.at)));
+    const closed = barClosed();
+    const fresh = all.reduce((m, n) => (String(n.at) > m ? String(n.at) : m), '');
+    let show;
+    if (closed && closed.day === today) show = fresh > String(closed.upTo || '');
+    else show = un.length > 0;          /* 모두 읽으면 깔끔하게 접힌다 */
+    const pool = live.length ? live : un.slice(-3).reverse();
+    if (!pool.length) show = false;
+    let html = '';
+    if (show) {
+      const first = pool[0];
+      const more = pool.length > 1 ? ' 외 ' + (pool.length - 1) + '건' : '';
+      const when = first.date === today ? '오늘' : (first.date === tomorrow ? '내일' : dateShort(first.date));
+      const txt = '[' + (TAG[first.type] || '공지') + '] ' + first.siteName + (more || ' · ' + when);
+      html = `<div class="v1346-bar ${esc(first.type)}">
+        <button class="v1346-barmain" type="button" data-v1346-open="box" aria-label="공지함 열기"><span class="v1346-baric" aria-hidden="true">🔔</span><span class="v1346-bartxt">${esc(txt)}</span></button>
+        <button class="v1346-barx" type="button" data-v1346-barclose="1" aria-label="공지 배너 닫기">✕</button>
+      </div>`;
+    }
+    hosts.forEach((h) => { h.innerHTML = html; h.hidden = !html; });
+    if (S.box && S.box.isConnected) paintBox();
+  }
+  function closeBar() {
+    const all = notices().filter((n) => !n.hidden);
+    const upTo = all.reduce((m, n) => (String(n.at) > m ? String(n.at) : m), '');
+    setBarClosed({ day: kstToday(), upTo });
+    paint(true);
+  }
+  function noticeText(n) {
+    if (n.type === 'tomorrow') return '내일 현장 일정이 있습니다' + (n.from ? ' (' + n.from + ')' : '') + '.';
+    if (n.type === 'delay') return '연기했던 일정의 새 진행 날짜가 되어 <b>진행중</b>으로 바뀌었습니다.';
+    if (n.from === '예정') return '예정이던 일정이 오늘 날짜가 되어 <b>진행중</b>으로 바뀌었습니다.';
+    return '오늘 진행 일정입니다.';
+  }
+  function rowHTML(n, inBox) {
+    const bits = [dateLong(n.date)];
+    if (n.from && n.type !== 'tomorrow') bits.push(n.from + ' → ' + (n.to || '진행중'));
+    if (n.addr) bits.push(n.addr);
+    if (n.memo) bits.push('메모 ' + n.memo);
+    return `<div class="v1346-row ${n.read ? 'read' : 'unread'}">
+      <h4><span class="v1346-tag ${esc(n.type)}">${esc(TAG[n.type] || '공지')}</span>${esc(n.siteName)}</h4>
+      <span class="v1346-meta">${esc(bits.join(' · '))}</span>
+      <span class="v1346-meta">${noticeText(n)}</span>
+      <div class="v1346-acts2">
+        <button class="btn sm" type="button" data-v1346-goto="${esc(n.id)}">해당 날짜로 이동</button>
+        ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-read="${esc(n.id)}">${n.read ? '안 읽음으로' : '읽음'}</button>
+        <button class="btn sm ghost" type="button" data-v1346-del="${esc(n.id)}">삭제</button>` : ''}
+      </div>
+    </div>`;
+  }
+  function popup(force) {
+    if (!force && S.popupShown) return false;
+    if (window.FM1330 && FM1330.embed) return false;
+    if (sheetStack.length) return false;
+    const un = notices().filter((n) => !n.hidden && !n.read);
+    if (!un.length) return false;
+    S.popupShown = true;
+    const list = un.slice(0, 6);
+    const rest = un.length - list.length;
+    openSheet({
+      title: '🔔 공지 ' + un.length + '건',
+      body: `<div class="note">오늘·내일 현장 일정 공지입니다. <b>읽음 확인</b>을 누르면 안 읽은 표시가 사라집니다.</div>
+        <div class="v1346-list">${list.map((n) => rowHTML(n, false)).join('')}</div>
+        ${rest > 0 ? `<p class="muted" style="margin:8px 0 0">외 ${rest}건은 🔔 공지함에서 볼 수 있습니다.</p>` : ''}`,
+      actions: [
+        { label: '읽음 확인', kind: 'primary', onClick: () => { markAllRead(); } },
+        { label: '닫기', kind: 'ghost' },
+      ],
+    });
+    return true;
+  }
+  function openBox() {
+    S.filter = 'all';
+    const { sheet } = openSheet({
+      title: '🔔 공지함',
+      body: `<div class="v1346-filters">
+          <button type="button" data-v1346-filter="all">전체</button>
+          <button type="button" data-v1346-filter="live">오늘·내일</button>
+          <button type="button" data-v1346-filter="past">지난 공지</button>
+        </div>
+        <div id="v1346BoxList" class="v1346-list"></div>
+        <div class="v1346-boxfoot">
+          <small class="muted" id="v1346BoxSum"></small>
+          <span class="v1346-acts2" style="margin:0">
+            <button class="btn sm ghost" type="button" data-v1346-boxact="readall">모두 읽음</button>
+            <button class="btn sm ghost" type="button" data-v1346-boxact="purge">읽은 공지 정리</button>
+          </span>
+        </div>`,
+      actions: [{ label: '닫기', kind: 'primary' }],
+    });
+    S.box = sheet;
+    paintBox();
+    return true;
+  }
+  function paintBox() {
+    const sh = S.box;
+    if (!sh || !sh.isConnected) { S.box = null; return; }
+    const host = sh.querySelector('#v1346BoxList');
+    const sum = sh.querySelector('#v1346BoxSum');
+    if (!host) return;
+    const today = kstToday(), tomorrow = addDaysISO(today, 1);
+    const all = notices().filter((n) => !n.hidden).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const un = all.filter((n) => !n.read).length;
+    let list = all;
+    if (S.filter === 'live') list = all.filter((n) => n.date === today || n.date === tomorrow);
+    if (S.filter === 'past') list = all.filter((n) => n.date < today);
+    sh.querySelectorAll('[data-v1346-filter]').forEach((b) => b.classList.toggle('on', b.dataset.v1346Filter === S.filter));
+    host.innerHTML = list.length
+      ? list.map((n) => rowHTML(n, true)).join('')
+      : '<div class="empty">' + (all.length ? '이 구분에 공지가 없습니다.' : '아직 공지가 없습니다. 오늘·내일 현장 일정이 생기면 여기에 쌓입니다.') + '</div>';
+    if (sum) sum.textContent = '공지 ' + all.length + '건 · 안 읽음 ' + un + '건';
+  }
+  function markRead(id, val) {
+    const list = notices();
+    const n = list.find((x) => x.id === String(id));
+    if (!n) return;
+    n.read = val !== false;
+    save(list);
+    paint(true);
+  }
+  function markAllRead() {
+    const list = notices();
+    let c = 0;
+    list.forEach((n) => { if (!n.hidden && !n.read) { n.read = true; c += 1; } });
+    if (c) save(list);
+    paint(true);
+  }
+  function hideNotice(id) {
+    const list = notices();
+    const n = list.find((x) => x.id === String(id));
+    if (!n) return;
+    n.hidden = true;
+    n.read = true;
+    save(list);
+    paint(true);
+  }
+  function purgeRead() {
+    const list = notices();
+    const next = list.filter((n) => n.hidden || !n.read);
+    save(next);
+    paint(true);
+    try { toast('읽은 공지를 정리했습니다.'); } catch (e) { /* ignore */ }
+  }
+  function gotoDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return;
+    closeAllSheets();
+    State.cal.date = iso;
+    State.cal.y = Number(iso.slice(0, 4));
+    State.cal.m = Number(iso.slice(5, 7));
+    try { go('calendar'); } catch (e) { /* ignore */ }
+    try { openDaySheet(iso); } catch (e) { /* ignore */ }
+  }
+  function onClick(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const op = t.closest('[data-v1346-open]');
+    if (op) { e.preventDefault(); openBox(); return; }
+    const bx = t.closest('[data-v1346-barclose]');
+    if (bx) { e.preventDefault(); closeBar(); return; }
+    const fil = t.closest('[data-v1346-filter]');
+    if (fil) { e.preventDefault(); S.filter = fil.dataset.v1346Filter; paintBox(); return; }
+    const act = t.closest('[data-v1346-boxact]');
+    if (act) {
+      e.preventDefault();
+      if (act.dataset.v1346Boxact === 'readall') markAllRead();
+      if (act.dataset.v1346Boxact === 'purge') purgeRead();
+      paintBox();
+      return;
+    }
+    const gt = t.closest('[data-v1346-goto]');
+    if (gt) { e.preventDefault(); const n = notices().find((x) => x.id === String(gt.dataset.v1346Goto)); if (n) { markRead(n.id, true); gotoDate(n.date); } return; }
+    const rd = t.closest('[data-v1346-read]');
+    if (rd) { e.preventDefault(); const n = notices().find((x) => x.id === String(rd.dataset.v1346Read)); if (n) markRead(n.id, !n.read); paintBox(); return; }
+    const dl = t.closest('[data-v1346-del]');
+    if (dl) { e.preventDefault(); hideNotice(dl.dataset.v1346Del); paintBox(); return; }
+  }
+  let bound = false;
+  function bind() {
+    if (bound) return;
+    bound = true;
+    document.addEventListener('click', onClick);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') soon(120); });
+  }
+  function start() {
+    bind();
+    clearInterval(S.timer);
+    S.timer = setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      if (kstToday() !== S.day) tick().catch(() => {}); else paint();
+    }, 60000);
+    return tick().then((r) => {
+      paint(true);
+      setTimeout(() => { try { popup(); } catch (e) { /* ignore */ } }, 600);
+      return r;
+    }).catch(() => null);
+  }
+
+  const api = {
+    version: VERSION,
+    start: () => start(),
+    state: () => ({ day: S.day, busy: S.busy, popupShown: S.popupShown, sig: S.sig, timer: !!S.timer, runs: S.runs, last: S.last }),
+    tick: () => tick(),
+    soon: (ms) => soon(ms),
+    list: () => clone(notices()),
+    unread: () => notices().filter((n) => !n.hidden && !n.read).length,
+    visible: () => notices().filter((n) => !n.hidden).length,
+    barText: () => { const h = document.getElementById('v1346BarHome'); return h ? h.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    barHidden: () => { const h = document.getElementById('v1346BarHome'); return !h || h.hidden; },
+    calBarText: () => { const h = document.getElementById('v1346BarCal'); return h ? h.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    badge: () => { const b = document.querySelector('[data-v1346-bell] .v1346-badge'); return b ? b.textContent : ''; },
+    bellCount: () => document.querySelectorAll('[data-v1346-bell]').length,
+    openBox: () => openBox(),
+    boxText: () => { const s = document.getElementById('v1346BoxList'); return s ? s.innerText : ''; },
+    boxOpen: () => !!(S.box && S.box.isConnected),
+    popupShown: () => S.popupShown,
+    popup: (force) => popup(force),
+    sheetCount: () => sheetStack.length,
+    resetSession: () => { S.popupShown = false; },
+    resetDay: () => { S.day = ''; },
+    clearBarClosed: () => { try { localStorage.removeItem(BARKEY); } catch (e) { /* ignore */ } paint(true); },
+    closeBar: () => closeBar(),
+    closeSheets: () => closeAllSheets(),
+    autoPromoted: (id) => { const s = State.sites.get(String(id)); return s && s.autoPromoted ? clone(s.autoPromoted) : {}; },
+    statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
+    planView: (id, iso) => { const v = sitePlanView(State.sites.get(String(id)) || null, iso); return { ...v, set: undefined }; },
+    noticeKey: (type, id, iso) => type + '|' + String(id) + '|' + iso,
+    forcePromote: async (id, iso) => {
+      const s = State.sites.get(String(id));
+      const day = iso || kstToday();
+      if (!s) return null;
+      const from = needPromote(s, day);
+      if (!from) return { moved: false };
+      doPromote(s, day, from);
+      try { await idbPut('sites', s); } catch (e) { /* ignore */ }
+      paint(true);
+      return { moved: true, from };
+    },
+  };
+  window.__FM1346 = api;
+  return api;
+})();
 
 /* ---------------------------------------------------------------- start */
 paintHomeGrid();
