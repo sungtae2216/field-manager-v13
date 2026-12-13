@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.43</title>
+<title>운동장 종합관리 V13.44</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2568,6 +2568,16 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 .v1342ins{border-color:#0e9aa7;background:#e9fafd}
 .v1342ins .v1342hd b{color:#0b6470}
 .v1342ins .v1342hd small{color:#0b6470}
+/* ---------- V13.44 최종 덴바 목표 T 터치 수정 ---------- */
+.popup .v1344row{align-items:start}
+.popup .v1344t{display:flex;flex-direction:column;min-width:0}
+.popup .v1344t label{display:block;margin:0 0 3px;font-size:11px;font-weight:800;color:#5d6b65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popup .v1344hint{display:block;margin-top:2px;font-weight:800;font-size:9.5px;line-height:1.25;color:#9333ea}
+.popup .v1344hint.on{color:#6d28d9}
+.popup button#popTarget{color:#9333ea;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.popup button#popTarget.active{color:#6d28d9}
+.popup .v1344stage{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#0f766e;line-height:1.3}
+.popup .v1344stage[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2579,7 +2589,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.43</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.44</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2890,14 +2900,14 @@ function renderMap(){const host=$('#map');if(!host)return;const m=model();if(dra
 function markers(){const g=geo(),grades=directionSlopes(g);root.querySelectorAll('[data-point]').forEach(b=>{const p=find(b.dataset.point,g);if(!p)return;const a=actual(p),w=work(p,g),t=target(p,g),no=rec[p.id]?.no,bg=p.type==='drain'&&w===null?'#78909c':color(w);b.innerHTML=`<span class="dot ${p.type==='drain'?'drain':''}" style="background:${bg};color:${p.type==='rod'&&w===null?'#392b07':'white'}">${no??(p.type==='drain'?'배':p.name==='센터'?'C':'·')}</span>`+(a!==null?`<span>${F(a,1)}</span>`:'')+(p.type==='drain'&&ground(p)!==null?`<span style="color:#94674c">석${F(ground(p),1)}</span>`:'')+(t!==null?`<span style="color:var(--purple);font-weight:700">T${F(t,2)}${isManual(p)?'*':''}</span>`:'')+v1342BadgeHTML(p)+(w!==null?`<span style="color:${color(w)};font-weight:700">${sign(w)}</span>`:'');const st=stageTarget(p,g);if(st!==null)b.innerHTML+=`<span style="color:#0f766e">층T${F(st,2)}</span>`;const q=grades.find(q=>q.p.id===p.id);if(q&&slope==='crown'){const arrow=(g.rotate?{left:'↑',right:'↓',bottom:'←',top:'→'}:{left:'←',right:'→',bottom:'↓',top:'↑'})[q.dir];b.innerHTML+=`<span class="grade-mark" style="color:${gradeColor(q)}">${q.grade!==null&&q.grade<0?'⚠':arrow} ${gradeLabel(q)}</span>`;b.parentElement.classList.add('grade-cell')}else b.parentElement.classList.remove('grade-cell')});if($('#count'))$('#count').textContent=`배수로 ${drains.filter(p=>rec[p.id]?.no).length}/${drains.length} · 철근 ${g.rods.filter(p=>rec[p.id]?.no).length}/${g.rods.length}`;if($('#choose'))$('#choose').innerHTML='<option value="">측정점 선택</option>'+g.points.map(p=>`<option value="${esc(p.id)}">${esc(pname(p))} · ${esc(p.name)}</option>`).join('')}
 function place(){shade.hidden=false;popup.hidden=false;popup.scrollTop=0;document.body.style.overflow='hidden'}function closePopup(){popup.hidden=true;shade.hidden=true;document.body.style.overflow='';sel='';markers();results();drainEditor();persist()}
 function choose(id,force=false){const g=geo(),p=find(id,g);if(!p)return;rec[id]??={};if(!rec[id].no){const used=new Set(g.points.map(q=>rec[q.id]?.no).filter(Boolean));let i=1;while(used.has(i))i++;rec[id].no=i;if(!force){markers();results();if(p.extra)drainEditor();persist();return}}const wasOpen=!popup.hidden;popupMode='measure';sel=id;draftNo=String(rec[id].no);focus=(p.type==='rod'&&v1342EntryMode()==='inspect')?'inspect':'actual';fresh=true;numberOpen=false;buildMeasure();updatePopup();if(!wasOpen)place()}
-function buildMeasure(){const p=find(sel);if(!p)return;$('#popbody').innerHTML=`<div class="row popup-head"><strong id="popTitle"></strong>${btn('✓ 입력 완료','done','','primary')}</div><div class="row"><small id="popDist"></small>${btn('번호 변경','number','','tiny')}</div><div id="numberWrap" class="two" ${numberOpen?'':'hidden'}><button data-focus="no" id="popNo" class="readout"></button>${btn('변경 적용','renumber')}</div><div class="v1342blk" data-v1342-blk="ground"><div class="v1342hd"><b>맨바닥 측량</b><small>물량·성토 기준</small></div><div class="two"><div><label>${p.type==='drain'?'안쪽 맨바닥(cm)':'맨바닥 실측(cm)'}</label><button class="readout" data-focus="actual" id="popActual"></button></div><div><label id="workLabel"></label><button class="readout" style="font-size:16px" data-focus="manualWork" id="popManual"></button></div></div>${p.type==='drain'?'<label>안쪽 석분 실측(cm)</label><button class="readout" data-focus="stone" id="popStone"></button>':''}</div><div class="v1342blk v1342ins" data-v1342-blk="inspect"><div class="v1342hd"><b>시공 후 덴바 검측</b><small>물량에 안 들어감</small></div><div class="two"><div><label>검측 스태프(cm)</label><button class="readout" data-focus="inspect" id="popInspect"></button></div><div class="metric"><small>목표 T 대비 오차</small><b id="popInspectErr"></b></div></div></div><div class="row"><small id="popAuto"></small>${btn('자동값 복귀','auto-work','','tiny')}</div><div class="two"><div class="metric"><small>최종 작업량</small><b id="popWork"></b></div><div class="metric"><small>${p.type==='rod'?'케이블타이 설치값':'목표 마감 스타프'}</small><b id="popTarget" style="color:#9333ea"></b></div></div><div class="row"><small id="keyLabel"></small><small>+성토 / −절토</small></div>`;$('#popfoot').innerHTML=`<div class="row">${btn('이전 번호','previous','','tiny')}${btn('다음 번호','next','','tiny')}${btn('기록 삭제','delete-point','','tiny')}</div>`}
-function updatePopup(){if(popupMode==='compare'){updateComparePopup();return}const g=geo(),p=find(sel,g);if(!p)return;const aw=autoWork(p,g),w=work(p,g),t=target(p,g),r=rec[sel];$('#popTitle').textContent=pname(p)+' · '+p.name;$('#popDist').textContent='긴쪽 '+F(dist(p,'long'),2)+'m / 짧은쪽 '+F(dist(p,'short'),2)+'m';$('#workLabel').textContent=isManual(p)?'수동 작업량 (터치 수정)':'자동 성토·절토 (터치 수정)';$('#popAuto').textContent='자동 '+wt(aw)+' · T '+F(design(p,g));$('#popWork').textContent=wt(w)+(isManual(p)?'*':'');$('#popWork').style.color=w===null?'#18251e':color(w);$('#popTarget').textContent=F(t)+'cm';const st=stageTarget(p,g);if(st!==null)$('#popTarget').textContent+=' / '+stageName()+' T'+F(st)+'cm';$('#popActual').textContent=String(r.actual??'')||'입력';if($('#popInspect'))$('#popInspect').textContent=String(r.inspect??'')||'입력';if($('#popInspectErr')){const _ii=v1342InspectInfo(p);const _e=$('#popInspectErr');_e.textContent=_ii?v1342ErrText(_ii.err):'—';_e.style.color=!_ii||_ii.err===null?'#5d6b65':_ii.ok?'#15803d':_ii.err>0?'#b45309':'#1d4ed8';}if($('#popStone'))$('#popStone').textContent=String(r.stone??'')||'입력';$('#popNo').textContent=draftNo;$('#popManual').textContent=r.manualWork!==undefined?String(r.manualWork)||wt(aw):fixed(p)!==null?(w===null?'목표 T 고정':wt(w)):wt(aw);popup.querySelectorAll('[data-focus]').forEach(b=>b.classList.toggle('active',b.dataset.focus===focus));$('#keyLabel').textContent=({no:'번호 입력',actual:'맨바닥 측량 입력 (물량 기준)',stone:'석분 실측 입력',manualWork:'작업량 직접 입력',inspect:'시공 후 덴바 검측 입력 (물량 제외)'})[focus]}
+function buildMeasure(){const p=find(sel);if(!p)return;$('#popbody').innerHTML=`<div class="row popup-head"><strong id="popTitle"></strong>${btn('✓ 입력 완료','done','','primary')}</div><div class="row"><small id="popDist"></small>${btn('번호 변경','number','','tiny')}</div><div id="numberWrap" class="two" ${numberOpen?'':'hidden'}><button data-focus="no" id="popNo" class="readout"></button>${btn('변경 적용','renumber')}</div><div class="v1342blk" data-v1342-blk="ground"><div class="v1342hd"><b>맨바닥 측량</b><small>물량·성토 기준</small></div><div class="two"><div><label>${p.type==='drain'?'안쪽 맨바닥(cm)':'맨바닥 실측(cm)'}</label><button class="readout" data-focus="actual" id="popActual"></button></div><div><label id="workLabel"></label><button class="readout" style="font-size:16px" data-focus="manualWork" id="popManual"></button></div></div>${p.type==='drain'?'<label>안쪽 석분 실측(cm)</label><button class="readout" data-focus="stone" id="popStone"></button>':''}</div><div class="v1342blk v1342ins" data-v1342-blk="inspect"><div class="v1342hd"><b>시공 후 덴바 검측</b><small>물량에 안 들어감</small></div><div class="two"><div><label>검측 스태프(cm)</label><button class="readout" data-focus="inspect" id="popInspect"></button></div><div class="metric"><small>목표 T 대비 오차</small><b id="popInspectErr"></b></div></div></div><div class="row"><small id="popAuto"></small>${btn('자동값 복귀','auto-work','','tiny')}</div><div class="two v1344row"><div class="metric"><small>최종 작업량</small><b id="popWork"></b></div><div class="v1344t"><label for="popTarget">${p.type==='rod'?'케이블타이 설치값':'목표 마감 스타프'}</label><button class="readout v1344tbtn" data-focus="manualTarget" id="popTarget"></button><small id="popTargetHint" class="v1344hint">터치 수정</small><small id="popStageTarget" class="v1344stage" hidden></small></div></div><div class="row"><small id="keyLabel"></small><small id="keySign">+성토 / −절토</small></div>`;$('#popfoot').innerHTML=`<div class="row">${btn('이전 번호','previous','','tiny')}${btn('다음 번호','next','','tiny')}${btn('기록 삭제','delete-point','','tiny')}</div>`}
+function updatePopup(){if(popupMode==='compare'){updateComparePopup();return}const g=geo(),p=find(sel,g);if(!p)return;const aw=autoWork(p,g),w=work(p,g),t=target(p,g),r=rec[sel];$('#popTitle').textContent=pname(p)+' · '+p.name;$('#popDist').textContent='긴쪽 '+F(dist(p,'long'),2)+'m / 짧은쪽 '+F(dist(p,'short'),2)+'m';$('#workLabel').textContent=manual(p)!==null?'수동 작업량 (터치 수정)':fixed(p)!==null?'목표 T 연동 (터치 수정)':'자동 성토·절토 (터치 수정)';$('#popAuto').textContent='자동 '+wt(aw)+' · T '+F(design(p,g));$('#popWork').textContent=wt(w)+(isManual(p)?'*':'');$('#popWork').style.color=w===null?'#18251e':color(w);$('#popTarget').textContent=F(t)+'cm';{const hEl=$('#popTargetHint');if(hEl){const fx=fixed(p)!==null;hEl.textContent=fx?'고정 · 터치 수정':'터치 수정';hEl.classList.toggle('on',fx)}}const st=stageTarget(p,g);const stEl=$('#popStageTarget');if(stEl){stEl.hidden=st===null;stEl.textContent=st===null?'':stageName()+' T'+F(st)+'cm';}$('#popActual').textContent=String(r.actual??'')||'입력';if($('#popInspect'))$('#popInspect').textContent=String(r.inspect??'')||'입력';if($('#popInspectErr')){const _ii=v1342InspectInfo(p);const _e=$('#popInspectErr');_e.textContent=_ii?v1342ErrText(_ii.err):'—';_e.style.color=!_ii||_ii.err===null?'#5d6b65':_ii.ok?'#15803d':_ii.err>0?'#b45309':'#1d4ed8';}if($('#popStone'))$('#popStone').textContent=String(r.stone??'')||'입력';$('#popNo').textContent=draftNo;$('#popManual').textContent=r.manualWork!==undefined?String(r.manualWork)||wt(aw):fixed(p)!==null?(w===null?'목표 T 고정':wt(w)):wt(aw);popup.querySelectorAll('[data-focus]').forEach(b=>b.classList.toggle('active',b.dataset.focus===focus));$('#keyLabel').textContent=({no:'번호 입력',actual:'맨바닥 측량 입력 (물량 기준)',stone:'석분 실측 입력',manualWork:'작업량 직접 입력',manualTarget:'최종 덴바 목표 T 입력 (스태프 cm)',inspect:'시공 후 덴바 검측 입력 (물량 제외)'})[focus];const ks=$('#keySign');if(ks)ks.textContent=focus==='manualTarget'?'목표 T · 작업량 자동':'+성토 / −절토'}
 function route(a,b,g){if(!a||!b||a.id===b.id)return[];const dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;return g.points.map(p=>({p,t:((p.x-a.x)*dx+(p.y-a.y)*dy)/q,cross:(p.x-a.x)*dy-(p.y-a.y)*dx})).filter(o=>Math.abs(o.cross)<1e-8&&o.t>=-1e-8&&o.t<=1+1e-8).sort((x,y)=>x.t-y.t).map(o=>o.p)}function segments(a,b,g){const ps=route(a,b,g);return ps.slice(1).map((p,i)=>({a:ps[i],b:p,dh:diff(ps[i],p,g),d:distance(ps[i],p,g),cum:diff(a,p,g)}))}
 function openDiff(from,to){const g=geo(),a=find(from,g),b=find(to,g);if(!a||!b||a.id===b.id)return;editA=from;editB=to;popupMode='compare';focus='difference';fresh=true;draftDiff=diff(a,b,g)===null?'':String(Number(diff(a,b,g).toFixed(4)));$('#popbody').innerHTML=`<div class="row popup-head"><strong>구간 목표 높이 차 수정</strong>${btn('✓ 적용','done','','primary')}</div><p>${esc(pname(a))} 고정 → ${esc(pname(b))} 변경</p><div class="two">${metric('시작점 T',F(target(a,g))+'cm')}${metric('구간 거리',F(distance(a,b,g))+'m')}</div><label>목표 높이 차(전)</label><button class="readout active" id="diffValue"></button><small>+ 내려감 / − 올라감 / 0 동레벨</small><div class="two" style="margin-top:5px"><div class="metric"><small>끝점 새 목표 T</small><b id="newTarget" style="color:#9333ea"></b></div><div class="metric"><small>끝점 새 작업량</small><b id="newWork"></b></div></div><small id="preview"></small>`;$('#popfoot').innerHTML=`<div class="row">${btn('취소','cancel','','tiny')}${btn('끝점 자동값 복귀','edit-auto','','tiny')}</div>`;updateComparePopup();place()}
 function updateComparePopup(){const g=geo(),a=find(editA,g),b=find(editB,g),d=num(draftDiff),ta=target(a,g),tb=d===null||ta===null?null:ta+d,dd=distance(a,b,g),wb=ground(b)===null||tb===null?null:ground(b)-tb;$('#diffValue').textContent=draftDiff||'입력';$('#newTarget').textContent=F(tb)+'cm';$('#newWork').textContent=wt(wb);$('#newWork').style.color=wb===null?'#18251e':color(wb);$('#preview').textContent=ta===null?'시작점 목표 스타프를 먼저 산출하세요.':d===null?'높이 차를 입력하세요.':tb<0?'목표 스타프 입력을 확인하세요.':'구간 '+stepLabel(d)+' · 구배 '+F(dd>0?Math.abs(d)/dd:null,3)+'%'+(ground(b)===null?' · 미측정, 목표값만 적용':'')}
 function applyDiff(){const g=geo(),a=find(editA,g),b=find(editB,g),d=num(draftDiff),ta=target(a,g);if(!a||!b||a.id===b.id||d===null||ta===null||ta+d<0)return;rec[b.id]??={};rec[b.id].manualTarget=String(Number((ta+d).toFixed(8)));delete rec[b.id].manualWork;closePopup()}
-function raw(){if(popupMode==='compare')return draftDiff;if(focus==='no')return draftNo;if(focus==='manualWork'&&rec[sel]?.manualWork===undefined){const w=work(find(sel),geo());return w===null?'':String(Number(w.toFixed(4)))}return String(rec[sel]?.[focus]??'')}
-function write(s){if(popupMode==='compare'){draftDiff=s;return}if(focus==='no'){draftNo=s;return}if(!sel)return;if(focus==='manualWork'){delete rec[sel].manualTarget;rec[sel].manualWork=s}else rec[sel][focus]=s}
+function raw(){if(popupMode==='compare')return draftDiff;if(focus==='no')return draftNo;if(focus==='manualWork'&&rec[sel]?.manualWork===undefined){const w=work(find(sel),geo());return w===null?'':String(Number(w.toFixed(4)))}if(focus==='manualTarget'&&rec[sel]?.manualTarget===undefined){const t=target(find(sel),geo());return t===null?'':String(Number(t.toFixed(4)))}return String(rec[sel]?.[focus]??'')}
+function write(s){if(popupMode==='compare'){draftDiff=s;return}if(focus==='no'){draftNo=s;return}if(!sel)return;if(focus==='manualWork'){delete rec[sel].manualTarget;rec[sel].manualWork=s}else if(focus==='manualTarget'){delete rec[sel].manualWork;rec[sel].manualTarget=s}else rec[sel][focus]=s}
 function keypad(key){if(popup.hidden)return;let s=raw(),signed=popupMode==='compare'||focus==='manualWork';if(key==='clear')s='';else if(key==='back')s=s.slice(0,-1);else if(key==='minus'){if(!signed)return;s=fresh?'-':s.startsWith('-')?s.slice(1):'-'+s}else if(key==='.'){if(focus==='no')return;if(fresh)s='0';if(!s.includes('.'))s+=(s===''||s==='-'?'0':'')+'.'}else{if(fresh)s='';if(s.length<12)s+=key}fresh=false;write(s);updatePopup();if(popupMode==='measure'&&focus!=='no')persist()}
 function renumber(){const nn=num(draftNo);if(!sel||!Number.isInteger(nn)||nn<1||nn>9999)return;const other=model().points.find(p=>p.id!==sel&&rec[p.id]?.no===nn);if(other)rec[other.id].no=rec[sel].no;rec[sel].no=nn;draftNo=String(nn);numberOpen=false;focus='actual';fresh=true;buildMeasure();updatePopup();persist()}
 function compare(){const host=$('#compare');if(!host)return;const g=geo(),ps=g.points;if(!find(aId,g))aId=(g.rods.find(p=>p.name==='센터')||g.rods[0]||drains[5]).id;if(!find(bId,g)||aId===bId)bId=ps.find(p=>p.id!==aId).id;const a=find(aId,g),b=find(bId,g),ss=segments(a,b,g),path=route(a,b,g),d=distance(a,b,g),dh=diff(a,b,g),ad=actualDiff(a,b);const W=258,Ht=g.rotate?310:225,X=p=>51+W*screen(p,g).sx,Y=p=>31+Ht*screen(p,g).sy,L=g.rotate?g.W:g.L,V=g.rotate?g.L:g.W,rad=Math.max(3,Math.min(11,108/(g.rotate?g.ny+1:g.nx+1),130/(g.rotate?g.nx+1:g.ny+1)));let svg=`<svg viewBox="0 0 360 ${Ht+63}" aria-label="구간별 높이 차 비교"><rect x="51" y="31" width="${W}" height="${Ht}" fill="#89988b" fill-opacity=".12" stroke="#78909c" stroke-width="4"/><text x="180" y="15" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'왼쪽':'상단'} 배수로 · ${F(L)}m</text><text x="180" y="${Ht+54}" text-anchor="middle" font-size="11" fill="currentColor">${g.rotate?'오른쪽':'하단'} 배수로 · ${F(L)}m</text><text x="13" y="${31+Ht/2}" transform="rotate(-90 13 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'하단':'왼쪽'} ${F(V)}m</text><text x="347" y="${31+Ht/2}" transform="rotate(90 347 ${31+Ht/2})" text-anchor="middle" font-size="10" fill="currentColor">${g.rotate?'상단':'오른쪽'} ${F(V)}m</text>`;for(const s of ss){const x1=X(s.a),y1=Y(s.a),x2=X(s.b),y2=Y(s.b),len=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/len,uy=(y2-y1)/len,ex=x2-ux*(rad+3),ey=y2-uy*(rad+3),sx=x1+ux*(rad+2),sy=y1+uy*(rad+2),c=stepColor(s.dh);svg+=`<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${ex-6*ux+3*uy} ${ey-6*uy-3*ux}L${ex} ${ey}L${ex-6*ux-3*uy} ${ey-6*uy+3*ux}" stroke="${c}" stroke-width="1.7" fill="none"/>`}
@@ -16144,7 +16154,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.43',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.44',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -17103,7 +17113,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.43';
+const V1332_VER = '13.44';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17582,11 +17592,20 @@ v139MeasureTableHTML = function () {
     const staff = p.type === 'drain' ? actual(p) : ground(p);
     /* V13.41: 바닥(전)은 순수 맨바닥 측량만 — 배수판 상단 높이를 바닥으로 쓰지 않는다. */
     const gv = (() => { try { return v1332GroundHeight(p); } catch (err) { return null; } })();
-    const target = (() => { try { return v1332Design(p.x, p.y, g); } catch (err) { return null; } })();
+    /* V13.44: 지점 입력 창에서 최종 덴바 목표 T(rec.manualTarget)를 고쳤으면 표도 그 값으로 —
+       목표(전) = 기준 스태프 − 목표 T(스태프 cm). 기준(0레벨)이 없으면 설계면 값 그대로. */
+    const target = (() => {
+      try {
+        const mt = fixed(p);
+        if (mt !== null && ref !== null) return ref - mt;
+        return v1332Design(p.x, p.y, g);
+      } catch (err) { return null; }
+    })();
     if (staff === null && gv === null && target === null) return;
     const fill = gv === null || target === null ? null : target - gv;
     const ii = (() => { try { return v1342InspectInfo(p); } catch (err) { return null; } })();
-    rows.push({ p, staff, ground: gv, target, fill, inspect: ii ? ii.inspect : null, err: ii ? ii.err : null, ok: !!(ii && ii.ok) });
+    rows.push({ p, staff, ground: gv, target, fill, manual: fixed(p) !== null,
+      inspect: ii ? ii.inspect : null, err: ii ? ii.err : null, ok: !!(ii && ii.ok) });
   };
   v1332DrainList(g).forEach((p) => add(p));
   (g.rods || []).forEach((p) => { if (rec[p.id]?.no || ground(p) !== null) add(p); });
@@ -17595,14 +17614,14 @@ v139MeasureTableHTML = function () {
     <td>${esc(pname(r.p))}${r.p.type === 'rod' ? ' ' + esc(r.p.name) : ''}</td>
     <td>${r.staff === null ? '—' : F(r.staff, 1)}</td>
     <td>${r.ground === null ? '—' : (r.ground >= 0 ? '+' : '') + F(r.ground, 1)}</td>
-    <td>${r.target === null ? '—' : (r.target >= 0 ? '+' : '') + F(r.target, 1)}</td>
+    <td>${r.target === null ? '—' : (r.target >= 0 ? '+' : '') + F(r.target, 1)}${r.manual ? '<b style="color:#9333ea">*</b>' : ''}</td>
     <td><b style="color:${r.fill === null ? 'var(--muted)' : r.fill > 0 ? 'var(--red)' : '#2563eb'}">${r.fill === null ? '—' : wt(r.fill)}</b></td>
     <td>${r.inspect === null ? '—' : `<span class="v1342bdg${r.ok ? '' : ' bad'}" style="background:${r.ok ? '#15803d' : '#c2410c'}">${F(r.inspect, 1)}</span>${r.err === null ? '' : ` <small style="color:${r.ok ? '#15803d' : r.err > 0 ? '#b45309' : '#1d4ed8'};font-weight:800">${v1342ErrShort(r.err)}</small>`}`}</td>
   </tr>`).join('');
   return `<div class="v139-mtable" data-v139-mtable>
     <div class="v139-bhead"><b>덴바 실측 ↔ 목표 마감면</b><small>전 = 배수판 0레벨 기준 · 스태프는 클수록 낮음 · 검측 = 시공 후 케이블타이 실측</small></div>
     <div class="scroll"><table><thead><tr><th>측정점</th><th>스태프</th><th>바닥(전)</th><th>목표(전)</th><th>성토</th><th>검측</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="v139-src">바닥 = 기준 스태프 ${ref === null ? '—' : F(ref, 1)} − 맨바닥 스태프(철근 지반 · 배수로 안쪽 석분). 배수판 상단 높이는 바닥이 아닙니다. 목표 = ⑥ 배수판 접점 → ④ 센터 곡선. 성토 = 목표 − 바닥. 예) 마감 센터 +27전 · 센터 바닥 −10전 → 성토 37전. <b>검측(시공 후 케이블타이)은 물량 계산에 넣지 않습니다.</b>${v1342InspectNote()}${v1341SurveyNote()}</p>
+    <p class="v139-src">바닥 = 기준 스태프 ${ref === null ? '—' : F(ref, 1)} − 맨바닥 스태프(철근 지반 · 배수로 안쪽 석분). 배수판 상단 높이는 바닥이 아닙니다. 목표 = ⑥ 배수판 접점 → ④ 센터 곡선. 성토 = 목표 − 바닥. <b>목표 옆 *</b> = 지점 입력 창에서 직접 고친 최종 덴바 목표 T. 예) 마감 센터 +27전 · 센터 바닥 −10전 → 성토 37전. <b>검측(시공 후 케이블타이)은 물량 계산에 넣지 않습니다.</b>${v1342InspectNote()}${v1341SurveyNote()}</p>
   </div>`;
 };
 
@@ -17658,7 +17677,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
 /* V13.41 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 바닥 측량·평균·성토를 읽는다) */
 window.__FM1341 = {
-  version: '13.43',
+  version: '13.44',
   survey() {
     const S = v1332Samples(geo());
     return { mode: S.mode, mean: S.mean === undefined ? null : S.mean, n: S.length,
@@ -17695,7 +17714,7 @@ window.__FM1341 = {
    ㉰ 입력: ⑥ 상단 [맨바닥 측량] [시공 후 덴바 검측] 과 지점 입력 창의 두 블록.
    ㉱ 표시: ⑥ 평면도 셀 `검105` 배지(목표 T 대비 오차) · ⑥ 덴바 표 검측 열.
    기존 계산식·저장 구조(actual/stone/pb)·화면 구성은 바꾸지 않고 칸과 표시만 더한다. */
-const V1342_VER = '13.43';
+const V1342_VER = '13.44';
 const V1342_TOL = 0.5;   /* 허용 오차(전) — 케이블타이 ±5mm */
 
 function v1342EntryMode() { return v.v1342mode === 'inspect' ? 'inspect' : 'ground'; }
@@ -17793,7 +17812,7 @@ document.addEventListener('click', (e) => {
 
 /* V13.42 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1342 = {
-  version: '13.43',
+  version: '13.44',
   entryMode() { return v1342EntryMode(); },
   setMode(m) { return v1342SetEntryMode(m); },
   info(id) {
@@ -17833,6 +17852,56 @@ window.__FM1342 = {
   },
 };
 
+/* ===================== V13.44 모듈 — 최종 덴바 목표 T 직접 수정
+   지점 입력 창의 [케이블타이 설치값 / 목표 마감 스타프] 를 터치하면 focus='manualTarget' 이 되고,
+   키패드가 rec[id].manualTarget(목표 T 스태프 cm)에 바로 쓴다. 작업량(manualWork)과는
+   마지막에 만진 하나만 남는다 — write() 가 서로를 지운다.
+   작업량 = 맨바닥 − target() 이므로 목표 T 를 고치면 성토·절토·②물량·⑥표·⑧입체면도가
+   같은 값으로 다시 계산된다(저장·동기화는 기존 snapshot 경로 그대로). */
+const V1344_VER = '13.44';
+
+/* V13.44 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
+window.__FM1344 = {
+  version: V1344_VER,
+  point(id) {
+    const g = geo();
+    const p = (g.points || []).find((q) => q.id === id) || null;
+    if (!p) return { id, found: false };
+    let t = null, w = null;
+    try { t = target(p, g); } catch (err) { t = null; }
+    try { w = work(p, g); } catch (err) { w = null; }
+    const r = rec[id] || {};
+    return { id, found: true, name: pname(p), type: p.type, target: t, work: w,
+      manualTarget: r.manualTarget === undefined ? null : String(r.manualTarget),
+      manualWork: r.manualWork === undefined ? null : String(r.manualWork),
+      fixed: fixed(p), isManual: isManual(p), design: design(p, g), ground: ground(p) };
+  },
+  focus() { return popup.hidden ? '' : focus; },
+  rawFor(f) { const keep = focus; if (f) focus = f; let out = null; try { out = raw(); } catch (err) { out = null; } focus = keep; return out; },
+  setTarget(id, val) {
+    rec[id] ??= {};
+    delete rec[id].manualWork;
+    rec[id].manualTarget = String(val);
+    try { markers(); } catch (err) { /* ignore */ }
+    try { results(); } catch (err) { /* ignore */ }
+    try { persist(); } catch (err) { /* ignore */ }
+    return this.point(id);
+  },
+  clear(id) {
+    clearManual(id);
+    try { markers(); } catch (err) { /* ignore */ }
+    try { results(); } catch (err) { /* ignore */ }
+    try { persist(); } catch (err) { /* ignore */ }
+    return this.point(id);
+  },
+  targets() {
+    const g = geo();
+    return (g.points || []).filter((p) => rec[p.id] && (rec[p.id].manualTarget !== undefined || rec[p.id].manualWork !== undefined))
+      .map((p) => ({ id: p.id, name: pname(p), manualTarget: rec[p.id].manualTarget === undefined ? null : String(rec[p.id].manualTarget),
+        manualWork: rec[p.id].manualWork === undefined ? null : String(rec[p.id].manualWork) }));
+  },
+};
+
 /* ===================== V13.36 모듈 ===================== */
 /* ===================== V13.36 기준 통일 · 오프셋 안내 · 물량 안전화
    ① 캐시: v1332Key 에 ⑥ 배수판 높이(board)·낮춤(drop) 4방향을 넣었다(위 수정) — 값이 바뀌면 다시 계산.
@@ -17845,7 +17914,7 @@ window.__FM1342 = {
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.43';
+const V1336_VER = '13.44';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -18162,7 +18231,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.43';
+const V1337_VER = '13.44';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -18219,7 +18288,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.43';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.44';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -18228,7 +18297,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.43'};
+version:'13.44'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -21314,7 +21383,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.43 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.44 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -24417,6 +24486,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.44', d: '2026-12-13', t: '지점 입력에서 최종 덴바 목표 T를 터치 수정 · 성토·절토와 한쪽만 만져도 자동 연동',
+      li: ['지점 입력 창 아래 **[케이블타이 설치값 / 목표 마감 스타프]** 카드가 이제 터치 입력이다 — 숫자 키패드로 최종 덴바 목표 T(스태프 cm)를 그대로 고친다(예: 142.75 → 144)',
+        '**최종 덴바(목표 T)** 를 고치면 **최종 작업량 · 성토·절토**가 `작업량 = 맨바닥 − 목표 T` 로 즉시 다시 계산되고, 반대로 **성토·절토**를 고치면 목표 T 가 그 값에 맞춰 바뀐다 — 지점마다 **마지막에 만진 하나**만 남는다',
+        '고친 지점은 평면도 셀에 `T144*` 처럼 별표가 붙고, ⑥ 덴바 표 · ② 물량·차량 · ⑧ 입체면도 · 시공 후 검측의 목표 T 대비 오차가 모두 같은 목표 T 로 다시 계산된다',
+        '[자동값 복귀] 는 목표 T 수정과 작업량 수정을 함께 지워 설계값으로 돌아간다',
+        '맨바닥 측량 · 검측 칸 · 석분 실측 · 기존 계산식과 디자인은 그대로다'] },
     { v: 'V13.43', d: '2026-12-12', t: '적은 측량은 기준 배수판-센터 바닥만 · 전체 설계 물량과 평균 성토 일치',
       li: ['철근을 80% 미만만 찍은 **적은 측량**이면, 운동장 전체 바닥을 **측량된 센터 철근의 맨바닥 값 하나**로 잡는다 — 7번처럼 외곽에서 찍은 철근은 평균에 섞지 않는다(센터 값이 없을 때만 나머지 맨바닥 평균)',
         '예) 기준 배수판 132(0전) · 센터 142(−10전) · 7번 136(−4전)이면 바닥은 평균 −7전이 아니라 **센터 −10전** — 센터 성토 27 −(−10) = **37전**',
@@ -24636,7 +24711,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.43</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.44</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -25785,7 +25860,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.43';
+  const VERSION = '13.44';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -26156,7 +26231,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.43',
+  version: '13.44',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -26193,7 +26268,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.43',
+  version: '13.44',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -26231,7 +26306,7 @@ window.__FM1339 = {
 };
 /* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
 window.__FM1340 = {
-  version: '13.43',
+  version: '13.44',
   screen: () => document.documentElement.dataset.fmScreen || '',
   layout: () => {
     const q = (s) => {
