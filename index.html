@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.44</title>
+<title>운동장 종합관리 V13.45</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2589,7 +2589,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.44</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.45</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -4777,7 +4777,12 @@ function v135Blend(x, y, g, P) {
   const hy = v135AxisH(y, cy, W, P.dirs.bottom, P.dirs.top, P.center);
   const ax = Math.abs(2 * x - 1), ay = Math.abs(2 * y - 1);
   if (ax + ay < 1e-9) return P.center;
-  const kx = ax / (ax + ay);
+  /* V13.45: 가중치를 ax/(ax+ay) → ax²/(ax²+ay²) 로.
+     예전 선형 비율은 |2x-1| = |2y-1| 대각선과 중심선(x=½·y=½)에서 기울기가 툭 바뀌어
+     (C¹ 불연속) 3D 높이맵·등고선이 텐트/나비 능선으로 뾰족하게 꺾였다.
+     제곱 비율은 같은 0.5·1 값을 유지하면서 대각선에서 매끄럽게 넘어간다(C¹).
+     중심선(x=½, y=½)과 변·센터 값은 예전과 똑같다(그 선에서는 가중치가 1/0). */
+  const kx = (ax * ax) / (ax * ax + ay * ay);
   return P.center + (hx - P.center) * kx + (hy - P.center) * (1 - kx);
 }
 
@@ -12808,19 +12813,33 @@ function v1312EdgeCorr(x, y, g, Q) {
   const ex = dx >= 0 ? 1 - cx : cx, ey = dy >= 0 ? 1 - cy : cy;
   const sx = Math.abs(dx) / Math.max(1e-9, ex), sy = Math.abs(dy) / Math.max(1e-9, ey);
   if (Math.max(sx, sy) < 1e-9) return 0;
-  const side = sx >= sy ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'bottom' : 'top');
+  /* ---------------- V13.45: 변 하나를 골라 쓰지 않고 두 방향 보정을 부드럽게 섞는다
+     예전에는 sx >= sy 로 왼/오른쪽 변, 아래/위 변 중 하나를 통째로 골랐다.
+     sx = sy 대각선에서 고르는 변이 툭 바뀌어, 변마다 배수판 높이가 다른 현장은
+     그 대각선을 따라 보정량이 계단처럼 꺾였다 — 3D 등고선이 뾰족하게 깨지던 원인.
+     이제 sx²·sy² 가중합으로 바꾼다: 변 위에서는 예전과 같은 1(완전 보정),
+     센터에서는 0, 대각선에서는 두 변 보정이 자연스럽게 반씩 섞인다. */
+  const mode = (Q && Q.__mode) || '';
+  const sxx = sx * sx, syy = sy * sy;
+  const tot = sxx + syy - sxx * syy;           /* = 1 - (1-sx²)(1-sy²) — 예전 (1-w) */
+  const ux = sxx * (1 - syy), uy = syy * (1 - sxx);
+  const den = ux + uy;
+  /* 모서리(sx=sy=1)에서는 두 가중치가 함께 0 — 예전과 같이 그 방향(가로) 보정을 그대로 쓴다. */
+  const wx = den > 1e-12 ? ux * tot / den : tot, wy = den > 1e-12 ? uy * tot / den : 0;
+  const sideX = dx < 0 ? 'left' : 'right', sideY = dy < 0 ? 'bottom' : 'top';
+  let out = 0;
   /* 미리보기에서 그 방향 높이를 직접 지정했으면 사용자가 정한 설계를 그대로 둔다(⑧ 개별 조절). */
-  if (v1312ManualH(side, Q, (Q && Q.__mode) || '')) return 0;
-  /* 보정은 '그 점에서 변으로 내려간 실제 위치'를 기준으로 한다(변 전체가 측정 접점을 지나게). */
-  const tEdge = (side === 'left' || side === 'right') ? y : x;
-  const e = v1312EdgeInterp(side, tEdge, g);
-  if (!e) return 0;
-  const bx = (side === 'left' || side === 'right') ? (side === 'left' ? 0 : 1) : x;
-  const by = (side === 'left' || side === 'right') ? y : (side === 'bottom' ? 0 : 1);
-  const bb = v135Blend(bx, by, g, Q);
-  if (bb === null) return 0;
-  const w = (1 - sx * sx) * (1 - sy * sy);
-  return (e.h - bb) * (1 - w);
+  if (wx > 1e-12 && !v1312ManualH(sideX, Q, mode)) {
+    const e = v1312EdgeInterp(sideX, y, g);
+    const bb = e ? v135Blend(sideX === 'left' ? 0 : 1, y, g, Q) : null;
+    if (e && bb !== null) out += (e.h - bb) * wx;
+  }
+  if (wy > 1e-12 && !v1312ManualH(sideY, Q, mode)) {
+    const e = v1312EdgeInterp(sideY, x, g);
+    const bb = e ? v135Blend(x, sideY === 'bottom' ? 0 : 1, g, Q) : null;
+    if (e && bb !== null) out += (e.h - bb) * wy;
+  }
+  return out;
 }
 
 /* 4방향 파라미터: 접점 = 낮춤 + 배수판 높이, 띄움 지점은 접점에서 시작(직접 입력 시 유지) */
@@ -12881,18 +12900,19 @@ v1310Surface = function (x, y, g, P) {
 };
 const v1312SurfaceHook = v135Surface;
 v135Surface = function (x, y, g, P) {
-  if (!v1310Basis()) return v1312SurfaceHook(x, y, g, P);
+  /* V13.45: 최종 덴바(수동 목표 T·작업량) 보정 곡면은 여기서 한 번만 더한다. */
+  if (!v1310Basis()) return v1345Apply(v1312SurfaceHook(x, y, g, P), x, y, g);
   return v1310Surface(x, y, g, P);
 };
 /* H(설계 높이)는 '적용된 설계'만 쓴다. ⑧ 미리보기(draft)는 H에 영향을 주지 않는다
    (V13.12 11항: 보기·미리보기 설정과 실제 설계·물량 분리). */
 const v1312HBase = H;
 H = function (x, y, g = geo()) {
-  if (!v1310Basis()) return v1312HBase(x, y, g);
+  if (!v1310Basis()) return v1345Apply(v1312HBase(x, y, g), x, y, g);
   let P = null;
   try { P = v135CfgParams(g); } catch (err) { P = null; }
   if (!P) { try { P = v135Params(g, 'site'); } catch (err) { P = null; } }
-  if (!P) return v1312HBase(x, y, g);
+  if (!P) return v1345Apply(v1312HBase(x, y, g), x, y, g);
   return v1310Surface(x, y, g, P);
 };
 
@@ -12941,6 +12961,13 @@ v1310CurveCheck = function (g = geo(), P) {
     if (edge > center + 1e-6) out.push({ k: d.k, bad: 'pool', text: `${d.name} 접점 ${F(edge)}전이 센터 ${F(center)}전보다 높아 물이 고입니다.` });
   });
   return out;
+};
+/* V13.45: 곡선 검증은 '보정 전 설계 곡면'을 본다 — 사용자가 고친 최종 덴바(보정 곡면) 때문에
+   센터 값이 달라 "센터와 곡선 끝이 다릅니다" 같은 경고가 뜨면 안 된다. */
+const v1345CurveBase = v1310CurveCheck;
+v1310CurveCheck = function (g, P) {
+  v1345Mute = (v1345Mute || 0) + 1;
+  try { return v1345CurveBase(g, P); } finally { v1345Mute--; }
 };
 
 /* ---------------------------------------------------------- 5. 시공 단계(성토·골재·석분) */
@@ -14678,6 +14705,8 @@ function v13151RawSig() {
 
 function v13151GridKey(g, P, nx, ny) {
   const parts = [nx, ny, g.L, g.W, g.cx, g.cy, g.inset, g.side, g.rise, g.ref, g.edgeMode, v13151RawSig(),v1324RodSig(g)];
+  /* V13.45: 최종 덴바 목표 T(manualTarget)·작업량(manualWork) 보정이 격자·평균·물길 캐시에 즉시 반영되게 */
+  try { parts.push('m' + v1345ManualSig(g.points || [])); } catch (err) { parts.push('m?'); }
   try {
     parts.push(v1312S().stage, v1312LayerSig(), v1312AggSig(), v1310S().offMode,
       Object.keys(v1312S().hManual || {}).sort().join('.'));
@@ -16154,7 +16183,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.44',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.45',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -17113,7 +17142,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.44';
+const V1332_VER = '13.45';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17363,6 +17392,161 @@ v1310Surface = function (x, y, g, P) {
   return v1332CommonDesign(x, y, q, P);
 };
 
+/* ===================== V13.45 최종 덴바 보정 곡면 =====================
+   현장에서 지점 입력 창(V13.44)으로 **최종 케이블타이 덴바(목표 T)** 나 **성토·절토(작업량)**를
+   고치면, 그 지점의 실제 덴바는 설계면보다 3~4전 높(낮)을 수 있다.
+   V13.44까지는 그 값을 ⑥ 표·평면도·작업량에만 썼고, ② 물량·차량과 ⑧ 입체면도는
+   ④ 구배·센터의 설계면만 썼다 — 그래서 석분량이 실제 덴바와 맞지 않았다.
+
+   여기서는 수정된 지점마다
+       delta(전) = (그 지점의 지금 설계 T) − (사용자가 고친 목표 T)
+   를 구해(양수 = 그만큼 더 높게 성토), 목표 마감면에 **보정 곡면**으로 더한다.
+   · 수정 지점이 하나도 없으면 보정값 0 — 기존 계산·기존 테스트와 100% 동일하게 동작한다.
+   · 수정 지점 위에서는 정확히 그 목표 T(설계 + delta)가 나온다.
+   · 수정하지 않은 지점(배수로·실측 지점)은 0 으로 고정해, 주변·배수판 경계로
+     자연스럽게 이어지게 한다 — 역거리 가중(v1345Bump)으로 두 지점 사이를 부드럽게 잇는다.
+   · 물량(v1332Design)·입체면도(v135Surface)·⑥ 표·설계 T(design/H)가 모두 같은 면을 쓴다.
+   배수판 0레벨 기준(ref)이 없는 현장은 스태프 cm ↔ 전 환산이 안 되므로 보정하지 않는다. */
+const V1345_VER = '13.45';
+var v1345Mute = 0;              /* 1 이상이면 보정값을 빼고 원 설계면만 계산(재귀 방지) */
+var v1345Memo = null;           /* { key, pts } — 수정 지점·0 기준점 목록 캐시 */
+
+/* 수동 수정(목표 T·작업량)이 바뀌면 캐시 키가 바뀌도록 — 지점 배열은 크기가 작다. */
+function v1345ManualSig(pts) {
+  let h = 0;
+  const list = pts || [];
+  for (let i = 0; i < list.length; i++) {
+    const r = rec[list[i].id];
+    if (!r) continue;
+    const a = r.manualTarget === undefined || r.manualTarget === null || r.manualTarget === '' ? 0 : Number(r.manualTarget) || 0;
+    const b = r.manualWork === undefined || r.manualWork === null || r.manualWork === '' ? 0 : Number(r.manualWork) || 0;
+    h = (h * 31 + Math.round(a * 100) * 7 + Math.round(b * 100) * 13 + i * 3) | 0;
+  }
+  return h;
+}
+
+/* 그 지점의 '지금 설계 T(스태프 cm)' — 보정 전 기준 */
+function v1345BaseT(p, g) {
+  const q = g || geo();
+  const ref0 = v1345RefOf(q);
+  if (!p || ref0 === null) return null;
+  let h = null;
+  v1345Mute++;
+  try { h = H(p.x, p.y, q); } finally { v1345Mute--; }
+  return h === null || h === undefined || !Number.isFinite(h) ? null : ref0 - h;
+}
+
+/* 지점 배열이 ref:null 로 넘어오는 곳(v1332Design)이 있어도 실제 0레벨 스태프를 찾아 쓴다. */
+function v1345RefOf(q) {
+  const r = q ? q.ref : null;
+  if (r !== null && r !== undefined && Number.isFinite(r)) return r;
+  try {
+    const v0 = reference();
+    return v0 === null || v0 === undefined || !Number.isFinite(v0) ? null : v0;
+  } catch (err) { return null; }
+}
+
+/* 수정 지점(delta) + 0 기준점(수정하지 않은 배수로·실측 지점) */
+function v1345Anchors(g) {
+  const q = g || geo();
+  const pts = q.points || [];
+  if (!v1345Memo) v1345Memo = { key: '', pts: null };
+  const basis = (() => { try { return v1332BasisMode(); } catch (err) { return ''; } })();
+  const ref0 = v1345RefOf(q);
+  const key = [q.L, q.W, q.cx, q.cy, q.inset, q.side, q.rise, ref0, q.edgeMode, basis,
+    pts.length, v1345ManualSig(pts)].join('|');
+  if (v1345Memo.key === key && v1345Memo.pts) return v1345Memo.pts;
+  const out = [];
+  const fixedIds = {};
+  if (ref0 !== null) {
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const r = rec[p.id];
+      if (!r) continue;
+      const mt = v139N(r.manualTarget);
+      const mw = v139N(r.manualWork);
+      if (mt === null && mw === null) continue;
+      const base = v1345BaseT(p, q);
+      if (base === null) continue;
+      const gv = ground(p);
+      const tgt = mt !== null ? mt : (gv === null ? null : gv - mw);
+      if (tgt === null || !Number.isFinite(tgt)) continue;
+      const d = base - tgt;                        /* +면 목표 T 가 낮다 = 더 높게 성토 */
+      if (!Number.isFinite(d) || Math.abs(d) < 0.005) continue;
+      out.push({ x: p.x, y: p.y, d });
+      fixedIds[p.id] = 1;
+    }
+  }
+  if (out.length) {
+    /* 0 기준점 = 배수로(경계) + 실측이 있는 지점. 손대지 않은 지점은 '설계 그대로'라는 뜻이므로
+       그 자리에서는 보정값 0 으로 잡아 두고, 그 사이를 역거리 가중으로 부드럽게 잇는다.
+       (번호만 등록하고 아직 안 잡은 지점은 기준점으로 싸지 않는다 — 보정이 종이처럼 국소화될 수 있다.) */
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (fixedIds[p.id]) continue;
+      let pbv = null;
+      try { pbv = v139N(v139State().pb[p.id]); } catch (err) { pbv = null; }
+      const isDrain = p.type === 'drain';
+      const meas = actual(p) !== null || ground(p) !== null || pbv !== null;
+      if (!isDrain && !meas) continue;
+      out.push({ x: p.x, y: p.y, d: 0 });            /* 손대지 않은 지점은 설계 그대로 */
+    }
+  }
+  v1345Memo = { key, pts: out };
+  return out;
+}
+
+/* 보정값(전) — 역거리 가중(1/d²). 수정 지점 위에서는 정확히 그 delta. */
+function v1345Bump(x, y, g) {
+  if (v1345Mute > 0) return 0;
+  const q = g || geo();
+  let A = null;
+  v1345Mute++;
+  try { A = v1345Anchors(q); } finally { v1345Mute--; }
+  if (!A || !A.length) return 0;
+  const L = q.L || 1, W = q.W || 1;
+  let sw = 0, sv = 0;
+  for (let i = 0; i < A.length; i++) {
+    const a = A[i];
+    const dx = (x - a.x) * L, dy = (y - a.y) * W;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < 1e-6) return a.d;                       /* 그 지점 위 = 그 목표 그대로 */
+    const w = 1 / d2;
+    sw += w; sv += w * a.d;
+  }
+  return sw > 0 ? sv / sw : 0;
+}
+
+/* 설계면 높이(전)에 보정값을 더한다 — null 은 그대로 */
+function v1345Apply(h, x, y, g) {
+  if (h === null || h === undefined || !Number.isFinite(h)) return h;
+  const b = v1345Bump(x, y, g);
+  return b === 0 ? h : h + b;
+}
+
+/* 화면·검증용 요약 */
+function v1345Info(g) {
+  const q = g || geo();
+  let A = null;
+  v1345Mute++;
+  try { A = v1345Anchors(q); } finally { v1345Mute--; }
+  const ds = (A || []).filter((a) => a.d !== 0);
+  let mn = null, mx = null, sum = 0;
+  ds.forEach((a) => {
+    if (mn === null || a.d < mn) mn = a.d;
+    if (mx === null || a.d > mx) mx = a.d;
+    sum += a.d;
+  });
+  return { n: ds.length, min: mn, max: mx, mean: ds.length ? sum / ds.length : null,
+    zero: (A || []).length - ds.length, anchors: (A || []).length };
+}
+
+/* 최종 v1310Surface — 물량·입체면도·④·⑥·H 가 모두 이 함수를 지난다(보정은 여기서 한 번만). */
+const v1345SurfaceBase = v1310Surface;
+v1310Surface = function (x, y, g, P) {
+  return v1345Apply(v1345SurfaceBase(x, y, g, P), x, y, g);
+};
+
 /* ---------------------------------------------------------- 3. 성토 모델(한 번 계산) */
 let v1332Memo = { key: '', M: null };
 function v1332Key(g) {
@@ -17579,6 +17763,9 @@ v1328HeightLabel = function (info) {
   }
   const _ins = (() => { try { return v1342Counts(); } catch (err) { return { n: 0 }; } })();
   if (_ins.n) bits.push(`시공 후 검측 ${_ins.n}곳(물량 제외)`);
+  /* V13.45: 최종 덴바 목표 T·작업량을 고친 지점이 있으면 그만큼 목표 마감면을 올려 잡았다는 것을 보인다. */
+  const _v45 = (() => { try { return v1345Info(hi && hi.g ? hi.g : null); } catch (err) { return null; } })();
+  if (_v45 && _v45.n) bits.push(`최종 덴바 보정 ${_v45.n}곳(${_v45.min >= 0 ? '+' : '−'}${F(Math.abs(_v45.min))}~${_v45.max >= 0 ? '+' : '−'}${F(Math.abs(_v45.max))}전)`);
   if (v1332BasisMode() === 'local') bits.push('방향별 배수판 접점(V13.12)');
   return bits.join(' · ');
 };
@@ -17677,7 +17864,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
 /* V13.41 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 바닥 측량·평균·성토를 읽는다) */
 window.__FM1341 = {
-  version: '13.44',
+  version: '13.45',
   survey() {
     const S = v1332Samples(geo());
     return { mode: S.mode, mean: S.mean === undefined ? null : S.mean, n: S.length,
@@ -17714,7 +17901,7 @@ window.__FM1341 = {
    ㉰ 입력: ⑥ 상단 [맨바닥 측량] [시공 후 덴바 검측] 과 지점 입력 창의 두 블록.
    ㉱ 표시: ⑥ 평면도 셀 `검105` 배지(목표 T 대비 오차) · ⑥ 덴바 표 검측 열.
    기존 계산식·저장 구조(actual/stone/pb)·화면 구성은 바꾸지 않고 칸과 표시만 더한다. */
-const V1342_VER = '13.44';
+const V1342_VER = '13.45';
 const V1342_TOL = 0.5;   /* 허용 오차(전) — 케이블타이 ±5mm */
 
 function v1342EntryMode() { return v.v1342mode === 'inspect' ? 'inspect' : 'ground'; }
@@ -17812,7 +17999,7 @@ document.addEventListener('click', (e) => {
 
 /* V13.42 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1342 = {
-  version: '13.44',
+  version: '13.45',
   entryMode() { return v1342EntryMode(); },
   setMode(m) { return v1342SetEntryMode(m); },
   info(id) {
@@ -17858,7 +18045,7 @@ window.__FM1342 = {
    마지막에 만진 하나만 남는다 — write() 가 서로를 지운다.
    작업량 = 맨바닥 − target() 이므로 목표 T 를 고치면 성토·절토·②물량·⑥표·⑧입체면도가
    같은 값으로 다시 계산된다(저장·동기화는 기존 snapshot 경로 그대로). */
-const V1344_VER = '13.44';
+const V1344_VER = '13.45';
 
 /* V13.44 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1344 = {
@@ -17902,6 +18089,51 @@ window.__FM1344 = {
   },
 };
 
+/* ===================== V13.45 모듈 — 최종 덴바(수정 목표 T)를 목표 마감면·물량·입체면도에 반영
+   지점의 목표 T(manualTarget) 또는 작업량(manualWork)을 V13.44에서 고치면 그 지점의
+   delta = 설계 T − 목표 T (전, +면 더 높게) 만큼 ④·⑧ 설계면을 부드러운 보정 곡면으로 올린다.
+   수정 지점이 없으면 0 — 기존 계산과 완전히 같다. v1345Bump·v1345Anchors 위에 만든다. */
+/* V13.45 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
+window.__FM1345 = {
+  version: V1345_VER,
+  info() { return v1345Info(geo()); },
+  anchors() {
+    let A = null;
+    v1345Mute++;
+    try { A = v1345Anchors(geo()); } finally { v1345Mute--; }
+    return (A || []).map((a) => ({ x: a.x, y: a.y, d: a.d }));
+  },
+  deltas() {
+    const g = geo();
+    const out = [];
+    for (const p of (g.points || [])) {
+      const r = rec[p.id] || {};
+      const mt = v139N(r.manualTarget), mw = v139N(r.manualWork);
+      if (mt === null && mw === null) continue;
+      const base = v1345BaseT(p, g);
+      const gv = ground(p);
+      const tgt = mt !== null ? mt : (gv === null ? null : gv - mw);
+      out.push({ id: p.id, name: pname(p), designT: base, targetT: tgt,
+        delta: base === null || tgt === null ? null : base - tgt });
+    }
+    return out;
+  },
+  bump(x, y) { return v1345Bump(x, y, geo()); },
+  /* V13.45: 4방향 블렌딩(보정 전 설계 곡면) — 대각선이 C¹ 인지 검사하는 테스트용 */
+  blend(x, y) {
+    const g0 = geo();
+    const P0 = v1312ParamsBy(g0, v135Params(g0, 'draft'));
+    return v135Blend(x, y, g0, P0);
+  },
+  surface(x, y) { return v1310Surface(x, y, geo(), v135Params(geo(), 'draft')); },
+  height() {
+    const hi = v131HeightInfo();
+    const A = v131Area();
+    return { h: hi.h, T: A !== null && hi.h !== null ? A * hi.h / 100 : null, label: v1328HeightLabel(hi) };
+  },
+};
+
+
 /* ===================== V13.36 모듈 ===================== */
 /* ===================== V13.36 기준 통일 · 오프셋 안내 · 물량 안전화
    ① 캐시: v1332Key 에 ⑥ 배수판 높이(board)·낮춤(drop) 4방향을 넣었다(위 수정) — 값이 바뀌면 다시 계산.
@@ -17914,7 +18146,7 @@ window.__FM1344 = {
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.44';
+const V1336_VER = '13.45';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -18231,7 +18463,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.44';
+const V1337_VER = '13.45';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -18288,7 +18520,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.44';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.45';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -18297,7 +18529,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.44'};
+version:'13.45'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -21383,7 +21615,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.44 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.45 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -24486,6 +24718,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.45', d: '2026-12-13', t: '고친 최종 덴바(목표 T)를 목표 마감면·석분 물량·⑧ 입체면도에 반영 · 3D 대각선 능선 제거',
+      li: ['지점 입력 창에서 **최종 케이블타이 덴바(목표 T)** 또는 **성토·절토(작업량)**를 고치면, 이제 그 지점의 **목표 마감면**이 바뀐다 — 보정값 `delta = 설계 T − 고친 목표 T`(전, +면 더 높게 성토)를 주변으로 부드럽게 잇는 보정 곡면을 얹는다',
+        '그래서 **② 물량·차량(석분 루베·대수·평균 성토)** 과 **⑧ 입체면도·등고선·4방향 단면**, **⑥ 상단 물량 연동**, **④ 구배·센터** 가 모두 같은(고친) 목표 마감면으로 계산된다 — 지점의 `T144*` 처럼 별표가 붙은 값과 ② 물량이 이제 서로 맞는다',
+        '고치지 않은 지점(번호·실측이 있는 지점)은 설계 그대로 두므로, 수정 지점에서 배수판 경계까지 자연스럽게 이어진다. 수정 지점이 하나도 없으면 **기존 계산과 100% 똑같다**',
+        '기준 줄에 **"최종 덴바 보정 3곳(+1.0~+4.5전)"** 처럼 몇 곳을 얼마나 올렸는지 보인다(기본 0레벨 배수판이 없으면 스태프↔전 환산이 안 되어 보정하지 않는다)',
+        '**⑧ 입체면도 대각선이 뾰족하게 꺾이던 문제**를 고쳤다 — 방향 가중치를 `ax²/(ax²+ay²)` 로 매끄럽게(C¹) 바꾸고, 변 보정이 대각선에서 왼쪽/아래 변 사이를 툭 바꿔 고르던 것을 두 변 보정의 부드러운 가중합으로 바꿔 3D 높이맵·등고선이 둥글게 이어진다(중심선·접점·센터 값은 그대로)',
+        '기존 계산식·저장 구조·디자인은 그대로다(목표 T·작업량·검측 값 형식도 동일)'] },
     { v: 'V13.44', d: '2026-12-13', t: '지점 입력에서 최종 덴바 목표 T를 터치 수정 · 성토·절토와 한쪽만 만져도 자동 연동',
       li: ['지점 입력 창 아래 **[케이블타이 설치값 / 목표 마감 스타프]** 카드가 이제 터치 입력이다 — 숫자 키패드로 최종 덴바 목표 T(스태프 cm)를 그대로 고친다(예: 142.75 → 144)',
         '**최종 덴바(목표 T)** 를 고치면 **최종 작업량 · 성토·절토**가 `작업량 = 맨바닥 − 목표 T` 로 즉시 다시 계산되고, 반대로 **성토·절토**를 고치면 목표 T 가 그 값에 맞춰 바뀐다 — 지점마다 **마지막에 만진 하나**만 남는다',
@@ -24711,7 +24950,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.44</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.45</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -25860,7 +26099,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.44';
+  const VERSION = '13.45';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -26231,7 +26470,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.44',
+  version: '13.45',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -26268,7 +26507,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.44',
+  version: '13.45',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -26306,7 +26545,7 @@ window.__FM1339 = {
 };
 /* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
 window.__FM1340 = {
-  version: '13.44',
+  version: '13.45',
   screen: () => document.documentElement.dataset.fmScreen || '',
   layout: () => {
     const q = (s) => {
