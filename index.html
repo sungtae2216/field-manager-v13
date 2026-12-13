@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.48</title>
+<title>운동장 종합관리 V13.49</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2639,7 +2639,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.48</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.49</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -7237,16 +7237,28 @@ function v137Paint() {
   };
   const gapU = R.tg.explode && layers.length > 1 ? Math.max(0.6, spread * 0.05, thickTotal * 0.18) : 0;
   const stackBottom = thickTotal + gapU * Math.max(0, layers.length - 1);
-  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
-  const zLo = Zof(hmin - stackBottom), zHi = Zof(hmax);
-  for (const X of [-L / 2, L / 2]) for (const Y of [-W / 2, W / 2]) for (const Z of [zLo, zHi, 0]) {
-    const p = raw(X, Y, Z);
-    if (p.x < bx0) bx0 = p.x;
-    if (p.x > bx1) bx1 = p.x;
-    if (p.y < by0) by0 = p.y;
-    if (p.y > by1) by1 = p.y;
-  }
-  const fit = Math.min((cssW - Math.min(112, cssW * .22)) / Math.max(1e-6, bx1 - bx0), (cssH - 105) / Math.max(1e-6, by1 - by0));
+  /* V13.49: 옆에서(상하 0°) 볼 때 바탕면과 곡면 사이가 비어 얇은 선처럼 보이던 문제.
+     실제 높이·물량·저장값은 그대로 두고, 그리기에만 바탕 두께를 확보해 측면 벽을 세운다.
+     바탕 두께 = max(곡면 높낮이 차의 60%, 화면 14px) — 배율이 낮아도 블록으로 보인다. */
+  const bboxZ = (zl, zh) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const X of [-L / 2, L / 2]) for (const Y of [-W / 2, W / 2]) for (const Z of [zl, zh, 0]) {
+      const q = raw(X, Y, Z);
+      if (q.x < x0) x0 = q.x;
+      if (q.x > x1) x1 = q.x;
+      if (q.y < y0) y0 = q.y;
+      if (q.y > y1) y1 = q.y;
+    }
+    return { x0, x1, y0, y1 };
+  };
+  const fitOf = (bb) => Math.min((cssW - Math.min(112, cssW * .22)) / Math.max(1e-6, bb.x1 - bb.x0), (cssH - 105) / Math.max(1e-6, bb.y1 - bb.y0));
+  const sc0 = Math.max(1, fitOf(bboxZ(Zof(hmin - stackBottom), Zof(hmax)))) * C.zoom;
+  const baseVisH = Math.max(0, Math.max(spread * 0.6, 1400 / Math.max(1e-6, sc0 * exag)) - stackBottom);
+  let wallCount = 0;
+  const zLo = Zof(hmin - stackBottom - baseVisH), zHi = Zof(hmax);
+  const bb = bboxZ(zLo, zHi);
+  const bx0 = bb.x0, bx1 = bb.x1, by0 = bb.y0, by1 = bb.y1;
+  const fit = fitOf(bb);
   const sc = Math.max(1, fit) * C.zoom;
   const ox = cssW / 2 - ((bx0 + bx1) / 2) * sc + C.px * cssW;
   const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH - 12;
@@ -7388,6 +7400,36 @@ function v137Paint() {
         }
       });
     }
+  /* V13.49: 4개 외곽 변의 불투명 측면 벽(스커트) — 상단 곡면과 바탕면을 잇는다.
+     V13.24.1 '뒤쪽 변 숨기기'가 켜져 있으면 그 변은 그리지 않는다(깊이 정렬은 픽셀 z-버퍼). */
+  if (!R.tg.explode && !cad) {
+    const wallBase = displayStage === 'fill' ? V135_MAT.masa.color : topMat.color;
+    const wallCol = (h, f) => {
+      const u = v131Clamp((h - hmin) / spread, 0, 1);
+      return v1326RGB(v135Shade(hexOf(heat ? v137Heat(u) : v1316HeightTint(wallBase, u)), f));
+    };
+    const wallEdges = [
+      { side: 'bottom', n: nx, at: (i) => [i, 0], f: 0.76 },
+      { side: 'top', n: nx, at: (i) => [i, ny], f: 0.56 },
+      { side: 'left', n: ny, at: (j) => [0, j], f: 0.66 },
+      { side: 'right', n: ny, at: (j) => [nx, j], f: 0.86 },
+    ];
+    wallEdges.forEach((ed) => {
+      if (rear(ed.side)) return;
+      for (let i = 0; i < ed.n; i++) {
+        const q0 = ed.at(i), q1 = ed.at(i + 1);
+        const h0 = Hm[q0[1]][q0[0]], h1 = Hm[q1[1]][q1[0]];
+        const X0 = PX(q0[0]), Y0 = PY(q0[1]), X1 = PX(q1[0]), Y1 = PY(q1[1]);
+        const p0 = proj(X0, Y0, Zof(h0)), p1 = proj(X1, Y1, Zof(h1));
+        const p2 = proj(X1, Y1, zLo), p3 = proj(X0, Y0, zLo);
+        const cb = wallCol(hmin, ed.f);
+        addQuad([p0, p1, p2, p3], wallBase, null, (p0.d + p1.d + p2.d + p3.d) / 4,
+          [wallCol(h0, ed.f), wallCol(h1, ed.f), cb, cb], false);
+        wallCount++;
+      }
+    });
+  }
+
   } else if (R.tg.shade) {
     const f = 1;
     if (f < shMin) shMin = f;
@@ -7511,6 +7553,19 @@ function v137Paint() {
     ctx.beginPath();
     const paths=[['bottom',surf[0]],['top',surf[ny]],['left',surf.map(r=>r[0])],['right',surf.map(r=>r[nx])]];
     paths.forEach(([side,pts])=>{if(rear(side))return;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();});
+    ctx.restore();
+  }
+
+  /* V13.49: 바탕면 아래 모서리 — 측면 벽의 밑변을 또렷하게 */
+  if (!R.tg.explode && !cad && wallCount > 0) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(12,16,14,0.62)';
+    ctx.lineWidth = 1.1;
+    const bc = [proj(-L / 2, -W / 2, zLo), proj(L / 2, -W / 2, zLo), proj(L / 2, W / 2, zLo), proj(-L / 2, W / 2, zLo)];
+    [['bottom', 0, 1], ['right', 1, 2], ['top', 2, 3], ['left', 3, 0]].forEach(([side, a, b]) => {
+      if (rear(side)) return;
+      ctx.beginPath(); ctx.moveTo(bc[a].x, bc[a].y); ctx.lineTo(bc[b].x, bc[b].y); ctx.stroke();
+    });
     ctx.restore();
   }
 
@@ -8013,6 +8068,8 @@ function v137Paint() {
     boards: bpts, refId: v1317RefId(), legend: v1317LegendMode(),
     centerRel: !!R.tg.centerRel, flowDrop: !!R.tg.flowDrop, flowRows,
     labels: placed.length, ratio, layers: drawLayers.length, exploded: !!R.tg.explode,
+    /* V13.49: 측면 벽(스커트) — 그린 개수와 바탕면 높이(전) */
+    walls: wallCount, baseVisH, baseH: hmin - stackBottom - baseVisH,
     labelList: placed.map((l) => ({ text: l.text, x: Math.round(l.x), y: Math.round(l.y), size: l.size })),
   };
   /* V13.16: 캔버스 아래 컬러 범례(낮음=파랑 → 높음=주황) 실제 최저·최고 값 */
@@ -13191,8 +13248,20 @@ function v1312AggSig() {
 }
 let v1312SM = { key: '', m: null };
 function v1312StageModel(g, P) {
+  /* V13.49: ⑧ '성토' 보기는 ⑥ 평면도에서 측정한 실제 맨바닥(지반) 높이를 그린다.
+     사용자 지적(2026-12-14, IMG_9807·9808): 자재층 두께가 설정되지 않은 현장에서는
+     성토 = 목표 설계면 − 0 이 되어 석분 마감면과 똑같이(센터 16전) 보였다.
+     · 맨바닥 실측값이 있는 현장 → 성토 = 맨바닥 실측면(석분 포설 전) · 골재 = 맨바닥 + 골재
+     · 실측값이 하나도 없는 현장 → 예전처럼 설계면 − 자재층 fallback (안내 문구로 알린다)
+     계산 코어·물량·저장값은 그대로 — ⑧ 보기 전용이다. */
+  let gsamp = null;
+  try { gsamp = v1332Samples(g); } catch (err) { gsamp = null; }
+  const gSig = (gsamp && gsamp.length)
+    ? [gsamp.length, gsamp.mode || '', gsamp.line ? gsamp.line.axis + ':' + gsamp.line.at : '',
+      gsamp.map((p) => Number(p.b).toFixed(3)).join(',')].join(':')
+    : 'none';
   const key = [v1312Sig(), v1312LayerSig(), v1312AggSig(), P ? P.center : '', P ? P.thick : '',
-    P ? V135_DIRS.map((d) => P.dirs[d.k].off + '/' + P.dirs[d.k].h).join(',') : '', v1312S().stage, v1324RodSig(g)].join('|');
+    P ? V135_DIRS.map((d) => P.dirs[d.k].off + '/' + P.dirs[d.k].h).join(',') : '', v1312S().stage, v1324RodSig(g), gSig].join('|');
   if (v1312SM.key === key) return v1312SM.m;
   const info = v1312LayerInfo(g, P);
   const zones = v1312AggZones(g);
@@ -13208,8 +13277,15 @@ function v1312StageModel(g, P) {
   const design = (x, y) => v1310Surface(x, y, g, P);
   const fillDesign = v1324FillDesign(g,P,design);
   const aggAt = (x, y) => (zones && zones.length ? v1312AggAt(x, y, zones) : (aggT || 0));
+  /* V13.49: ⑥에서 측정한 순수 맨바닥면(0레벨·보정 반영) — 없으면 null */
+  const hasGround = !!(gsamp && gsamp.length);
+  const groundTop = (x, y) => {
+    if (!hasGround) return null;
+    const hh = v1332GroundAt(x, y, g, gsamp);
+    return Number.isFinite(hh) ? hh : null;
+  };
   const m = {
-    info, zones, dustT, aggT, aggZ, has,
+    info, zones, dustT, aggT, aggZ, has, hasGround, groundTop,
     fillTop(x, y) {
       const d = fillDesign(x, y);
       if (d === null) return null;
@@ -13223,6 +13299,16 @@ function v1312StageModel(g, P) {
       return this.fillTop(x, y);
     },
     aggHere: aggAt,
+    /* V13.49: ⑧ 화면이 쓰는 면 — 실측 맨바닥이 있으면 그 면(성토=맨바닥, 골재=맨바닥+골재).
+       fillTop·aggTop 은 ⑧ CAD 내보내기(성토 작업량)가 계속 쓰므로 그대로 둔다. */
+    fillViewTop(x, y) {
+      if (hasGround) { const hh = groundTop(x, y); if (hh !== null) return hh; }
+      return this.fillTop(x, y);
+    },
+    aggViewTop(x, y) {
+      if (hasGround) { const hh = groundTop(x, y); if (hh !== null) return hh + (aggAt(x, y) || 0); }
+      return this.aggTop(x, y);
+    },
   };
   v1312SM = { key, m };
   return m;
@@ -13232,7 +13318,7 @@ function v1312StageFn(g, P) {
   if (stage === 'dust') return null;
   const m = v1312StageModel(g, P);
   if (!m.has[stage]) return null;
-  return stage === 'agg' ? (x, y) => m.aggTop(x, y) : (x, y) => m.fillTop(x, y);
+  return stage === 'agg' ? (x, y) => m.aggViewTop(x, y) : (x, y) => m.fillViewTop(x, y);
 }
 function v1312WithSurface(fn, cb) {
   const base = v135Surface;
@@ -13322,13 +13408,17 @@ function v1312StageNote(g, P) {
   const m = v1312StageModel(g, P);
   if (stage === 'fill') {
     if (!m.has.fill) return { tone: 'warn', text: '성토 목표 설계값을 먼저 설정하세요.' };
-    if (!m.dustT && !m.info.agg && !(m.zones||[]).length) return {tone:'ok',text:'성토 예정면: ⑥ 철근 목표 덴바·수동 목표값과 설계면 기준. 자재층 미설정(골재·석분 차감 없음) · 시공 완료 실측면은 아닙니다.'};
-    return { tone: 'ok', text: `성토 예정면 = 목표 덴바 기준 설계면 − 자재층 ${F((m.dustT || 0) + (m.info.agg || 0), 1)}전 (석분 ${F(m.dustT, 1)} + 골재 ${F(m.info.agg, 1)})` };
+    if (m.hasGround) {
+      const c = m.fillViewTop(g.cx ?? 0.5, g.cy ?? 0.5);
+      return { tone: 'ok', text: `성토(맨바닥 실측면): ⑥ 맨바닥 실측 기준 (석분 포설 전)${c === null ? '' : ` · 센터 ${F(c, 1)}전`}` };
+    }
+    if (!m.dustT && !m.info.agg && !(m.zones||[]).length) return {tone:'ok',text:'바닥 실측값이 없어 성토 예정면(목표 덴바 기준 설계면 · 자재층 미설정)으로 표시합니다. ⑥에서 맨바닥을 측량하면 실측면으로 바뀝니다.'};
+    return { tone: 'ok', text: `바닥 실측값이 없어 설계면으로 표시 · 성토 예정면 = 목표 덴바 기준 설계면 − 자재층 ${F((m.dustT || 0) + (m.info.agg || 0), 1)}전 (석분 ${F(m.dustT, 1)} + 골재 ${F(m.info.agg, 1)})` };
   }
   if (stage === 'agg') {
     if (!m.has.agg) return { tone: 'warn', text: '골재 없음 · 포설된 골재 구역이나 자재층의 골재 두께가 없습니다. ② 물량·차량에서 골재를 적용하면 실제 구역만 표시합니다.' };
     const z = m.zones || [];
-    return { tone: 'ok', text: `골재 포설 구역 ${z.length}곳 · 평균 두께 ${F(m.aggZ, 1)}전 · 회색은 골재 미적용(성토면)` };
+    return { tone: 'ok', text: `골재 포설 구역 ${z.length}곳 · 평균 두께 ${F(m.aggZ, 1)}전${m.hasGround ? ' · 맨바닥 실측면 + 골재 두께' : ''} · 회색은 골재 미적용(${m.hasGround ? '맨바닥면' : '성토면'})` };
   }
   return { tone: 'ok', text: '최종 석분 마감면 · 실제 배수판 접점과 센터를 지나는 설계면' };
 }
@@ -13467,7 +13557,7 @@ function v1312LegendHTML(g, P) {
     items.push('<span><i style="background:#78705f"></i>골재 미적용(성토면)</span>');
     items.push(`<span><i style="background:#b7b0a6"></i>석분(위쪽, 숨김)</span>`);
   } else {
-    items.push('<span><i style="background:#8a7a5f"></i>성토 예정면</span>');
+    items.push(`<span><i style="background:#8a7a5f"></i>${m.hasGround ? '성토(맨바닥 실측면)' : '성토 예정면'}</span>`);
     items.push('<span><i style="background:#b7b0a6"></i>석분·골재(숨김)</span>');
   }
   items.push('<span><i style="background:#9aa0a6"></i>콘크리트 배수로(실측 높이)</span>');
@@ -13784,6 +13874,9 @@ window.__FM1312 = {
     const m = v1312StageModel(g, P);
     return {
       stage: v1312S().stage, hasFill: m.has.fill, hasAgg: m.has.agg,
+      hasGround: !!m.hasGround,
+      groundCenter: m.hasGround ? m.groundTop(g.cx ?? 0.5, g.cy ?? 0.5) : null,
+      viewCenter: m.fillViewTop(g.cx ?? 0.5, g.cy ?? 0.5),
       dust: m.dustT, agg: m.info.agg, aggZones: (m.zones || []).length, aggZ: m.aggZ,
       fillCenter: m.fillTop(g.cx ?? 0.5, g.cy ?? 0.5), aggCenter: m.aggTop(g.cx ?? 0.5, g.cy ?? 0.5),
       paintCenter: v1312PaintH(g.cx ?? 0.5, g.cy ?? 0.5, g, P),
@@ -16402,7 +16495,7 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
-  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.48',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
+  a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.49',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+a.join('')+'</svg>';
 }
 function v1322Options(mode){
@@ -17256,9 +17349,54 @@ document.addEventListener('click', (e) => {
   try { if (typeof toast === 'function') toast(`석분 다짐 여유 ${v1347LossPct()}% · 반입 물량을 다시 계산했습니다`); } catch (err) { /* ignore */ }
 });
 
+/* V13.49 검증용 API — ⑧ 시공 단계별 보기(성토=맨바닥 실측면·골재=맨바닥+골재)와
+   옆면(상하 0°) 측면 벽 개수를 읽는다. 앱 동작에는 쓰지 않는다. */
+window.__FM1349 = {
+  version: '13.49',
+  stage() {
+    const g = geo();
+    const P = v135Params(g, 'draft');
+    const m = v1312StageModel(g, P);
+    const fn = v1312StageFn(g, P);
+    const cx = g.cx ?? 0.5, cy = g.cy ?? 0.5;
+    const grid = v13151HeightGrid(g, P, 80, 80);
+    const at = (x, y) => (fn ? fn(x, y) : v135Surface(x, y, g, P));
+    return {
+      key: v1312S().stage, name: v1312StageName(), hasGround: !!m.hasGround,
+      groundCenter: m.hasGround ? m.groundTop(cx, cy) : null,
+      center: at(cx, cy), design: v135Surface(cx, cy, g, P), designCenter: P.center,
+      fillTop: m.fillTop(cx, cy), aggTop: m.aggTop(cx, cy),
+      zero: v1317Zero(g, P), hmin: grid.hmin, hmax: grid.hmax,
+      note: v1312StageNote(g, P).text, legend: v1312LegendHTML(g, P),
+    };
+  },
+  setStage(k) { return window.__FM1312.setStage(k); },
+  at(x, y) {
+    const g = geo();
+    const P = v135Params(g, 'draft');
+    const m = v1312StageModel(g, P);
+    const fn = v1312StageFn(g, P);
+    const nx = x === undefined ? (g.cx ?? 0.5) : x, ny = y === undefined ? (g.cy ?? 0.5) : y;
+    return {
+      hasGround: !!m.hasGround, ground: m.hasGround ? m.groundTop(nx, ny) : null,
+      fill: m.fillTop(nx, ny), agg: m.aggTop(nx, ny), fillView: m.fillViewTop(nx, ny),
+      aggView: m.aggViewTop(nx, ny), design: v135Surface(nx, ny, g, P),
+      stage: v1312S().stage, view: fn ? fn(nx, ny) : null,
+    };
+  },
+  groundAt(x, y) { return v1332GroundAt(x, y, geo()); },
+  walls() { return { walls: v137Last.walls || 0, baseVisH: v137Last.baseVisH || 0, baseH: v137Last.baseH }; },
+  dust() { return window.__FM1348.dust(); },
+  agg() { return window.__FM1348.agg(); },
+  center() { return window.__FM1348.center(); },
+  row(a) { return window.__FM1348.row(a); },
+  side(k) { return window.__FM1348.side(k); },
+  loss() { return window.__FM1348.loss(); },
+};
+
 /* V13.48 검증용 API — V13.47 API 를 그대로 이어받고, 바닥 감쇠 지수·다짐 여유를 함께 읽는다. */
 window.__FM1348 = {
-  version: '13.48',
+  version: '13.49',
   linePow() { return V1348_LINE_POW; },
   loss() { return window.__FM1347.loss(); },
   /* 다짐 여유 환산 — 테스트가 임의의 설계 물량을 앱과 같은 식으로 환산한다 */
@@ -17283,7 +17421,7 @@ window.__FM1348 = {
 
 /* V13.47 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1347 = {
-  version: '13.48',
+  version: '13.49',
   loss() { const L = v1347LossInfo(); return { pct: L.pct, src: L.src, explicit: L.explicit }; },
   setLoss(q) {
     v.dustLoss = String(q);
@@ -17462,7 +17600,7 @@ window.__FM1331 = {
    · hMode='design'은 바닥을 빼지 않고 설계면만 계산한다(도면 비교용).
    예) 기준 배수구 0 · 센터 바닥 −10 · 반대쪽 배수구 −20 · 마감 배수구 0 → 센터 +27
        → 센터 성토 37전, 반대쪽 배수구 성토 20전, 센터에 골재 20전이면 석분 17전. */
-const V1332_VER = '13.48';
+const V1332_VER = '13.49';
 const V1332_SAMPLE_N = 8;          /* 거리 가중에 쓰는 최근접 실측점 수 */
 const V1332_KERNEL = 0.25;         /* 1/max(K, d²) — 작을수록 실측점에 더 붙는다(m²) */
 
@@ -17800,7 +17938,7 @@ v1310Surface = function (x, y, g, P) {
      자연스럽게 이어지게 한다 — 역거리 가중(v1345Bump)으로 두 지점 사이를 부드럽게 잇는다.
    · 물량(v1332Design)·입체면도(v135Surface)·⑥ 표·설계 T(design/H)가 모두 같은 면을 쓴다.
    배수판 0레벨 기준(ref)이 없는 현장은 스태프 cm ↔ 전 환산이 안 되므로 보정하지 않는다. */
-const V1345_VER = '13.48';
+const V1345_VER = '13.49';
 var v1345Mute = 0;              /* 1 이상이면 보정값을 빼고 원 설계면만 계산(재귀 방지) */
 var v1345Memo = null;           /* { key, pts } — 수정 지점·0 기준점 목록 캐시 */
 
@@ -18260,7 +18398,7 @@ try { window.__FM1331.version = V1332_VER; } catch (err) { /* ignore */ }
 
 /* V13.41 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 바닥 측량·평균·성토를 읽는다) */
 window.__FM1341 = {
-  version: '13.48',
+  version: '13.49',
   survey() {
     const S = v1332Samples(geo());
     return { mode: S.mode, mean: S.mean === undefined ? null : S.mean, n: S.length,
@@ -18297,7 +18435,7 @@ window.__FM1341 = {
    ㉰ 입력: ⑥ 상단 [맨바닥 측량] [시공 후 덴바 검측] 과 지점 입력 창의 두 블록.
    ㉱ 표시: ⑥ 평면도 셀 `검105` 배지(목표 T 대비 오차) · ⑥ 덴바 표 검측 열.
    기존 계산식·저장 구조(actual/stone/pb)·화면 구성은 바꾸지 않고 칸과 표시만 더한다. */
-const V1342_VER = '13.48';
+const V1342_VER = '13.49';
 const V1342_TOL = 0.5;   /* 허용 오차(전) — 케이블타이 ±5mm */
 
 function v1342EntryMode() { return v.v1342mode === 'inspect' ? 'inspect' : 'ground'; }
@@ -18395,7 +18533,7 @@ document.addEventListener('click', (e) => {
 
 /* V13.42 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1342 = {
-  version: '13.48',
+  version: '13.49',
   entryMode() { return v1342EntryMode(); },
   setMode(m) { return v1342SetEntryMode(m); },
   info(id) {
@@ -18441,7 +18579,7 @@ window.__FM1342 = {
    마지막에 만진 하나만 남는다 — write() 가 서로를 지운다.
    작업량 = 맨바닥 − target() 이므로 목표 T 를 고치면 성토·절토·②물량·⑥표·⑧입체면도가
    같은 값으로 다시 계산된다(저장·동기화는 기존 snapshot 경로 그대로). */
-const V1344_VER = '13.48';
+const V1344_VER = '13.49';
 
 /* V13.44 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트용) */
 window.__FM1344 = {
@@ -18542,7 +18680,7 @@ window.__FM1345 = {
       (기본 0전 → 센터) 기준으로 통일하고, 그 방향 실측 배수판 높이는 회색 막대 +
      '실측 배수판 -20전' 보조 표기로만 분리한다. 카드 틀·레이아웃·디자인은 그대로 둔다.
    ⑥ v.fillBasis='flat' 은 V13.32 모델에 흡수된 죽은 분기다 — 남은 값을 'boards' 로 정리. */
-const V1336_VER = '13.48';
+const V1336_VER = '13.49';
 
 /* ---------------------------------------------------------- 0. 작은 토스트 */
 let v1336ToastEl = null;
@@ -18859,7 +18997,7 @@ try { window.__FM135.version = V1336_VER; } catch (err) { /* ignore */ }
       'boards'는 사용자가 버튼으로 고른 값이라 유지한다.
    ④ 성토 공식은 그대로: 성토 = 목표 마감면 + 바닥 빠른 깊이 − 실측 바닥(덴바).
       local이면 목표 마감면 자체가 배수판 높이를 따라 내려간다. */
-const V1337_VER = '13.48';
+const V1337_VER = '13.49';
 
 /* ⑧ 4방향 접점(양 기준 공통 표기) — 검증·안내용 */
 function v1337SideInfo(g, key) {
@@ -18916,7 +19054,7 @@ window.__FM1337 = {
   fillBasis() { return v.fillBasis === undefined ? '(미설정)' : v.fillBasis; },
 };
 
-window.__FM1331.version='13.48';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
+window.__FM1331.version='13.49';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
@@ -18925,7 +19063,7 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const info=v131HeightInfo();h=info?info.h:null;}catch(e){}
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
-version:'13.48'};
+version:'13.49'};
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -22052,7 +22190,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.48 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.49 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -25157,6 +25295,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.49', d: '2026-12-14', t: '⑧ 성토 보기 = ⑥ 맨바닥 실측면 · 골재 = 맨바닥+골재 · 옆면 측면 벽', 
+      li: ['⑧ [성토]를 누르면 ⑥ 평면도에서 측정한 실제 맨바닥(지반) 높이를 그립니다 — 자재층 두께를 넣지 않은 현장에서도 석분 마감면과 똑같이(센터 16전) 보이지 않고, 대전 내동중은 성토 센터 8전(2번 기준) · 석분 센터 16전으로 확연히 다르게 나옵니다',
+        '⑧ [골재]는 맨바닥 실측면 위에 포설된 골재 두께를 얹은 면(맨바닥 + 골재)으로 맞췄습니다 — 성토 → 골재 → 석분 순서로 높아집니다',
+        '⑧ 안내 문구·색 범례·최고·최저·센터 값이 고른 단계(성토/골재/석분)의 높이로 함께 바뀝니다',
+        '⑧ 입체면도·3D CAD 면도·높이맵을 옆에서(상하 0°) 볼 때 비어 보이던 4개 측면을 불투명 벽으로 채웠습니다 — 뒤쪽 등고선이 비치지 않고 블록처럼 보입니다(뒤쪽 변 숨기기 그대로)',
+        '맨바닥 측량값이 하나도 없는 현장은 예전처럼 설계면 − 자재층으로 표시하고 그 사실을 안내문에 적습니다',
+        ] },
     { v: 'V13.48', d: '2026-12-14', t: '② 석분 한 줄 측정 바닥 보정 · 석분·골재 다짐 여유 8% · 반입(주문) 물량 현실화',
       li: ['② 석분 물량: 철근이 한 줄(3열×1행)만 측정됐을 때 중앙 줄의 높은 맨바닥이 위·아래 빈 구역까지 넓게 끌려가 성토가 깎이던 문제를 고쳤습니다 — 줄 주변만 실측 바닥을 따르고 그 밖은 배수판 0전에서 채웁니다(대전 내동중 다짐 후 4.13전·93.4루베 → 6.46전·146.0루베)',
         '② 석분 다짐 여유 기본값 20% → 8% — 다짐 전(반입) 물량 = 설계 / (1−0.08). 대전 내동중 반입 158.7루베 = 17루베 10대',
@@ -25413,7 +25558,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.48</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.49</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -26562,7 +26707,7 @@ function openSiteQuickMemo(siteId) {
 
 const v1334Swipe = (() => {
   'use strict';
-  const VERSION = '13.48';
+  const VERSION = '13.49';
   const THRESH = 55;      /* 이만큼 밀면 동작 */
   const H_LOCK = 12;      /* 가로로 이만큼 움직이면 스와이프로 본다(롱프레스 400ms와 충돌 방지) */
   const V_LOCK = 14;
@@ -26933,7 +27078,7 @@ window.__FM1333 = {
 };
 /* V13.38 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 날짜별 상태·리스트 전용 달력을 읽고 심는다) */
 window.__FM1338 = {
-  version: '13.48',
+  version: '13.49',
   statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
   mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
   latestDate: (id) => latestSiteDate(State.sites.get(String(id))),
@@ -26970,7 +27115,7 @@ window.__FM1338 = {
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
-  version: '13.48',
+  version: '13.49',
   storeKey: FM1339_WIN_KEY,
   labels: FM1339_WIN_LABEL,
   current: () => fm1339WinSizeNow(),
@@ -27008,7 +27153,7 @@ window.__FM1339 = {
 };
 /* V13.40 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 계산기 폭·4열 배치·넘침을 읽는다) */
 window.__FM1340 = {
-  version: '13.48',
+  version: '13.49',
   screen: () => document.documentElement.dataset.fmScreen || '',
   layout: () => {
     const q = (s) => {
@@ -29275,7 +29420,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.48';
+  const VERSION = '13.49';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
