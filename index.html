@@ -20603,6 +20603,14 @@ function siteDayInfo(siteId, date) {
   return { idx: date ? uniq.indexOf(date) + 1 : 0, cumulative: uniq.length };
 }
 
+/* V13.46: 작업일지 화면의 '그 날짜 상태' — 현장 전체가 완료·취소면 날짜 칸이 남아 있어도 완료·취소로 읽는다. */
+function siteDayStatus(site, iso) {
+  if (!site) return '';
+  const whole = normStatus(site.status);
+  const st = siteStatusForDate(site, iso);
+  if ((whole === '완료' || whole === '취소') && st === '진행중') return whole;
+  return st;
+}
 function siteStage(site, stArg) {
   if (!site) return '—';
   const st = normStatus(stArg || site.status);
@@ -20637,7 +20645,7 @@ function logSummaryHTML(d) {
   const machineNames = (calc?.machines || []).map((m) => String(m.name || '').trim()).filter(Boolean);
   const chips = (arr) => arr.length ? arr.slice(0, 10).map((n) => `<span class="chip2">${esc(n)}</span>`).join('') : '<span class="muted">없음</span>';
   /* V13.46: 상태·일정은 '이 일지의 날짜' 기준(날짜별 상태 → 현장 전체). 최근 일정을 대표로 보여 준다. */
-  const dayStatus = site ? siteStatusForDate(site, d.date) : '';
+  const dayStatus = site ? siteDayStatus(site, d.date) : '';
   const planView = sitePlanView(site, d.date);
   return `<div class="log-sum" id="logSummary">
     <div class="row between"><h4>실시간 연동 요약</h4><small class="muted">입력하면 바로 갱신</small></div>
@@ -20737,7 +20745,7 @@ function renderLogStatus() {
   /* V13.46: 지나간 최초 등록일(planStart)을 크게 보여 주지 않고,
      선택한 날짜의 상태 + (그 날짜의 일정 → 없으면 가장 가까운) 일정을 대표로 보여 준다. */
   const date = /^\d{4}-\d{2}-\d{2}$/.test(String(U.date || '')) ? U.date : kstToday();
-  const st = siteStatusForDate(site, date);
+  const st = siteDayStatus(site, date);
   const whole = normStatus(site.status);
   const pv = sitePlanView(site, date);
   const info = siteDayInfo(site.siteId, date);
@@ -20823,7 +20831,7 @@ function renderLogEditor() {
     ${(() => {
       const s = siteOfD(d);
       if (!s) return '<div class="log-edit-status"><b>현장 미선택</b></div>';
-      const st = siteStatusForDate(s, d.date);
+      const st = siteDayStatus(s, d.date);
       return `<div class="log-edit-status" style="--st:${statusColor(st)}"><b>${esc(st)}</b><small>${esc(dateLong(d.date))} · ${esc(s.siteName)}</small></div>`;
     })()}
     <div class="sec-head"><h3>${isNew ? '새 작업일지' : '작업일지 수정'}</h3><span class="muted">${isNew ? '입력하면 자동 저장됩니다' : '수정 ' + esc(fmtStamp(d.updatedAt))}</span></div>
@@ -29277,6 +29285,7 @@ const v1346 = (() => {
     closeSheets: () => closeAllSheets(),
     autoPromoted: (id) => { const s = State.sites.get(String(id)); return s && s.autoPromoted ? clone(s.autoPromoted) : {}; },
     statusForDate: (id, iso) => siteStatusForDate(State.sites.get(String(id)), iso),
+    dayStatus: (id, iso) => siteDayStatus(State.sites.get(String(id)), iso),
     planView: (id, iso) => { const v = sitePlanView(State.sites.get(String(id)) || null, iso); return { ...v, set: undefined }; },
     noticeKey: (type, id, iso) => type + '|' + String(id) + '|' + iso,
     forcePromote: async (id, iso) => {
