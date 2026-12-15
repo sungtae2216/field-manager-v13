@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.52</title>
+<title>운동장 종합관리 V13.53</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -913,6 +913,65 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 /* 작업일지 상단 */
 .log-head-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .log-head-actions .btn{flex:1 1 30%;min-width:96px;min-height:36px;font-size:11.5px}
+/* ===== V13.53 ④ 단면도 터치 핸들 ===== */
+.v1353-h{touch-action:none;-webkit-user-select:none;user-select:none;cursor:ns-resize}
+/* V13.53: ④ 단면도도 평면도(#v131svg)와 같이 터치 드래그 중 화면 스크롤을 막는다 */
+#app.calc .v1315-secblock .v131-sec{touch-action:none;user-select:none;-webkit-user-select:none}
+.v1353-h .v1353-knob{fill:#38bdf8;stroke:#04160d;stroke-width:1.2}
+.v1353-h.v1353-hc .v1353-knob{fill:#fbbf24}
+.v1353-h.on .v1353-knob{fill:#a7f3d0;stroke:#0b2f22;stroke-width:1.6}
+.v1353-h .v1353-ring{fill:#38bdf8;fill-opacity:.16;stroke:#38bdf8;stroke-width:.8}
+.v1353-h.v1353-hc .v1353-ring{fill:#fbbf24;fill-opacity:.18;stroke:#fbbf24}
+.v1353-badge rect{fill:#0b1a13;stroke:#38bdf8;stroke-width:.9}
+.v1353-badge text{fill:#d7fbe8;font-size:9.5px;font-weight:800}
+.v1353-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:7px 9px;background:var(--input);border:1px solid var(--border);border-radius:10px}
+.v1353-chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#d8e8dd;padding:0}
+.v1353-chk input{width:19px;height:19px;accent-color:#19a966;margin:0}
+.v1353-bar-t{font-size:10.5px;color:var(--muted);flex:1 1 auto;min-width:0}
+.v1353-dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.v1353-dirs div{background:#0f1a15;border:1px solid var(--border);border-radius:8px;padding:5px 7px;font-size:10.5px;color:#cfe3d7}
+.v1353-dirs div b{font-size:11px;color:#bfe9d1;margin-right:4px}
+.v1353-dirs div span{font-weight:800}
+.v1353-dirs div i{font-style:normal;color:#8fc7ff;margin-left:4px}
+.v1353-dirhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px;font-size:10.5px;color:var(--muted)}
+.v1353-tip{font-size:10.5px;color:#8fc7ff;margin:0 0 6px}
+/* ===== V13.53 작업일지 화면 정리 ===== */
+.split>div{min-width:0}
+#screen-logs .sec-head{flex-wrap:wrap;gap:2px 8px}
+#screen-logs .sec-head h3{min-width:0}
+#screen-logs .sec-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screen-logs .log-item p{overflow-wrap:anywhere}
+.v1353-topgrid{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:10px;align-items:end}
+.v1353-topgrid>.field{min-width:0;overflow:hidden}
+.v1353-topgrid .input{min-width:0;max-width:100%}
+#logDate{min-width:0;max-width:100%;font-size:15.5px;padding:11px 9px}
+#logSite{min-width:0;max-width:100%;font-size:15px}
+@media(max-width:344px){.v1353-topgrid{grid-template-columns:minmax(0,1fr)}}
+.v1353-daylink-note{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.v1353-empty{border:1px dashed var(--border-strong);border-radius:12px;padding:15px 13px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.5}
+.v1353-empty b{color:#d8e8dd}
+.v1353-hist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.v1353-hist-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:8px 10px;color:var(--ink);font-size:12.5px;min-height:40px}
+.v1353-hist-row b{font-size:12.5px;white-space:nowrap;font-weight:800;color:#d8e8dd}
+.v1353-hist-row span{color:#9fb3a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+.v1353-hist-row em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.v1353-hist-more{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.v1353-others{margin-top:9px}
+.v1353-others>summary{cursor:pointer;font-size:11.5px;color:var(--muted);list-style:none;padding:4px 2px}
+.v1353-others>summary::-webkit-details-marker{display:none}
+.v1353-others>summary::before{content:'▸ ';color:#7bd6a4}
+.v1353-others[open]>summary::before{content:'▾ '}
+.v1353-note{margin-top:14px}
+.v1353-note>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#cfe3d7;list-style:none;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:10px 11px}
+.v1353-note>summary::-webkit-details-marker{display:none}
+.v1353-note>summary::before{content:'▸ ';color:#7bd6a4}
+.v1353-note[open]>summary::before{content:'▾ '}
+.v1353-note>summary small{font-weight:600;color:var(--muted);margin-left:6px}
+.v1353-note-body{margin-top:8px}
+.v1353-editor-close{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 8px}
+.v1353-editor-close .icon-x{min-width:38px;min-height:38px;border-color:var(--border-strong);background:var(--input);color:#cfe3d7}
+@media(min-width:980px){.split.v1353-closed{grid-template-columns:minmax(0,1fr)}}
+.log-item.v1353-on{border-color:#2f7a56}
 #logStatusBig{margin-top:8px}
 .log-status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--input);border:1px solid var(--border);border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--muted)}
 .lsb-status{font-size:15px;font-weight:900;color:#04160d;background:var(--st,#60a5fa);border-radius:999px;padding:2px 11px}
@@ -2746,7 +2805,7 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.52</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.53</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2877,10 +2936,10 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
       <button class="back" type="button" data-go="home">← 메인</button>
       <h2>작업일지·메모</h2>
     </div>
-    <div class="split">
+    <div class="split" id="logSplit">
       <div>
         <div class="section tight">
-          <div class="grid2">
+          <div class="grid2 v1353-topgrid">
             <label class="field" style="margin:0"><span>날짜</span><input class="input" id="logDate" type="date"></label>
             <label class="field" style="margin:0"><span>현장명 선택</span><select class="input" id="logSite"></select></label>
           </div>
@@ -2891,12 +2950,12 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
           </div>
           <div id="logDayLink"></div>
           <div id="logStatusBig"></div>
-          <small class="muted" style="display:block;margin-top:6px">현장·날짜를 고르면 아래에 계산기 연동 요약이 바로 표시됩니다.</small>
         </div>
         <div id="logList"></div>
+        <div id="logSiteLogs"></div>
         <div id="siteNoteBox"></div>
       </div>
-      <div id="logEditor" class="log-editor sticky"></div>
+      <div id="logEditor" class="log-editor sticky" hidden></div>
     </div>
   </section>
 
@@ -3537,7 +3596,7 @@ function v131SvgInner() {
     }
   }
   const rmax = Math.max(40, Math.ceil(((g.rise ?? 0) + 8) / 10) * 10);
-  const omax = V131_SIDE_MAX;
+  const omax = v1353SideRailMax();
   const railX = x0 + w + 24, sideX = x0 - 20;
   const kY = y0 + h - ((g.rise ?? 0) / rmax) * h;
   const s0Y = y0 + h / 2;                                       /* 0전 = 배수로 0레벨 */
@@ -3792,13 +3851,15 @@ function v131Move(e) {
   } else if (v131Drag === 'rise') {
     const g = geo();
     const rmax = Math.max(40, Math.ceil(((g.rise ?? 0) + 8) / 10) * 10);
-    const val = v131Clamp((B.y0 + B.h - p.y) / B.h * rmax, 0, rmax);
+    const top = Math.min(rmax, 100);   /* V13.53: 센터 높이 상한 100전(1m) */
+    const val = v131Clamp((B.y0 + B.h - p.y) / B.h * rmax, 0, top);
     v.center = String(v131Round(val, 1));
     si = 'height';
     const sel = $('#settings select[data-key="si"]');
     if (sel) sel.value = si;
   } else if (v131Drag === 'side') {
-    const val = v131Clamp((B.y0 + B.h / 2 - p.y) / (B.h / 2) * V131_SIDE_MAX, -V131_SIDE_MAX, V131_SIDE_MAX);
+    const om = v1353SideRailMax();
+    const val = v131Clamp((B.y0 + B.h / 2 - p.y) / (B.h / 2) * om, -om, 100);
     v131SetSide(val);
   }
   v131DrawAll();
@@ -3884,7 +3945,7 @@ document.addEventListener('input', (e) => {
   else if (k === 'center') {
     const x = num(val);
     if (x !== null) {
-      v.center = String(v131Clamp(x, 0, 300));
+      v.center = String(v131Clamp(x, 0, 100));   /* V13.53: 상한 100전(1m) */
       si = 'height';
       const sel = $('#settings select[data-key="si"]');
       if (sel) sel.value = si;
@@ -3895,8 +3956,16 @@ document.addEventListener('input', (e) => {
       const m = model();
       const lim = m.L && m.W ? Math.min(m.L, m.W) / 2 * 0.9 : 2000;
       v.inset = String(v131Round(v131Clamp(x, 0, lim), 2));
+      /* V13.53: 개별 구배에서는 이 칸을 네 방향 전체 값으로 적용한다 */
+      if (!v1353Sym()) V1353_DIRS.forEach((d) => { v1353Bag('insetByDir')[d] = v.inset; });
     }
-  } else if (k === 'side' || k === 'offset') { const x = num(val); if (x !== null) v131SetSide(x); }
+  } else if (k === 'side' || k === 'offset') {
+    const x = num(val);
+    if (x !== null) {
+      v131SetSide(x);
+      if (!v1353Sym()) V1353_DIRS.forEach((d) => { v1353Bag('sideByDir')[d] = v.side; });
+    }
+  }
   v131DrawAll();
   if (tab === 'slope') simpleResult();
   layerRefresh();
@@ -3932,8 +4001,8 @@ document.addEventListener('click', (e) => {
   if (a === 'v131-vol-auto') { v.volAuto = 'auto'; v131Tick(); persist(); return; }
   if (a === 'v131-compact-auto') { v.compactAuto = 'auto'; v131Tick(); persist(); return; }
   if (a === 'v131-center') { v.cx = '0.5'; v.cy = '0.5'; v131DrawAll(); v131Tick(); persist(); return; }
-  if (a === 'v131-side') { v131SetSide(arg); v131DrawAll(); v131Tick(); persist(); return; }
-  if (a === 'v131-inset0') { v.inset = '0'; v131DrawAll(); v131Tick(); persist(); return; }
+  if (a === 'v131-side') { v131SetSide(arg); if (!v1353Sym()) V1353_DIRS.forEach((d) => v1353SetSideAt(d, arg)); v131DrawAll(); v131Tick(); persist(); return; }
+  if (a === 'v131-inset0') { v.inset = '0'; if (!v1353Sym()) V1353_DIRS.forEach((d) => v1353SetInsetAt(d, 0)); v131DrawAll(); v131Tick(); persist(); return; }
   if (a === 'v131-reset') { v.cx = '0.5'; v.cy = '0.5'; v.inset = '0'; v131DrawAll(); v131Tick(); persist(); return; }
   if (a === 'v131-go-slope') {
     if (window.FMUI && window.FMUI.switchTab) window.FMUI.switchTab('slope');
@@ -4871,7 +4940,9 @@ function v135Params(g, mode) {
   const st = v135Store();
   const ci = Math.max(0, g.inset || 0), sd = g.side || 0;
   const P = { center: g.rise === null ? sd : g.rise, thick: null, dirs: {}, sym: true, symH: sd, symOff: ci };
-  V135_DIRS.forEach((d) => { P.dirs[d.k] = { off: ci, base: 0, h: sd }; });
+  /* V13.53: ④ 개별 구배에서 방향별 사이드 높이·인셋을 쓰도록 기본값을 방향별로 잡는다.
+     동일 구배(기본값)이면 네 방향이 모두 같아 기존 계산과 완전히 동일하다. */
+  V135_DIRS.forEach((d) => { P.dirs[d.k] = { off: v1353InsetOf(d.k, ci), base: 0, h: v1353SideOf(d.k, sd) }; });
   const merge = (src) => {
     if (!src || typeof src !== 'object') return;
     const c = num(src.center); if (c !== null) P.center = c;
@@ -14480,7 +14551,7 @@ function v1315InsetM() {
    · 인셋 0이면 접점과 같은 점 → 접점 높이
    · 배수판 실측이 없는 방향은 기준이 없으므로 0레벨 기준 값을 그대로 쓴다. */
 function v1315InsetH(side, contact, g) {
-  const sh = v1315SideH();
+  const sh = v1353SideH(side);   /* V13.53: 개별 구배면 그 방향 사이드 높이 */
   if (sh === null) return contact;
   if (v1315InsetM() <= 1e-9) return contact;
   const gg = g || geo();
@@ -14499,7 +14570,8 @@ function v1315BasisOn() {
    V13.15.1: 저장되는 값은 '배수판 상단 기준 상대 높이'다(절대 0레벨 높이가 아니다).
    v.side = 사이드 높이(각 방향 배수판 상단 기준 전), v.offset = 하위 호환용 거울값. */
 v131SetSide = function (val) {
-  const x = v131Clamp(Math.round(Number(val) * 10) / 10, -50, 50);
+  /* V13.53: 높이 상한을 100전(1m)까지 허용한다(하한 -50전은 그대로) */
+  const x = v131Clamp(Math.round(Number(val) * 10) / 10, -50, 100);
   v.side = String(Number.isFinite(x) ? x : 0);
   v.offset = String(-(Number(v.side) || 0));
   try { v1312Reset(); v135CfgCache = { key: '', P: null }; } catch (err) { /* ignore */ }
@@ -14690,8 +14762,10 @@ function v1315SecModel(axis) {
   const ends = v1315SecEnds(axis);
   if (ends[0].contact === null) ends[0].contact = pts[0];
   if (ends[1].contact === null) ends[1].contact = pts[N];
-  ends.forEach((e) => { e.insetH = v1315InsetH(e.k, e.contact, g); });
-  return { axis, short, len, fixed, pts, N, ends, center, inset: v1315InsetM(), sideH: v1315SideH() };
+  /* V13.53: 사이드 높이·인셋은 방향별로 읽는다(동일 구배면 네 방향 모두 같은 값). */
+  ends.forEach((e) => { e.insetM = v1353InsetM(e.k); e.insetH = v1315InsetH(e.k, e.contact, g); e.sideH = v1353SideH(e.k); });
+  const inset = Math.max(0, ...ends.map((e) => (v1315Fin(e.insetM) ? e.insetM : 0)));
+  return { axis, short, len, fixed, pts, N, ends, center, inset, sideH: v1315SideH() };
 }
 
 /* V13.47: 보정(v1345) 전 설계 행을 최종 센터에 맞춰 비례 — 물결 없는 둥근 구배 */
@@ -14789,10 +14863,11 @@ function v1315SecSVG(axis) {
     <text x="${(diffX + 4).toFixed(1)}" y="${((Y(E0.contact) + Y(E1.contact)) / 2 + 12).toFixed(1)}" text-anchor="start" class="v1313-diff">${v1315F(diff, 1)}전</text>` : '';
   const dropStub = (x, b, c) => (!v1315Fin(b) || !v1315Fin(c) || Math.abs(c - b) < 0.05) ? ''
     : `<line x1="${(x + 5).toFixed(1)}" y1="${Y(b).toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${Y(c).toFixed(1)}" class="v1313-dropline"/>`;
-  /* 인셋 지점 · 직선 경사 구간 */
+  /* 인셋 지점 · 직선 경사 구간 (V13.53: 방향별 인셋 거리로 위치를 잡는다) */
   const insetAt = (e, xEdge, dir) => {
-    if (M.inset <= 0) return '';
-    const xIn = dir > 0 ? x0 + band : x0 + w - band;
+    const em = v1315Fin(e.insetM) ? e.insetM : M.inset;
+    if (!(em > 0)) return '';
+    const xIn = dir > 0 ? Xd(em) : Xd(M.len - em);
     const yIn = Y(e.insetH), yC = Y(e.contact);
     const straight = Math.abs(e.insetH - e.contact) > 0.02;
     return `${straight ? `<line x1="${xEdge.toFixed(1)}" y1="${yC.toFixed(1)}" x2="${xIn.toFixed(1)}" y2="${yIn.toFixed(1)}" class="v1315-diag"/>` : ''}
@@ -14802,8 +14877,8 @@ function v1315SecSVG(axis) {
   const cxX = Xd((M.short ? (geo().cx ?? 0.5) : (geo().cx ?? 0.5)) * M.len);
   const centerY = v1315Fin(M.center) ? Y(M.center) : null;
   const centerTxt = `센터 ${M.center === null ? '—' : (M.center > 0 ? '+' : '') + F(M.center, 1) + '전'}`;
-  const insetTxt = M.inset > 0
-    ? `인셋 ${F(M.inset, 2)}m · 사이드 ${v1315SideH() === null ? '접점과 동일' : (M.sideH > 0 ? '+' : '') + F(M.sideH, 1) + '전'}`
+  const insetTxt = (v1315Fin(E0.insetM) && E0.insetM > 0) || (v1315Fin(E1.insetM) && E1.insetM > 0)
+    ? `인셋 ${F(v1315Fin(E0.insetM) ? E0.insetM : 0, 2)}/${F(v1315Fin(E1.insetM) ? E1.insetM : 0, 2)}m · 사이드 ${v1315F(E0.sideH, 1)}/${v1315F(E1.sideH, 1)}전`
     : '인셋 0m · 접점과 바로 연결';
   const insetLabelX = x0 + band + 4;
   return `
@@ -14824,7 +14899,8 @@ function v1315SecSVG(axis) {
     ${centerY === null ? '' : `<text x="${cxX.toFixed(1)}" y="${(centerY - 9).toFixed(1)}" text-anchor="middle" class="v1313-clab">${esc(centerTxt)}</text>
     <line x1="${cxX.toFixed(1)}" y1="${(centerY + 3).toFixed(1)}" x2="${cxX.toFixed(1)}" y2="${(y0 + h).toFixed(1)}" class="v131-axis"/>`}
     <text x="${x0}" y="${y0 + h + 14}" class="v1313-sublab">${esc(E0.label)} 배수판${E0.name ? ' · ' + esc(E0.name) : ''}</text>
-    <text x="${x0 + w}" y="${y0 + h + 14}" text-anchor="end" class="v1313-sublab">${esc(E1.label)} 배수판${E1.name ? ' · ' + esc(E1.name) : ''}</text>`;
+    <text x="${x0 + w}" y="${y0 + h + 14}" text-anchor="end" class="v1313-sublab">${esc(E1.label)} 배수판${E1.name ? ' · ' + esc(E1.name) : ''}</text>
+    ${v1353SecHandles(axis, M, Y, Xd, x0, w, y0, h, cxX)}`;
 }
 
 /* #v131sec(긴쪽 단면)은 v1313과 같은 class 이름을 유지한다. */
@@ -14861,10 +14937,24 @@ function v1315PaintCards() {
 }
 
 /* ---------------------------------------------------------- 5. ④ 사이드 설정 상자 */
+function v1353DirsHTML() {
+  const g = geo(), m = model();
+  const rise = g.rise;
+  return V1353_DIRS.map((k) => {
+    const len = V1353_AXIS_OF[k] === 'short' ? m.W : m.L;
+    const off = v1353InsetM(k);
+    const dist = len === null ? null : len / 2 - off;
+    const h = v1353SideH(k);
+    const grade = (rise !== null && dist && dist > 0 && h !== null) ? (rise - h) / dist : null;   /* 전(cm)/m = % */
+    return `<div data-v1353dir="${k}"><b>${V1353_DIRNAME[k]}</b><span>${h === null ? '—' : (h > 0 ? '+' : '') + F(h, 1)}전</span> · ${F(off, 2)}m${grade === null ? '' : ` <i>${F(grade, 2)}%</i>`}</div>`;
+  }).join('');
+}
+
 function v1315SideBoxHTML() {
   const g = geo();
   const sh = v1315SideH();
   const ins = v1315InsetM();
+  const sym = v1353Sym();
   const ends = v1315BasisOn() ? V139_SIDES.map((d) => ({ ...d, drop: v1315DropShow(d.k), board: v1312SideBoard(d.k, g), contact: v1312SideContact(d.k, g) })) : [];
   const drops = ends.filter((e) => v1315Fin(e.drop));
   const dropTxt = drops.length
@@ -14876,12 +14966,19 @@ function v1315SideBoxHTML() {
   const insetTxt = ends.length
     ? ends.map((e) => `${e.name} ${v1315F(v1315InsetH(e.k, e.contact, g), 1)}전`).join(' · ')
     : '—';
-  const pathTxt = `배수판 앞 접점 ${contactTxt} → ${ins > 0 ? `인셋 ${F(ins, 2)}m 지점 ${insetTxt} (직선)` : '인셋 0m · 접점에서 바로 곡선'} → 센터 ${M1(geo().rise)}전 (곡선)`;
+  const insMax = Math.max(ins, ...V1353_DIRS.map((k) => v1353InsetM(k)));
+  const pathTxt = `배수판 앞 접점 ${contactTxt} → ${insMax > 0 ? `인셋 ${F(insMax, 2)}m 지점 ${insetTxt} (직선)` : '인셋 0m · 접점에서 바로 곡선'} → 센터 ${M1(geo().rise)}전 (곡선)`;
   return `<div class="v1315-side" id="v1315side">
     <div class="v1315-sh"><b>사이드 높이 · 인셋 (④)</b><small>배수판에서 띄운 지점</small></div>
+    <div class="v1353-bar">
+      <label class="v1353-chk"><input type="checkbox" id="v1353Same"${sym ? ' checked' : ''}><span>동일 구배</span></label>
+      <span class="v1353-bar-t">${sym ? '체크를 해제하면 방향마다 따로 조절합니다(개별 구배)' : '개별 구배 · 하단·상단·왼쪽·오른쪽을 따로 조절 중'}</span>
+    </div>
+    ${sym ? '' : `<div class="v1353-dirs">${v1353DirsHTML()}</div>`}
+    <div id="v1353hud" class="v1353-tip" hidden></div>
     <div class="v1315-sgrid">
-      <div data-v1315cell="inset"><small>사이드 인셋</small><b>${F(ins, 2)}m</b></div>
-      <div data-v1315cell="sideh"><small class="v1315-s2">사이드 높이 <i>배수판 기준</i></small><b>${sh === null ? '자동' : (sh > 0 ? '+' : '') + F(sh, 1) + '전'}</b></div>
+      <div data-v1315cell="inset"><small>사이드 인셋</small><b>${sym ? F(ins, 2) + 'm' : V1353_DIRS.map((k) => F(v1353InsetM(k), 2)).join(' / ') + 'm'}</b></div>
+      <div data-v1315cell="sideh"><small class="v1315-s2">사이드 높이 <i>배수판 기준</i></small><b>${sym ? (sh === null ? '자동' : (sh > 0 ? '+' : '') + F(sh, 1) + '전') : V1353_DIRS.map((k) => { const h = v1353SideH(k); return h === null ? '—' : (h > 0 ? '+' : '') + F(h, 1); }).join(' / ') + '전'}</b></div>
       <div data-v1315cell="drop"><small>⑥ 덴바 마감 낮춤</small><b>${esc(dropTxt)}</b></div>
     </div>
     <p class="v1315-spath">${esc(pathTxt)}</p>
@@ -14939,7 +15036,7 @@ function v1315PanelSlope() {
     </div>
     ${slope === 'one' ? '<p class="v131-warn">한쪽 구배에서는 설계면이 한 방향 직선이라 <b>센터 위치·사이드 인셋 이동은 적용되지 않습니다.</b> 센터 높이·사이드 높이는 그대로 적용됩니다. (양구배로 바꾸면 위치 이동이 적용됩니다.)</p>' : ''}
     <p class="v131-src">사이드 높이는 <b>각 방향 배수판 상단 기준</b>의 상대 높이입니다. 배수판 앞 접점은 <b>배수판 상단 + ⑥ 낮춤</b>, 인셋 지점은 <b>배수판 상단 + ④ 사이드 높이</b>이고, 두 점을 직선으로 이은 뒤 센터까지 곡선으로 이어집니다. 인셋 0이면 접점에서 바로 곡선입니다.</p>
-    <small>● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 그 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
+    <small>● <b>단면도(둥근 그림)의 노란 점(센터)을 위아래로</b> 끌면 센터 높이, <b>파란 점(양옆 사이드)을 위아래로</b> 끌면 그 방향 사이드 높이, <b>좌우로</b> 끌면 인셋(곡면 폭)이 바뀝니다. 높이는 최대 100전(1m)입니다. ● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 그 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
   </div>`;
 }
 v131PanelSlope = v1315PanelSlope;
@@ -19178,6 +19275,417 @@ applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typ
   try{const M=v1310AggInfo();T=M.T;dust=M.dustQ;agg=M.aggQ;load=M.load;}catch(e){}
   return {h:h,T:T,dust:dust,agg:agg,load:load,tab:tab};},
 version:'13.50'};
+/* ===================== V13.53 ④ 단면도 손가락 드래그 · 동일/개별 구배 · 높이 1m 상한 =====================
+   사용자 요청(2026-12-15 17:38~17:41):
+   "편면도(단면도)를 보면 둥근 그림이 있는데, 손가락으로 가운데를 위아래로 누르면 높이 조정이 되고,
+    양옆을 위아래로 누르면 그것도 높이 조절, 양옆의 거리를 좌우로 움직여도 둥근 모양이 변화.
+    양쪽이 동일하게 움직이면 좋겠지만 높이가 서로 다를 수 있으니 체크란 동일 구배 / 비구배(개별 구배)로 나눠라."
+   "높이는 최대 1m. 그 이상은 넘어갈 필요가 없어."
+   ① 짧은쪽·긴쪽 단면도에 터치 핸들을 그려 pointer 이벤트로 센터 높이·사이드 높이·사이드 인셋을 직접 조절한다.
+   ② [동일 구배] 체크 = 기존 그대로 v.side·v.inset 하나로 네 방향이 같이 움직인다.
+      체크 해제(개별 구배) = v.sideByDir·v.insetByDir 방향별 값. ④ 단면도 곡선과 ② 물량·⑥ 덴바·⑧ 입체면도가
+      같은 설계면(v135Params 기본값 → v135Surface/H)을 지나도록 연결한다.
+   ③ 센터·사이드 높이 상한은 100전(1m). 기존에 저장된 현장은 값이 없으면 동일 구배로 읽는다(호환).
+   ④ 계산식·저장 구조는 그대로고, 새로 저장되는 값만 방향별로 하나씩 늘어난다. */
+const V1353_VER = '13.53';
+const V1353_DIRS = ['bottom', 'top', 'left', 'right'];
+const V1353_DIRNAME = { bottom: '하단', top: '상단', left: '왼쪽', right: '오른쪽' };
+const V1353_AXIS_OF = { bottom: 'short', top: 'short', left: 'long', right: 'long' };
+const V1353_MAX_H = 100;    /* 센터·사이드 높이 상한 = 100전(1m) */
+const V1353_MIN_H = -50;    /* 사이드 하한은 기존 −50전 그대로 */
+var v1353Geom = {};         /* 단면도 그리기 좌표(포인터 → 값 변환용) */
+var v1353Drag = null;       /* 끌고 있는 핸들 상태 */
+var v1353PCache = { key: '', P: null };
+
+function v1353Num(x) {
+  if (x === null || x === undefined) return null;
+  const s = String(x).trim();
+  if (s === '') return null;
+  const q = Number(s);
+  return Number.isFinite(q) ? q : null;
+}
+const v1353R1 = (x) => Math.round(Number(x) * 10) / 10;
+function v1353Sym() { return v.slopeSym !== 'no'; }
+function v1353Bag(bag) {
+  let o = v[bag];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) { o = {}; v[bag] = o; }
+  return o;
+}
+function v1353BagVal(bag, k) {
+  const o = v[bag];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  return v1353Num(o[k]);
+}
+/* 계산·그리기에서 방향별 값을 읽는 공통 입구(동일 구배면 기존 값) */
+function v1353SideOf(k, fallback) {
+  if (v1353Sym()) return fallback;
+  const q = v1353BagVal('sideByDir', k);
+  return q === null ? fallback : q;
+}
+function v1353InsetOf(k, fallback) {
+  if (v1353Sym()) return fallback;
+  const q = v1353BagVal('insetByDir', k);
+  return q === null ? fallback : Math.max(0, q);
+}
+function v1353SideH(k) {
+  if (v1353Sym()) return v1315SideH();
+  const q = v1353BagVal('sideByDir', k);
+  return q === null ? v1315SideH() : q;
+}
+function v1353InsetM(k) {
+  if (v1353Sym()) return v1315InsetM();
+  const q = v1353BagVal('insetByDir', k);
+  return q === null ? v1315InsetM() : Math.max(0, q);
+}
+
+/* 평면도 왼쪽 사이드 막대 눈금은 |사이드| 가 30전을 넘을 때만 넓힌다(기존 화면 그대로) */
+function v1353SideRailMax() {
+  let m = V131_SIDE_MAX;
+  const hs = [v1315SideH(), ...V1353_DIRS.map((k) => v1353SideH(k))];
+  hs.forEach((x) => { if (x !== null && Number.isFinite(Number(x)) && Math.abs(Number(x)) > m) m = Math.ceil(Math.abs(Number(x)) / 10) * 10; });
+  return Math.max(m, 30);
+}
+
+function v1353Invalidate(keepCfg) {
+  try { if (!keepCfg) { const st = v135Store(); if (st && st.cfg) st.cfg = null; } } catch (e) { /* ignore */ }
+  try { v135CfgCache = { key: '', P: null }; } catch (e) { /* ignore */ }
+  try { v1353PCache = { key: '', P: null }; } catch (e) { /* ignore */ }
+  try { v1328Memo = { key: '', data: null }; } catch (e) { /* ignore */ }
+  try { v1331Memo = { key: '', M: null }; } catch (e) { /* ignore */ }
+  try { v1312AggCache = { key: '', zones: null }; } catch (e) { /* ignore */ }
+  try { v1312Reset(); } catch (e) { /* ignore */ }
+}
+
+function v1353SetCenter(val) {
+  const x = v131Clamp(v1353R1(val), 0, V1353_MAX_H);
+  v.center = String(x);
+  si = 'height';
+  const sel = document.querySelector('#settings select[data-key="si"]');
+  if (sel) sel.value = si;
+  v1353Invalidate();
+  return x;
+}
+function v1353SetSideAt(k, val) {
+  const x = v131Clamp(v1353R1(val), V1353_MIN_H, V1353_MAX_H);
+  if (v1353Sym()) { v131SetSide(x); }
+  else { v1353Bag('sideByDir')[k] = String(x); }
+  v1353Invalidate();
+  return x;
+}
+function v1353InsetLimit() {
+  const m = model();
+  return (m.L && m.W) ? Math.min(m.L, m.W) / 2 * 0.9 : 2000;
+}
+function v1353SetInsetAt(k, val) {
+  const x = v131Round(v131Clamp(Number(val) || 0, 0, v1353InsetLimit()), 2);
+  if (v1353Sym()) { v.inset = String(x); }
+  else { v1353Bag('insetByDir')[k] = String(x); }
+  v1353Invalidate();
+  return x;
+}
+/* 동일 ↔ 개별 전환: 켜면 네 방향 평균으로, 끄면 지금 값을 방향별로 복사 */
+function v1353SetSym(on) {
+  const was = v1353Sym();
+  if (on) {
+    if (!was) {
+      const hs = V1353_DIRS.map((k) => v1353SideH(k)).filter((x) => x !== null);
+      const zs = V1353_DIRS.map((k) => v1353InsetM(k)).filter((x) => x !== null);
+      const hAvg = hs.length ? v1353R1(hs.reduce((a, b) => a + b, 0) / hs.length) : 0;
+      const iAvg = zs.length ? v131Round(zs.reduce((a, b) => a + b, 0) / zs.length, 2) : 0;
+      v.slopeSym = 'yes';
+      v131SetSide(hAvg);
+      v.inset = String(iAvg);
+    } else v.slopeSym = 'yes';
+  } else {
+    const sh = v1315SideH();
+    const ins = v1315InsetM();
+    v.slopeSym = 'no';
+    const sd = v1353Bag('sideByDir');
+    const id = v1353Bag('insetByDir');
+    V1353_DIRS.forEach((k) => {
+      if (v1353Num(sd[k]) === null) sd[k] = String(sh === null ? 0 : sh);
+      if (v1353Num(id[k]) === null) id[k] = String(v131Round(ins, 2));
+    });
+  }
+  v1353Invalidate();
+  return v1353Sym();
+}
+/* 계산용 파라미터(캐시) — ⑧ 미리보기(draft)는 섞지 않는다 */
+function v1353CalcParams(g) {
+  const key = [g.L, g.W, g.cx, g.cy, g.inset, g.side, g.rise, v.slopeSym,
+    V1353_DIRS.map((k) => v1353SideH(k)).join(','), V1353_DIRS.map((k) => v1353InsetM(k)).join(',')].join('~');
+  if (v1353PCache.key === key) return v1353PCache.P;
+  const P = v135Params(g, 'site');
+  v1353PCache = { key, P };
+  return P;
+}
+/* 개별 구배면 설계면(H)도 방향별 높이를 쓴다 */
+const v1353HPrev = H;
+H = function (x, y, g) {
+  if (v1353Sym()) return v1353HPrev(x, y, g);
+  const gg = g || geo();
+  if (gg.rise === null || gg.rise === undefined) return v1353HPrev(x, y, gg);
+  try {
+    const P = v1353CalcParams(gg);
+    if (P && !P.sym) return v135Surface(x, y, gg, P);
+  } catch (e) { /* ignore */ }
+  return v1353HPrev(x, y, gg);
+};
+
+/* ---------------------------------------------------------- 단면도 핸들 */
+function v1353SecHandles(axis, M, Y, Xd, x0, w, y0, h, cxX) {
+  const centerY = v1315Fin(M.center) ? Y(M.center) : null;
+  const ends = M.ends.map((e, i) => {
+    const em = v1315Fin(e.insetM) ? e.insetM : 0;
+    const xx = em > 0 ? Xd(i === 0 ? em : M.len - em) : (i === 0 ? x0 : x0 + w);
+    return { k: e.k, label: e.label, x: xx, y: Y(e.insetH), sideH: e.sideH, insetM: em };
+  });
+  const ppj = Math.abs(Y(0) - Y(1)) || 1;   /* 1전 = 몇 px(뷰박스) */
+  v1353Geom[axis] = { axis, x0, w, y0, h, len: M.len, inset: M.inset, center: M.center, cx: cxX, centerY, ends, ppj, Y, Xd };
+  const D = v1353Drag;
+  let out = '';
+  if (centerY !== null) {
+    const on = !!(D && D.axis === axis && D.kind === 'center');
+    out += `<g class="v1353-h v1353-hc${on ? ' on' : ''}" data-v1353drag="center" data-v1353axis="${axis}" role="button" tabindex="0" aria-label="센터 높이 조절">
+      <circle cx="${cxX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="18" fill="transparent"/>
+      <circle class="v1353-ring" cx="${cxX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="11"/>
+      <circle class="v1353-knob" cx="${cxX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="5.4"/>
+    </g>`;
+  }
+  ends.forEach((e) => {
+    if (!v1315Fin(e.y)) return;
+    const on = !!(D && D.axis === axis && D.kind === 'side' && D.side === e.k);
+    out += `<g class="v1353-h${on ? ' on' : ''}" data-v1353drag="side" data-v1353axis="${axis}" data-v1353side="${e.k}" role="button" tabindex="0" aria-label="${V1353_DIRNAME[e.k]} 사이드 높이·인셋 조절">
+      <circle cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="18" fill="transparent"/>
+      <circle class="v1353-ring" cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="9"/>
+      <circle class="v1353-knob" cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="4.6"/>
+    </g>`;
+  });
+  if (D && D.axis === axis) out += v1353Badge(axis);
+  return out;
+}
+
+function v1353Badge(axis) {
+  const G = v1353Geom[axis];
+  const D = v1353Drag;
+  if (!G || !D) return '';
+  let txt = '';
+  if (D.kind === 'center') {
+    txt = `센터 ${F(G.center, 1)}전 (${F(G.center, 0)}cm)`;
+  } else {
+    const e = (G.ends || []).find((q) => q.k === D.side);
+    if (!e) return '';
+    const cx = G.center === null ? null : G.center;
+    const dist = (G.len === null ? null : G.len / 2) === null ? null : (G.len / 2 - (e.insetM || 0));
+    const grade = (cx !== null && dist && dist > 0 && v1315Fin(e.sideH)) ? (cx - e.sideH) / dist : null;
+    txt = `${V1353_DIRNAME[D.side]} ${e.sideH === null ? '—' : (e.sideH > 0 ? '+' : '') + F(e.sideH, 1)}전 · 인셋 ${F(e.insetM || 0, 2)}m${grade === null ? '' : ` · 구배 ${F(grade, 2)}%`}`;
+  }
+  const bw = Math.min(G.w + 20, Math.max(96, txt.length * 6.2 + 12));
+  const bx = v131Clamp(G.cx - bw / 2, G.x0 - 6, G.x0 + G.w - bw + 6);
+  const by = G.y0 - 12;
+  return `<g class="v1353-badge" pointer-events="none">
+    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="15" rx="4"/>
+    <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 10.6).toFixed(1)}" text-anchor="middle">${esc(txt)}</text>
+  </g>`;
+}
+
+function v1353Pos(e, svg) {
+  const r = svg.getBoundingClientRect();
+  const vb = svg.viewBox.baseVal;
+  if (!r.width || !r.height) return null;
+  return { x: (e.clientX - r.left) / r.width * vb.width, y: (e.clientY - r.top) / r.height * vb.height };
+}
+
+function v1353Repaint() {
+  try { v131DrawAll(); } catch (e) { /* ignore */ }
+  try { v1315PaintCards(); } catch (e) { /* ignore */ }
+}
+
+function v1353Move(e) {
+  const D = v1353Drag;
+  if (!D) return;
+  const G = D.g0;
+  if (!G) return;
+  const p = v1353Pos(e, D.svg);
+  if (!p) return;
+  const dh = (D.startY - p.y) / Math.max(0.2, G.ppj);   /* 위로 끌면 +전 */
+  if (D.kind === 'center') {
+    D.curCenter = v1353SetCenter(D.startCenter + dh);
+  } else {
+    const k = D.side;
+    const side = v1353SetSideAt(k, D.startSide + dh);
+    /* 좌우로 끌면 인셋(둥근 곡선이 시작되는 폭)이 바뀐다 — 바깥으로 끌면 줄고, 안으로 끌면 늘어난다. */
+    const inward = G.len ? Math.max(0.004, (G.len / G.w) * 0.45) : 0;
+    const dx = (k === 'left' || k === 'bottom') ? (p.x - D.startX) : (D.startX - p.x);
+    const ins = v1353SetInsetAt(k, D.startInset + dx * inward);
+    D.curSide = side;
+    D.curInset = ins;
+  }
+  v1353Repaint();
+  v1353Hud();
+}
+
+function v1353Hud() {
+  const D = v1353Drag;
+  const el = document.getElementById('v1353hud');
+  if (!el || !D) return;
+  let txt = '';
+  if (D.kind === 'center') txt = `센터 ${F(D.curCenter, 1)}전 (${F(D.curCenter, 0)}cm) · 최대 100전`;
+  else {
+    const k = D.side;
+    const cx = v1353Num(v.center);
+    const m = model();
+    const len = (V1353_AXIS_OF[k] === 'short' ? m.W : m.L);
+    const dist = len === null ? null : len / 2 - (D.curInset || 0);
+    const grade = (cx !== null && dist && dist > 0) ? (cx - D.curSide) / dist : null;
+    txt = `${V1353_DIRNAME[D.side]} 사이드 ${D.curSide > 0 ? '+' : ''}${F(D.curSide, 1)}전 · 인셋 ${F(D.curInset, 2)}m${grade === null ? '' : ` · 구배 ${F(grade, 2)}%`}`;
+  }
+  el.textContent = txt;
+  el.hidden = false;
+}
+
+function v1353End() {
+  if (!v1353Drag) return;
+  v1353Drag = null;
+  const el = document.getElementById('v1353hud');
+  if (el) el.hidden = true;
+  v1353Repaint();
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  try { persist(); } catch (e) { /* ignore */ }
+  try { if (tab === 'view3d' && typeof v137RefreshLive === 'function') v137RefreshLive(); } catch (e) { /* ignore */ }
+}
+
+function v1353Start(e, g) {
+  const svg = g.closest('svg');
+  if (!svg) return false;
+  const axis = g.dataset.v1353axis || '';
+  const G = v1353Geom[axis];
+  if (!G) return false;
+  const p = v1353Pos(e, svg);
+  if (!p) return false;
+  const kind = g.dataset.v1353drag;
+  const side = g.dataset.v1353side || '';
+  let startSide = 0, startInset = 0;
+  if (kind === 'side') {
+    const en = (G.ends || []).find((q) => q.k === side);
+    startSide = v1353SideH(side) ?? 0;
+    startInset = (en && v1315Fin(en.insetM)) ? en.insetM : v1353InsetM(side);
+  }
+  v1353Drag = {
+    axis, kind, side, svg, id: e.pointerId, g0: G,
+    startX: p.x, startY: p.y,
+    startCenter: v1353Num(v.center) ?? (G.center === null ? 0 : G.center),
+    startSide, startInset,
+    curCenter: v1353Num(v.center), curSide: startSide, curInset: startInset,
+  };
+  try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  v1353Hud();
+  v1353Repaint();
+  return true;
+}
+
+document.addEventListener('pointerdown', (e) => {
+  const g = e.target && e.target.closest ? e.target.closest('[data-v1353drag]') : null;
+  if (!g) return;
+  if (v1353Start(e, g)) { e.preventDefault(); e.stopPropagation(); }
+}, { passive: false });
+
+document.addEventListener('pointermove', (e) => {
+  if (!v1353Drag) return;
+  e.preventDefault();
+  v1353Move(e);
+}, { passive: false });
+
+/* V13.53: 핸들을 끄는 동안에는 화면이 함께 스크롤되지 않게 막는다(iOS 사파리 대통). */
+document.addEventListener('touchmove', (e) => {
+  if (!v1353Drag) return;
+  if (e.cancelable) e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('pointerup', () => { if (v1353Drag) v1353End(); });
+document.addEventListener('pointercancel', () => { if (v1353Drag) v1353End(); });
+
+/* [동일 구배] 체크 */
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (!t || t.id !== 'v1353Same') return;
+  v1353SetSym(!!t.checked);
+  v1353Repaint();
+  try { v131Tick(); } catch (err) { /* ignore */ }
+  try { persist(); } catch (err) { /* ignore */ }
+});
+
+/* 다른 곳에서 값이 바뀌면(동일 구배 중) 방향별 값도 같이 따라가게 맞춘다 */
+const v1353TickPrev = v131Tick;
+v131Tick = function (rebuild) {
+  const out = v1353TickPrev.apply(this, arguments);
+  try {
+    if (!v1353Sym()) return out;
+    const sd = v.sideByDir, id = v.insetByDir;
+    if (!sd && !id) return out;
+    const sh = v1315SideH(), ins = v1315InsetM();
+    let changed = false;
+    V1353_DIRS.forEach((k) => {
+      if (sd && typeof sd === 'object') {
+        const q = v1353Num(sd[k]);
+        const want = sh === null ? 0 : sh;
+        if (q === null || Math.abs(q - want) > 1e-9) { sd[k] = String(want); changed = true; }
+      }
+      if (id && typeof id === 'object') {
+        const q = v1353Num(id[k]);
+        if (q === null || Math.abs(q - ins) > 1e-9) { id[k] = String(ins); changed = true; }
+      }
+    });
+  } catch (err) { /* ignore */ }
+  return out;
+};
+
+function v1353RefreshAll() {
+  v1353Repaint();
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  try { persist(); } catch (e) { /* ignore */ }
+}
+
+window.__FM1353 = {
+  version: V1353_VER,
+  sym() { return v1353Sym(); },
+  setSym(on) { const r = v1353SetSym(!!on); v1353RefreshAll(); return r; },
+  maxH() { return V1353_MAX_H; },
+  center() { return v1353Num(v.center); },
+  setCenter(x) { const r = v1353SetCenter(x); v1353RefreshAll(); return r; },
+  side(k) { return v1353SideH(k); },
+  inset(k) { return v1353InsetM(k); },
+  setSide(k, x) { const r = v1353SetSideAt(k, x); v1353RefreshAll(); return r; },
+  setInset(k, x) { const r = v1353SetInsetAt(k, x); v1353RefreshAll(); return r; },
+  sides() { return V1353_DIRS.map((k) => ({ k, name: V1353_DIRNAME[k], side: v1353SideH(k), inset: v1353InsetM(k) })); },
+  geom(axis) { const G = v1353Geom[axis || 'short']; return G ? { axis: G.axis, cx: G.cx, centerY: G.centerY, ppj: G.ppj, ends: (G.ends || []).map((e) => ({ k: e.k, x: e.x, y: e.y, side: e.sideH, inset: e.insetM })) } : null; },
+  drag(on, axis, kind, side) {
+    const G = v1353Geom[axis || 'short'];
+    if (!G) return null;
+    if (!on) { v1353Drag = null; return null; }
+    v1353Drag = { axis: axis || 'short', kind, side: side || '', svg: document.getElementById(axis === 'long' ? 'v131sec' : 'v1315secShort'), g0: G, id: 0, startX: 0, startY: 0, startCenter: G.center, startSide: v1353SideH(side), startInset: v1353InsetM(side), curCenter: G.center, curSide: v1353SideH(side), curInset: v1353InsetM(side) };
+    return v1353Drag;
+  },
+  move(dx, dy) {
+    const D = v1353Drag;
+    if (!D) return null;
+    const G = D.g0;
+    const dh = (-dy) / Math.max(0.2, G.ppj);
+    if (D.kind === 'center') D.curCenter = v1353SetCenter(D.startCenter + dh);
+    else {
+      D.curSide = v1353SetSideAt(D.side, D.startSide + dh);
+      const inward = G.len ? Math.max(0.004, (G.len / G.w) * 0.45) : 0;
+      const sign = (D.side === 'left' || D.side === 'bottom') ? 1 : -1;
+      D.curInset = v1353SetInsetAt(D.side, D.startInset + sign * dx * inward);
+    }
+    v1353Repaint();
+    return { center: v1353Num(v.center), side: D.curSide, inset: D.curInset };
+  },
+  surface(x, y) { return H(x, y, geo()); },
+  params() { const g = geo(); const P = v1353CalcParams(g); return P ? { sym: P.sym, center: P.center, dirs: V1353_DIRS.map((k) => ({ k, h: P.dirs[k].h, off: P.dirs[k].off, grade: P.dirs[k].grade })) } : null; },
+  plan() { try { const p = v131Plan(); return p ? { h: p.h, src: p.src, design: p.design, tq: p.cur.tq, dq: p.cur.dq, A: p.A } : null; } catch (e) { return null; } },
+};
+
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -19591,7 +20099,7 @@ const State = {
   workExcl: {},          // V13.8 자동 연동 제외: { 'YYYY-MM-DD': { at, logIds } }
   workSettings: { daily: '', deduct: 'none', auto: true },
   list: { q: '', status: 'all', from: '', to: '', archived: false },
-  logsUI: { date: kstToday(), siteId: '', draft: null, dirty: false, timer: 0, siteLock: '', pickReason: '' },
+  logsUI: { date: kstToday(), siteId: '', draft: null, dirty: false, timer: 0, siteLock: '', pickReason: '', editor: false },
   save: { mode: 'idle', at: null, timer: 0, pending: null, inflight: null },
   offline: 'unknown',
   deferredInstall: null,
@@ -20779,6 +21287,9 @@ function openLogDate(iso, opts = {}) {
     if (U.siteId) { try { syncFromCalc(U.draft); } catch (e) { /* ignore */ } }
     U.dirty = false;
   }
+  /* V13.53: 일지 작성 폼은 (이미 쓴 일지를 열거나) 쓰기 의도가 있을 때만 편다. */
+  U.editor = !!((opts.edit && already.length) || opts.write);
+  if (!U.editor) U.draft = null;
   if (opts.go !== false) go('logs');
   return { iso: key, siteId: U.siteId, reason: pick.reason, daySites: daySiteList(key) };
 }
@@ -20841,6 +21352,7 @@ function refreshAfterLogWrite(opts = {}) {
     if (State.screen === 'logs') {
       renderLogStatus();
       refreshLogList();
+      renderLogSiteLogs();
       renderLogDayLink();
       renderSiteNoteBox();
     }
@@ -20893,9 +21405,9 @@ function linkLogScreen() {
   const key = /^\d{4}-\d{2}-\d{2}$/.test(String(U.date || '')) ? U.date : kstToday();
   const d = U.draft;
   const unsaved = d && d.dirty && !State.logs.some((l) => l.logId === d.logId);
-  if (unsaved) { U.date = String(d.date || key); go('logs'); return; }
+  if (unsaved) { U.date = String(d.date || key); U.editor = true; go('logs'); return; }
   const savedSame = d && State.logs.some((l) => l.logId === d.logId) && logDateKey(d) === key;
-  if (savedSame) { U.siteId = String(d.siteId || U.siteId || ''); go('logs'); return; }
+  if (savedSame) { U.siteId = String(d.siteId || U.siteId || ''); U.editor = true; go('logs'); return; }
   openLogDate(key, { go: false });
   go('logs');
 }
@@ -20988,7 +21500,7 @@ function openDayAction(act, iso) {
   if (act === 'pick') return openSitePicker(iso);
   if (act === 'log') {
     /* V13.50: 그 날짜 일지 > 그 날짜 일정(진행중 > 예정 > 현장답사 > …) > 최근 현장 순으로 자동 선택 */
-    openLogDate(iso);
+    openLogDate(iso, { write: true });
     return;
   }
   if (act === 'schedule') return openScheduleSheet(iso);
@@ -21571,8 +22083,10 @@ function renderLogs() {
   renderLogStatus();
   renderLogDayLink();
   refreshLogList();
+  renderLogSiteLogs();
   renderSiteNoteBox();
-  if (!U.draft && U.siteId && State.screen === 'logs') {
+  /* V13.53: 일지 작성 폼은 [+ 새 일지 작성]·일지 열기 때만 연다(기본 화면은 목록만). */
+  if (U.editor && !U.draft && U.siteId && State.screen === 'logs') {
     ensureDraft();
     syncFromCalc(U.draft);
   }
@@ -21607,34 +22121,71 @@ function renderLogStatus() {
   </div>`;
 }
 
+/* V13.53: 일지 목록은 [선택한 날짜 + 선택한 현장]만 보여 준다(다른 현장 일지는 접어서 보기).
+   선택 현장의 그날 일지가 없으면 다른 현장 일지를 섞지 않고 깨끗한 빈 상태 + 새 일지 버튼을 낸다. */
 function refreshLogList() {
   const U = State.logsUI;
-  const logs = logsOnDate(U.date).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));   /* V13.50 */
-  const siteName = (id) => State.sites.get(String(id))?.siteName || '삭제된 현장';
-  $('#logList').innerHTML = `
-    <div class="sec-head" style="margin-top:2px"><h3>${esc(dateLong(U.date))}</h3><span class="muted">${logs.length}건</span></div>
-    ${logs.length ? logs.map((l) => `
-      <article class="log-item" data-openlog="${esc(l.logId)}" style="border-color:${U.draft && U.draft.logId === l.logId ? '#2f7a56' : 'var(--border)'}">
-        <div class="li-head"><b>${esc(siteName(l.siteId))}</b><small class="muted">수정 ${esc(fmtStamp(l.updatedAt))}</small></div>
+  const host = $('#logList');
+  if (!host) return;
+  const siteId = String(U.siteId || '');
+  const site = siteId ? State.sites.get(siteId) : null;
+  const siteName = site ? String(site.siteName || '') : '';
+  const day = logsOnDate(U.date).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));   /* V13.50 */
+  const mine = siteId ? day.filter((l) => String(l.siteId) === siteId) : day;
+  const others = siteId ? day.filter((l) => String(l.siteId) !== siteId) : [];
+  const siteNameOf = (id) => State.sites.get(String(id))?.siteName || '삭제된 현장';
+  const card = (l) => `
+      <article class="log-item${U.draft && U.draft.logId === l.logId ? ' v1353-on' : ''}" data-openlog="${esc(l.logId)}">
+        <div class="li-head"><b>${esc(siteNameOf(l.siteId))}</b><small class="muted">수정 ${esc(fmtStamp(l.updatedAt))}</small></div>
         <p>${esc(logSummary(l))}</p>
-      </article>`).join('') : '<div class="empty">이 날짜의 일지가 없습니다. 아래에서 새 일지를 만들 수 있습니다.</div>'}
+      </article>`;
+  const empty = siteName
+    ? `<div class="v1353-empty"><b>${esc(siteName)}</b>의 ${esc(dateShort(U.date))} 일지가 없습니다.<br>아래 <b>+ 새 일지 작성</b>을 누르면 이 현장·날짜로 새 일지를 씁니다.</div>`
+    : `<div class="v1353-empty">${esc(dateShort(U.date))} 일지가 없습니다.<br>현장을 고르고 <b>+ 새 일지 작성</b>을 누르세요.</div>`;
+  host.innerHTML = `
+    <div class="sec-head" style="margin-top:14px"><h3>${esc(dateLong(U.date))}</h3><span class="muted">${siteName ? esc(siteName) + ' · ' : ''}${mine.length}건</span></div>
+    ${mine.length ? mine.map(card).join('') : empty}
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
       <button class="btn sm primary" type="button" id="logNew">+ 새 일지 작성</button>
       <button class="btn sm" type="button" data-dayact="schedule" data-date="${U.date}">일정 등록</button>
       <button class="btn sm" type="button" data-dayact="status" data-date="${U.date}">상태 설정</button>
-    </div>`;
+    </div>
+    ${others.length ? `<details class="v1353-others"><summary>이 날짜 다른 현장 일지 ${others.length}건 보기</summary>${others.map(card).join('')}</details>` : ''}`;
 }
 
+/* V13.53: 선택한 현장에 등록된 일지 이력(날짜별) — 화면 하단 */
+function renderLogSiteLogs() {
+  const host = $('#logSiteLogs');
+  if (!host) return;
+  const siteId = String(State.logsUI.siteId || '');
+  const site = siteId ? State.sites.get(siteId) : null;
+  if (!site) { host.innerHTML = ''; return; }
+  const all = State.logs.filter((l) => l && String(l.siteId) === siteId)
+    .sort((a, b) => String(logDateKey(b)).localeCompare(String(logDateKey(a)))
+      || String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  const LIMIT = 12;
+  const rows = all.slice(0, LIMIT).map((l) => `<button type="button" class="v1353-hist-row" data-openlog="${esc(l.logId)}"><b>${esc(dateShort(logDateKey(l)) || '날짜 없음')}</b><span>${esc(logSummary(l) || '내용 없음')}</span><em>${esc(fmtStamp(l.updatedAt))}</em></button>`).join('');
+  host.innerHTML = `<div class="sec-head" style="margin-top:18px"><h3>${esc(site.siteName)} 일지 이력</h3><span class="muted">${all.length}건</span></div>
+    ${all.length ? `<div class="v1353-hist">${rows}</div>${all.length > LIMIT ? `<p class="v1353-hist-more">최근 ${LIMIT}건만 표시 · 전체 ${all.length}건</p>` : ''}` : '<div class="v1353-empty">이 현장에 등록된 일지가 아직 없습니다.</div>'}`;
+}
+
+/* V13.53: 현장 전체 특이사항은 기본 화면을 어지럽히지 않게 접어 둔다(열면 자동 저장 그대로). */
 function renderSiteNoteBox() {
   const box = $('#siteNoteBox');
   if (!box) return;
   const site = State.sites.get(String(State.logsUI.siteId || State.activeSiteId));
-  if (!site) { box.innerHTML = '<div class="note">현장을 선택하면 현장 전체 특이사항을 기록할 수 있습니다.</div>'; return; }
+  if (!site) { box.innerHTML = ''; return; }
+  const has = String(site.note || '').trim().length > 0;
   box.innerHTML = `
-    <div class="sec-head" style="margin-top:18px"><h3>현장 일반 특이사항</h3><span class="muted">${esc(site.siteId)}</span></div>
-    <textarea class="input" id="siteNote" placeholder="현장 전체에 적용되는 메모 (날짜별 일지와 분리 저장)">${esc(site.note || '')}</textarea>
-    <div class="row between" style="margin-top:6px"><small class="muted">저장 시 현장 정보에 반영됩니다.</small><span class="muted" id="siteNoteState"></span></div>`;
+    <details class="v1353-note"${has ? ' open' : ''}>
+      <summary>현장 일반 특이사항<small>${esc(site.siteName)} · 날짜와 무관한 현장 메모</small></summary>
+      <div class="v1353-note-body">
+        <textarea class="input" id="siteNote" placeholder="현장 전체에 적용되는 메모 (날짜별 일지와 분리 저장)">${esc(site.note || '')}</textarea>
+        <div class="row between" style="margin-top:6px"><small class="muted">저장 시 현장 정보에 반영됩니다.</small><span class="muted" id="siteNoteState">${esc(site.siteId)}</span></div>
+      </div>
+    </details>`;
   const ta = box.querySelector('#siteNote');
+  if (!ta) return;
   let t = 0;
   ta.addEventListener('input', () => {
     clearTimeout(t);
@@ -21662,8 +22213,17 @@ function renderLogEditor() {
   const host = $('#logEditor');
   if (!host) return;
   const U = State.logsUI;
-  if (!U.draft) { host.innerHTML = '<div class="empty">일지를 선택하거나 새 일지를 만들어 주세요.</div>'; return; }
+  const split = $('#logSplit');
+  const open = !!(U.editor && U.draft);
+  host.hidden = !open;
+  if (split) split.classList.toggle('v1353-closed', !open);
+  if (!open) { host.innerHTML = ''; return; }
   const d = U.draft;
+  /* V13.53: 상단에서 고른 현장·날짜와 작성 폼의 대상이 따로 놀지 않게 맞춘다(새 일지만). */
+  if (!State.logs.some((l) => l.logId === d.logId)) {
+    if (U.siteId) d.siteId = U.siteId;
+    if (U.date) d.date = U.date;
+  }
   const siteOptions = Array.from(State.sites.values()).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
     .map((s) => `<option value="${esc(s.siteId)}"${s.siteId === d.siteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('');
   const issueTypes = ['물고임', '스펀지', '지반불량', '함수율', '골재 밀림', '차량 침하', '기타'];
@@ -21671,6 +22231,7 @@ function renderLogEditor() {
   /* V13.34: 다짐·문제·조치·다음 계획은 기본으로 접어 두되, 이미 적힌 일지는 펼쳐 둔다. */
   const hasExtra = [d.surveyNote, d.issuesNote, d.action, d.nextPlan].some((x) => String(x || '').trim()) || (d.issues || []).length > 0;
   host.innerHTML = `
+    <div class="v1353-editor-close"><b>${isNew ? '새 일지 작성' : '일지 수정'}</b><button class="icon-x" type="button" id="logClose" aria-label="일지 작성 닫기">✕</button></div>
     ${logSummaryHTML(d)}
     ${(() => {
       const s = siteOfD(d);
@@ -21761,10 +22322,10 @@ function onLogInput(e) {
     if (t.dataset.field === 'siteId') {
       State.logsUI.siteId = t.value;
       State.logsUI.siteLock = t.value ? State.logsUI.date : '';
-      renderLogDayLink();
-      renderSiteNoteBox();
+      State.logsUI.pickReason = 'manual';
       try { FM1314.updateLogHost(d.siteId, d.date); } catch (e) { /* ignore */ }
-      if (syncFromCalc(d)) { renderLogEditor(); return; }
+      renderLogs();   /* V13.53: 상단 현장 선택·일지 목록도 작성 폼과 같은 현장으로 맞춘다 */
+      return;
     }
   } else if (t.dataset.dyn) {
     const d = State.logsUI.draft; if (!d) return;
@@ -21784,7 +22345,15 @@ function paintLogDate() {
 
 async function onLogClick(e) {
   const t = e.target;
-  const d = State.logsUI.draft;
+  const U0 = State.logsUI;
+  const d = U0.draft;
+  if (t.id === 'logClose') {
+    if (d && U0.dirty) { try { await saveDraftLog(false); } catch (err) { /* ignore */ } }
+    U0.editor = false;
+    U0.draft = null;
+    renderLogs();
+    return;
+  }
   if (t.id === 'logSave') { await saveDraftLog(true); return; }
   if (t.id === 'logSync') {
     if (!d) return;
@@ -21857,10 +22426,15 @@ async function saveDraftLog(explicit) {
     U.dirty = false;
     const st = $('#logSaveState');
     if (st) st.textContent = '수정 ' + fmtStamp(d.updatedAt);
-    refreshLogList();
-    /* V13.50: 같은 일지가 달력 셀·날짜 요약·현장 카드·근무일수 달력에도 바로 반영된다 */
-    refreshAfterLogWrite();
-    if (explicit) toast('작업일지를 저장했습니다.');
+    /* V13.53: 자동 저장(타이핑 중)에는 위쪽 목록을 다시 그리지 않는다 — 글이 칸을 고칠 때 화면이 튀지 않게.
+       명시 저장([저장])에서만 목록·달력·근무일수를 바로 갱신한다. */
+    if (explicit) {
+      refreshLogList();
+      renderLogSiteLogs();
+      /* V13.50: 같은 일지가 달력 셀·날짜 요약·현장 카드·근무일수 달력에도 바로 반영된다 */
+      refreshAfterLogWrite();
+      toast('작업일지를 저장했습니다.');
+    }
   } catch (e) {
     const st = $('#logSaveState');
     if (st) st.textContent = '저장 실패';
@@ -22562,7 +23136,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.52 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.53 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -22805,7 +23379,7 @@ function bindGlobal() {
       if (act === 'logs') { openLogDate(State.logsUI.date, { siteId: id, edit: true }); return; }
       if (act === 'detail') { openSiteDetail(id); return; }
       if (act === 'archive') { await toggleArchive(id); return; }
-      if (act === 'newlog') { openLogDate(siteAct.dataset.date || State.cal.date, { siteId: id || State.activeSiteId }); return; }
+      if (act === 'newlog') { openLogDate(siteAct.dataset.date || State.cal.date, { siteId: id || State.activeSiteId, write: true }); return; }
       if (act === 'openlogdate') { openLogDate(siteAct.dataset.date || State.cal.date, { keep: id }); return; }
     }
     const lcNav = t.closest('[data-lccal]');
@@ -22835,7 +23409,7 @@ function bindGlobal() {
     const openLog = t.closest('[data-openlog]');
     if (openLog) {
       const l = State.logs.find((x) => x.logId === openLog.dataset.openlog);
-      if (l) { State.logsUI.date = l.date; State.logsUI.siteId = l.siteId; State.logsUI.siteLock = l.date; State.logsUI.pickReason = 'log'; State.logsUI.draft = clone(l); go('logs'); }
+      if (l) { State.logsUI.date = logDateKey(l); State.logsUI.siteId = l.siteId; State.logsUI.siteLock = logDateKey(l); State.logsUI.pickReason = 'log'; State.logsUI.draft = clone(l); State.logsUI.editor = true; go('logs'); }
       return;
     }
     const dLogs = t.closest('[data-daylogs]');
@@ -22916,43 +23490,54 @@ function bindGlobal() {
     if (e.target.closest && e.target.closest('#logEditor')) onLogClick(e);
   });
 
-  document.addEventListener('change', (e) => {
+  document.addEventListener('change', async (e) => {
     const t = e.target;
     if (t.id === 'listStatus') { State.list.status = t.value; renderList(); }
     if (t.id === 'logDate') {
       /* V13.50: 날짜를 바꾸면 그 날짜 일지·일정 현장으로 자동 연동(그 날짜에 직접 고른 현장은 그대로) */
       State.logsUI.draft = null;
+      State.logsUI.editor = false;   /* V13.53: 날짜를 바꾸면 그 날짜 목록부터 보여 준다 */
       const r = logDateChanged(t.value);
       renderLogs();
       if (r && r.changed && r.text) toast(r.text);
     }
     if (t.id === 'logSite') {
-      State.logsUI.siteId = t.value;
-      State.logsUI.siteLock = t.value ? State.logsUI.date : '';
-      renderLogDayLink();
-      renderLogStatus();
-      renderSiteNoteBox();
-      const d = State.logsUI.draft;
-      if (d && !State.logs.some((l) => l.logId === d.logId)) {
-        d.siteId = t.value;
-        if (syncFromCalc(d)) renderLogEditor(); else updateLogSummary();
-      } else if (!d && t.value) {
-        ensureDraft();
-        renderLogEditor();
+      /* V13.53: 현장을 바꾸면 그 현장의 그날 일지만 보여 준다. 다른 현장 일지를 편집 중이었으면 닫고,
+         새 일지 초안이면 대상 현장만 바꿔 이어 쓴다. */
+      const before = String(t.value || '');
+      const U = State.logsUI;
+      U.siteId = before;
+      U.siteLock = before ? U.date : '';
+      U.pickReason = 'manual';
+      const d = U.draft;
+      if (d && State.logs.some((l) => l.logId === d.logId) && String(d.siteId || '') !== before) {
+        if (U.dirty) { try { await saveDraftLog(false); } catch (e) { /* ignore */ } }
+        U.editor = false;
+        U.draft = null;
+      } else if (d && !State.logs.some((l) => l.logId === d.logId)) {
+        d.siteId = before;
+        d.date = U.date;
+        try { syncFromCalc(d); } catch (e) { /* ignore */ }
       }
+      renderLogs();
     }
   });
 
   // 새 일지 / 날짜 변경 버튼은 위임으로 처리
   document.addEventListener('click', (e) => {
     if (e.target.id === 'logNew') {
-      /* V13.50: 새 일지도 그 날짜의 일정 현장을 먼저 고른다 */
-      const pick = dayLogPick(State.logsUI.date, { keep: State.logsUI.siteId });
-      if (pick.siteId) { State.logsUI.siteId = pick.siteId; State.logsUI.pickReason = pick.reason; }
-      State.logsUI.draft = emptyLog(State.logsUI.siteId || State.activeSiteId || '', State.logsUI.date);
-      if (State.logsUI.siteId) { try { syncFromCalc(State.logsUI.draft); } catch (e) { /* ignore */ } }
+      /* V13.50: 새 일지도 그 날짜의 일정 현장을 먼저 고른다 / V13.53: 누를 때만 작성 폼을 연다 */
+      const U = State.logsUI;
+      const pick = U.siteId ? { siteId: U.siteId, reason: 'manual' } : dayLogPick(U.date, { keep: U.siteId });
+      if (pick.siteId) { U.siteId = pick.siteId; U.pickReason = pick.reason; U.siteLock = U.date; }
+      U.draft = emptyLog(U.siteId || State.activeSiteId || '', U.date);
+      U.editor = true;
+      U.dirty = false;
+      if (U.siteId) { try { syncFromCalc(U.draft); } catch (e) { /* ignore */ } }
       renderLogs();
-      const w = $('#logEditor [data-field="work"]'); if (w) w.focus();
+      const host = $('#logEditor');
+      if (host) { try { host.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (err) { /* ignore */ } }
+      const w = $('#logEditor [data-field="work"]'); if (w) w.focus({ preventScroll: true });
     }
   });
 
@@ -25706,6 +26291,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.53', d: '2026-12-15', t: '④ 단면도 손가락 드래그 · 동일/개별 구배 · 높이 1m 상한 · 작업일지 화면 정리',
+      li: ['④ 구배·센터의 짧은쪽·긴쪽 단면도(둥근 그림)를 손가락으로 직접 끌어 조절합니다 — 가운데 노란 점을 위아래로 끌면 센터 높이, 양옆 파란 점을 위아래로 끌면 그 방향 사이드 높이, 좌우로 끌면 인셋(곡면 폭)이 바뀝니다',
+        '높이는 최대 100전(1m)입니다 — 센터·사이드 모두 1m를 넘지 않게 제한했습니다',
+        '[동일 구배] 체크를 해제하면 개별 구배 — 하단·상단·왼쪽·오른쪽 사이드 높이와 인셋을 따로 조절하고, 그 차이가 단면도 곡선·설계면·② 물량·⑥ 덴바·⑧ 입체면도에 그대로 반영됩니다',
+        '끄는 동안 센터 높이·사이드 높이·인셋·구배 %가 단면도 위와 사이드 상자에 바로 표시되고, 손을 떼면 자동 저장됩니다',
+        '작업일지·메모 화면을 정리했습니다 — 날짜·현장명 칸이 겹치지 않고, 현장을 바꾸면 그 현장·그날 일지만 보입니다(다른 현장 일지는 접어서 보기)',
+        '선택한 날짜·현장에 일지가 없으면 다른 현장 일지를 섞지 않고 빈 상태로 보여 주고, 새 일지 작성 폼은 [+ 새 일지 작성]을 눌렀을 때만 열립니다',
+        '화면 하단에 그 현장의 일지 이력(날짜별)을 넣었고, 현장 일반 특이사항·실시간 연동 요약은 접힘/작성 화면 안으로 옮겼습니다'] },
     { v: 'V13.52', d: '2026-12-15', t: '구배 폭 → 긴 변(가로) 자동 역산 · 센터 높이 → 평균 높이 자동',
       li: ['헤베를 모르고 가로·세로만 알아도 됩니다 — 가로·세로를 넣으면 헤베가 바로 계산됩니다',
         '반대로 전체 가로·세로를 몰라도 됩니다 — 센터 높이 24cm·구배 1%면 짧은 변(양구배 전체 폭) 48m가 나오고, 헤베 8,000㎡를 넣으면 긴 변(가로) 166.67m가 자동으로 나옵니다(8,000 ÷ 48)',
