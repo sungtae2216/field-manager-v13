@@ -30709,12 +30709,13 @@ const v1346 = (() => {
     const sq = isSq();
     const round = isRound();
     const swNow = (D.useSlope && D.mode !== 'height') ? slopeOf() : null;
+    const swW = swNow ? R2(swNow.full) : null;
     const wRo = !sq && ((D.useSlope && !!swNow) || (c.ok && c.wAuto && D.mode !== 'trucks'));
     const lRo = sq ? (D.useSlope && !!swNow) : (c.ok && c.lAuto && D.mode !== 'trucks');
     const lVal = sq
-      ? (lRo && swNow ? R2(swNow.full) : D.l)
+      ? (lRo && swW !== null ? swW : D.l)
       : (lRo && c.ok && c.L !== null ? R2(c.L) : D.l);
-    const wVal = (wRo && c.ok && c.W !== null) ? R2(c.W) : D.w;
+    const wVal = sq ? D.w : (swW !== null ? swW : ((c.ok && c.wAuto && c.W !== null) ? R2(c.W) : D.w));
     const hVal = (D.hBase === 'avg' && c.ok) ? R2(c.CT) : D.h;
     const hRo = D.hBase === 'avg' || D.mode === 'height';
     const aVal = D.mode === 'area' ? (c.ok ? String(R2(c.A)) : '')
@@ -30855,8 +30856,10 @@ const v1346 = (() => {
       if (isSq()) { if (c.lAuto || D.useSlope) setVal('l', R2(c.L)); }
       else if (c.lAuto || D.mode === 'area' || D.mode === 'height') setVal('l', R2(c.L));
     }
-    if (c.ok && c.W !== null) {
-      if (!isSq() && (c.wAuto || (D.useSlope && c.slopeW !== null))) setVal('w', R2(c.W));
+    const swNow2 = (D.useSlope && D.mode !== 'height') ? slopeOf() : null;
+    if (!isSq()) {
+      if (swNow2) setVal('w', R2(swNow2.full));
+      else if (c.ok && c.wAuto && c.W !== null) setVal('w', R2(c.W));
     }
     /* 헤베: 직접 입력이 아니면 가로×세로(또는 역산) 값으로 */
     if (D.mode === 'area') setVal('a', c.ok ? R2(c.A) : '');
