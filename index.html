@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.58</title>
+<title>운동장 종합관리 V13.59</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2730,6 +2730,66 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 .v1346-lsb-prev::before{content:'· ';opacity:.7}
 .v1346-lsb-upd{margin-left:auto;font-size:10.5px;color:var(--muted)}
 .v1346-ds-meta b{color:var(--ink)}
+/* ---------- V13.59 🔔 공지함 — 직접 공지·메모 · 상단 고정 · 수정·삭제 · 공지 달력 ---------- */
+.v1359-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.v1359-seg{display:flex;gap:3px;margin-left:auto;background:var(--soft);border-radius:999px;padding:3px;border:1px solid var(--border)}
+.v1359-seg button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;min-height:28px;padding:3px 10px;border-radius:999px}
+.v1359-seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0003}
+.v1359-form{margin:0 0 10px}
+.v1359-fcard{border:1px solid #d6a538;border-radius:11px;padding:9px 10px;background:var(--soft)}
+.v1359-fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:13.5px}
+.v1359-fx{border:0;background:transparent;font-size:15px;min-height:28px;min-width:28px;color:var(--muted)}
+.v1359-fcard .field{margin:0 0 7px}
+.v1359-fcard .field>span{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin:0 0 3px}
+.v1359-fcard .input{background:var(--paper)}
+.v1359-chk{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;margin:2px 0 9px;cursor:pointer}
+.v1359-chk input{width:18px;height:18px;min-height:0;margin:0;flex:0 0 auto}
+.v1359-facts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 5px}
+.v1359-cal{margin:0 0 10px}
+.v1359-calhead{display:flex;align-items:center;gap:6px;margin:0 0 7px}
+.v1359-ym{flex:1;text-align:center;font-size:14px}
+.v1359-nav{border:1px solid var(--border);background:var(--paper);color:var(--ink);min-width:34px;min-height:30px;font-size:16px;font-weight:750;border-radius:8px;padding:0}
+.v1359-today{border:1px solid var(--border);background:var(--paper);color:var(--ink);font-size:11.5px;font-weight:750;min-height:30px;padding:2px 9px;border-radius:8px}
+.v1359-dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 0 3px;font-size:11px;font-weight:750;color:var(--muted);text-align:center}
+.v1359-dows .sun{color:#c2410c}
+.v1359-dows .sat{color:#1d4ed8}
+.v1359-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.v1359-c{position:relative;min-height:47px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 2px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:650;min-width:0}
+.v1359-c.out{opacity:0;pointer-events:none;border-color:transparent;background:transparent}
+.v1359-c.today{border-color:var(--green);border-width:2px}
+.v1359-c.has{background:var(--soft)}
+.v1359-c.sel{outline:2px solid var(--green);outline-offset:-2px;background:var(--soft)}
+.v1359-dn{font-size:12.5px;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}
+.v1359-bs{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;min-height:13px}
+.v1359-bdg{font-style:normal;font-size:9px;font-weight:800;line-height:13px;min-width:13px;height:13px;border-radius:999px;padding:0 3px;text-align:center;font-variant-numeric:tabular-nums}
+.v1359-bdg.c{background:#1f7a56;color:#fff}
+.v1359-bdg.a{background:var(--paper);color:var(--ink);border:1px solid var(--border)}
+.v1359-pinc{position:absolute;top:1px;right:2px;font-size:8px;line-height:1;font-style:normal}
+.v1359-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin:7px 0 0}
+.v1359-legend .lg{width:11px;height:11px;border-radius:999px;display:inline-block;flex:0 0 auto}
+.v1359-legend .lg.c{background:#1f7a56}
+.v1359-legend .lg.a{background:var(--paper);border:1px solid var(--border)}
+.v1359-sel{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border:1px solid var(--green);border-radius:10px;padding:6px 8px;margin:0 0 8px;background:var(--soft)}
+.v1359-selbar-t{font-size:12px}
+.v1359-selbar-b{display:flex;gap:5px;flex-wrap:wrap}
+.v1359-memo{border-left:3px solid #1f7a56}
+.v1346-row.pinned{border-color:#d6a538;box-shadow:inset 3px 0 0 #d6a538}
+.v1359-pbadge{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;background:#d6a538;color:#231a00}
+.v1359-mt{font-weight:800;overflow-wrap:anywhere}
+.v1359-mb{font-size:12.5px;line-height:1.55;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.v1346-tag.memo{background:#1f7a56;color:#fff}
+.v1346-bar.pin{border-color:#d6a538;background:#3a2f0d}
+.v1346-bar.pin .v1346-barmain{color:#ffe08a}
+.btn.sm.v1359-pin.on{background:#d6a538;border-color:#d6a538;color:#231a00;font-weight:800}
+/* 테마(토스·네이버·카카오·다크 프로)에서 공지함 필터 선택 글자가 배경과 겹치지 않게 */
+html[data-fm-theme="light"] .v1346-tag.memo{background:#d7efe1;color:#12603f}
+html[data-fm-theme="darkpro"] .v1346-tag.memo{background:#0f3a2c;color:#8ff0c4}
+html[data-design] .v1346-filters button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:var(--fm-accent-ink)}
+html[data-fm-theme="light"] .v1346-bar.pin{background:#f6ecd2;border-color:#d6a538}
+html[data-fm-theme="light"] .v1346-bar.pin .v1346-barmain{color:#6b4d00}
+html[data-fm-theme="darkpro"] .v1346-bar.pin{background:#2a2007;border-color:#d6a538}
+html[data-fm-theme="darkpro"] .v1346-bar.pin .v1346-barmain{color:#ffe08a}
+@media(max-width:360px){.v1359-c{min-height:42px;font-size:11.5px}.v1359-bdg{font-size:8.5px;min-width:12px;line-height:12px}}
 /* V13.50 달력 ↔ 작업일지 연동 칩 */
 .dl-box{border:1px solid var(--border);background:var(--soft);border-radius:11px;padding:8px 9px;margin:8px 0 2px}
 .dl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
@@ -8863,7 +8923,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.58</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.59</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -29888,6 +29948,7 @@ function allExport() {
     sites: clone(Array.from(State.sites.values())),
     logs: clone(State.logs),
     work: { settings: clone(State.workSettings), days: clone(State.workDays), excl: clone(State.workExcl) },
+    notices: clone(Array.isArray(State.meta.fm1346Notices) ? State.meta.fm1346Notices : []),
   };
 }
 
@@ -29983,6 +30044,10 @@ async function handleImport(file) {
         await saveWorkDays();
         await saveWorkSettings();
         if (n || nex) toast(`근무일수 ${n}일${nex ? ` · 연동 제외 ${nex}일` : ''}을 함께 복원했습니다.`);
+      }
+      if (Array.isArray(data.notices) && window.__FM1346 && __FM1346.importList) {
+        const nn = __FM1346.importList(data.notices);
+        if (nn) toast(`공지·메모 ${nn}건을 함께 복원했습니다.`);
       }
       toast(`가져오기 완료 · 추가 ${added} / 교체 ${replaced} / 취소 ${skipped}`);
     } else if (data && data.format === 'field-manager-v13-site' && data.site) {
@@ -30135,7 +30200,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.58</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.59</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30175,7 +30240,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.58</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.59</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -33348,6 +33413,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.59', d: '2026-12-16', t: '🔔 공지함에 직접 공지·메모 쓰기 · 상단에 띄우기 · 수정·삭제 · 공지 달력',
+      li: ['공지함 위 **[＋ 새 공지·메모]** 로 날짜·제목·내용을 직접 적어 남깁니다 — 오늘 날짜가 기본으로 채워집니다',
+        '**[📌 상단에 띄우기]** 를 켜면 공지함 맨 위에 고정되고, 메인·달력 **상단 한 줄 배너에도 가장 먼저** 뜹니다(여러 개면 「📌 제목 외 N건」)',
+        '직접 쓴 공지는 **[수정]·[삭제]** — 날짜·제목·내용·상단 고정을 다시 고칠 수 있습니다',
+        '일정 자동 공지에도 **[📌 띄우기]·[+ 메모]·[삭제]** — 필요한 공지를 위로 올리고 내 메모를 덧붙일 수 있습니다',
+        '공지함 안 **[📅 공지 달력]** — 달마다 ‹ › 이동·[오늘], 날짜 칸에 **메모·직접 공지(초록) / 일정 자동 공지(회색)** 건수 배지가 붙고, 날짜를 누르면 그 날 것만 모아 봅니다. **[+ 이 날짜에 메모 쓰기]**·[전체 보기]',
+        '공지·메모는 기존 저장 구조(meta.fm1346Notices)에 함께 들어가 **기기 간 동기화·JSON 백업/복원**에 그대로 실립니다 — V13.58의 리스트·달력·근무일수·계산기 ①~⑧은 그대로입니다'] },
     { v: 'V13.58', d: '2026-12-16', t: '4가지 디자인 홈에 현장 리스트·현장 달력·근무일수·작업일지·계산기 ①~⑧ 통합',
       li: ['토스형·네이버형·카카오형·다크 프로형 **홈에서 기존 메인의 필수 기능을 모두** 쓸 수 있게 했습니다 — 무엇 하나 빠지지 않았습니다',
         '**현장 리스트**: 저장된 전체 현장·상태 배지·탭하면 그 현장 열기·옆 버튼으로 내비게이션·[+ 새 현장 등록]',
@@ -33680,7 +33752,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.58</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.59</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -37678,12 +37750,15 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.50';
+  const VERSION = '13.59';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
-  const TAG = { today: '오늘 진행', delay: '연기 일정 도래', tomorrow: '내일 예정' };
-  const S = { day: '', busy: false, popupShown: false, timer: 0, soonTimer: 0, sig: '', box: null, filter: 'all', runs: 0, last: null };
+  const TAG = { today: '오늘 진행', delay: '연기 일정 도래', tomorrow: '내일 예정', memo: '메모' };
+  const S = {
+    day: '', busy: false, popupShown: false, timer: 0, soonTimer: 0, sig: '', box: null, filter: 'all',
+    runs: 0, last: null, board: 'list', dateSel: '', cal: { y: 0, m: 0 }, editId: '',
+  };
 
   /* ---------- 저장/읽기 ---------- */
   function notices() {
@@ -37699,7 +37774,7 @@ const v1346 = (() => {
     try { const b = JSON.parse(localStorage.getItem(BARKEY) || 'null'); return (b && b.day) ? b : null; } catch (e) { return null; }
   }
   function setBarClosed(v) {
-    try { localStorage.setItem(BARKEY, JSON.stringify(v)); } catch (e) { /* ignore */ }
+    try { if (v) localStorage.setItem(BARKEY, JSON.stringify(v)); else localStorage.removeItem(BARKEY); } catch (e) { /* ignore */ }
   }
 
   /* ---------- 문구 ---------- */
@@ -37714,6 +37789,34 @@ const v1346 = (() => {
     return n.length > 42 ? n.slice(0, 42) + '…' : n;
   }
   const rank = (n) => n.type === 'today' ? 0 : n.type === 'delay' ? 1 : n.type === 'tomorrow' ? 2 : 3;
+
+  /* ---------- V13.59 직접 공지·메모 ---------- */
+  const isMemo = (n) => !!(n && (n.custom === true || n.type === 'memo'));
+  const pinOf = (n) => !!(n && n.pinned);
+  const memoTitle = (n) => {
+    const t = String((n && n.title) || '').trim();
+    if (t) return t;
+    const b = String((n && n.body) || '').replace(/\s+/g, ' ').trim();
+    return b ? (b.length > 26 ? b.slice(0, 26) + '…' : b) : '메모';
+  };
+  const dayISO = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
+  /* 상단 고정 → 최신 날짜 → 최근에 만진 순서 */
+  function sortList(arr) {
+    return arr.slice().sort((a, b) => (pinOf(b) ? 1 : 0) - (pinOf(a) ? 1 : 0)
+      || String(b.date || '').localeCompare(String(a.date || ''))
+      || String(b.at || '').localeCompare(String(a.at || '')));
+  }
+  function newMemoId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function makeMemo(o) {
+    const id = newMemoId();
+    return {
+      id, key: 'memo|' + id, type: 'memo', custom: true,
+      title: String((o && o.title) || ''), body: String((o && o.body) || ''),
+      date: dayISO(o && o.date) || kstToday(), pinned: !!(o && o.pinned),
+      read: true, hidden: false, siteId: '', siteName: '', addr: '', memo: '', userMemo: '',
+      at: nowISO(), updatedAt: nowISO(),
+    };
+  }
 
   /* ---------- 1) 자동 진행 전환 ---------- */
   function needPromote(site, iso) {
@@ -37781,9 +37884,11 @@ const v1346 = (() => {
         }
       });
 
+      /* 자동 공지만 정리한다 — 직접 쓴 메모·상단 고정은 지우지 않는다(V13.59) */
       while (list.length > MAX) {
-        const i = list.findIndex((n) => n.read || n.hidden);
-        list.splice(i >= 0 ? i : 0, 1);
+        const i = list.findIndex((n) => !isMemo(n) && !pinOf(n) && (n.read || n.hidden));
+        if (i < 0) break;
+        list.splice(i, 1);
       }
       if (added) save(list);
       S.day = today;
@@ -37810,12 +37915,17 @@ const v1346 = (() => {
   }
 
   /* ---------- 3) 화면 ---------- */
+  function barTitle(n) {
+    if (isMemo(n)) return memoTitle(n);
+    return '[' + (TAG[n.type] || '공지') + '] ' + n.siteName;
+  }
   function paint(force) {
     const today = kstToday(), tomorrow = addDaysISO(today, 1);
     const all = notices().filter((n) => !n.hidden);
-    const un = all.filter((n) => !n.read);
-    const sig = JSON.stringify([today, all.map((n) => [n.id, n.read, n.type, n.siteName, n.date]), barClosed()]);
-    if (!force && sig === S.sig) return;
+    const un = all.filter((n) => !n.read && !isMemo(n));
+    const sig = JSON.stringify([today, all.map((n) => [n.id, n.read, n.type, n.siteName, n.date,
+      pinOf(n) ? 1 : 0, isMemo(n) ? memoTitle(n) : '', n.userMemo || '']), barClosed()]);
+    if (!force && sig === S.sig) { if (S.box && S.box.isConnected) paintBox(); return; }
     S.sig = sig;
 
     document.querySelectorAll('[data-v1346-bell]').forEach((b) => {
@@ -37823,26 +37933,31 @@ const v1346 = (() => {
       b.classList.toggle('has', n > 0);
       const bd = b.querySelector('.v1346-badge');
       if (bd) { bd.textContent = n > 99 ? '99+' : String(n); bd.hidden = !n; }
-      b.setAttribute('aria-label', n ? ('공지함 · 안 읽은 공지 ' + n + '건') : '공지함');
+      const pins = all.filter(pinOf).length;
+      b.setAttribute('aria-label', n ? ('공지함 · 안 읽은 공지 ' + n + '건' + (pins ? ' · 상단 고정 ' + pins + '건' : ''))
+        : ('공지함' + (pins ? ' · 상단 고정 ' + pins + '건' : '')));
     });
 
     const hosts = [document.getElementById('v1346BarHome'), document.getElementById('v1346BarCal')].filter(Boolean);
-    const live = all.filter((n) => n.date === today || n.date === tomorrow)
+    const pins = all.filter(pinOf).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))
+      || String(b.at || '').localeCompare(String(a.at || '')));
+    const live = all.filter((n) => !pinOf(n) && (n.date === today || n.date === tomorrow))
       .sort((a, b) => rank(a) - rank(b) || String(a.at).localeCompare(String(b.at)));
     const closed = barClosed();
     const fresh = all.reduce((m, n) => (String(n.at) > m ? String(n.at) : m), '');
+    let pool = pins.length ? pins : live;
+    if (!pool.length && un.length) pool = un.slice(-3).reverse();
     let show;
     if (closed && closed.day === today) show = fresh > String(closed.upTo || '');
-    else show = un.length > 0;          /* 모두 읽으면 깔끔하게 접힌다 */
-    const pool = live.length ? live : un.slice(-3).reverse();
+    else show = pins.length > 0 || un.length > 0;
     if (!pool.length) show = false;
     let html = '';
     if (show) {
       const first = pool[0];
       const more = pool.length > 1 ? ' 외 ' + (pool.length - 1) + '건' : '';
       const when = first.date === today ? '오늘' : (first.date === tomorrow ? '내일' : dateShort(first.date));
-      const txt = '[' + (TAG[first.type] || '공지') + '] ' + first.siteName + (more || ' · ' + when);
-      html = `<div class="v1346-bar ${esc(first.type)}">
+      const txt = (pinOf(first) ? '📌 ' : '') + barTitle(first) + (more || ' · ' + when);
+      html = `<div class="v1346-bar ${esc(first.type)}${pinOf(first) ? ' pin' : ''}">
         <button class="v1346-barmain" type="button" data-v1346-open="box" aria-label="공지함 열기"><span class="v1346-baric" aria-hidden="true">🔔</span><span class="v1346-bartxt">${esc(txt)}</span></button>
         <button class="v1346-barx" type="button" data-v1346-barclose="1" aria-label="공지 배너 닫기">✕</button>
       </div>`;
@@ -37863,18 +37978,41 @@ const v1346 = (() => {
     return '오늘 진행 일정입니다.';
   }
   function rowHTML(n, inBox) {
+    const id = esc(n.id);
+    const pinBtn = `<button class="btn sm ghost v1359-pin${pinOf(n) ? ' on' : ''}" type="button" data-v1346-pin="${id}">${pinOf(n) ? '📌 고정 해제' : '📌 띄우기'}</button>`;
+    const pinBadge = pinOf(n) ? '<span class="v1359-pbadge">📌 상단 고정</span>' : '';
+    if (isMemo(n)) {
+      const body = String(n.body || '');
+      const edited = n.updatedAt && n.updatedAt !== n.at;
+      const bits = [dateLong(n.date)];
+      if (edited) bits.push('수정 ' + String(n.updatedAt).slice(0, 10));
+      return `<div class="v1346-row v1359-memo${pinOf(n) ? ' pinned' : ''}">
+      <h4>${pinBadge}<span class="v1346-tag memo">메모</span><span class="v1359-mt">${esc(memoTitle(n))}</span></h4>
+      <span class="v1346-meta">${esc(bits.join(' · '))}</span>
+      ${body ? `<div class="v1359-mb">${esc(body).replace(/\n/g, '<br>')}</div>` : ''}
+      <div class="v1346-acts2">
+        <button class="btn sm ghost" type="button" data-v1346-goto="${id}">날짜로 이동</button>
+        ${inBox ? pinBtn : ''}
+        ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-edit="${id}">수정</button>
+        <button class="btn sm ghost" type="button" data-v1346-del="${id}">삭제</button>` : ''}
+      </div>
+    </div>`;
+    }
     const bits = [dateLong(n.date)];
     if (n.from && n.type !== 'tomorrow') bits.push(n.from + ' → ' + (n.to || '진행중'));
     if (n.addr) bits.push(n.addr);
     if (n.memo) bits.push('메모 ' + n.memo);
-    return `<div class="v1346-row ${n.read ? 'read' : 'unread'}">
-      <h4><span class="v1346-tag ${esc(n.type)}">${esc(TAG[n.type] || '공지')}</span>${esc(n.siteName)}</h4>
+    return `<div class="v1346-row ${n.read ? 'read' : 'unread'}${pinOf(n) ? ' pinned' : ''}">
+      <h4>${pinBadge}<span class="v1346-tag ${esc(n.type)}">${esc(TAG[n.type] || '공지')}</span>${esc(n.siteName)}</h4>
       <span class="v1346-meta">${esc(bits.join(' · '))}</span>
       <span class="v1346-meta">${noticeText(n)}</span>
+      ${n.userMemo ? `<div class="v1359-mb">내 메모 · ${esc(n.userMemo).replace(/\n/g, '<br>')}</div>` : ''}
       <div class="v1346-acts2">
-        <button class="btn sm" type="button" data-v1346-goto="${esc(n.id)}">해당 날짜로 이동</button>
-        ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-read="${esc(n.id)}">${n.read ? '안 읽음으로' : '읽음'}</button>
-        <button class="btn sm ghost" type="button" data-v1346-del="${esc(n.id)}">삭제</button>` : ''}
+        <button class="btn sm" type="button" data-v1346-goto="${id}">해당 날짜로 이동</button>
+        ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-read="${id}">${n.read ? '안 읽음으로' : '읽음'}</button>` : ''}
+        ${inBox ? pinBtn : ''}
+        ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-note="${id}">${n.userMemo ? '메모 수정' : '+ 메모'}</button>
+        <button class="btn sm ghost" type="button" data-v1346-del="${id}">삭제</button>` : ''}
       </div>
     </div>`;
   }
@@ -37882,7 +38020,7 @@ const v1346 = (() => {
     if (!force && S.popupShown) return false;
     if (window.FM1330 && FM1330.embed) return false;
     if (sheetStack.length) return false;
-    const un = notices().filter((n) => !n.hidden && !n.read);
+    const un = notices().filter((n) => !n.hidden && !n.read && !isMemo(n));
     if (!un.length) return false;
     S.popupShown = true;
     const list = un.slice(0, 6);
@@ -37901,13 +38039,27 @@ const v1346 = (() => {
   }
   function openBox() {
     S.filter = 'all';
+    S.dateSel = '';
+    S.board = 'list';
+    S.cal = { y: 0, m: 0 };
+    S.editId = '';
     const { sheet } = openSheet({
       title: '🔔 공지함',
-      body: `<div class="v1346-filters">
+      body: `<div class="v1359-top">
+          <button class="btn sm primary" type="button" data-v1359-new="">＋ 새 공지·메모</button>
+          <div class="v1359-seg" role="group" aria-label="보기 방식">
+            <button type="button" data-v1359-board="list" class="on">목록</button>
+            <button type="button" data-v1359-board="cal">📅 공지 달력</button>
+          </div>
+        </div>
+        <div id="v1359Form" class="v1359-form" hidden></div>
+        <div id="v1359Cal" class="v1359-cal" hidden></div>
+        <div class="v1346-filters">
           <button type="button" data-v1346-filter="all">전체</button>
           <button type="button" data-v1346-filter="live">오늘·내일</button>
           <button type="button" data-v1346-filter="past">지난 공지</button>
         </div>
+        <div id="v1359Sel" class="v1359-sel" hidden></div>
         <div id="v1346BoxList" class="v1346-list"></div>
         <div class="v1346-boxfoot">
           <small class="muted" id="v1346BoxSum"></small>
@@ -37919,8 +38071,26 @@ const v1346 = (() => {
       actions: [{ label: '닫기', kind: 'primary' }],
     });
     S.box = sheet;
+    syncBoard();
     paintBox();
     return true;
+  }
+  function syncBoard() {
+    const sh = S.box;
+    if (!sh || !sh.isConnected) return;
+    const cal = sh.querySelector('#v1359Cal');
+    if (cal) cal.hidden = S.board !== 'cal';
+    sh.querySelectorAll('[data-v1359-board]').forEach((b) => b.classList.toggle('on', b.dataset.v1359Board === S.board));
+    if (S.board === 'cal') paintCal();
+  }
+  function listForBox() {
+    const all = notices().filter((n) => !n.hidden);
+    let list = all;
+    const today = kstToday();
+    if (S.dateSel) list = all.filter((n) => n.date === S.dateSel);
+    else if (S.filter === 'live') { const tmr = addDaysISO(today, 1); list = all.filter((n) => n.date === today || n.date === tmr); }
+    else if (S.filter === 'past') list = all.filter((n) => n.date < today);
+    return sortList(list);
   }
   function paintBox() {
     const sh = S.box;
@@ -37928,17 +38098,262 @@ const v1346 = (() => {
     const host = sh.querySelector('#v1346BoxList');
     const sum = sh.querySelector('#v1346BoxSum');
     if (!host) return;
-    const today = kstToday(), tomorrow = addDaysISO(today, 1);
-    const all = notices().filter((n) => !n.hidden).sort((a, b) => String(b.at).localeCompare(String(a.at)));
-    const un = all.filter((n) => !n.read).length;
-    let list = all;
-    if (S.filter === 'live') list = all.filter((n) => n.date === today || n.date === tomorrow);
-    if (S.filter === 'past') list = all.filter((n) => n.date < today);
-    sh.querySelectorAll('[data-v1346-filter]').forEach((b) => b.classList.toggle('on', b.dataset.v1346Filter === S.filter));
+    const all = notices().filter((n) => !n.hidden);
+    const un = all.filter((n) => !n.read && !isMemo(n)).length;
+    const list = listForBox();
+    sh.querySelectorAll('[data-v1346-filter]').forEach((b) => b.classList.toggle('on', !S.dateSel && b.dataset.v1346Filter === S.filter));
+    const sel = sh.querySelector('#v1359Sel');
+    if (sel) {
+      if (S.dateSel) {
+        sel.hidden = false;
+        sel.innerHTML = `<span class="v1359-selbar-t">📅 <b>${dateLong(S.dateSel)}</b> · ${list.length}건</span>
+          <span class="v1359-selbar-b">
+            <button class="btn sm" type="button" data-v1359-new="${esc(S.dateSel)}">+ 이 날짜에 메모 쓰기</button>
+            <button class="btn sm ghost" type="button" data-v1359-showall="1">전체 보기</button>
+          </span>`;
+      } else { sel.hidden = true; sel.innerHTML = ''; }
+    }
     host.innerHTML = list.length
       ? list.map((n) => rowHTML(n, true)).join('')
-      : '<div class="empty">' + (all.length ? '이 구분에 공지가 없습니다.' : '아직 공지가 없습니다. 오늘·내일 현장 일정이 생기면 여기에 쌓입니다.') + '</div>';
-    if (sum) sum.textContent = '공지 ' + all.length + '건 · 안 읽음 ' + un + '건';
+      : '<div class="empty">' + (S.dateSel ? '이 날짜에는 공지·메모가 없습니다. [+ 이 날짜에 메모 쓰기]로 남겨 두세요.'
+        : (all.length ? '이 구분에 공지가 없습니다.' : '아직 공지가 없습니다. [+ 새 공지·메모]로 직접 남기거나, 오늘·내일 현장 일정이 생기면 여기에 쌓입니다.')) + '</div>';
+    if (sum) sum.textContent = '공지 ' + all.filter((n) => !isMemo(n)).length + '건 · 메모 ' + all.filter(isMemo).length + '건 · 안 읽음 ' + un + '건';
+    if (S.board === 'cal') paintCal();
+  }
+
+  /* ---------- 4) 공지 달력 ---------- */
+  function calYm() {
+    if (!S.cal.y || !S.cal.m) {
+      const t = kstToday();
+      S.cal = { y: Number(t.slice(0, 4)), m: Number(t.slice(5, 7)) };
+    }
+    return S.cal;
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function calCells() {
+    const c = calYm();
+    const first = new Date(Date.UTC(c.y, c.m - 1, 1)).getUTCDay();
+    const dim = daysInMonth(c.y, c.m);
+    const out = [];
+    for (let i = 0; i < first; i++) out.push('');
+    for (let d = 1; d <= dim; d++) out.push(c.y + '-' + pad2(c.m) + '-' + pad2(d));
+    while (out.length % 7) out.push('');
+    return out;
+  }
+  function countsByDate() {
+    const map = new Map();
+    notices().filter((n) => !n.hidden).forEach((n) => {
+      const k = dayISO(n.date);
+      if (!k) return;
+      const o = map.get(k) || { memo: 0, auto: 0, pin: 0 };
+      if (isMemo(n)) o.memo += 1; else o.auto += 1;
+      if (pinOf(n)) o.pin += 1;
+      map.set(k, o);
+    });
+    return map;
+  }
+  function paintCal() {
+    const sh = S.box;
+    if (!sh || !sh.isConnected) return;
+    const host = sh.querySelector('#v1359Cal');
+    if (!host) return;
+    const c = calYm();
+    const today = kstToday();
+    const cnt = countsByDate();
+    const cells = calCells();
+    const dows = DOW.map((d, i) => `<div class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+    const body = cells.map((iso) => {
+      if (!iso) return '<div class="v1359-c out" aria-hidden="true"></div>';
+      const o = cnt.get(iso) || { memo: 0, auto: 0, pin: 0 };
+      const b = (o.memo ? `<i class="v1359-bdg c" title="메모·직접 공지 ${o.memo}건">${o.memo > 9 ? '9+' : o.memo}</i>` : '')
+        + (o.auto ? `<i class="v1359-bdg a" title="일정 자동 공지 ${o.auto}건">${o.auto > 9 ? '9+' : o.auto}</i>` : '');
+      return `<button type="button" class="v1359-c${iso === today ? ' today' : ''}${iso === S.dateSel ? ' sel' : ''}${o.memo || o.auto ? ' has' : ''}" data-v1359-day="${iso}" aria-label="${esc(dateLong(iso))} · 메모 ${o.memo}건 · 공지 ${o.auto}건">
+        <span class="v1359-dn">${Number(iso.slice(8, 10))}</span>
+        <span class="v1359-bs">${b}</span>
+        ${o.pin ? '<i class="v1359-pinc" aria-hidden="true">📌</i>' : ''}
+      </button>`;
+    }).join('');
+    host.innerHTML = `<div class="v1359-calhead">
+        <button type="button" class="v1359-nav" data-v1359-mon="-1" aria-label="이전 달">‹</button>
+        <b class="v1359-ym">${c.y}년 ${c.m}월</b>
+        <button type="button" class="v1359-nav" data-v1359-mon="1" aria-label="다음 달">›</button>
+        <button type="button" class="v1359-today" data-v1359-today="1">오늘</button>
+      </div>
+      <div class="v1359-dows">${dows}</div>
+      <div class="v1359-grid">${body}</div>
+      <div class="v1359-legend"><span class="lg c"></span>메모·직접 공지 <span class="lg a"></span>일정 자동 공지 <span>· 날짜를 누르면 그 날 것만 모아 봅니다</span></div>`;
+  }
+  function shiftMonth(n) {
+    const c = calYm();
+    let y = c.y, m = c.m + n;
+    if (m < 1) { m = 12; y -= 1; } else if (m > 12) { m = 1; y += 1; }
+    S.cal = { y, m };
+    paintCal();
+  }
+  function goMonthToday() {
+    const t = kstToday();
+    S.cal = { y: Number(t.slice(0, 4)), m: Number(t.slice(5, 7)) };
+    paintCal();
+  }
+  function selectDate(iso) {
+    const d = dayISO(iso);
+    if (!d) return;
+    S.dateSel = d;
+    S.cal = { y: Number(d.slice(0, 4)), m: Number(d.slice(5, 7)) };
+    paintBox();
+    const sh = S.box;
+    if (sh) {
+      const bar = sh.querySelector('#v1359Sel');
+      if (bar && !bar.hidden) { try { bar.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ } }
+    }
+  }
+
+  /* ---------- 5) 직접 쓰기·수정·삭제 ---------- */
+  function formHTML(d) {
+    return `<div class="v1359-fcard">
+      <div class="v1359-fhead"><b>${d.id ? '✏️ 공지·메모 수정' : '📝 새 공지·메모'}</b>
+        <button class="v1359-fx" type="button" data-v1359-fclose="1" aria-label="작성 취소">✕</button></div>
+      <label class="field"><span>날짜</span><input class="input" type="date" id="v1359FDate" value="${esc(d.date)}"></label>
+      <label class="field"><span>제목</span><input class="input" id="v1359FTitle" value="${esc(d.title)}" placeholder="예: 오전 자재 반입 · 안전 교육" maxlength="60"></label>
+      <label class="field"><span>내용·메모</span><textarea class="input" id="v1359FBody" rows="4" placeholder="현장에서 기억해야 할 내용을 적어 두세요.">${esc(d.body)}</textarea></label>
+      <label class="v1359-chk"><input type="checkbox" id="v1359FPin"${d.pinned ? ' checked' : ''}><span>📌 상단에 띄우기(고정)</span></label>
+      <div class="v1359-facts">
+        <button class="btn sm primary" type="button" data-v1359-save="1">${d.id ? '수정 저장' : '저장'}</button>
+        <button class="btn sm ghost" type="button" data-v1359-fclose="1">취소</button>
+      </div>
+      <small class="muted">저장하면 기기 간 동기화·JSON 백업에 함께 들어갑니다.</small>
+    </div>`;
+  }
+  function openForm(id, date) {
+    const sh = S.box;
+    if (!sh || !sh.isConnected) return false;
+    const host = sh.querySelector('#v1359Form');
+    if (!host) return false;
+    const n = id ? notices().find((x) => x.id === String(id) && isMemo(x)) : null;
+    S.editId = n ? n.id : '';
+    const d = {
+      id: S.editId,
+      date: (n && dayISO(n.date)) || dayISO(date) || kstToday(),
+      title: n ? String(n.title || '') : '',
+      body: n ? String(n.body || '') : '',
+      pinned: n ? !!n.pinned : false,
+    };
+    host.innerHTML = formHTML(d);
+    host.hidden = false;
+    if (S.board === 'cal' && dayISO(date)) {
+      S.cal = { y: Number(d.date.slice(0, 4)), m: Number(d.date.slice(5, 7)) };
+      paintCal();
+    }
+    try {
+      const i = host.querySelector('#v1359FTitle');
+      if (i) i.focus({ preventScroll: true });
+      host.scrollIntoView({ block: 'nearest' });
+    } catch (e) { /* ignore */ }
+    return true;
+  }
+  function closeForm() {
+    const sh = S.box;
+    S.editId = '';
+    if (!sh || !sh.isConnected) return;
+    const host = sh.querySelector('#v1359Form');
+    if (!host) return;
+    host.hidden = true;
+    host.innerHTML = '';
+  }
+  function saveForm() {
+    const sh = S.box;
+    if (!sh || !sh.isConnected) return null;
+    const dEl = sh.querySelector('#v1359FDate');
+    const tEl = sh.querySelector('#v1359FTitle');
+    const bEl = sh.querySelector('#v1359FBody');
+    const pEl = sh.querySelector('#v1359FPin');
+    if (!dEl || !tEl || !bEl) return null;
+    const date = dayISO(dEl.value) || kstToday();
+    const title = String(tEl.value || '').trim();
+    const body = String(bEl.value || '').trim();
+    const pinned = !!(pEl && pEl.checked);
+    if (!title && !body) { toast('제목이나 내용을 한 줄이라도 적어 주세요.', true); return null; }
+    const editId = S.editId;
+    const list = notices().slice();
+    let n = editId ? list.find((x) => x.id === editId) : null;
+    const isEdit = !!n;
+    if (n) {
+      n.title = title; n.body = body; n.date = date; n.pinned = pinned; n.updatedAt = nowISO();
+    } else {
+      n = makeMemo({ title, body, date, pinned });
+      list.push(n);
+    }
+    save(list);
+    closeForm();
+    S.dateSel = '';
+    S.filter = 'all';
+    if (pinned) setBarClosed(null);
+    try { toast(isEdit ? '공지·메모를 수정했습니다.' : '공지·메모를 저장했습니다.'); } catch (e) { /* ignore */ }
+    paint(true);
+    paintBox();
+    return clone(n);
+  }
+  function addNotice(o) {
+    const list = notices().slice();
+    const n = makeMemo(o || {});
+    list.push(n);
+    save(list);
+    paint(true);
+    if (S.box && S.box.isConnected) paintBox();
+    return clone(n);
+  }
+  function togglePin(id) {
+    const list = notices();
+    const n = list.find((x) => x.id === String(id));
+    if (!n) return null;
+    n.pinned = !n.pinned;
+    n.updatedAt = nowISO();
+    save(list);
+    setBarClosed(null);            /* 직접 띄운 공지는 배너에 다시 보이게 */
+    paint(true);
+    paintBox();
+    try { toast(n.pinned ? '📌 상단에 띄웠습니다.' : '상단 띄우기를 해제했습니다.'); } catch (e) { /* ignore */ }
+    return clone(n);
+  }
+  async function removeNotice(id) {
+    const list = notices();
+    const i = list.findIndex((x) => x.id === String(id));
+    if (i < 0) return null;
+    const n = list[i];
+    if (isMemo(n)) {
+      const ok = await confirmSheet('공지·메모 삭제', '이 메모를 지웁니다. 되돌릴 수 없습니다.\n\n' + memoTitle(n),
+        { okLabel: '삭제', danger: true });
+      if (!ok) return null;
+      const l2 = notices();
+      const j = l2.findIndex((x) => x.id === String(id));
+      if (j >= 0) l2.splice(j, 1);
+      save(l2);
+    } else {
+      n.hidden = true;            /* 자동 공지는 지워도 다시 만들지 않는다(키가 남는다) */
+      n.read = true;
+      save(list);
+    }
+    paint(true);
+    paintBox();
+    return n;
+  }
+  async function noteNotice(id) {
+    const cur = notices().find((x) => x.id === String(id));
+    if (!cur) return null;
+    const v = await promptSheet({
+      title: '공지에 메모 덧붙이기', label: '메모', value: String(cur.userMemo || ''),
+      placeholder: '예: 오후 3시까지 반입 완료', multiline: true, okLabel: '저장',
+    });
+    if (v === null) return null;
+    const list = notices();
+    const t = list.find((x) => x.id === String(id));
+    if (!t) return null;
+    t.userMemo = String(v).trim();
+    t.updatedAt = nowISO();
+    save(list);
+    paint(true);
+    paintBox();
+    return clone(t);
   }
   function markRead(id, val) {
     const list = notices();
@@ -37947,29 +38362,44 @@ const v1346 = (() => {
     n.read = val !== false;
     save(list);
     paint(true);
+    paintBox();
   }
   function markAllRead() {
     const list = notices();
     let c = 0;
-    list.forEach((n) => { if (!n.hidden && !n.read) { n.read = true; c += 1; } });
+    list.forEach((n) => { if (!n.hidden && !n.read && !isMemo(n)) { n.read = true; c += 1; } });
     if (c) save(list);
     paint(true);
-  }
-  function hideNotice(id) {
-    const list = notices();
-    const n = list.find((x) => x.id === String(id));
-    if (!n) return;
-    n.hidden = true;
-    n.read = true;
-    save(list);
-    paint(true);
+    paintBox();
   }
   function purgeRead() {
     const list = notices();
-    const next = list.filter((n) => n.hidden || !n.read);
+    /* 직접 쓴 메모·상단 고정은 '읽음 정리'에서 지우지 않는다 */
+    const next = list.filter((n) => isMemo(n) || pinOf(n) || n.hidden || !n.read);
     save(next);
     paint(true);
+    paintBox();
     try { toast('읽은 공지를 정리했습니다.'); } catch (e) { /* ignore */ }
+  }
+  function importList(arr) {
+    if (!Array.isArray(arr)) return 0;
+    const list = notices().slice();
+    const stamp = (x) => String((x && (x.updatedAt || x.at)) || '');
+    let n = 0;
+    arr.forEach((raw) => {
+      if (!raw || typeof raw !== 'object') return;
+      const id = String(raw.id || '');
+      if (!id) return;
+      const key = String(raw.key || (raw.custom ? 'memo|' + id : ''));
+      if (!key) return;
+      const cur = list.find((x) => x.id === id);
+      if (!cur) { list.push(Object.assign({}, raw, { id, key })); n += 1; return; }
+      if (stamp(raw) > stamp(cur)) { Object.assign(cur, raw, { id, key }); n += 1; }
+    });
+    if (n) save(list);
+    paint(true);
+    if (S.box && S.box.isConnected) paintBox();
+    return n;
   }
   function gotoDate(iso) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return;
@@ -37987,8 +38417,30 @@ const v1346 = (() => {
     if (op) { e.preventDefault(); openBox(); return; }
     const bx = t.closest('[data-v1346-barclose]');
     if (bx) { e.preventDefault(); closeBar(); return; }
+    const nw = t.closest('[data-v1359-new]');
+    if (nw) { e.preventDefault(); openForm('', nw.dataset.v1359New || ''); return; }
+    const bd = t.closest('[data-v1359-board]');
+    if (bd) { e.preventDefault(); S.board = bd.dataset.v1359Board === 'cal' ? 'cal' : 'list'; syncBoard(); paintBox(); return; }
+    const mon = t.closest('[data-v1359-mon]');
+    if (mon) { e.preventDefault(); shiftMonth(Number(mon.dataset.v1359Mon) || 0); return; }
+    const td = t.closest('[data-v1359-today]');
+    if (td) { e.preventDefault(); goMonthToday(); return; }
+    const day = t.closest('[data-v1359-day]');
+    if (day) { e.preventDefault(); selectDate(day.dataset.v1359Day); return; }
+    const sa = t.closest('[data-v1359-showall]');
+    if (sa) { e.preventDefault(); S.dateSel = ''; S.filter = 'all'; paintBox(); return; }
+    const sv = t.closest('[data-v1359-save]');
+    if (sv) { e.preventDefault(); saveForm(); return; }
+    const fc = t.closest('[data-v1359-fclose]');
+    if (fc) { e.preventDefault(); closeForm(); return; }
+    const ed = t.closest('[data-v1346-edit]');
+    if (ed) { e.preventDefault(); openForm(ed.dataset.v1346Edit); return; }
+    const pn = t.closest('[data-v1346-pin]');
+    if (pn) { e.preventDefault(); togglePin(pn.dataset.v1346Pin); return; }
+    const nt = t.closest('[data-v1346-note]');
+    if (nt) { e.preventDefault(); noteNotice(nt.dataset.v1346Note); return; }
     const fil = t.closest('[data-v1346-filter]');
-    if (fil) { e.preventDefault(); S.filter = fil.dataset.v1346Filter; paintBox(); return; }
+    if (fil) { e.preventDefault(); S.filter = fil.dataset.v1346Filter; S.dateSel = ''; paintBox(); return; }
     const act = t.closest('[data-v1346-boxact]');
     if (act) {
       e.preventDefault();
@@ -37998,11 +38450,11 @@ const v1346 = (() => {
       return;
     }
     const gt = t.closest('[data-v1346-goto]');
-    if (gt) { e.preventDefault(); const n = notices().find((x) => x.id === String(gt.dataset.v1346Goto)); if (n) { markRead(n.id, true); gotoDate(n.date); } return; }
+    if (gt) { e.preventDefault(); const n = notices().find((x) => x.id === String(gt.dataset.v1346Goto)); if (n) { if (!isMemo(n)) markRead(n.id, true); gotoDate(n.date); } return; }
     const rd = t.closest('[data-v1346-read]');
-    if (rd) { e.preventDefault(); const n = notices().find((x) => x.id === String(rd.dataset.v1346Read)); if (n) markRead(n.id, !n.read); paintBox(); return; }
+    if (rd) { e.preventDefault(); const n = notices().find((x) => x.id === String(rd.dataset.v1346Read)); if (n) markRead(n.id, !n.read); return; }
     const dl = t.closest('[data-v1346-del]');
-    if (dl) { e.preventDefault(); hideNotice(dl.dataset.v1346Del); paintBox(); return; }
+    if (dl) { e.preventDefault(); removeNotice(dl.dataset.v1346Del); return; }
   }
   let bound = false;
   function bind() {
@@ -38028,26 +38480,85 @@ const v1346 = (() => {
   const api = {
     version: VERSION,
     start: () => start(),
-    state: () => ({ day: S.day, busy: S.busy, popupShown: S.popupShown, sig: S.sig, timer: !!S.timer, runs: S.runs, last: S.last }),
+    state: () => ({ day: S.day, busy: S.busy, popupShown: S.popupShown, sig: S.sig, timer: !!S.timer, runs: S.runs, last: S.last, board: S.board, dateSel: S.dateSel }),
     tick: () => tick(),
     soon: (ms) => soon(ms),
     list: () => clone(notices()),
-    unread: () => notices().filter((n) => !n.hidden && !n.read).length,
+    unread: () => notices().filter((n) => !n.hidden && !n.read && !isMemo(n)).length,
     visible: () => notices().filter((n) => !n.hidden).length,
+    memos: () => clone(notices().filter(isMemo)),
+    pinned: () => clone(notices().filter((n) => !n.hidden && pinOf(n))),
     barText: () => { const h = document.getElementById('v1346BarHome'); return h ? h.innerText.replace(/\s+/g, ' ').trim() : ''; },
     barHidden: () => { const h = document.getElementById('v1346BarHome'); return !h || h.hidden; },
     calBarText: () => { const h = document.getElementById('v1346BarCal'); return h ? h.innerText.replace(/\s+/g, ' ').trim() : ''; },
     badge: () => { const b = document.querySelector('[data-v1346-bell] .v1346-badge'); return b ? b.textContent : ''; },
     bellCount: () => document.querySelectorAll('[data-v1346-bell]').length,
+    /* V13.59 직접 공지·메모 */
+    add: (o) => addNotice(o),
+    update: (id, o) => {
+      const list = notices();
+      const n = list.find((x) => x.id === String(id));
+      if (!n) return null;
+      if (o && o.title !== undefined) n.title = String(o.title);
+      if (o && o.body !== undefined) n.body = String(o.body);
+      if (o && o.date !== undefined && dayISO(o.date)) n.date = o.date;
+      if (o && o.pinned !== undefined) n.pinned = !!o.pinned;
+      n.updatedAt = nowISO();
+      save(list);
+      paint(true);
+      paintBox();
+      return clone(n);
+    },
+    remove: (id) => removeNotice(id),
+    pin: (id) => togglePin(id),
+    saveForm: () => saveForm(),
+    openForm: (id, date) => openForm(id, date),
+    closeForm: () => closeForm(),
+    formOpen: () => { const sh = S.box; const h = sh && sh.querySelector('#v1359Form'); return !!(h && !h.hidden); },
+    formValues: () => {
+      const sh = S.box;
+      if (!sh) return null;
+      const d = sh.querySelector('#v1359FDate');
+      if (!d) return null;
+      return {
+        date: d.value,
+        title: (sh.querySelector('#v1359FTitle') || {}).value || '',
+        body: (sh.querySelector('#v1359FBody') || {}).value || '',
+        pinned: !!((sh.querySelector('#v1359FPin') || {}).checked),
+      };
+    },
+    board: () => S.board,
+    setBoard: (b) => { S.board = b === 'cal' ? 'cal' : 'list'; syncBoard(); paintBox(); },
+    dateSel: () => S.dateSel,
+    selectDate: (iso) => selectDate(iso),
+    showAll: () => { S.dateSel = ''; S.filter = 'all'; paintBox(); },
+    calMonth: () => { const c = calYm(); return c.y + '-' + pad2(c.m); },
+    shiftMonth: (n) => shiftMonth(n),
+    calCells: () => {
+      const sh = S.box;
+      if (!sh) return [];
+      const today = kstToday();
+      return Array.from(sh.querySelectorAll('[data-v1359-day]')).map((b) => ({
+        d: b.dataset.v1359Day,
+        memo: Number((b.querySelector('.v1359-bdg.c') || {}).textContent || 0),
+        auto: Number((b.querySelector('.v1359-bdg.a') || {}).textContent || 0),
+        pin: !!b.querySelector('.v1359-pinc'),
+        sel: b.classList.contains('sel'),
+        today: b.dataset.v1359Day === today,
+      }));
+    },
+    importList: (arr) => importList(arr),
+    boxOrder: () => listForBox().map((n) => n.id),
     openBox: () => openBox(),
     boxText: () => { const s = document.getElementById('v1346BoxList'); return s ? s.innerText : ''; },
+    boxSum: () => { const s = document.getElementById('v1346BoxSum'); return s ? s.textContent : ''; },
     boxOpen: () => !!(S.box && S.box.isConnected),
     popupShown: () => S.popupShown,
     popup: (force) => popup(force),
     sheetCount: () => sheetStack.length,
     resetSession: () => { S.popupShown = false; },
     resetDay: () => { S.day = ''; },
-    clearBarClosed: () => { try { localStorage.removeItem(BARKEY); } catch (e) { /* ignore */ } paint(true); },
+    clearBarClosed: () => { setBarClosed(null); paint(true); },
     closeBar: () => closeBar(),
     closeSheets: () => closeAllSheets(),
     autoPromoted: (id) => { const s = State.sites.get(String(id)); return s && s.autoPromoted ? clone(s.autoPromoted) : {}; },
@@ -39094,7 +39605,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.58';
+  const VERSION = '13.59';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -39521,7 +40032,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.58</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.59</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
