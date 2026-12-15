@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.55</title>
+<title>운동장 종합관리 V13.56</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -997,6 +997,23 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 .v1355-btns{display:flex;gap:6px;margin:7px 0 0}
 .v1355-tip{margin:7px 0 0;font-size:10.5px;color:#8fc7ff;line-height:1.45}
 @media(max-width:344px){.v1355-grid{grid-template-columns:minmax(0,1fr)}.v1355-dir{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.v1355-dir>b{grid-column:1/-1;padding-bottom:0}}
+/* ===== V13.56 ④ 짧은쪽·긴쪽 미세조정 · [적용] (미적용 = 저장 안 함) ===== */
+.v1356{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:9px 10px;margin:7px 0 0;border-left:3px solid #22d3ee;scroll-margin:70px 0}
+.v1356[data-v1356box="long"]{border-left-color:#a78bfa}
+.v1356-h{display:flex;align-items:baseline;gap:7px;margin:0 0 7px;flex-wrap:wrap}
+.v1356-h b{font-size:12.5px;color:#d8e8dd}
+.v1356-h small{font-size:10.5px;color:var(--muted)}
+.v1356-dirty{font-size:10px;font-weight:900;color:#fde68a;background:#3a2a08;border:1px solid #a16207;border-radius:999px;padding:1.5px 7px;letter-spacing:-.2px}
+.v1356-dirty[hidden]{display:none}
+.v1356-btns{display:flex;gap:6px;margin:8px 0 0;align-items:stretch}
+.v1356-apply{flex:1 1 auto;min-height:42px;font-size:14px;font-weight:900;border-radius:10px;border:1px solid #2f6b48;background:#12251a;color:#9dd6b4;letter-spacing:-.2px}
+.v1356-apply.on{background:#16a34a;border-color:#22c55e;color:#04160d;box-shadow:0 0 0 1px #22c55e inset}
+.v1356-apply:active{transform:translateY(1px)}
+.v1356-apply.v1356-done{animation:v1356flash .9s ease}
+@keyframes v1356flash{0%{box-shadow:0 0 0 0 rgba(34,197,94,.75)}100%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
+.v1356-note{margin:7px 0 0;font-size:10px;color:var(--muted);line-height:1.5}
+.v1356-note b{color:#9dd6b4}
+
 
 #logStatusBig{margin-top:8px}
 .log-status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--input);border:1px solid var(--border);border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--muted)}
@@ -2831,7 +2848,7 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.55</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.56</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -15052,6 +15069,7 @@ function v1315SecBlockHTML(axis, host, svgId) {
     <div id="${host}" class="v1313-cards">${v1315SecCardsHTML(axis)}</div>
     ${v1317CrossRowsHTML(axis === 'short' ? ['bottom', 'top'] : ['left', 'right'])}
     ${v1317FacilityNote(axis === 'short' ? ['bottom', 'top'] : ['left', 'right']) ? `<p class="v1317-facnote">주변 시설: ${esc(v1317FacilityNote(axis === 'short' ? ['bottom', 'top'] : ['left', 'right']))}</p>` : ''}
+    ${v1356BoxHTML(axis)}
   </section>`;
 }
 
@@ -15065,7 +15083,6 @@ function v1315PanelSlope() {
     ${v1315SideBoxHTML()}
     ${v1315SecBlockHTML('short', 'v1315cardsShort', 'v1315secShort')}
     ${v1315SecBlockHTML('long', 'v1313seccards', 'v131sec')}
-    ${v1355MidBoxHTML()}
     <div class="v131-sec-lg">${v1315LegendHTML(g)}</div>
     <div class="v131-ins">
       ${inp('cxPct', '센터 X(%)', v131Val(g.cx * 100, 1))}
@@ -15082,7 +15099,7 @@ function v1315PanelSlope() {
     </div>
     ${slope === 'one' ? '<p class="v131-warn">한쪽 구배에서는 설계면이 한 방향 직선이라 <b>센터 위치·사이드 인셋 이동은 적용되지 않습니다.</b> 센터 높이·사이드 높이는 그대로 적용됩니다. (양구배로 바꾸면 위치 이동이 적용됩니다.)</p>' : ''}
     <p class="v131-src">사이드 높이는 <b>각 방향 배수판 상단 기준</b>의 상대 높이입니다. 배수판 앞 접점은 <b>배수판 상단 + ⑥ 낮춤</b>, 인셋 지점은 <b>배수판 상단 + ④ 사이드 높이</b>이고, 두 점을 직선으로 이은 뒤 센터까지 곡선으로 이어집니다. 인셋 0이면 접점에서 바로 곡선입니다.</p>
-    <small>● <b>단면도(둥근 그림)의 노란 점(센터)을 위아래로</b> 끌면 센터 높이, <b>파란 점(양옆 사이드)을 위아래로</b> 끌면 그 방향 사이드 높이, <b>좌우로</b> 끌면 인셋(곡면 폭)이 바뀝니다. 높이는 최대 100전(1m)입니다. ● <b>하늘색 점(센터와 배수판 사이 중간점)을 위아래로</b> 끌면 그 지점의 곡선 높이, <b>좌우로</b> 끌면 배수판에서 떨어진 거리가 바뀝니다(양 끝 배수판·센터는 그대로). 숫자로 정확히 맞추려면 아래 <b>④ 미세조정 입력</b>에 센터 높이·중간점 높이·거리를 칩니다. ● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 그 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
+    <small>● <b>단면도(둥근 그림)의 노란 점(센터)을 위아래로</b> 끌면 센터 높이, <b>파란 점(양옆 사이드)을 위아래로</b> 끌면 그 방향 사이드 높이, <b>좌우로</b> 끌면 인셋(곡면 폭)이 바뀝니다. 높이는 최대 100전(1m)입니다. ● <b>하늘색 점(센터와 배수판 사이 중간점)을 위아래로</b> 끌면 그 지점의 곡선 높이, <b>좌우로</b> 끌면 배수판에서 떨어진 거리가 바뀝니다(양 끝 배수판·센터는 그대로). 숫자로 정확히 맞추려면 <b>각 단면 카드 바로 아래 ④ 짧은쪽·긴쪽 미세조정</b>에 센터 높이·중간점 높이·거리를 넣고 <b>[짧은쪽 적용]·[긴쪽 적용]</b>을 누릅니다(적용 전에는 미리보기만, 나가면 내 덴바값으로 돌아옵니다). ● 센터를 끌면 좌우·위아래 위치가, 오른쪽 막대를 끌면 센터 높이가 바뀝니다. 점선 사각형(사이드)을 끌면 배수판에서 띄우는 폭, 왼쪽 막대를 끌면 사이드 높이(가운데 0전 = 그 배수판 상단)가 바뀝니다. 바꾼 값은 ⑥ 평면도, ⑧ 입체면도·4방향 단면도, ② 물량·차량, ⑦ 견적에 바로 반영됩니다.</small>
   </div>`;
 }
 v131PanelSlope = v1315PanelSlope;
@@ -20158,6 +20175,464 @@ window.__FM1355 = {
   },
 };
 
+/* ===================== V13.56 ④ 짧은쪽·긴쪽 미세조정 · [적용] · ⑧ 입체면도 연동 =====================
+   사용자 요청(2026-12-16 04:09):
+   "입체면도도 연동이 되게하고 구베센터에서 짧은 긴 각각하단에 미세조정을 넣어줘
+    그리거 적용 저튼도 각각 누르면 적영 안되면 화면 뒤로기고 더시 둘어오면 내가 만든 덴바값으로 초기화 등"
+   ① ④ 구배·센터 탭에서 짧은쪽 단면 카드 바로 아래에 '짧은쪽 미세조정'(센터 높이 · 하단/상단 중간점 높이·거리)
+      + [짧은쪽 적용], 긴쪽 단면 카드 바로 아래에 '긴쪽 미세조정'(센터 높이 · 왼쪽/오른쪽 중간점 높이·거리)
+      + [긴쪽 적용] 을 둔다. [동일 구배]가 꺼져 있으면 방향마다 2줄로 나눈다.
+   ② ④에서 단면도를 끌거나 미세조정 숫자를 바꾸는 동안은 미리보기(draft)일 뿐이고
+      저장소(localStorage·IndexedDB·Firebase)와 현장 데이터에는 쓰지 않는다.
+      [적용]을 눌러야 그 방향(과 센터)이 확정 저장되고 ② 물량·⑥ 덴바·⑧ 입체면도에 반영된다.
+   ③ [적용] 없이 탭을 옮기거나 [← 메인]·뒤로 가기로 나갔다 다시 들어오면
+      미적용 값은 버리고 저장돼 있던 내 덴바값(커밋된 현장 상태)으로 되돌린다.
+      적용 전에는 그 상자에 '● 미적용 변경사항' 표시가 뜬다.
+   ④ ⑧ 입체면도(높이맵·단면 미리보기·요약)는 확정된 곡선과 midByDir을 그대로 읽고,
+      [적용] 즉시 ②·⑥·⑧ 계산 캐시를 비워 다시 그린다.
+   저장 구조는 V13.55 그대로(v.center · v.side · v.inset · sideByDir · insetByDir · midByDir) —
+   달라진 것은 '언제 저장하는가'뿐이다. */
+var V1356_VER = '13.56';
+var v1356Base = null;      /* ④에 들어올 때의 저장값(커밋된 덴바값) */
+
+function v1356Num(x) { return v1353Num(x); }
+function v1356Clone(o) {
+  if (o === undefined) return undefined;
+  try { return JSON.parse(JSON.stringify(o)); } catch (e) { return undefined; }
+}
+function v1356Fields() { return ['center', 'cx', 'cy', 'inset', 'side', 'offset']; }
+function v1356Eq(a, b) {
+  const x = v1353Num(a), y = v1353Num(b);
+  if (x === null && y === null) return true;
+  return x !== null && y !== null && Math.abs(x - y) < 1e-9;
+}
+
+/* ---------------------------------------------------------- 저장값 캡처 · 되돌리기 */
+function v1356Capture() {
+  const o = { si: si, slopeSym: v.slopeSym };
+  v1356Fields().forEach((k) => { o[k] = v[k]; });
+  o.sideByDir = v1356Clone(v.sideByDir) || {};
+  o.insetByDir = v1356Clone(v.insetByDir) || {};
+  o.midByDir = v1356Clone(v.midByDir) || {};
+  return o;
+}
+function v1356Write(o) {
+  v1356Fields().forEach((k) => { if (o[k] === undefined) delete v[k]; else v[k] = o[k]; });
+  si = o.si === undefined ? 'height' : o.si;
+  v.slopeSym = o.slopeSym === undefined ? 'yes' : o.slopeSym;
+  v.sideByDir = v1356Clone(o.sideByDir) || {};
+  v.insetByDir = v1356Clone(o.insetByDir) || {};
+  v.midByDir = v1356Clone(o.midByDir) || {};
+  try {
+    const sel = document.querySelector('#settings select[data-key="si"]');
+    if (sel && sel.value !== si) sel.value = si;
+  } catch (e) { /* ignore */ }
+}
+function v1356CaptureBase() {
+  v1356Base = v1356Capture();
+  try { v1356Base.siteId = String(siteId || ''); } catch (e) { v1356Base.siteId = ''; }
+  return v1356Base;
+}
+
+/* ---------------------------------------------------------- 적용 안 된 변경이 있는지 */
+function v1356DirDirty(k) {
+  const b = v1356Base;
+  if (!b) return false;
+  /* [동일 구배]면 방향별 사이드·인셋은 쓰지 않는다(v.side·v.inset 하나로 움직인다) */
+  if (!v1353Sym()) {
+    if (!v1356Eq((v.sideByDir || {})[k], (b.sideByDir || {})[k])) return true;
+    if (!v1356Eq((v.insetByDir || {})[k], (b.insetByDir || {})[k])) return true;
+  }
+  const m = (v.midByDir || {})[k] || {};
+  const bm = (b.midByDir || {})[k] || {};
+  return !v1356Eq(m.m, bm.m) || !v1356Eq(m.d, bm.d);
+}
+function v1356SharedDirty() {
+  const b = v1356Base;
+  if (!b) return false;
+  const ks = v1356Fields();
+  for (let i = 0; i < ks.length; i++) if (!v1356Eq(v[ks[i]], b[ks[i]])) return true;
+  if ((v.slopeSym === 'no' ? 'no' : 'yes') !== (b.slopeSym === 'no' ? 'no' : 'yes')) return true;
+  if (String(si || '') !== String(b.si || '')) return true;
+  return false;
+}
+function v1356DirtyDirs() { return V1353_DIRS.filter(v1356DirDirty); }
+function v1356Dirty() {
+  if (!v1356Base) return false;
+  return v1356SharedDirty() || v1356DirtyDirs().length > 0;
+}
+/* [동일 구배]면 네 방향이 한 몸이라 어느 쪽이든 네 방향이 함께 확정된다 */
+function v1356AxisDirty(axis) {
+  if (!v1356Base) return false;
+  if (v1356SharedDirty()) return true;
+  const dirs = axis === 'long' ? ['left', 'right'] : ['bottom', 'top'];
+  if (dirs.some(v1356DirDirty)) return true;
+  return v1353Sym() && V1353_DIRS.some(v1356DirDirty);
+}
+
+/* ---------------------------------------------------------- ④ 들어오기 / 나가기 */
+function v1356Begin() {
+  if (v1356Base) {
+    try { if (v1356Base.siteId === String(siteId || '')) return v1356Base; } catch (e) { /* ignore */ }
+  }
+  return v1356CaptureBase();
+}
+/* ④를 떠날 때 — [적용]하지 않은 값은 버리고 저장돼 있던 덴바값으로 되돌린다 */
+function v1356End(quiet) {
+  if (!v1356Base) return false;
+  const b = v1356Base;
+  const dirty = v1356Dirty();
+  v1356Base = null;
+  if (dirty) {
+    v1356Write(b);
+    try { v1355Invalidate(); } catch (e) { /* ignore */ }
+    if (!quiet) {
+      try { v1353Repaint(); } catch (e) { /* ignore */ }
+      try { v131Tick(); } catch (e) { /* ignore */ }
+      try { v1355RenderInputs(); } catch (e) { /* ignore */ }
+    }
+  }
+  return dirty;
+}
+
+/* ---------------------------------------------------------- 미세조정 상자 (짧은쪽 / 긴쪽) */
+function v1356BoxHTML(axis) {
+  const sym = v1353Sym();
+  const mid = v1355MidsNow();
+  const dirs = axis === 'short' ? ['bottom', 'top'] : ['left', 'right'];
+  const name = axis === 'short' ? '짧은쪽' : '긴쪽';
+  const pair = axis === 'short' ? '하단·상단' : '왼쪽·오른쪽';
+  const inp = (key, val, step, label) => `<label class="v1355-f"><span>${label}</span><input type="number" inputmode="decimal" step="${step}" data-v1355="${key}" value="${val}"></label>`;
+  const center = inp('c:center', v1355F(v1353Num(v.center), 1), '0.1', '센터 높이(전)');
+  const k0 = dirs[0];
+  const body = sym
+    ? `<div class="v1355-grid">${center}<div class="v1355-hint">센터 0~100전(1m)<br>${pair} 같은 값</div></div>
+      <div class="v1355-grid v1355-symrow">
+        ${inp('v:' + k0, v1355F(mid[k0] ? mid[k0].v : null, 1), '0.1', '중간점 높이(전)')}
+        ${inp('m:' + k0, v1355F(mid[k0] ? mid[k0].m : null, 2), '0.01', '중간점 거리(m)')}
+      </div>
+      <p class="v1355-sub">[동일 구배] 켜짐 — ${pair}이 같은 값으로 함께 움직입니다</p>`
+    : `<div class="v1355-grid">${center}<div class="v1355-hint">센터 0~100전(1m)</div></div>
+      <div class="v1355-dirs">${dirs.map((k) => `<div class="v1355-dir"><b>${V1353_DIRNAME[k]}</b>${inp('v:' + k, v1355F(mid[k] ? mid[k].v : null, 1), '0.1', '높이(전)')}${inp('m:' + k, v1355F(mid[k] ? mid[k].m : null, 2), '0.01', '거리(m)')}</div>`).join('')}</div>
+      <p class="v1355-sub">개별 구배 — 방향마다 따로 넣습니다</p>`;
+  const dirty = v1356AxisDirty(axis);
+  return `<div class="v1356" id="v1356box-${axis}" data-v1356box="${axis}">
+    <div class="v1356-h"><b>④ ${name} 미세조정</b><span class="v1356-dirty" data-v1356dirty="${axis}"${dirty ? '' : ' hidden'}>● 미적용 변경사항</span><small>센터·중간점을 숫자로</small></div>
+    ${body}
+    <div class="v1356-btns">
+      <button type="button" class="v1356-apply${dirty ? ' on' : ''}" data-v1356apply="${axis}">${name} 적용</button>
+      <button type="button" class="tiny" data-v1356reset="${axis}">중간점 초기화</button>
+    </div>
+    <p class="v1356-note"><b>[${name} 적용]</b>을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 확정 저장됩니다. 적용하지 않고 나가면 내 덴바값으로 되돌아갑니다.</p>
+  </div>`;
+}
+function v1356Boxes() { return Array.prototype.slice.call(document.querySelectorAll('[data-v1356box]')); }
+function v1356Badge() {
+  const boxes = v1356Boxes();
+  if (!boxes.length) return;
+  boxes.forEach((box) => {
+    const d = v1356AxisDirty(box.dataset.v1356box);
+    const sp = box.querySelector('[data-v1356dirty]');
+    if (sp) sp.hidden = !d;
+    const btn = box.querySelector('[data-v1356apply]');
+    if (btn) btn.classList.toggle('on', d);
+  });
+}
+
+/* ---------------------------------------------------------- 입력칸 값 맞추기 (두 상자 모두) */
+v1355SyncInputs = function () {
+  const boxes = v1356Boxes();
+  if (!boxes.length) return;
+  if (!v1353Geom.short && !v1353Geom.long) return;
+  /* 방금 그린 단면도(v1353Geom)의 눈금을 그대로 읽는다 — 단면도를 두 번 더 계산하지 않는다 */
+  const mid = {};
+  V1353_DIRS.forEach((k) => {
+    const G = v1353Geom[V1353_AXIS_OF[k]];
+    const e = (G && G.ends) ? G.ends.find((q) => q.k === k) : null;
+    if (!e || e.midV === undefined) { mid[k] = { m: v1355MidM(k), v: null }; return; }
+    mid[k] = { m: (e.midM !== undefined && e.midM !== null) ? e.midM : v1355MidM(k), v: e.midV };
+  });
+  const act = document.activeElement;
+  boxes.forEach((box) => {
+    box.querySelectorAll('[data-v1355]').forEach((el) => {
+      if (el === act) return;
+      const key = String(el.dataset.v1355 || '');
+      const p = key.split(':'), what = p[0], k = p[1];
+      let val = '';
+      if (what === 'c') val = v1355F(v1353Num(v.center), 1);
+      else if (mid[k]) val = what === 'v' ? v1355F(mid[k].v, 1) : v1355F(mid[k].m, 2);
+      const s = String(val);
+      if (el.value !== s) el.value = s;
+    });
+  });
+  v1356Badge();
+};
+v1355RenderInputs = function () {
+  v1356Boxes().forEach((box) => {
+    const axis = box.dataset.v1356box;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = v1356BoxHTML(axis);
+    const next = wrap.firstElementChild;
+    if (next && box.parentNode) box.parentNode.replaceChild(next, box);
+  });
+  try { v1355SyncInputs(); } catch (e) { /* ignore */ }
+};
+
+/* 미세조정·드래그 중에는 저장하지 않는다 — [적용]에서만 확정 */
+v1355Commit = function () { /* V13.56: 미리보기(draft) */ };
+v1355CommitSoon = function () { /* V13.56: 미리보기(draft) */ };
+v1355MidBoxHTML = function () { return ''; };   /* V13.55의 한 칸짜리 상자는 두 상자로 나뉘었다 */
+
+const v1355TypePrev = v1355Type;
+v1355Type = function () {
+  const r = v1355TypePrev.apply(this, arguments);
+  try { v1356Badge(); } catch (e) { /* ignore */ }
+  return r;
+};
+
+/* 단면도를 다시 그릴 때마다 두 상자의 숫자·표시를 맞춘다(입력 중인 칸은 건드리지 않는다) */
+const v1356PaintPrev = v1315PaintCards;
+v1315PaintCards = function () {
+  const r = v1356PaintPrev.apply(this, arguments);
+  try { v1356Badge(); } catch (e) { /* ignore */ }
+  return r;
+};
+
+/* ---------------------------------------------------------- [적용] · [중간점 초기화] */
+function v1356Apply(axis) {
+  const b = v1356Base || v1356CaptureBase();
+  try { v131Tick(); } catch (e) { /* ignore */ }   /* [동일 구배] 방향별 값이 맞춰진 뒤에 확정한다 */
+  const sym = v1353Sym();
+  const dirs = sym ? V1353_DIRS.slice() : (axis === 'long' ? ['left', 'right'] : ['bottom', 'top']);
+  const name = axis === 'long' ? '긴쪽' : '짧은쪽';
+  /* 센터·구배 모드·사이드·인셋은 두 쪽이 함께 쓰는 값이라 어느 버튼이든 확정한다 */
+  v1356Fields().forEach((k) => { b[k] = v[k]; });
+  b.si = si;
+  b.slopeSym = v.slopeSym;
+  dirs.forEach((k) => {
+    b.sideByDir[k] = (v.sideByDir || {})[k];
+    b.insetByDir[k] = (v.insetByDir || {})[k];
+    const r = (v.midByDir || {})[k];
+    if (r === undefined) delete b.midByDir[k]; else b.midByDir[k] = v1356Clone(r);
+  });
+  /* 확정된 곡선으로 ② 물량·⑥ 덴바·⑧ 입체면도 캐시를 모두 비운다 */
+  try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  try { persist(); } catch (e) { /* ignore */ }
+  try {
+    if (tab === 'view3d') {
+      if (typeof v137RefreshLive === 'function') v137RefreshLive();
+      if (typeof v137Paint === 'function') v137Paint();
+    }
+  } catch (e) { /* ignore */ }
+  try { v1355SyncInputs(); } catch (e) { /* ignore */ }
+  v1356Badge();
+  try {
+    const btn = document.querySelector('[data-v1356apply="' + axis + '"]');
+    if (btn) { btn.classList.remove('v1356-done'); void btn.offsetWidth; btn.classList.add('v1356-done'); }
+  } catch (e) { /* ignore */ }
+  try {
+    const m = v1355MidInfo(dirs[0]);
+    toast(`${name} 적용 · 센터 ${F(v1353Num(v.center), 1)}전 · 중간점 ${F(m.v, 1)}전 → ②⑥⑧에 저장했습니다`);
+  } catch (e) { /* ignore */ }
+  return true;
+}
+function v1356ResetMid(axis) {
+  const dirs = v1353Sym() ? V1353_DIRS.slice() : (axis === 'long' ? ['left', 'right'] : ['bottom', 'top']);
+  const bag = v1355Bag();
+  dirs.forEach((k) => { delete bag[k]; });
+  try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  try { v1353Repaint(); } catch (e) { /* ignore */ }
+  try { v1355RenderInputs(); } catch (e) { /* ignore */ }
+  v1356Badge();
+  try { toast((axis === 'long' ? '긴쪽' : '짧은쪽') + ' 중간점 초기화 · [적용]을 눌러야 저장됩니다'); } catch (e) { /* ignore */ }
+  return true;
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const ap = t.closest('[data-v1356apply]');
+  if (ap) { e.preventDefault(); v1356Apply(ap.dataset.v1356apply); return; }
+  const rs = t.closest('[data-v1356reset]');
+  if (rs) { e.preventDefault(); v1356ResetMid(rs.dataset.v1356reset); return; }
+});
+
+/* ---------------------------------------------------------- 저장은 저장값으로 (draft는 저장소에 쓰지 않는다)
+   저장은 여러 경로(persist · 180ms 묶음 저장 · flush · pagehide)로 들어오므로
+   가장 아래 문인 FMStore.queueSave 에서 스냅샷의 ④ 값만 저장값으로 바꿔 넣는다.
+   (스냅샷은 v의 얕은 복사라 여기서 바꿔도 화면의 미리보기 값은 그대로다) */
+function v1356Sanitize(sv) {
+  if (!sv || typeof sv !== 'object' || !v1356Base || !v1356Dirty()) return false;
+  const b = v1356Base;
+  v1356Fields().forEach((k) => { if (b[k] === undefined) delete sv[k]; else sv[k] = b[k]; });
+  sv.si = b.si;
+  sv.slopeSym = b.slopeSym;
+  sv.sideByDir = v1356Clone(b.sideByDir) || {};
+  sv.insetByDir = v1356Clone(b.insetByDir) || {};
+  sv.midByDir = v1356Clone(b.midByDir) || {};
+  return true;
+}
+function v1356HookStore() {
+  try {
+    const st = window.FMStore;
+    if (!st || typeof st.queueSave !== 'function') { setTimeout(v1356HookStore, 40); return; }
+    if (st.queueSave.__v1356) return;
+    const prev = st.queueSave;
+    const wrapped = function (snap) {
+      try { if (snap && snap.v) v1356Sanitize(snap.v); } catch (e) { /* ignore */ }
+      return prev.apply(this, arguments);
+    };
+    wrapped.__v1356 = true;
+    st.queueSave = wrapped;
+  } catch (e) { /* ignore */ }
+}
+setTimeout(v1356HookStore, 0);
+
+/* ---------------------------------------------------------- 화면을 떠나면 미적용 값은 버린다 */
+const v1356RenderPrev = render;
+render = function () {
+  try {
+    if (tab === 'slope') v1356Begin();
+    else v1356End(true);
+  } catch (e) { /* ignore */ }
+  return v1356RenderPrev.apply(this, arguments);
+};
+
+/* [← 메인]·현장 전환은 render를 거치지 않는다 — 누르는 순간 되돌린다 */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('#calcBack,[data-go],[data-v1330-home]')) { try { v1356End(true); } catch (err) { /* ignore */ } }
+}, true);
+
+/* 뒤로 가기 스와이프·다른 경로로 빠져나간 경우를 위한 안전망 (0.5초) */
+setInterval(() => {
+  if (!v1356Base) return;
+  try {
+    const scr = document.getElementById('screen-calc');
+    const away = (scr && scr.hidden) || tab !== 'slope';
+    if (!away) return;
+    const dirty = v1356Dirty();
+    v1356End(true);
+    if (dirty) {
+      try { if (!(scr && scr.hidden)) render(); } catch (e) { /* ignore */ }
+    }
+  } catch (e) { /* ignore */ }
+}, 500);
+
+/* ---------------------------------------------------------- 다른 화면의 [적용](⑥ 역산 카드)은 확정으로 친다
+   ⑥ 상단 바의 [적용]은 센터·구배를 ④에 넣는 기능이라, 그 값이 ④ 미적용처럼 되돌아가면 안 된다. */
+function v1356HookBar() {
+  try {
+    const api = window.__FM1351;
+    if (!api || typeof api.apply !== 'function') {
+      v1356HookBar.n = (v1356HookBar.n || 0) + 1;
+      if (v1356HookBar.n < 200) setTimeout(v1356HookBar, 60);
+      return;
+    }
+    if (api.apply.__v1356) return;
+    const prev = api.apply;
+    const wrapped = function () {
+      const r = prev.apply(this, arguments);
+      try {
+        if (r && v1356Base) {
+          v1356Fields().forEach((k) => { v1356Base[k] = v[k]; });
+          v1356Base.si = si;
+          try { persist(); } catch (e) { /* ignore */ }
+          v1356Badge();
+        }
+      } catch (e) { /* ignore */ }
+      return r;
+    };
+    wrapped.__v1356 = true;
+    api.apply = wrapped;
+  } catch (e) { /* ignore */ }
+}
+setTimeout(v1356HookBar, 0);
+
+/* 같은 이유로 ⑥ 상단 바가 값을 넣는 __FM.applyVals(center)도 확정으로 본다 */
+setTimeout(() => {
+  try {
+    if (!window.__FM || typeof window.__FM.applyVals !== 'function' || window.__FM.applyVals.__v1356) return;
+    const prev = window.__FM.applyVals;
+    const wrapped = function (vals) {
+      const r = prev.apply(this, arguments);
+      try {
+        if (vals && v1356Base && (vals.center !== undefined || vals.rate !== undefined || vals.si !== undefined)) {
+          v1356Fields().forEach((k) => { v1356Base[k] = v[k]; });
+          v1356Base.si = si;
+        }
+      } catch (e) { /* ignore */ }
+      return r;
+    };
+    wrapped.__v1356 = true;
+    window.__FM.applyVals = wrapped;
+  } catch (e) { /* ignore */ }
+}, 0);
+
+/* ---------------------------------------------------------- 검증용 API */
+/* V13.55 검증 API의 입력칸 읽기도 두 상자를 보게 한다(이전 판 테스트 호환) */
+try {
+  if (window.__FM1355) {
+    window.__FM1355.inputs = function () {
+      const out = {};
+      v1356Boxes().forEach((box) => {
+        box.querySelectorAll('[data-v1355]').forEach((el) => { if (out[el.dataset.v1355] === undefined) out[el.dataset.v1355] = el.value; });
+      });
+      return out;
+    };
+    window.__FM1355.boxText = function () {
+      return v1356Boxes().map((b) => b.innerText.replace(/\s+/g, ' ').trim()).join(' / ');
+    };
+  }
+} catch (e) { /* ignore */ }
+
+window.__FM1356 = {
+  version: V1356_VER,
+  base() { return v1356Base ? v1356Clone(v1356Base) : null; },
+  dirty() { return v1356Dirty(); },
+  axisDirty(a) { return v1356AxisDirty(a); },
+  dirsDirty() { return v1356DirtyDirs(); },
+  apply(a) { return v1356Apply(a || 'short'); },
+  revert() { return v1356End(true); },
+  begin() { return !!v1356Begin(); },
+  boxes() {
+    return v1356Boxes().map((b) => ({
+      axis: b.dataset.v1356box,
+      dirty: !(b.querySelector('[data-v1356dirty]') || {}).hidden,
+      applyText: (b.querySelector('[data-v1356apply]') || {}).textContent || '',
+      keys: Array.prototype.map.call(b.querySelectorAll('[data-v1355]'), (i) => i.dataset.v1355),
+      rect: (() => { const r = b.getBoundingClientRect(); return { y: Math.round(r.y + window.scrollY), h: Math.round(r.height) }; })(),
+      text: b.innerText.replace(/\s+/g, ' ').trim(),
+    }));
+  },
+  /* 저장소에 실제로 들어간 값(현장 데이터) — 미적용 draft와 구분해서 본다 */
+  saved() {
+    try {
+      const s = window.__FM && window.__FM.snapshot ? window.__FM.snapshot() : null;
+      return s && s.v ? { center: s.v.center, midByDir: s.v.midByDir || null, side: s.v.side, inset: s.v.inset } : null;
+    } catch (e) { return null; }
+  },
+  /* ⑧ 입체면도 단면 미리보기가 읽는 값 그대로 */
+  sec8(axis, pos, n) {
+    const g = geo();
+    const P = v135Params(g, 'draft');
+    const ax = axis || 'short';
+    const ps = (pos === undefined || pos === null) ? 0.5 : pos;
+    const N = n === undefined ? 6 : n;
+    const ctr = v1317CenterH(g, P);
+    const raw = v137SectionPts(g, P, ax, ps, N);
+    const sm = v1347SmoothSection(g, P, ax, ps, N, Object.assign({}, g, { edgeMode: 'common', ref: null }), ctr);
+    return { center: ctr, raw: raw.map((p) => p.h), smooth: sm.map((p) => p.h), max: Math.max.apply(null, sm.map((p) => p.h)), min: Math.min.apply(null, sm.map((p) => p.h)) };
+  },
+  cfgKey() { try { return v135CfgCache.key; } catch (e) { return null; } },
+  tab() { return tab; },
+};
+
+/* 첫 화면이 ④면 미리 저장값을 잡아 둔다 */
+try { if (tab === 'slope') v1356CaptureBase(); } catch (e) { /* ignore */ }
+
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -23639,7 +24114,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.55 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.56 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -26794,6 +27269,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.56', d: '2026-12-16', t: '④ 짧은쪽·긴쪽 미세조정 따로 · [적용]을 눌러야 저장 · ⑧ 입체면도 연동',
+      li: ['④ 구배·센터에서 **짧은쪽 단면 카드 바로 아래에 짧은쪽 미세조정**(센터 높이 · 하단·상단 중간점 높이·거리), **긴쪽 단면 카드 바로 아래에 긴쪽 미세조정**(센터 높이 · 왼쪽·오른쪽 중간점 높이·거리)이 생겼습니다 — 보는 단면 옆에서 바로 고칩니다',
+        '**[동일 구배]**가 켜져 있으면 한 세트로, 끄면 방향마다(하단·상단 / 왼쪽·오른쪽) 따로 넣습니다',
+        '단면도를 끌거나 숫자를 바꾸는 동안은 **미리보기**일 뿐 저장되지 않습니다 — **[짧은쪽 적용]·[긴쪽 적용]**을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 확정 저장됩니다',
+        '적용하지 않고 다른 탭으로 가거나 **[← 메인]·뒤로 가기**로 나갔다 다시 들어오면 **미적용 값은 버리고 내가 만든 덴바값으로 자동 초기화**됩니다(적용 전에는 상자에 ● 미적용 변경사항 표시)',
+        '⑧ 입체면도(높이맵·단면 미리보기·요약)는 **적용 확정된 곡선과 중간점 값**을 그대로 읽고, 적용 즉시 캐시를 비워 다시 그립니다',
+        'V13.55의 중간점 드래그·센터·중간점 숫자 입력, V13.54의 달력↔리스트 상태 연동, V13.53의 동일/개별 구배는 그대로입니다'] },
     { v: 'V13.55', d: '2026-12-16', t: '④ 단면도 중간점(센터↔배수판) 드래그 · 센터·중간점 숫자 입력',
       li: ['④ 구배·센터 단면도의 **배수판과 센터 사이**에 하늘색 중간점이 생겼습니다 — **위아래로 끌면 그 지점의 곡선 높이**, **좌우로 끌면 배수판에서 떨어진 거리**가 바뀝니다',
         '곡선은 배수판 끝점 → 중간점 → 센터 → 반대편 중간점 → 반대편 배수판 끝점을 지나는 부드러운 곡선이고, **양 끝 배수판 마감과 센터 높이는 그대로**입니다',
@@ -27103,7 +27585,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.55</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.56</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
