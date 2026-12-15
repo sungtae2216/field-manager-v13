@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.51</title>
+<title>운동장 종합관리 V13.52</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2746,7 +2746,7 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.51</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.52</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -22562,7 +22562,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.51 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.52 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -25706,6 +25706,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.52', d: '2026-12-15', t: '구배 폭 → 긴 변(가로) 자동 역산 · 센터 높이 → 평균 높이 자동',
+      li: ['헤베를 모르고 가로·세로만 알아도 됩니다 — 가로·세로를 넣으면 헤베가 바로 계산됩니다',
+        '반대로 전체 가로·세로를 몰라도 됩니다 — 센터 높이 24cm·구배 1%면 짧은 변(양구배 전체 폭) 48m가 나오고, 헤베 8,000㎡를 넣으면 긴 변(가로) 166.67m가 자동으로 나옵니다(8,000 ÷ 48)',
+        '높이는 이제 센터 높이(전)를 기본으로 넣습니다 — 센터 24전을 넣으면 평균 12전(센터 ÷ 2)이 자동으로 나옵니다. 평균을 알고 있으면 [평균 높이(전)로 넣기]로 바꿔 넣으면 센터 = 평균 × 2 가 나옵니다',
+        '면적+대수로 높이를 역산할 때도 평균과 센터를 함께 보여 줍니다 — 8,000㎡·17루베 57대면 평균 12.11전·센터 24.23전',
+        '적용하면 ④ 구배·센터에도 센터 높이가 들어가 ② 물량·⑥ 덴바·⑧ 입체면도가 같은 높이로 다시 계산됩니다',
+        ] },
     { v: 'V13.51', d: '2026-12-15', t: '역산·모양·다짐률 카드 + 상단 고정 적용 바 · 헤더 고정·가장자리 스와이프 뒤로',
       li: ['계산기 맨 첫 칸에 [역산·모양·다짐률] 카드를 넣었습니다 — 높이 24cm·구배 1%를 넣으면 반폭 24m·전체 폭 48m(단구배 24m)가 나옵니다',
         '석분 대수 ↔ 면적(헤베) ↔ 평균 높이(전)를 세 방향으로 역산합니다 — 면적+높이 → 대수 / 대수+높이 → 면적 / 면적+대수 → 높이. 적재량은 17·15·지정 루베',
@@ -30321,19 +30328,27 @@ const v1346 = (() => {
   return api;
 })();
 
-/* ===================== V13.51 역산·모양·다짐률 카드 · 상단 고정 적용 바 · 가장자리 스와이프 뒤로 =====================
-   사용자 요청(2026-12-15)
-   ① 계산기 맨 첫 칸에 [높이+구배 → 폭] · [운동장 모양 4종] · [다짐 여유] · [적재량] · [3방향 역산] 통합 입력기.
-      이 칸에서 값을 고쳐도 저장·연동되지 않고 **미리보기만** 한다. 화면 위에 붙어 있는 [적용]을 눌렀을 때만
-      가로·세로·헤베·모양·석분 대수·다짐률이 저장되고 ②·④·⑥·⑧ 이 다시 계산된다.
-   ② 모든 하위 화면 헤더는 CSS 로 화면 위에 고정(뒤로 가기 항상 보임), 왼쪽 가장자리(x<24px) 오른쪽 스와이프 = 뒤로 가기.
+/* ===================== V13.52 구배 폭 → 긴 변 역산 · 센터 높이 → 평균 높이 =====================
+   V13.51 카드(역산·모양·다짐률 + 상단 고정 [적용] + 헤더 고정·가장자리 스와이프 뒤로)는 그대로 두고,
+   사용자 피드백(2026-12-15 17:32)에 따라 **모르는 값 하나로 나머지를 자동 역산**하도록 계산부만 고쳤다.
+   ① 구배 폭(짧은 변) + 헤베 → 긴 변(가로) 자동.   헤베를 모르고 가로·세로를 알면 → 헤베 자동.
+   ② 높이는 '센터 높이(전)'를 기본 입력으로 두고 **평균 높이(전) = 센터 높이 ÷ 2** 를 즉시 계산.
+      3방향 역산(면적+높이→대수 / 대수+높이→면적 / 면적+대수→높이) 모두 같은 관계를 쓴다.
+      평균을 알고 있는 사람은 [평균 높이(전)로 넣기] 로 바꿔 평균을 넣으면 센터 = 평균 × 2 가 나온다.
+   ③ V13.51 동작(다짐 여유·적재량·모양 4종·상단 고정 [적용]·[← 메인]·스와이프 뒤로)은 그대로 유지한다.
    공식
-   · 반폭(m) = 높이(cm) ÷ 구배(%)      예) 24cm ÷ 1% = 24m, 양구배 전체 폭 = 2 × 반폭 = 48m
-   · 라운드 모서리 빠지는 면적 = (4 − π) R²   (모서리 4곳)
-   · 헤베 = 가로 × 세로 − (4 − π) R²
+   · 반폭(m) = 센터 높이(cm) ÷ 구배(%)      예) 24cm ÷ 1% = 24m, 양구배 전체 폭 = 2 × 반폭 = 48m
+   · 라운드 모서리 빠지는 면적 = (4 − π) R²   (모서리 4곳 · R 은 짧은 변의 절반까지)
+   · 헤베 = 가로 × 세로 − (4 − π) R²      · 긴 변(가로) = (헤베 + 모서리) ÷ 짧은 변(구배 폭)
+   · 평균 높이(전) = 센터 높이(전) ÷ 2      · 센터 높이(전) = 평균 × 2
    · 석분 물량 = 헤베 × 평균 높이(전) ÷ 100 (루베)
    · 반입 물량 = 석분 물량 ÷ (1 − 다짐률)      ·  대수 = ⌈반입 물량 ÷ 적재량⌉
-   · 역산: 면적 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 높이 / 높이 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 면적 */
+   · 역산: 면적 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 평균높이 / 평균높이 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 면적 */
+
+/* ===================== V13.51 상단 고정 헤더 · 고정 적용 바 · 가장자리 스와이프 뒤로 (구조 유지) =====================
+   모든 하위 화면 헤더는 CSS 로 화면 위에 고정(뒤로 가기 항상 보임), 왼쪽 가장자리(x<24px) 오른쪽 스와이프 = 뒤로 가기.
+   이 칸에서 값을 고쳐도 저장·연동되지 않고 **미리보기만** 한다. 화면 위에 붙어 있는 [적용]을 눌렀을 때만
+   가로·세로·헤베·모양·석분 대수·다짐률·센터 높이가 저장되고 ②·④·⑥·⑧ 이 다시 계산된다. */
 (function v1351Module() {
   'use strict';
 
@@ -30345,6 +30360,8 @@ const v1346 = (() => {
     const n = Number(s);
     return Number.isFinite(n) ? n : null;
   };
+  /* 양수만 (0·빈칸은 '모름') */
+  const P = (x) => { const n = N(x); return n !== null && n > 0 ? n : null; };
   const R2 = (x) => Math.round(x * 100) / 100;
   const FMT = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—'
     : (Math.abs(x) < 1e-9 ? 0 : Number(x)).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
@@ -30353,12 +30370,14 @@ const v1346 = (() => {
   const SHAPES = [['rect', '직사각형'], ['rectR', '직사각형 라운드'], ['square', '정사각형'], ['squareR', '정사각형 라운드']];
   const MODES = [['trucks', '면적+높이 → 대수'], ['area', '대수+높이 → 면적'], ['height', '면적+대수 → 높이']];
   const FLAG = 'v1351';
-  const VER = '13.51';
+  const VER = '13.52';
 
   const D = {
     siteId: '', mode: 'trucks', h: '', slope: '', crown: true, useSlope: false,
-    shape: 'rect', l: '', w: '', r: '', lossOn: false, loss: 8, lossCustom: '',
-    load: '17', loadCustom: '', a: '', areaDirect: false, hi: '', tr: '', open: true, dirty: false,
+    shape: 'rect', l: '', w: '', r: '', lAuto: false, wAuto: false,
+    lossOn: false, loss: 8, lossCustom: '',
+    load: '17', loadCustom: '', a: '', areaDirect: false,
+    hBase: 'center', hi: '', tr: '', open: true, dirty: false,
   };
 
   try { const s = localStorage.getItem(OPEN_KEY); if (s !== null) D.open = s !== '0'; } catch (e) { /* ignore */ }
@@ -30377,32 +30396,100 @@ const v1346 = (() => {
     return Math.min(r, lim);
   }
   function cornerM2(L, W) { const r = effR(L, W); return r > 0 ? K4 * r * r : 0; }
-  /* 지금 입력된 가로·세로(구배 폭을 쓰면 세로가 그 폭으로 정해진다) */
-  function dimsOf() {
-    const sw = D.useSlope ? slopeOf() : null;
-    if (isSq()) {
-      const s = sw ? R2(sw.full) : N(D.l);
-      if (s === null || s <= 0) return null;
-      return { l: s, w: s };
-    }
-    const l = N(D.l);
-    const w = sw ? R2(sw.full) : N(D.w);
-    if (l === null || l <= 0 || w === null || w <= 0) return null;
-    return { l, w };
+  function cornerAt(L, W) {
+    if (!(L > 0 && W > 0)) return 0;
+    return Math.min(cornerM2(L, W), L * W);
   }
-  function shapeAreaRaw() {
-    const d = dimsOf();
-    if (!d) return null;
-    const gross = d.l * d.w;
-    const corner = Math.min(cornerM2(d.l, d.w), gross);
-    return { gross, corner, net: Math.max(0, gross - corner) };
+
+  /* 구배 기준 높이 = 센터 높이(전 = cm). 평균으로 입력 중이면 ×2 */
+  function centerC() {
+    const c = P(D.hi);
+    if (D.hBase === 'avg') return c !== null ? c * 2 : P(D.h);
+    if (c !== null) return c;
+    return P(D.h);
   }
-  /* 반폭 = 높이(cm) ÷ 구배(%) — 24cm·1% → 24m, 양구배 전체 폭 48m */
+  /* 반폭(m) = 센터 높이(cm) ÷ 구배(%) — 24cm·1% → 반폭 24m, 양구배 전체 폭 48m */
   function slopeOf() {
-    const h = N(D.h), p = N(D.slope);
-    if (h === null || h <= 0 || p === null || p <= 0) return null;
+    const h = centerC(), p = P(D.slope);
+    if (h === null || p === null) return null;
     const half = h / p;
     return { h, p, half, full: D.crown ? half * 2 : half };
+  }
+  function slopeFull(centerCm) {
+    const p = P(D.slope);
+    if (centerCm === null || !(centerCm > 0) || p === null) return null;
+    const half = centerCm / p;
+    return R2(D.crown ? half * 2 : half);
+  }
+  /* 높이 입력(센터 기본 / 평균 직접) → 평균과 센터를 함께 */
+  function heightIn() {
+    const c = P(D.hi);
+    if (D.hBase === 'avg') return c !== null ? { avg: c, ct: c * 2, src: 'avg' } : null;
+    if (c !== null) return { avg: c / 2, ct: c, src: 'center' };
+    const h = P(D.h);
+    return h !== null ? { avg: h / 2, ct: h, src: 'center' } : null;
+  }
+  /* 헤베 A 와 한 변(fixed)으로 나머지 긴 변을 푼다 — 라운드 R 은 짧은 변 절반까지만 */
+  function otherSide(A, fixed) {
+    const a = P(A), w = P(fixed);
+    if (a === null || w === null) return null;
+    let x = a / w;
+    for (let i = 0; i < 24; i++) {
+      const r = effR(x, w);
+      const corner = r > 0 ? K4 * r * r : 0;
+      const nx = (a + corner) / w;
+      if (Math.abs(nx - x) < 1e-9) { x = nx; break; }
+      x = nx;
+    }
+    return R2(x);
+  }
+  function squareSide(A) {
+    const a = P(A);
+    if (a === null) return null;
+    let s = Math.sqrt(a);
+    for (let i = 0; i < 24; i++) {
+      const r = effR(s, s);
+      const corner = r > 0 ? K4 * r * r : 0;
+      const ns = Math.sqrt(a + corner);
+      if (Math.abs(ns - s) < 1e-9) { s = ns; break; }
+      s = ns;
+    }
+    return R2(s);
+  }
+  /* 면적·가로·세로·구배 폭을 한 번에 정리한다.
+     Ain(헤베)이 있으면 비어 있는 변을 역산하고, 없으면 가로×세로로 헤베를 계산한다. */
+  function resolveDims(Ain, Lin, Win, slopeW, sq, force) {
+    const out = { A: null, L: null, W: null, corner: 0, lAuto: false, wAuto: false, note: '', error: '' };
+    if (sq) {
+      let s = Lin;
+      if (Ain !== null) { s = squareSide(Ain); out.lAuto = true; }
+      else if (D.useSlope && slopeW !== null) { s = slopeW; out.lAuto = true; }
+      if (s === null) return { error: '한 변(m) 또는 면적(헤베)을 입력하세요.' };
+      out.L = s; out.W = s; out.corner = cornerAt(s, s);
+      out.A = Ain !== null ? Ain : Math.max(0, s * s - out.corner);
+      return out;
+    }
+    let W = slopeW !== null ? slopeW : Win;
+    let L = Lin;
+    if (Ain !== null) {
+      out.A = Ain;
+      if (W !== null) {
+        if (force || L === null || D.lAuto) { L = otherSide(Ain, W); out.lAuto = true; }
+      } else if (L !== null) {
+        W = otherSide(Ain, L); out.wAuto = true;
+      } else {
+        out.note = '가로·세로를 몰라 면적만 씁니다.';
+      }
+    } else if (L === null || W === null) {
+      return { error: (L === null && W === null) ? '헤베(면적) 또는 가로·세로를 입력하세요.'
+        : (L === null ? '가로(m)를 입력하거나 면적(헤베)을 넣으세요.' : '세로(m)를 입력하거나 면적(헤베)을 넣으세요.') };
+    }
+    out.L = L; out.W = W;
+    if (L !== null && W !== null) {
+      out.corner = cornerAt(L, W);
+      if (out.A === null) out.A = Math.max(0, L * W - out.corner);
+    }
+    return out;
   }
   function lossPct() {
     if (!D.lossOn) return 0;
@@ -30416,42 +30503,67 @@ const v1346 = (() => {
     const load = loadValue();
     const sq = isSq();
     const shrink = 1 - r;
-    const sw = D.useSlope ? slopeOf() : null;
-    const dim = dimsOf();
-    const sa = shapeAreaRaw();
-    let L = dim ? dim.l : null;
-    let W = dim ? dim.w : null;
-    let corner = sa ? sa.corner : 0;
-    let A = D.areaDirect && N(D.a) !== null && N(D.a) > 0 ? N(D.a) : (sa ? sa.net : null);
-    let H = N(D.hi);
-    let T = N(D.tr);
+    const sw = (D.useSlope && D.mode !== 'height') ? slopeOf() : null;
+    const slopeW = sw !== null ? R2(sw.full) : null;
+    const Lin = P(D.l);
+    const Win = P(D.w);
+    const Adirect = D.mode === 'area' ? null : (D.areaDirect ? P(D.a) : null);
     let note = '';
-    if (D.useSlope && !sw && (N(D.h) !== null || N(D.slope) !== null)) {
-      note = '구배 폭을 쓰려면 높이(cm)와 구배(%)를 넣으세요.';
+    if (D.useSlope && sw === null && D.mode !== 'height'
+      && (P(D.h) !== null || P(D.slope) !== null || P(D.hi) !== null)) {
+      note = '구배 폭을 쓰려면 센터 높이(전)와 구배(%)를 넣으세요.';
     }
-    if (D.mode === 'trucks') {
-      if (A === null || A <= 0) return { ok: false, why: D.useSlope && !sw ? '구배 폭을 쓰려면 높이(cm)와 구배(%)를 넣으세요.' : '면적(가로·세로 또는 면적)을 입력하세요.' };
-      if (H === null || H <= 0) return { ok: false, why: '평균 높이(전)를 입력하세요.' };
-      T = Math.ceil((A * H / 100) / shrink / load - 1e-9);
-    } else if (D.mode === 'area') {
-      if (H === null || H <= 0) return { ok: false, why: '평균 높이(전)를 입력하세요.' };
-      if (T === null || T <= 0) return { ok: false, why: '석분 대수를 입력하세요.' };
-      A = R2(T * load * shrink * 100 / H);
-      /* 역산 면적에 맞춰 가로·세로를 다시 맞춘다(모양 유지 · 구배 폭을 쓰면 세로가 그 폭) */
-      if (sq) { const s = R2(Math.sqrt(Math.max(0, A + corner))); L = s; W = s; }
-      else if (W !== null && W > 0) L = R2((A + corner) / W);
-      else if (L !== null && L > 0) W = R2((A + corner) / L);
-      else note = '가로·세로가 비어 있어 면적만 저장됩니다.';
+    const hin = D.mode === 'height' ? null : heightIn();
+    let A = null, L = null, W = null, corner = 0, H = null, CT = null, T = null;
+    let lAuto = false, wAuto = false;
+
+    if (D.mode === 'area') {
+      if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
+      const T0 = P(D.tr);
+      if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
+      A = R2(T0 * load * shrink * 100 / hin.avg);
+      const rd = resolveDims(A, Lin, Win, slopeW, sq, true);
+      L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+      if (rd.note && !note) note = rd.note;
+      H = hin.avg; CT = hin.ct; T = T0;
+    } else if (D.mode === 'height') {
+      const rd = resolveDims(Adirect, Lin, Win, null, sq);
+      if (rd.error) return { ok: false, why: rd.error };
+      A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+      if (rd.note && !note) note = rd.note;
+      if (A === null || A <= 0) return { ok: false, why: '면적(헤베 또는 가로·세로)을 입력하세요.' };
+      const T0 = P(D.tr);
+      if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
+      T = T0;
+      H = T * load * shrink * 100 / A;
+      CT = H * 2;
+      /* 센터 높이가 나왔으니 구배 폭으로 긴 변을 다시 맞춘다(면적을 직접 넣었을 때만) */
+      if (!sq && Adirect !== null) {
+        const sw2 = slopeFull(CT);
+        if (sw2 !== null) {
+          W = sw2; wAuto = false; lAuto = true;
+          L = otherSide(A, W);
+          if (L !== null) corner = cornerAt(L, W);
+        }
+      }
     } else {
-      if (A === null || A <= 0) return { ok: false, why: '면적을 입력하세요.' };
-      if (T === null || T <= 0) return { ok: false, why: '석분 대수를 입력하세요.' };
-      H = R2(T * load * shrink * 100 / A);
+      const rd = resolveDims(Adirect, Lin, Win, slopeW, sq);
+      if (rd.error) return { ok: false, why: rd.error };
+      A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+      if (rd.note && !note) note = rd.note;
+      if (A === null || A <= 0) return { ok: false, why: '면적(가로·세로 또는 헤베)을 입력하세요.' };
+      if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
+      H = hin.avg; CT = hin.ct;
+      const fin0 = A * H / 100;
+      const vin0 = shrink > 0 ? fin0 / shrink : fin0;
+      T = Math.ceil(vin0 / load - 1e-9);
     }
-    if (L !== null && W !== null) corner = Math.min(cornerM2(L, W), L * W);
+    if (H === null || !(H > 0)) return { ok: false, why: '높이를 확인하세요.' };
     const fin = A * H / 100;
     const vin = shrink > 0 ? fin / shrink : fin;
     return {
-      ok: true, A, H, T, L, W, corner, load, r, note, useSlope: !!sw,
+      ok: true, A, H: R2(H), CT: R2(CT), T, L, W, corner, load, r, note, useSlope: !!sw,
+      lAuto, wAuto, slopeW,
       fin, vin,
       t17: Math.ceil(vin / 17 - 1e-9),
       t15: Math.ceil(vin / 15 - 1e-9),
@@ -30472,6 +30584,8 @@ const v1346 = (() => {
     D.siteId = String(State.activeSiteId || '');
     D.l = v.l === undefined || v.l === null ? '' : String(v.l);
     D.w = v.w === undefined || v.w === null ? '' : String(v.w);
+    D.lAuto = P(v.l) === null;
+    D.wAuto = false;
     const known = ['rect', 'rectR', 'square', 'squareR'];
     if (known.indexOf(v.shape) >= 0) D.shape = v.shape;
     else {
@@ -30479,10 +30593,24 @@ const v1346 = (() => {
       D.shape = (l !== null && w !== null && Math.abs(l - w) < 0.01) ? 'square' : 'rect';
     }
     D.r = v.cornerR === undefined || v.cornerR === null ? '' : String(v.cornerR);
-    D.h = v.center === undefined || v.center === null ? '' : String(v.center);
     D.slope = v.rate === undefined || v.rate === null ? '' : String(v.rate);
     D.crown = String(v.slope || 'crown') !== 'single';
-    D.useSlope = !(N(v.l) !== null && N(v.l) > 0 && N(v.w) !== null && N(v.w) > 0);
+    /* 센터 높이(전) = 구배 기준 높이. 저장된 center·thick 중 센터로 볼 수 있는 값을 고른다 */
+    const ctr = P(v.center);
+    const th = P(v.thick);
+    D.hBase = 'center';
+    if (th !== null) {
+      if (ctr !== null && Math.abs(ctr - th * 2) <= 0.5) { D.h = String(ctr); D.hi = String(ctr); }
+      else if (ctr !== null && Math.abs(ctr - th) <= 0.5) { D.h = String(ctr); D.hi = String(ctr); }
+      else { D.hBase = 'avg'; D.hi = String(th); D.h = String(R2(th * 2)); }
+    } else if (ctr !== null) { D.h = String(ctr); D.hi = String(ctr); }
+    else { D.h = ''; D.hi = ''; }
+    D.useSlope = !(P(v.l) !== null && P(v.w) !== null);
+    /* 저장된 세로가 구배 폭과 같으면 '구배 폭을 세로로 쓴다' 상태로 되살린다 */
+    if (!D.useSlope) {
+      const sf = slopeFull(P(D.h));
+      if (sf !== null && P(v.w) !== null && Math.abs(P(v.w) - sf) <= 0.05) D.useSlope = true;
+    }
     let li = null;
     try { li = window.__FM1347 && __FM1347.loss ? __FM1347.loss() : null; } catch (e) { li = null; }
     D.lossOn = !!(li && li.explicit && li.pct > 0);
@@ -30494,10 +30622,10 @@ const v1346 = (() => {
     D.mode = 'trucks';
     D.a = v.area === undefined || v.area === null ? '' : String(v.area);
     D.areaDirect = false;
-    if (N(v.area) !== null && N(v.l) !== null && N(v.w) !== null
-      && Math.abs(N(v.area) - N(v.l) * N(v.w)) > 0.5) D.areaDirect = true;
-    D.hi = (v.thick !== undefined && String(v.thick).trim() !== '') ? String(v.thick)
-      : (v.center !== undefined && v.center !== null ? String(v.center) : '');
+    if (N(v.area) !== null) {
+      if (v.areaManual === 'yes') D.areaDirect = true;
+      else if (N(v.l) !== null && N(v.w) !== null && Math.abs(N(v.area) - N(v.l) * N(v.w)) > 0.5) D.areaDirect = true;
+    }
     D.tr = v.cars === undefined || v.cars === null ? '' : String(v.cars);
     D.dirty = false;
   }
@@ -30507,30 +30635,51 @@ const v1346 = (() => {
     .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function slopeOut() {
-    const w = slopeOf();
-    if (!w) return '<span class="v1351-warn">높이(cm)와 구배(%)를 넣으면 폭이 계산됩니다.</span>';
+    const w = D.mode === 'height' ? null : slopeOf();
+    if (!w) return '<span class="v1351-warn">센터 높이(전)와 구배(%)를 넣으면 폭이 계산됩니다.</span>';
     return `반폭 <b>${FMT(w.half, 2)}m</b> · ${D.crown ? '양구배' : '단구배'} 전체 폭 <b>${FMT(w.full, 2)}m</b>` +
       ` <span style="color:#7f948a">(${FMT(w.h, 2)}cm ÷ ${FMT(w.p, 2)}%${D.crown ? ' × 2' : ''})</span>`;
   }
 
   function shapeOut() {
-    const d = dimsOf();
-    const sw = D.useSlope ? slopeOf() : null;
-    const tail = D.useSlope
-      ? (sw ? ` · <b>구배 폭 ${FMT(sw.full, 2)}m</b>를 세로로 씁니다` : ' · 구배 폭을 쓰려면 높이·구배를 넣으세요')
-      : '';
-    if (!d) return `<span class="v1351-warn">가로·세로를 넣으면 헤베가 계산됩니다.</span>${tail}`;
-    const gross = d.l * d.w;
-    const corner = Math.min(cornerM2(d.l, d.w), gross);
-    let t = isSq() ? `한 변 ${FMT(d.l, 2)}m` : `가로 ${FMT(d.l, 2)}m · 세로 ${FMT(d.w, 2)}m`;
-    t += ` · 가로×세로 ${FMT(gross, 2)}㎡`;
-    if (isRound()) {
-      const R = effR(d.l, d.w);
-      t += ` · 라운드 4모서리 −${FMT(corner, 2)}㎡ <span style="color:#7f948a">((4−π)×${FMT(R, 2)}²)</span>`;
-      if (R < cornerR()) t += ` <span class="v1351-warn">R 은 짧은 변의 절반(${FMT(Math.min(d.l, d.w) / 2, 2)}m)까지</span>`;
+    const c = compute();
+    const parts = [];
+    if (c.ok && c.L !== null && c.W !== null) {
+      if (isSq()) parts.push(`한 변 ${FMT(c.L, 2)}m${c.lAuto ? '(자동)' : ''}`);
+      else {
+        parts.push(`가로 ${FMT(c.L, 2)}m${c.lAuto ? '(자동)' : ''}`);
+        parts.push(`세로 ${FMT(c.W, 2)}m${c.useSlope ? '(구배 폭)' : (c.wAuto ? '(자동)' : '')}`);
+      }
+      parts.push(`가로×세로 ${FMT(c.L * c.W, 2)}㎡`);
+      if (isRound() && c.corner > 0) {
+        const R = effR(c.L, c.W);
+        parts.push(`라운드 4모서리 −${FMT(c.corner, 2)}㎡ <span style="color:#7f948a">((4−π)×${FMT(R, 2)}²)</span>`);
+        if (R < cornerR()) parts.push(`<span class="v1351-warn">R 은 짧은 변 절반(${FMT(Math.min(c.L, c.W) / 2, 2)}m)까지</span>`);
+      }
+      parts.push(`→ <b>헤베 ${FMT(c.A, 2)}㎡</b>`);
+    } else if (c.ok) {
+      parts.push(`<b>헤베 ${FMT(c.A, 2)}㎡</b> <span style="color:#7f948a">(가로·세로 미입력)</span>`);
+    } else {
+      parts.push('<span class="v1351-warn">면적(헤베) 또는 가로·세로를 넣으면 헤베가 계산됩니다.</span>');
+      const sw = D.useSlope && D.mode !== 'height' ? slopeOf() : null;
+      if (sw) parts.push(`· 구배 폭 <b>${FMT(R2(sw.full), 2)}m</b>`);
     }
-    t += ` → <b>헤베 ${FMT(gross - corner, 2)}㎡</b>`;
-    return t + tail;
+    return parts.join(' · ');
+  }
+
+  function heightOut() {
+    if (D.mode === 'height') {
+      const c = compute();
+      if (!c.ok) return '<span class="v1351-warn">면적과 대수를 넣으면 평균·센터 높이가 역산됩니다.</span>';
+      return `평균 <b>${FMT(c.H, 2)}전</b> · 센터 <b>${FMT(c.CT, 2)}전</b>` +
+        ' <span style="color:#7f948a">(대수 × 적재량 × (1−다짐) × 100 ÷ 헤베)</span>';
+    }
+    const h = heightIn();
+    if (!h) return `<span class="v1351-warn">${D.hBase === 'avg' ? '평균 높이(전)를 넣으면 센터 높이도 나옵니다.' : '센터 높이(전)를 넣으면 평균 높이(전)가 자동으로 나옵니다.'}</span>`;
+    if (D.hBase === 'avg') {
+      return `센터 높이 <b>${FMT(h.ct, 2)}전</b> <span style="color:#7f948a">(평균 ${FMT(h.avg, 2)}전 × 2)</span>`;
+    }
+    return `평균 높이 <b>${FMT(h.avg, 2)}전</b> <span style="color:#7f948a">(센터 ${FMT(h.ct, 2)}전 ÷ 2)</span>`;
   }
 
   function prevHTML(c) {
@@ -30539,16 +30688,18 @@ const v1346 = (() => {
     parts.push(`<div class="v1351-pm">
       <div><small>헤베</small><b>${FMT(c.A, 2)}<em>㎡</em></b></div>
       <div><small>평균 높이</small><b>${FMT(c.H, 2)}<em>전</em></b></div>
+      <div><small>센터 높이</small><b>${FMT(c.CT, 2)}<em>전</em></b></div>
       <div><small>석분 물량(다짐 후)</small><b>${FMT(c.fin, 2)}<em>루베</em></b></div>
       <div><small>반입 물량(다짐 전)</small><b>${FMT(c.vin, 2)}<em>루베</em></b></div>
       <div><small>17루베</small><b>${c.t17}<em>대</em></b></div>
       <div><small>15루베</small><b>${c.t15}<em>대</em></b></div>
     </div>`);
-    parts.push(`<div class="v1351-pline">가로 <b>${FMT(c.L, 2)}m</b> · 세로 <b>${FMT(c.W, 2)}m</b>` +
+    parts.push(`<div class="v1351-pline">가로 <b>${FMT(c.L, 2)}m</b>${c.lAuto ? '(자동)' : ''} · 세로 <b>${FMT(c.W, 2)}m</b>` +
       ` · 모양 <b>${esc1((SHAPES.find((s) => s[0] === D.shape) || SHAPES[0])[1])}</b>` +
       (isRound() ? ` R ${FMT(cornerR(), 2)}m` : '') +
       ` · 다짐 여유 <b>${D.lossOn ? FMT(lossPct(), 0) + '%' : '없음(0%)'}</b></div>`);
-    parts.push(`<div class="v1351-pline">지정 <b>${FMT(c.load, 2)}루베</b> → <b>${c.tl}대</b>` +
+    parts.push(`<div class="v1351-pline">센터 <b>${FMT(c.CT, 2)}전</b> → 평균 <b>${FMT(c.H, 2)}전</b>` +
+      ` · 지정 <b>${FMT(c.load, 2)}루베</b> → <b>${c.tl}대</b>` +
       (c.note ? ` · <span class="v1351-warn">${esc1(c.note)}</span>` : '') + `</div>`);
     return parts.join('');
   }
@@ -30557,16 +30708,21 @@ const v1346 = (() => {
     const c = compute();
     const sq = isSq();
     const round = isRound();
-    const swNow = D.useSlope ? slopeOf() : null;
-    const swFull = swNow ? R2(swNow.full) : null;
-    const lRo = sq && D.useSlope && !!swNow;
-    const wRo = !sq && D.useSlope && !!swNow;
-    const lVal = lRo ? (swFull === null ? '' : swFull) : D.l;
-    const wVal = wRo ? (swFull === null ? '' : swFull) : D.w;
+    const swNow = (D.useSlope && D.mode !== 'height') ? slopeOf() : null;
+    const wRo = !sq && ((D.useSlope && !!swNow) || (c.ok && c.wAuto && D.mode !== 'trucks'));
+    const lRo = sq ? (D.useSlope && !!swNow) : (c.ok && c.lAuto && D.mode !== 'trucks');
+    const lVal = sq
+      ? (lRo && swNow ? R2(swNow.full) : D.l)
+      : (lRo && c.ok && c.L !== null ? R2(c.L) : D.l);
+    const wVal = (wRo && c.ok && c.W !== null) ? R2(c.W) : D.w;
+    const hVal = (D.hBase === 'avg' && c.ok) ? R2(c.CT) : D.h;
+    const hRo = D.hBase === 'avg' || D.mode === 'height';
     const aVal = D.mode === 'area' ? (c.ok ? String(R2(c.A)) : '')
-      : (D.areaDirect ? D.a : (shapeAreaRaw() ? String(R2(shapeAreaRaw().net)) : ''));
+      : (D.areaDirect ? D.a : (c.ok && c.A !== null ? String(R2(c.A)) : ''));
     const trVal = D.mode === 'trucks' ? (c.ok ? String(c.T) : '') : D.tr;
-    const hiVal = D.mode === 'height' ? (c.ok ? String(R2(c.H)) : '') : D.hi;
+    const hiVal = D.mode === 'height' ? (c.ok ? String(D.hBase === 'avg' ? c.H : c.CT) : '') : D.hi;
+    const hiLabel = D.mode === 'height' ? (D.hBase === 'avg' ? '평균 높이(전)' : '센터 높이(전)')
+      : (D.hBase === 'avg' ? '평균 높이(전)' : '센터 높이(전)');
     return `<div class="v1351-cardh">
         <b>역산 · 모양 · 다짐률</b>
         <small>${D.dirty ? '<span class="v1351-new">미적용 변경</span> · ' : ''}입력은 미리보기만 · 위 <b>적용</b>을 눌러야 저장·연동</small>
@@ -30574,9 +30730,9 @@ const v1346 = (() => {
       </div>
       <div class="v1351-b"${D.open ? '' : ' hidden'}>
         <div class="v1351-sec">
-          <div class="v1351-sh"><b>1. 높이 + 구배 → 폭</b><small>반폭 = 높이 ÷ 구배</small></div>
+          <div class="v1351-sh"><b>1. 센터 높이 + 구배 → 폭</b><small>반폭 = 센터 높이 ÷ 구배</small></div>
           <div class="v1351-row c3">
-            <label class="v1351-f">높이(cm)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="h" value="${esc1(D.h)}" placeholder="24"></label>
+            <label class="v1351-f">센터 높이(전)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="h" ${hRo ? `readonly value="${esc1(hVal)}"` : `value="${esc1(hVal)}"`} placeholder="24"></label>
             <label class="v1351-f">구배(%)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="slope" value="${esc1(D.slope)}" placeholder="1"></label>
             <div class="v1351-f"><span>구배 방향</span>
               <div class="v1351-seg2">
@@ -30586,7 +30742,7 @@ const v1346 = (() => {
             </div>
           </div>
           <div class="v1351-out" id="v1351SlopeOut">${slopeOut()}</div>
-          <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="useSlope" ${D.useSlope ? 'checked' : ''}><span>이 폭을 세로로 쓰고 ④ 구배·센터(높이)도 함께 적용</span></label>
+          <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="useSlope" ${D.useSlope ? 'checked' : ''}><span>이 폭을 세로로 쓰고 ④ 구배·센터(센터 높이)도 함께 적용</span></label>
         </div>
         <div class="v1351-sec">
           <div class="v1351-sh"><b>2. 운동장 모양</b><small>정사각형은 가로 = 세로</small></div>
@@ -30594,8 +30750,8 @@ const v1346 = (() => {
             ${SHAPES.map((s) => `<button type="button" data-${FLAG}="shape" data-v="${s[0]}" class="${D.shape === s[0] ? 'on' : ''}" aria-pressed="${D.shape === s[0]}">${s[1]}</button>`).join('')}
           </div>
           <div class="v1351-row ${round ? 'c3' : 'c2'}">
-            <label class="v1351-f">${sq ? '한 변(m)' : '가로(m)'}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="l" ${lRo ? `readonly value="${esc1(lVal)}"` : `value="${esc1(D.l)}"`} placeholder="0"></label>
-            ${sq ? '' : `<label class="v1351-f">세로(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="w" ${wRo ? `readonly value="${esc1(wVal)}"` : `value="${esc1(D.w)}"`} placeholder="0"></label>`}
+            <label class="v1351-f">${sq ? '한 변(m)' : '가로(m)'}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="l" ${lRo ? `readonly value="${esc1(lVal)}"` : `value="${esc1(lVal)}"`} placeholder="0"></label>
+            ${sq ? '' : `<label class="v1351-f">세로(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="w" ${wRo ? `readonly value="${esc1(wVal)}"` : `value="${esc1(wVal)}"`} placeholder="0"></label>`}
             ${round ? `<label class="v1351-f">모서리 R(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="r" value="${esc1(D.r)}" placeholder="0"></label>` : ''}
           </div>
           <div class="v1351-out" id="v1351ShapeOut">${shapeOut()}</div>
@@ -30621,11 +30777,17 @@ const v1346 = (() => {
           <div class="v1351-seg3">
             ${MODES.map((m) => `<button type="button" data-${FLAG}="mode" data-v="${m[0]}" class="${D.mode === m[0] ? 'on' : ''}" aria-pressed="${D.mode === m[0]}">${m[1]}</button>`).join('')}
           </div>
+          <div class="v1351-sh" style="margin-top:6px"><b>높이 입력 기준</b><small>센터를 넣으면 평균 = 센터 ÷ 2</small></div>
+          <div class="v1351-seg2" style="margin-bottom:6px">
+            <button type="button" data-${FLAG}="hbase" data-v="center" class="${D.hBase === 'center' ? 'on' : ''}" aria-pressed="${D.hBase === 'center'}">센터 높이(전)로 넣기</button>
+            <button type="button" data-${FLAG}="hbase" data-v="avg" class="${D.hBase === 'avg' ? 'on' : ''}" aria-pressed="${D.hBase === 'avg'}">평균 높이(전)로 넣기</button>
+          </div>
           <div class="v1351-row c3">
             <label class="v1351-f">면적(㎡)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="a" value="${esc1(aVal)}" ${D.mode === 'area' ? 'readonly' : ''} placeholder="0"></label>
-            <label class="v1351-f">평균 높이(전)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="hi" value="${esc1(hiVal)}" ${D.mode === 'height' ? 'readonly' : ''} placeholder="0"></label>
+            <label class="v1351-f">${hiLabel}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="hi" value="${esc1(hiVal)}" ${D.mode === 'height' || D.hBase === 'avg' && false ? 'readonly' : ''} placeholder="0"></label>
             <label class="v1351-f">석분 대수(대)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="tr" value="${esc1(trVal)}" ${D.mode === 'trucks' ? 'readonly' : ''} placeholder="0"></label>
           </div>
+          <div class="v1351-out" id="v1351HOut">${heightOut()}</div>
           ${D.areaDirect && D.mode !== 'area' ? `<p class="v1351-src">면적 직접 입력 중 · <button type="button" data-${FLAG}="areaAuto">가로×세로 값으로</button></p>` : ''}
         </div>
         <div class="v1351-prev" id="v1351Prev">${prevHTML(c)}</div>
@@ -30635,7 +30797,7 @@ const v1346 = (() => {
   function barHTML(c) {
     const c2 = c || compute();
     const txt = c2.ok
-      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 평균 ${FMT(c2.H, 2)}전 · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
+      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 센터 ${FMT(c2.CT, 2)}→평균 ${FMT(c2.H, 2)}전 · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
       : `<span class="v1351-new">${esc1(c2.why)}</span>`;
     return `${D.dirty ? '<i class="v1351-dot" aria-hidden="true"></i>' : ''}` +
       `<span class="v1351-sum">${D.dirty ? '<span class="v1351-new">미적용</span> · ' : ''}${txt}</span>` +
@@ -30688,18 +30850,26 @@ const v1346 = (() => {
       const next = String(val);
       if (el.value !== next) el.value = next;
     };
-    const sa = shapeAreaRaw();
-    const swNow = D.useSlope ? slopeOf() : null;
-    if (D.useSlope && swNow) {
-      if (isSq()) setVal('l', R2(swNow.full));
-      else setVal('w', R2(swNow.full));
+    /* 가로·세로: 자동으로 푼 값이면 칸에도 넣는다(직접 입력 중이면 건드리지 않는다) */
+    if (c.ok && c.L !== null) {
+      if (isSq()) { if (c.lAuto || D.useSlope) setVal('l', R2(c.L)); }
+      else if (c.lAuto || D.mode === 'area' || D.mode === 'height') setVal('l', R2(c.L));
     }
+    if (c.ok && c.W !== null) {
+      if (!isSq() && (c.wAuto || (D.useSlope && c.slopeW !== null))) setVal('w', R2(c.W));
+    }
+    /* 헤베: 직접 입력이 아니면 가로×세로(또는 역산) 값으로 */
     if (D.mode === 'area') setVal('a', c.ok ? R2(c.A) : '');
-    else if (!D.areaDirect) setVal('a', sa ? R2(sa.net) : '');
+    else if (!D.areaDirect) setVal('a', c.ok && c.A !== null ? R2(c.A) : '');
+    /* 높이: 센터/평균 중 계산되는 쪽을 읽기 전용 칸에 넣는다 */
+    if (D.mode === 'height' && c.ok) {
+      setVal('hi', D.hBase === 'avg' ? c.H : c.CT);
+      setVal('h', c.CT);
+    } else if (D.hBase === 'avg' && c.ok) setVal('h', c.CT);
     if (D.mode === 'trucks') setVal('tr', c.ok ? c.T : '');
-    if (D.mode === 'height') setVal('hi', c.ok ? R2(c.H) : '');
     const so = q1('#v1351SlopeOut'); if (so) so.innerHTML = slopeOut();
     const ho = q1('#v1351ShapeOut'); if (ho) ho.innerHTML = shapeOut();
+    const yo = q1('#v1351HOut'); if (yo) yo.innerHTML = heightOut();
     const pv = q1('#v1351Prev'); if (pv) pv.innerHTML = prevHTML(c);
     paintBar(c);
   }
@@ -30716,8 +30886,9 @@ const v1346 = (() => {
     if (c.L !== null && c.L > 0) vals.l = String(R2(c.L));
     if (c.W !== null && c.W > 0) vals.w = String(R2(c.W));
     vals.area = String(R2(c.A));
-    const dimArea = c.L !== null && c.W !== null && c.L > 0 && c.W > 0 ? Math.max(0, c.L * c.W - cornerM2()) : null;
-    vals.areaManual = (dimArea !== null && Math.abs(dimArea - c.A) <= 0.5) ? 'no' : 'yes';
+    const dimArea = c.L !== null && c.W !== null && c.L > 0 && c.W > 0 ? Math.max(0, c.L * c.W - cornerAt(c.L, c.W)) : null;
+    /* 헤베가 입력(직접·역산)이고 변을 풀어낸 경우에는 헤베를 그대로 둔다(변 반올림으로 0.2㎡ 틀어지는 것 방지) */
+    vals.areaManual = (c.lAuto || c.wAuto || dimArea === null || Math.abs(dimArea - c.A) > 0.5) ? 'yes' : 'no';
     vals.shape = D.shape;
     vals.cornerR = isRound() ? String(cornerR()) : '';
     vals.dustLoss = String(lossPct());
@@ -30726,11 +30897,11 @@ const v1346 = (() => {
     vals.load = String(c.load);
     /* 카드에서 넣은 대수를 그대로 쓰도록 ②는 수동 입력으로 둔다(②의 '자동 계산값 넣기'로 되돌릴 수 있음) */
     vals.volAuto = 'manual';
-    if (D.useSlope) {
-      const h = N(D.h), p = N(D.slope);
-      if (h !== null && h > 0) { vals.center = String(R2(h)); vals.si = 'percent'; }
-      if (p !== null && p > 0) vals.rate = String(R2(p));
-    }
+    /* 센터 높이(전)를 ④ 에도 넣는다 — 구배를 쓰면 구배(%) 기준, 아니면 센터 높이 직접 기준 */
+    const p = P(D.slope);
+    vals.center = String(R2(c.CT));
+    if (p !== null) vals.rate = String(R2(p));
+    vals.si = (D.useSlope && p !== null) ? 'percent' : 'height';
     try {
       __FM.applyVals(vals);
       __FM.applyQuant();
@@ -30741,12 +30912,15 @@ const v1346 = (() => {
     }
     D.dirty = false;
     D.a = String(R2(c.A));
-    if (D.mode === 'area') D.areaDirect = true;
+    D.areaDirect = true;
+    if (c.L !== null) { D.l = String(R2(c.L)); }
+    if (c.W !== null) { D.w = String(R2(c.W)); }
+    D.h = String(R2(c.CT));
+    D.hi = String(R2(D.hBase === 'avg' ? c.H : c.CT));
     if (D.mode === 'trucks') D.tr = String(c.T);
-    if (D.mode === 'height') D.hi = String(R2(c.H));
     paint();
     try {
-      toast(`적용 완료 · ${FMT(c.A, 2)}㎡ · 평균 ${FMT(c.H, 2)}전 · ${FMT(c.load, 2)}루베 ${c.tl}대 (②④⑥⑧에 반영)`);
+      toast(`적용 완료 · ${FMT(c.A, 2)}㎡ · 센터 ${FMT(c.CT, 2)}전 → 평균 ${FMT(c.H, 2)}전 · ${FMT(c.load, 2)}루베 ${c.tl}대 (②④⑥⑧에 반영)`);
     } catch (e) { /* ignore */ }
     return true;
   }
@@ -30800,7 +30974,38 @@ const v1346 = (() => {
       return;
     }
     if (act === 'load') { e.preventDefault(); D.load = b.getAttribute('data-v'); D.loadCustom = ''; D.dirty = true; paint(); return; }
-    if (act === 'mode') { e.preventDefault(); D.mode = b.getAttribute('data-v'); D.dirty = true; paint(); return; }
+    if (act === 'mode') {
+      e.preventDefault();
+      const next = b.getAttribute('data-v');
+      if (next === D.mode) return;
+      /* 역산으로 나온 높이를 다음 모드의 입력값으로 넘긴다 */
+      const c = compute();
+      if (c.ok) {
+        if (D.mode === 'height') { D.hi = String(R2(D.hBase === 'avg' ? c.H : c.CT)); D.h = String(R2(c.CT)); }
+        else if (next !== 'trucks') { D.tr = String(D.tr || c.T); }
+      }
+      D.mode = next;
+      D.dirty = true;
+      paint();
+      return;
+    }
+    if (act === 'hbase') {
+      e.preventDefault();
+      const v = b.getAttribute('data-v');
+      if (v === D.hBase) return;
+      const c = compute();
+      if (c.ok) {
+        D.hi = String(R2(v === 'avg' ? c.H : c.CT));
+        D.h = String(R2(c.CT));
+      } else {
+        const h = heightIn();
+        if (h) D.hi = String(R2(v === 'avg' ? h.avg : h.ct));
+      }
+      D.hBase = v === 'avg' ? 'avg' : 'center';
+      D.dirty = true;
+      paint();
+      return;
+    }
     if (act === 'areaAuto') { e.preventDefault(); D.areaDirect = false; D.dirty = true; paintOut(); return; }
   }, true);
 
@@ -30819,9 +31024,21 @@ const v1346 = (() => {
       if (q !== null && q > 0) D.load = 'custom';
     } else if (k === 'l') {
       D.l = el.value;
+      D.lAuto = false;
       if (isSq()) D.w = el.value;
-      if (!D.areaDirect && D.mode !== 'area') D.a = '';
-    } else if (k === 'a') { D.a = el.value; D.areaDirect = true; }
+      /* 가로를 직접 넣으면 헤베는 가로×세로로 계산한다 */
+      if (D.mode !== 'area') D.areaDirect = false;
+    } else if (k === 'w') {
+      D.w = el.value;
+      D.wAuto = false;
+      if (D.mode !== 'area') D.areaDirect = false;
+    } else if (k === 'h') {
+      D.h = el.value;
+      if (D.hBase === 'center' && D.mode !== 'height') D.hi = el.value;
+    } else if (k === 'hi') {
+      D.hi = el.value;
+      if (D.hBase === 'center') D.h = el.value;
+    } else if (k === 'a') { D.a = el.value; D.areaDirect = P(el.value) !== null; }
     else { D[k] = el.value; }
     D.dirty = true;
     return true;
@@ -30840,6 +31057,13 @@ const v1346 = (() => {
     if (t.type !== 'checkbox' && t.tagName !== 'SELECT') return;
     if (!onField(t)) return;
     paint();
+  }, true);
+
+  /* 칸에서 손을 떼면 자동으로 푼 값(가로·세로·헤베·높이)을 그 칸에 채운다 */
+  document.addEventListener('focusout', (e) => {
+    const t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-' + FLAG + 'f')) return;
+    setTimeout(() => { try { paintOut(); } catch (err) { /* ignore */ } }, 0);
   }, true);
 
   window.addEventListener('resize', () => { try { measure(); } catch (e) { /* ignore */ } });
@@ -30919,7 +31143,7 @@ const v1346 = (() => {
         return { half, full: crown === false ? half : half * 2 };
       },
       corner(r) { const x = N(r); return x !== null && x > 0 ? K4 * x * x : 0; },
-      area(l, w, r, room) {
+      area(l, w, r) {
         const a = N(l), b = N(w);
         if (a === null || b === null) return null;
         const corner = N(r) !== null && N(r) > 0 ? K4 * N(r) * N(r) : 0;
@@ -30945,8 +31169,41 @@ const v1346 = (() => {
         const r = Math.max(0, Math.min(45, N(loss) || 0)) / 100;
         return T * L * (1 - r) * 100 / A;
       },
+      /* V13.52: 헤베 ↔ 한 변 (라운드 모서리 반복 보정) */
+      longSide(area, fixed) {
+        const A = N(area), W = N(fixed);
+        if (A === null || W === null || A <= 0 || W <= 0) return null;
+        const r0 = cornerR();
+        let x = A / W;
+        for (let i = 0; i < 24; i++) {
+          const r = r0 > 0 ? Math.min(r0, Math.min(x, W) / 2) : 0;
+          const corner = r > 0 ? K4 * r * r : 0;
+          const nx = (A + corner) / W;
+          if (Math.abs(nx - x) < 1e-9) { x = nx; break; }
+          x = nx;
+        }
+        return x;
+      },
+      squareSide(area) {
+        const A = N(area);
+        if (A === null || A <= 0) return null;
+        const r0 = cornerR();
+        let s = Math.sqrt(A);
+        for (let i = 0; i < 24; i++) {
+          const r = r0 > 0 ? Math.min(r0, s / 2) : 0;
+          const corner = r > 0 ? K4 * r * r : 0;
+          const ns = Math.sqrt(A + corner);
+          if (Math.abs(ns - s) < 1e-9) { s = ns; break; }
+          s = ns;
+        }
+        return s;
+      },
+      /* 센터 높이(전) ↔ 평균 높이(전) */
+      avg(center) { const c = N(center); return c === null ? null : c / 2; },
+      center(avg) { const a = N(avg); return a === null ? null : a * 2; },
     },
   };
+  window.__FM1352 = window.__FM1351;
 })();
 
 /* ---------------------------------------------------------------- start */
