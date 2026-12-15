@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.57</title>
+<title>운동장 종합관리 V13.58</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -8689,6 +8689,170 @@ html[data-fm-theme="darkpro"] .v1351-pm b{color:var(--fm-accent)}
 html[data-fm-theme="darkpro"] .v1351-pm b em{color:var(--fm-accent)}
 html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
 </style>
+<style id="fm1358-style">
+/* ===== V13.58 ===== */
+/* ===================== V13.58 — 4종 디자인 홈에 현장 리스트·달력·근무일수·일지·계산기 통합 =====================
+   V13.57 의 색 토큰(--card·--border·--ink·--muted·--soft·--card2·--fm-accent…)만 쓴다.
+   기존 기본(classic) 화면은 이 규칙의 영향을 받지 않는다(.fmd58-* 는 디자인 홈 안에서만 그린다). */
+
+/* ---------- 접이식 카드 ---------- */
+.fmd58-fold{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.fmd58-fh{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;background:none;color:var(--ink);text-align:left;min-height:0}
+.fmd58-fh.static{cursor:default}
+.fmd58-fh .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--fm-accent-tint);color:var(--fm-accent-dark);flex:0 0 auto}
+.fmd58-fh .ic svg{width:19px;height:19px}
+.fmd58-fh .tx{flex:1;min-width:0}
+.fmd58-fh .tx b{display:block;font-size:14px;font-weight:750;letter-spacing:-.01em}
+.fmd58-fh .tx small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-fh .cg{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:750;color:var(--fm-accent-strong);white-space:nowrap;flex:0 0 auto}
+.fmd .fmd58-cg{width:14px;height:14px}
+.fmd58-fb{padding:0 14px 14px}
+.fmd58-fb[hidden]{display:none}
+
+/* ---------- 버튼 ---------- */
+.fmd58-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--border);background:var(--card2);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:750;min-height:40px;flex:1;min-width:0}
+.fmd58-btn.pri{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:var(--fm-accent-ink)}
+.fmd58-btn.sm{min-height:32px;padding:6px 10px;font-size:11.5px;flex:0 0 auto;border-radius:10px}
+.fmd58-btn svg{width:15px;height:15px}
+.fmd58-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fmd58-acts .fmd58-btn{flex:1 1 44%}
+
+/* ---------- 현장 리스트 ---------- */
+.fmd58-rows{display:flex;flex-direction:column}
+.fmd58-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);border-radius:10px}
+.fmd58-row:first-child{border-top:0}
+.fmd58-row.on{background:var(--fm-accent-tint)}
+.fmd58-rowmain{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:9px 4px;border:0;background:none;color:var(--ink);text-align:left;min-height:0}
+.fmd58-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.fmd58-rowmain .tx{flex:1;min-width:0}
+.fmd58-rowmain .tx b{display:block;font-size:13.5px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-rowmain .tx small{display:block;font-size:11px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--fm-accent);color:var(--fm-accent-ink);white-space:nowrap;flex:0 0 auto}
+.fmd58-navbtn{width:34px;height:34px;border-radius:11px;border:1px solid var(--border);background:var(--card2);color:var(--fm-accent-strong);display:grid;place-items:center;flex:0 0 auto;min-height:0;padding:0}
+.fmd58-navbtn svg{width:16px;height:16px;transform:rotate(45deg)}
+.fmd58-empty{padding:12px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:12.5px;text-align:center;line-height:1.45}
+
+/* 섹션 오른쪽 버튼(전체 리스트 펼치기 등)이 두 줄로 접히지 않게 */
+.fmd .fmd-sec button{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex:0 0 auto}
+
+/* ---------- 상태 배지(점 + 이름) ---------- */
+.fmd58-st{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--ink);background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.fmd58-st i{width:6px;height:6px;border-radius:50%;display:block;flex:0 0 auto}
+
+/* ---------- 계산기 ①~⑧ 칩 ---------- */
+.fmd58-calccard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:13px 14px}
+.fmd58-calccard .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.fmd58-calccard .h b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.fmd58-calccard .h small{font-size:11px;color:var(--muted)}
+.fmd58-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.fmd58-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 3px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--ink);min-height:58px;min-width:0}
+.fmd58-chip .no{width:18px;height:18px;border-radius:50%;background:var(--fm-accent);color:var(--fm-accent-ink);font-size:10.5px;font-weight:850;display:grid;place-items:center;line-height:1}
+.fmd58-chip .lb{font-size:10px;font-weight:750;color:var(--muted);text-align:center;line-height:1.15;max-width:100%;overflow:hidden}
+.fmd58-chips.kk{padding:2px 0}
+
+/* ---------- 근무일수 · 실수령 ---------- */
+.fmd58-work .cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fmd58-work .c{background:var(--soft);border-radius:12px;padding:9px 11px;min-width:0}
+.fmd58-work .c small{display:block;font-size:10.5px;color:var(--muted);font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmd58-work .c b{display:flex;align-items:baseline;gap:2px;font-size:19px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:1px}
+.fmd58-work .c b em{font-style:normal;font-size:11.5px;font-weight:750;color:var(--muted)}
+.fmd58-work .c span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-workbar{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--fm-accent);border-radius:14px;padding:11px 13px;color:var(--ink);text-align:left;min-height:0}
+.fmd58-workbar .qi{width:34px;height:34px;border-radius:11px;background:var(--fm-accent-tint);color:var(--fm-accent-dark);display:grid;place-items:center;flex:0 0 auto}
+.fmd58-workbar .qi svg{width:18px;height:18px}
+.fmd58-workbar .tx{flex:1;min-width:0}
+.fmd58-workbar .tx b{display:block;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-workbar .tx small{display:block;font-size:11px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmd58-workbar .go{font-size:11.5px;font-weight:800;color:var(--fm-accent-strong);white-space:nowrap;flex:0 0 auto}
+
+/* ---------- 월간 달력 ---------- */
+.fmd58-cal{font-variant-numeric:tabular-nums}
+.fmd58-cal .h{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.fmd58-cal .h b{flex:1;text-align:center;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.fmd58-cal .nav{width:32px;height:32px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--ink);font-size:16px;font-weight:800;display:grid;place-items:center;min-height:0;padding:0;line-height:1}
+.fmd58-cal .today{border:1px solid var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent-strong);border-radius:10px;padding:0 10px;font-size:11.5px;font-weight:750;min-height:32px;flex:0 0 auto}
+.fmd58-cal .dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font-size:10px;color:var(--muted);font-weight:750;margin-bottom:3px}
+.fmd58-cal .dow .sun{color:var(--red)}
+.fmd58-cal .dow .sat{color:var(--blue)}
+.fmd58-cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.fmd58-cal .grid .e{min-height:46px;border-radius:9px;background:transparent}
+.fmd58-cal .grid .c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 1px 3px;border-radius:9px;border:1px solid transparent;background:var(--soft);color:var(--ink);font-size:11px;min-height:46px;min-width:0}
+.fmd58-cal .grid .c.has{background:var(--card2);border-color:var(--border)}
+.fmd58-cal .grid .c .d{font-size:12px;font-weight:750;line-height:1.05}
+.fmd58-cal .grid .c.sun .d{color:var(--red)}
+.fmd58-cal .grid .c.sat .d{color:var(--blue)}
+.fmd58-cal .grid .c.today{background:var(--fm-accent);border-color:var(--fm-accent);color:var(--fm-accent-ink)}
+.fmd58-cal .grid .c.today .d{color:var(--fm-accent-ink)}
+.fmd58-cal .grid .c.today .bd{color:var(--fm-accent-ink);opacity:.9}
+.fmd58-cal .mk{display:flex;gap:2px;align-items:center;height:5px}
+.fmd58-cal .mk i{width:4px;height:4px;border-radius:50%;display:block}
+.fmd58-cal .bd{font-size:8px;line-height:1;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
+.fmd58-cal .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.fmd58-cal .foot small{font-size:10.5px;color:var(--muted);flex:1 1 60%;line-height:1.4}
+.fmd58-cal .foot .fmd58-btn{flex:0 0 auto}
+
+/* ---------- 최근 작업일지 ---------- */
+.fmd58-logs{margin-top:12px}
+.fmd58-logs .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.fmd58-logs .h b{font-size:12.5px;font-weight:800}
+.fmd58-logrow{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--border)}
+.fmd58-logrow:first-of-type{border-top:0}
+.fmd58-logrow .d{font-size:11px;font-weight:800;color:var(--fm-accent-strong);min-width:38px;font-variant-numeric:tabular-nums;padding-top:1px}
+.fmd58-logrow .tx{flex:1;min-width:0}
+.fmd58-logrow .tx b{display:block;font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmd58-logrow .tx small{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 네이버형 보정 ---------- */
+.fmd-nv-site .dim{color:var(--muted);flex:0 0 auto}
+.fmd58-seg{display:flex;gap:4px;background:var(--soft);border-radius:11px;padding:3px;margin-bottom:9px}
+.fmd58-seg button{flex:1;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:750;padding:6px 4px;border-radius:9px;min-height:32px}
+.fmd58-seg button.on{background:var(--card);color:var(--fm-accent-strong);box-shadow:0 1px 2px #0000001a}
+.fmd-week button.c{border:0;background:none;color:var(--ink);min-height:0}
+
+/* ---------- 카카오형 보정 ---------- */
+.fmd-kk-stats button.s{border:0;background:none;color:inherit;min-height:0;padding:0}
+.fmd58-kkw{border-top:1px solid var(--border)}
+.fmd58-kkw:first-child{border-top:0}
+.fmd58-kkw>.fmd-kk-mi{border-top:0}
+.fmd58-kkw .fmd58-fb{padding:0 14px 12px}
+.fmd58-kkg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.fmd58-panel{margin-top:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+
+/* ---------- 다크 프로형 보정 ---------- */
+.fmd58-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--fm-accent);background:#22d3ee1f;border:1px solid #22d3ee44;border-radius:999px;padding:4px 10px;white-space:nowrap;min-height:0}
+.fmd-pro-hero .hbtn{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.fmd58-tv{color:#67E8F9!important}
+.fmd58-drawer{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.fmd58-dtabs{display:flex;border-bottom:1px solid var(--border)}
+.fmd58-dtabs button{flex:1;padding:11px 6px;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:800;min-height:0;border-bottom:2px solid transparent}
+.fmd58-dtabs button.on{color:var(--fm-accent-strong);border-bottom-color:var(--fm-accent)}
+.fmd58-dbody{padding:12px 14px 14px}
+
+/* ---------- 더 보기(자료실·백업 · 공지함) ---------- */
+.fmd58-more{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fmd58-more button{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--ink);text-align:left;min-height:0;min-width:0}
+.fmd58-more .qi{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.fmd58-more .tx{min-width:0}
+.fmd58-more .tx b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmd58-more .tx small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width:360px){
+  .fmd58-chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .fmd58-chip{min-height:54px;padding:8px 2px}
+  .fmd58-chip .lb{font-size:9px}
+  .fmd58-cal .grid .c,.fmd58-cal .grid .e{min-height:42px}
+  .fmd58-cal .bd{font-size:7.5px}
+  .fmd58-work .c b{font-size:17px}
+  .fmd58-fh .tx b{font-size:13.5px}
+}
+@media (min-width:620px){
+  .fmd58-chips{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .fmd58-cal .grid .c,.fmd58-cal .grid .e{min-height:58px}
+  .fmd58-cal .bd{font-size:9px}
+}
+
+</style>
 </head>
 <body>
 <div class="shell">
@@ -8699,7 +8863,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.57</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.58</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -29971,7 +30135,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.57</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.58</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30011,7 +30175,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.57</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.58</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -33184,6 +33348,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.58', d: '2026-12-16', t: '4가지 디자인 홈에 현장 리스트·현장 달력·근무일수·작업일지·계산기 ①~⑧ 통합',
+      li: ['토스형·네이버형·카카오형·다크 프로형 **홈에서 기존 메인의 필수 기능을 모두** 쓸 수 있게 했습니다 — 무엇 하나 빠지지 않았습니다',
+        '**현장 리스트**: 저장된 전체 현장·상태 배지·탭하면 그 현장 열기·옆 버튼으로 내비게이션·[+ 새 현장 등록]',
+        '**현장 달력**: 월간 달력(‹ ›로 달 이동, [오늘])을 홈에서 바로 보고, 날짜를 누르면 그 날 일정·일지·상태를 넣는 빠른 메뉴가 열립니다',
+        '**근무일수·일당/실수령**: 이번 달 근무일수(실제/예정)와 예상 실수령액을 보여 주고 [근무일수 달력 열기]·[일당·공제 설정]으로 바로 갑니다',
+        '**작업일지**: 일지·메모 화면 바로 열기, 최근 작업일지 목록(네이버형)도 함께',
+        '**계산기 ①~⑧**: 8개 탭과 역산·모양·덴바 바로가기 — 디자인마다 배치만 다릅니다',
+        '디자인마다 구성이 다릅니다 — 토스형은 접이식 카드 3종(리스트·달력·근무), 네이버형은 근무 요약 바 + 3탭 보드(작업 달력·현장 목록·근무·일지), 카카오형은 [전체 리스트 펼치기] + 리스트 메뉴(달력·근무·계산기·공지함), 다크 프로형은 벤토 타일 + 현장 리스트·월간 달력 서랍',
+        '**기존 기본(classic) 화면은 V13.57과 100% 동일**하고, 계산·저장된 현장 데이터·측정값·일지는 디자인과 무관하게 그대로입니다'] },
     { v: 'V13.57', d: '2026-12-16', t: '설정에서 화면 디자인 5종 전환 · 설정 화면을 편집기능·계정관리·업데이트·공지로 정리',
       li: ['설정(⚙) → **편집기능**에서 화면 디자인을 고릅니다 — **기존 기본(지금 쓰던 화면 그대로) · 토스형 · 네이버형 · 카카오형 · 다크 프로형** 5가지',
         '고른 디자인은 바로 적용되고 이 기기에 저장되어 앱을 다시 열어도 그대로입니다(현장·측정값·일지·계산 결과는 디자인과 무관하게 그대로)',
@@ -33507,7 +33680,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.57</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.58</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -35271,6 +35444,31 @@ window.FM1357Bridge = {
   go: (s) => go(s),
   switchTab: (t) => switchTab(t),
   toast: (m, bad) => toast(m, bad),
+  /* ---- V13.58: 디자인 홈이 현장 리스트·달력·근무일수·일지를 그리는 데 쓰는 읽기 전용 ---- */
+  daySites: (iso) => daySiteList(iso),
+  statusColor: (k) => statusColor(k),
+  statusLabel: (k) => normStatus(k),
+  paySummary: (days) => paySummary(days),
+  workSettings: () => State.workSettings,
+  openWorkdays: () => go('workdays'),
+  openSettings: (sec) => openSettings(sec),
+  openDaySheet: (iso) => openDaySheet(iso),
+  recentLogs: (n) => State.logs
+    .filter((l) => l && State.sites.has(String(l.siteId)))
+    .slice()
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+    .slice(0, Number(n) || 3)
+    .map((l) => ({
+      logId: l.logId,
+      date: logDateKey(l),
+      siteName: (State.sites.get(String(l.siteId)) || {}).siteName || '현장',
+      text: logSummary(l),
+    })),
+  noticeUnread: () => (window.__FM1346 && __FM1346.unread ? Number(__FM1346.unread()) || 0 : 0),
+  openNotice: () => { try { if (window.__FM1346 && __FM1346.openBox) return __FM1346.openBox(); } catch (e) { /* ignore */ } return null; },
+  directions: (id) => { try { if (window.FM1311 && FM1311.directions) return FM1311.directions(id); } catch (e) { /* ignore */ } return null; },
+  fmtWon: (n) => fmtWon(n),
+  fmtDays: (v) => fmtDays(v),
 };
 
 /* ===================== V13.27 ① UI 자유 배치 (0.4초 롱프레스 드래그) =====================
@@ -38876,17 +39074,27 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 
 </script>
 <script>
-/* ===================== V13.57 디자인·레이아웃 5종 =====================
+/* ===================== V13.57 디자인·레이아웃 5종 · V13.58 4종 홈에 필수 기능 통합 =====================
    설정(⚙) → 편집기능에서 고른다. 저장: localStorage 'fm_design_mode'
-     classic (기존 기본) · toss (토르 아님, 토스형) · naver (네이버형) · kakao (카카오형) · darkpro (다크 프로형)
-   · classic 은 지금까지의 화면 그대로(기본값). data-design 을 달지 않는다.
+     classic (기존 기본) · toss (토스형) · naver (네이버형) · kakao (카카오형) · darkpro (다크 프로형)
+   · classic 은 지금까지의 화면 그대로(기본값). data-design 을 달지 않고 이 모듈은 홈을 건드리지 않는다.
    · 나머지는 html[data-design] + html[data-fm-theme="light|darkpro"] 로 색을 바꾸고,
      홈은 #fmDesignHome 에 그 디자인의 대시보드를 그린다(기존 .home-wrap 은 숨김).
-   · 계산·저장·기존 기능은 하나도 건드리지 않는다 — 화면(색·홈 배치)만 바뀐다.
+
+   V13.58 (사용자 2026-12-16 06:17 "전작 필요한 리스트, 달력, 일수 아건있어야지 아님 누르면 펼쳐지거나
+   일단 매인의 사용하던것들은 어떻게든 나오게 마들어줘야해 다 디저인마다 다른구성으로")
+   · 기존 메인의 필수 기능 5종을 4가지 디자인 홈에서 빠짐없이 쓰게 한다.
+       1) 현장 리스트 — 전체 현장 · 상태 배지 · 탭하면 현장 열기 · 내비 · + 새 현장 등록
+       2) 현장 달력 — 월간 달력(이전/다음 달·오늘) · 날짜를 누르면 일정·일지·상태 넣기
+       3) 근무일수 · 일당/실수령 — 이번 달 근무일수 · 예상 실수령 · 근무일수 달력 열기 · 일당 설정
+       4) 작업일지 — 일지·메모 열기, 최근 일지
+       5) 계산기 ①~⑧ · 역산 바로가기
+     디자인마다 구성은 다르다(아래 각 htmlToss/htmlNaver/htmlKakao/htmlPro 참고).
+   · 계산·저장·기존 기능은 하나도 바꾸지 않는다 — 홈 화면 구성만 바뀐다.
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.57';
+  const VERSION = '13.58';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -38898,12 +39106,16 @@ const FM1357 = (() => {
   const THEME_COLOR = { classic: '#19a966', toss: '#F2F4F6', naver: '#F6F7F8', kakao: '#FEE500', darkpro: '#0B1220' };
   let mode = 'classic';
 
+  /* 화면 상태(이 기기 화면만 · 저장값 아님): 접힘 여부 / 달력에서 넘긴 달 / 탭 */
+  const UI = { fold: {}, cal: {}, nvtab: 'cal', nvcal: 'week', pro: 'list' };
+
   const root = () => document.documentElement;
   const q = (s, r = document) => r.querySelector(s);
   const B = () => window.FM1357Bridge || null;
   const st = () => { const b = B(); return b ? b.state() : null; };
   const esc0 = (v) => String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+  const pad2 = (n) => String(n).padStart(2, '0');
   const isLight = (m) => m === 'toss' || m === 'naver' || m === 'kakao';
   const themeOf = (m) => (m === 'classic' ? '' : (isLight(m) ? 'light' : 'darkpro'));
   const label = (m) => (MODES.find((x) => x[0] === m) || MODES[0])[1];
@@ -38934,9 +39146,19 @@ const FM1357 = (() => {
     arrow: '<svg class="fmd-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.4"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.4"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.4"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.4"/></svg>',
     target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22"/></svg>',
+    nav: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l7.6 17.2-7.6-4.4-7.6 4.4z"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6h15.2M4.4 12h15.2M4.4 17.4h9.6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5.2v13.6M5.2 12h13.6"/></svg>',
+    down: '<svg class="fmd58-cg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',
+    up: '<svg class="fmd58-cg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15l-7-7-7 7"/></svg>',
+    won: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.6l2.5 10.8L12 8.4l5.5 9 2.5-10.8"/><path d="M9.2 12.4h5.6"/></svg>',
   };
 
   /* ---------------------------------------------------------------- 실제 데이터 */
+  const fN = (n, d = 0) => (n === null || n === undefined || !Number.isFinite(Number(n))) ? '—' : Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d });
+  const dayName = (iso) => { try { return ['일', '월', '화', '수', '목', '금', '토'][new Date(iso + 'T00:00:00').getDay()]; } catch (e) { return ''; } };
+  const todayISO = () => { const b = B(); try { return b && b.kstToday ? b.kstToday() : new Date().toISOString().slice(0, 10); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+
   function siteNow() {
     const state = st();
     if (!state) return { none: true, count: 0 };
@@ -38959,11 +39181,28 @@ const FM1357 = (() => {
     const b = B();
     try { return b && b.siteEffStatus ? b.siteEffStatus(s) : (s.status || ''); } catch (e) { return s.status || ''; }
   }
-  function sitesSorted() {
+  function allSites() {
     const state = st();
     if (!state) return [];
-    return Array.from(state.sites.values()).filter((s) => !s.archived)
-      .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 8);
+    return Array.from(state.sites.values())
+      .filter((s) => s && !s.archived)
+      .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  }
+  function siteArea(s) {
+    const v = (s && s.calc && s.calc.v) || {};
+    const L = num(v.l), W = num(v.w);
+    let a = num(v.area);
+    if (!(a > 0) && L > 0 && W > 0) a = L * W;
+    return a;
+  }
+  function statusK(x) { return (x && (x.status || x)) || ''; }
+  function statusColorOf(k) {
+    const b = B();
+    try { return (b && b.statusColor) ? b.statusColor(String(k || '')) : '#22c55e'; } catch (e) { return '#22c55e'; }
+  }
+  function statusLabelOf(k) {
+    const b = B();
+    try { return (b && b.statusLabel) ? b.statusLabel(String(k || '')) : String(k || ''); } catch (e) { return String(k || ''); }
   }
   function wxNow() {
     try {
@@ -38978,7 +39217,7 @@ const FM1357 = (() => {
       const w = W[code] || ['—', '🌡️'];
       let pop = null;
       try {
-        const i = Array.isArray(dly.date) ? dly.date.indexOf(kstToday()) : -1;
+        const i = Array.isArray(dly.date) ? dly.date.indexOf(todayISO()) : -1;
         if (i >= 0 && dly.pop) pop = num(dly.pop[i]);
       } catch (e) { /* ignore */ }
       return { temp: Math.round(t * 10) / 10, text: w[0], icon: w[1], pop };
@@ -38993,26 +39232,210 @@ const FM1357 = (() => {
   function workSum() {
     try { const b = B(); return b && b.workMonthStats ? b.workMonthStats() : null; } catch (e) { return null; }
   }
-  const fN = (n, d = 0) => (n === null || n === undefined || !Number.isFinite(Number(n))) ? '—' : Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d });
-  const dayName = (iso) => { try { return ['일', '월', '화', '수', '목', '금', '토'][new Date(iso + 'T00:00:00').getDay()]; } catch (e) { return ''; } };
-  const waitHint = (r) => {
-    const n = (r && r.notice) || 0;
-    return n ? `새 공지 ${n}건` : '새 공지 없음';
-  };
+  function workInfo() {
+    const wm = workSum();
+    const b = B();
+    if (!wm) return { none: true, wm: null, all: null, now: null };
+    let all = null, now = null;
+    try {
+      all = (b && b.paySummary) ? b.paySummary(wm.days) : null;
+      now = (b && b.paySummary) ? b.paySummary(wm.actualDays) : null;
+    } catch (e) { all = null; now = null; }
+    return { none: false, wm, all, now };
+  }
+  function onDay(iso) {
+    const b = B();
+    try { return (b && b.daySites) ? (b.daySites(iso) || []) : []; } catch (e) { return []; }
+  }
+  function unread() {
+    try { return (window.__FM1346 && __FM1346.unread) ? Number(__FM1346.unread()) || 0 : 0; } catch (e) { return 0; }
+  }
+  const wmLabel = (wm) => (wm ? `${wm.y}년 ${wm.m}월` : '이번 달');
+
+  /* ---------------------------------------------------------------- 공통 조각 */
+  function statusBadge(k) {
+    return `<span class="fmd58-st"><i style="background:${statusColorOf(k)}" aria-hidden="true"></i>${esc0(statusLabelOf(k) || '상태')}</span>`;
+  }
+
+  /* 현장 한 줄 — 탭하면 그 현장 계산기, 오른쪽 버튼은 내비 */
+  function siteRow(x, curId) {
+    const area = siteArea(x);
+    const dates = [x.planStart, x.planEnd].filter(Boolean).join(' ~ ');
+    const meta = [statusLabelOf(statusK(x)), area ? fN(Math.round(area), 0) + '㎡' : '규격 미입력', dates].filter(Boolean).join(' · ');
+    return `<div class="fmd58-row${x.siteId === curId ? ' on' : ''}">
+      <button type="button" class="fmd58-rowmain" data-fm-site="${esc0(x.siteId)}" aria-label="${esc0(x.siteName || '현장')} 열기">
+        <span class="fmd58-dot" style="background:${statusColorOf(statusK(x))}" aria-hidden="true"></span>
+        <span class="tx"><b>${esc0(x.siteName || '현장')}</b><small>${esc0(meta)}</small></span>
+        ${x.siteId === curId ? '<span class="fmd58-pill">선택</span>' : ''}
+      </button>
+      <button type="button" class="fmd58-navbtn" data-fm-nav="${esc0(x.siteId)}" aria-label="${esc0(x.siteName || '현장')} 내비게이션">${I.nav}</button>
+    </div>`;
+  }
+
+  /* 전체 현장 리스트 + 새 현장 + 전체 관리 */
+  function siteListHTML(s, opts) {
+    const o = opts || {};
+    const list = allSites();
+    const curId = s && !s.none ? s.id : '';
+    const shown = o.limit ? list.slice(0, o.limit) : list;
+    const rows = shown.length ? shown.map((x) => siteRow(x, curId)).join('')
+      : `<div class="fmd58-empty">등록된 현장이 없습니다. [+ 새 현장 등록]으로 시작하세요.</div>`;
+    return `<div class="fmd58-rows">${rows}</div>
+      <div class="fmd58-acts">
+        <button type="button" class="fmd58-btn pri" data-fm-go="new">${I.plus} 새 현장 등록</button>
+        <button type="button" class="fmd58-btn" data-fm-go="list">현장 관리 · 검색 ›</button>
+      </div>`;
+  }
+
+  /* 계산기 ①~⑧ */
+  const CALC8 = [
+    ['area', '①', '규격·면적'], ['volume', '②', '물량·차량'], ['compact', '③', '다짐'], ['slope', '④', '구배·센터'],
+    ['pit', '⑤', '파임·보증'], ['level', '⑥', '덴바·평면'], ['cost', '⑦', '견적·수익'], ['view3d', '⑧', '입체면도'],
+  ];
+  function calcChips(variant) {
+    return `<div class="fmd58-chips${variant ? ' ' + variant : ''}">${CALC8.map(([t, no, lb]) =>
+      `<button type="button" class="fmd58-chip" data-fm-tab="${t}" aria-label="${no} ${lb}"><span class="no">${no}</span><span class="lb">${lb}</span></button>`).join('')}</div>`;
+  }
+
+  /* 근무일수 · 일당/실수령 */
+  function workBlock(variant) {
+    const wi = workInfo();
+    if (wi.none) return `<div class="fmd58-empty">근무일수 기록을 불러오지 못했습니다.</div>`;
+    const wm = wi.wm, all = wi.all;
+    const daily = all ? Number(all.daily) || 0 : 0;
+    const net = all ? all.net : 0;
+    const gross = all ? all.gross : 0;
+    const t0 = todayISO();
+    const cur = !!(wm && String(wm.y) === t0.slice(0, 4) && String(wm.m) === String(Number(t0.slice(5, 7))));
+    return `<div class="fmd58-work${variant ? ' ' + variant : ''}">
+      <div class="cells">
+        <div class="c"><small>${cur ? '이번 달' : wmLabel(wm)} 근무</small><b>${fN(wm.days, 2)}<em>일</em></b><span>실제 ${fN(wm.actualDays, 2)} · 예정 ${fN(wm.plannedDays, 2)}</span></div>
+        <div class="c"><small>예상 실수령</small><b>${daily ? fN(net, 0) : '—'}<em>${daily ? '원' : ''}</em></b><span title="${daily ? esc0(all.ded.label) : ''}">${daily ? '세전 ' + fN(gross, 0) + '원' : '일당을 넣으면 계산됩니다'}</span></div>
+      </div>
+      <div class="fmd58-acts">
+        <button type="button" class="fmd58-btn pri" data-fm-go="workdays">근무일수 달력 열기</button>
+        <button type="button" class="fmd58-btn" data-fm-pay>일당·공제 설정</button>
+      </div>
+    </div>`;
+  }
+
+  /* 오늘 일정(일정 → 없으면 일지) */
+  function todayRows(s, today) {
+    const sc = sched(today), lg = logsToday(today);
+    const rows = [];
+    if (sc.length) sc.slice(0, 3).forEach((x) => rows.push(`<div class="fmd-row"><span class="tm">${esc0(x.time || '종일')}</span><span class="tx"><b>${esc0(x.title || '일정')}</b><small>${esc0(x.siteName || (s && s.name) || '')}</small></span></div>`));
+    else if (lg.length) lg.slice(0, 3).forEach((l) => rows.push(`<div class="fmd-row"><span class="tm">일지</span><span class="tx"><b>${esc0(l.summary || l.title || '작업일지')}</b><small>${esc0(l.siteName || (s && s.name) || '')}</small></span></div>`));
+    return rows.join('');
+  }
+  function todaySummaryText(today) {
+    const sc = sched(today), lg = logsToday(today), ds = onDay(today);
+    const parts = [];
+    if (sc.length) parts.push(`일정 ${sc.length}건`);
+    if (ds.length) parts.push(`현장 ${ds.length}곳`);
+    if (lg.length) parts.push(`일지 ${lg.length}건`);
+    return parts.length ? parts.join(' · ') : '오늘 등록된 일정이 없습니다';
+  }
+
+  /* 월간 달력 — key 는 디자인별 달 이동 상태를 나눈다 */
+  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function monthRange(key) {
+    const off = Number(UI.cal[key] || 0) || 0;
+    const base = todayISO();
+    let b;
+    try { b = new Date(base + 'T00:00:00'); } catch (e) { b = new Date(); }
+    const first = new Date(b.getFullYear(), b.getMonth() + off, 1);
+    return { y: first.getFullYear(), m: first.getMonth() + 1, startDow: first.getDay(), days: new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate() };
+  }
+  function monthView(key) {
+    const { y, m, startDow, days } = monthRange(key);
+    const today = todayISO();
+    const cells = [];
+    for (let i = 0; i < startDow; i++) cells.push('<div class="e" aria-hidden="true"></div>');
+    let scN = 0, lgN = 0;
+    for (let d = 1; d <= days; d++) {
+      const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+      const ds = onDay(iso);
+      const sc = sched(iso).length;
+      const lg = logsToday(iso).length;
+      scN += sc; lgN += lg;
+      const dots = ds.slice(0, 4).map((x) => `<i style="background:${statusColorOf(x.status)}"></i>`).join('');
+      const dow = (startDow + d - 1) % 7;
+      const cls = ['c', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', iso === today ? 'today' : '', (sc || lg || ds.length) ? 'has' : ''].filter(Boolean).join(' ');
+      const aria = `${y}년 ${m}월 ${d}일${ds.length ? ', 현장 ' + ds.length + '곳' : ''}${lg ? ', 일지 ' + lg + '건' : ''}${sc ? ', 일정 ' + sc + '건' : ''}`;
+      cells.push(`<button type="button" class="${cls}" data-fm-day="${iso}" aria-label="${esc0(aria)}">
+        <span class="d">${d}</span>${dots ? `<span class="mk">${dots}</span>` : ''}
+        ${(sc || lg) ? `<span class="bd">${sc ? '일정 ' + sc : ''}${sc && lg ? '·' : ''}${lg ? '일지 ' + lg : ''}</span>` : ''}</button>`);
+    }
+    while (cells.length % 7) cells.push('<div class="e" aria-hidden="true"></div>');
+    return { y, m, html: `<div class="fmd58-cal">
+      <div class="h">
+        <button type="button" class="nav" data-fm-calnav="-1" data-fm-calkey="${key}" aria-label="이전 달">‹</button>
+        <b>${y}년 ${m}월</b>
+        <button type="button" class="nav" data-fm-calnav="1" data-fm-calkey="${key}" aria-label="다음 달">›</button>
+        <button type="button" class="today" data-fm-calnav="0" data-fm-calkey="${key}">오늘</button>
+      </div>
+      <div class="dow">${DOW.map((d, i) => `<span class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</span>`).join('')}</div>
+      <div class="grid">${cells.join('')}</div>
+      <div class="foot"><small>일정 ${scN}건 · 일지 ${lgN}건 · 날짜를 누르면 일정·일지·상태를 넣을 수 있습니다</small>
+        <button type="button" class="fmd58-btn sm" data-fm-go="calendar">전체 달력 ›</button></div>
+    </div>` };
+  }
+  function weekStrip(today) {
+    let base;
+    try { base = new Date(today + 'T00:00:00'); } catch (e) { base = new Date(); }
+    const dow = base.getDay();
+    const start = new Date(base.getFullYear(), base.getMonth(), base.getDate() - dow);
+    const out = DOW.map((d, i) => `<div class="d${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${d}</div>`);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const iso = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const has = sched(iso).length || logsToday(iso).length || onDay(iso).length;
+      out.push(`<button type="button" class="c${iso === today ? ' today' : ''}${has ? ' dot' : ''}" data-fm-day="${iso}" aria-label="${iso}">${d.getDate()}</button>`);
+    }
+    return `<div class="fmd-week">${out.join('')}</div>`;
+  }
+
+  /* 최근 작업일지 */
+  function recentLogsHTML(n) {
+    const b = B();
+    let logs = [];
+    try { logs = (b && b.recentLogs) ? b.recentLogs(n || 3) : []; } catch (e) { logs = []; }
+    const rows = logs.length ? logs.map((l) => `<div class="fmd58-logrow">
+        <span class="d">${esc0(String(l.date || '').slice(5).replace('-', '.'))}</span>
+        <span class="tx"><b>${esc0(l.siteName || '현장')}</b><small>${esc0(l.text || '(내용 없음)')}</small></span></div>`).join('')
+      : `<div class="fmd58-empty">아직 작성된 작업일지가 없습니다.</div>`;
+    return `<div class="fmd58-logs">
+      <div class="h"><b>최근 작업일지</b><button type="button" class="fmd58-btn sm" data-fm-go="logs">작업일지 열기 ›</button></div>
+      ${rows}</div>`;
+  }
+
+  /* 기존 메인의 나머지(자료실·백업 · 공지함)로 가는 줄 */
+  function moreStrip(variant) {
+    const n = unread();
+    return `<div class="fmd58-more${variant ? ' ' + variant : ''}">
+      <button type="button" data-fm-go="backup"><span class="qi">🗂️</span><span class="tx"><b>자료실·백업</b><small>JSON 백업·불러오기</small></span></button>
+      <button type="button" data-fm-notice><span class="qi">🔔</span><span class="tx"><b>공지함${n ? ' · ' + n + '건' : ''}</b><small>오늘·내일 공지</small></span></button>
+    </div>`;
+  }
+
+  /* 접이식 카드 공통 */
+  function foldHead(key, ic, title, sub, onText, offText) {
+    const open = !!UI.fold[key];
+    return `<button type="button" class="fmd58-fh" data-fm-toggle="${key}" aria-expanded="${open ? 'true' : 'false'}">
+      <span class="ic">${ic}</span>
+      <span class="tx"><b>${title}</b><small>${sub}</small></span>
+      <span class="cg">${open ? (onText || '접기') : (offText || '펼치기')}${open ? I.up : I.down}</span>
+    </button>`;
+  }
 
   /* ---------------------------------------------------------------- 홈: 토스형 */
   function htmlToss(s, w, today) {
-    const sc = sched(today), lg = logsToday(today), wm = workSum();
-    const cars = s.cars !== null ? fN(s.cars) : (s.area ? '—' : '—');
+    const sc = sched(today), wi = workInfo();
+    const sites = allSites();
+    const cars = s.cars !== null ? fN(s.cars) : '—';
     const sub = s.area ? `${s.load}루베 기준` : '물량 입력 전';
-    const rows = [];
-    if (sc.length) {
-      sc.slice(0, 3).forEach((x) => rows.push(`<div class="fmd-row"><span class="tm">${esc0(x.time || '종일')}</span><span class="tx"><b>${esc0(x.title || '일정')}</b><small>${esc0(x.siteName || s.name || '')}</small></span></div>`));
-    } else if (lg.length) {
-      lg.slice(0, 3).forEach((l) => rows.push(`<div class="fmd-row"><span class="tm">일지</span><span class="tx"><b>${esc0(l.summary || l.title || '작업일지')}</b><small>${esc0(l.siteName || s.name || '')}</small></span></div>`));
-    }
-    const todayBody = rows.length ? rows.join('')
-      : `<div class="fmd-empty">오늘 등록된 일정이 없습니다</div>`;
+    const rows = todayRows(s, today);
+    const todayBody = rows.length ? rows : `<div class="fmd-empty">오늘 등록된 일정이 없습니다</div>`;
     const tiles = [
       ['level', '역산·덴바', '역산·모양·덴바', I.calc],
       ['volume', '물량·차량', '석분·골재 반입', I.truck],
@@ -39024,6 +39447,10 @@ const FM1357 = (() => {
     const tileHtml = tiles.map(([tab, t, d, ic]) => tab === 'logs'
       ? `<button type="button" class="fmd-toss-tile" data-fm-go="logs">${I.arrow}<span class="fmd-ico">${ic}</span><b>${t}</b><small>${d}</small></button>`
       : `<button type="button" class="fmd-toss-tile" data-fm-tab="${tab}">${I.arrow}<span class="fmd-ico">${ic}</span><b>${t}</b><small>${d}</small></button>`).join('');
+    const listOpen = !!UI.fold['toss:list'];
+    const calOpen = !!UI.fold['toss:cal'];
+    const top3 = sites.slice(0, 3).map((x) => x.siteName).filter(Boolean).join(' · ');
+    const names = wi.none ? '—' : `${wmLabel(wi.wm)} ${fN(wi.wm.days, 2)}일 · 실제 ${fN(wi.wm.actualDays, 2)}일`;
     return `<div class="fmd fmd-toss">
       <div class="fmd-toss-top">
         <div class="left">
@@ -39038,6 +39465,31 @@ const FM1357 = (() => {
         <div class="cell"><span class="sq">${I.truck}</span><div class="v"><small>반입 차량</small><b>${cars}<em>대</em></b><span class="sub">${esc0(sub)}</span></div></div>
       </div>
       <div class="fmd-toss-tiles">${tileHtml}</div>
+
+      <div class="fmd58-calccard">
+        <div class="h"><b>계산기 ①~⑧</b><small>역산·모양·덴바까지</small></div>
+        ${calcChips('toss')}
+      </div>
+
+      <section class="fmd58-fold${listOpen ? ' open' : ''}">
+        ${foldHead('toss:list', I.list, '현장 리스트', sites.length ? `${sites.length}개 현장 · ${esc0(top3)}` : '등록된 현장이 없습니다', '접기', '전체 펼치기')}
+        <div class="fmd58-fb"${listOpen ? '' : ' hidden'}>${siteListHTML(s)}</div>
+      </section>
+
+      <section class="fmd58-fold${calOpen ? ' open' : ''}">
+        ${foldHead('toss:cal', I.calendar, '이번 달 달력', `${esc0(today.slice(5).replace('-', '.'))} ${dayName(today)} · ${todaySummaryText(today)}`, '접기', '달력 펼치기')}
+        <div class="fmd58-fb"${calOpen ? '' : ' hidden'}>${monthView('toss').html}</div>
+      </section>
+
+      <section class="fmd58-fold open">
+        <div class="fmd58-fh static">
+          <span class="ic">${I.won}</span>
+          <span class="tx"><b>근무일수 · 실수령</b><small>${esc0(names)}</small></span>
+          <button type="button" class="fmd58-btn sm" data-fm-go="workdays">열기 ›</button>
+        </div>
+        <div class="fmd58-fb">${workBlock()}</div>
+      </section>
+
       <div class="fmd-today">
         <div class="fmd-today-h"><b>${I.calendar} 오늘의 일정</b>
           <button type="button" class="fmd-pill" data-fm-go="calendar" style="border:0">${esc0(today.slice(5).replace('-', '.'))} ${dayName(today)} · 전체</button></div>
@@ -39045,80 +39497,94 @@ const FM1357 = (() => {
         <div style="display:flex;gap:8px;margin-top:10px">
           <button type="button" class="fmd-resume" data-fm-resume>이어서 작업${s.none ? '' : ' · ' + esc0(s.name)}</button>
         </div>
-        <p class="fmset-note" style="margin:8px 2px 0">이번 달 근무 ${wm ? fN(wm.days, 2) : '—'}일 · 실제 ${wm ? fN(wm.actualDays, 2) : '—'}일${wm && wm.plannedDays ? ' · 예정 ' + fN(wm.plannedDays, 2) + '일' : ''}</p>
       </div>
+      ${moreStrip()}
       <div id="fmDestSlotHome"></div>
     </div>`;
   }
 
   /* ---------------------------------------------------------------- 홈: 네이버형 */
   function htmlNaver(s, w, today) {
-    const grid = [
-      ['area', '①', '규격·면적', I.area], ['volume', '②', '물량·차량', I.truck], ['compact', '③', '다짐', I.lay], ['slope', '④', '구배·센터', I.slope],
-      ['pit', '⑤', '파임·보증', I.target], ['level', '⑥', '덴바·평면', I.dbar], ['cost', '⑦', '견적·수익', I.calc], ['view3d', '⑧', '입체면도', I.cube],
-    ];
-    const tiles = grid.map(([tab, no, lb, ic]) => `<button type="button" class="fmd-nv-tile" data-fm-tab="${tab}"><span class="no">${no}</span><span class="ii">${ic}</span><span class="lb">${lb}</span></button>`).join('');
-    const wk = weekStrip(today);
-    const sites = sitesSorted();
-    const curId = s.none ? '' : s.id;
-    const listHtml = sites.length ? sites.map((x) => `<button type="button" class="fmd-siteitem" data-fm-site="${esc0(x.siteId)}"><span class="fmd-dotst"></span><span class="nm"><b>${esc0(x.siteName || '현장')}</b><small>${esc0((typeof siteEffStatus === 'function' ? siteEffStatus(x) : x.status) || '')}${x.planStart ? ' · ' + esc0(x.planStart) : ''}</small></span>${x.siteId === curId ? '<span class="fmd-pill">선택</span>' : ''}</button>`).join('')
-      : `<div class="fmd-empty">등록된 현장이 없습니다</div>`;
+    const tiles = CALC8.map(([tab, no, lb]) => {
+      const ic = tab === 'area' ? I.area : tab === 'volume' ? I.truck : tab === 'compact' ? I.lay : tab === 'slope' ? I.slope
+        : tab === 'pit' ? I.target : tab === 'level' ? I.dbar : tab === 'cost' ? I.calc : I.cube;
+      return `<button type="button" class="fmd-nv-tile" data-fm-tab="${tab}"><span class="no">${no}</span><span class="ii">${ic}</span><span class="lb">${lb}</span></button>`;
+    }).join('');
+    const wi = workInfo();
+    const nvtab = UI.nvtab || 'cal';
+    const wk = UI.nvcal === 'month' ? monthView('naver').html : weekStrip(today);
+    const daily = wi.none ? 0 : (wi.all ? Number(wi.all.daily) || 0 : 0);
+    const t0 = todayISO();
+    const curM = !!(wi.wm && String(wi.wm.y) === t0.slice(0, 4) && String(wi.wm.m) === String(Number(t0.slice(5, 7))));
+    const workLine = wi.none ? '근무일수 기록 없음'
+      : `${curM ? '이번 달' : wmLabel(wi.wm)} 근무 ${fN(wi.wm.days, 2)}일`;
+    const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
+      : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.57</span></div>
-      <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span style="color:var(--muted)">▾</span></button>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.58</span></div>
+      <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
+      <button type="button" class="fmd58-workbar" data-fm-go="workdays">
+        <span class="qi">${I.won}</span>
+        <span class="tx"><b>${esc0(workLine)}</b><small>${esc0(workLine2)}</small></span>
+        <span class="go">근무일수 ›</span>
+      </button>
       <div class="fmd-sec"><b>현장 도구</b><button type="button" data-fm-go="calc">계산기 열기 ›</button></div>
       <div class="fmd-nv-grid">${tiles}</div>
       <div class="fmd-nv-low">
-        <div class="fmd-nv-tabs"><button type="button" class="on" data-fm-nvtab="cal">작업 달력</button><button type="button" data-fm-nvtab="list">현장 목록</button></div>
-        <div class="fmd-nv-page" data-fm-nvpage="cal">${wk}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><small class="fmset-note" style="margin:0">이번 주 일정 ${sched(today).length}건 · 일지 ${logsToday(today).length}건</small><button type="button" class="fmd-pill" style="border:0" data-fm-go="calendar">달력 열기 ›</button></div></div>
-        <div class="fmd-nv-page" data-fm-nvpage="list" hidden>${listHtml}</div>
+        <div class="fmd-nv-tabs">
+          <button type="button" class="${nvtab === 'cal' ? 'on' : ''}" data-fm-nvtab="cal">작업 달력</button>
+          <button type="button" class="${nvtab === 'list' ? 'on' : ''}" data-fm-nvtab="list">현장 목록</button>
+          <button type="button" class="${nvtab === 'work' ? 'on' : ''}" data-fm-nvtab="work">근무·일지</button>
+        </div>
+        <div class="fmd-nv-page" data-fm-nvpage="cal"${nvtab === 'cal' ? '' : ' hidden'}>
+          <div class="fmd58-seg">
+            <button type="button" class="${UI.nvcal === 'month' ? '' : 'on'}" data-fm-nvcal="week">주간</button>
+            <button type="button" class="${UI.nvcal === 'month' ? 'on' : ''}" data-fm-nvcal="month">월간</button>
+          </div>
+          ${wk}
+        </div>
+        <div class="fmd-nv-page" data-fm-nvpage="list"${nvtab === 'list' ? '' : ' hidden'}>${siteListHTML(s)}</div>
+        <div class="fmd-nv-page" data-fm-nvpage="work"${nvtab === 'work' ? '' : ' hidden'}>
+          ${workBlock('nv')}
+          ${recentLogsHTML(3)}
+        </div>
       </div>
+      ${moreStrip('nv')}
       <div id="fmDestSlotHome"></div>
     </div>`;
   }
 
-  function weekStrip(today) {
-    const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
-    let base;
-    try { base = new Date(today + 'T00:00:00'); } catch (e) { base = new Date(); }
-    const dow = base.getDay();
-    const start = new Date(base.getTime() - dow * 86400000);
-    const out = DAYS.map((d) => `<div class="d">${d}</div>`);
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(start.getTime() + i * 86400000);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const has = sched(iso).length || logsToday(iso).length;
-      out.push(`<div class="c${iso === today ? ' today' : ''}${has ? ' dot' : ''}">${d.getDate()}</div>`);
-    }
-    return `<div class="fmd-week">${out.join('')}</div>`;
-  }
-
   /* ---------------------------------------------------------------- 홈: 카카오형 */
   function htmlKakao(s, w, today) {
-    const wm = workSum();
+    const wi = workInfo();
     const sc = sched(today);
-    const menu = [
-      ['level', '역산기', '콘크리트 물량 계산을 빠르게', 'sqc1', '🧮'],
-      ['volume', '물량·차량', '석분·골재 반입 대수', 'sqc2', '🚚'],
-      ['calendar', '달력', '현장 일정과 작업 계획 확인', 'sqc3', '📅'],
-      ['logs', '작업일지', '작업일지와 안전일지 작성', 'sqc4', '📝'],
-      ['backup', '자료실·백업', '도면·서류·사진 자료 관리', 'sqc5', '🗂️'],
-    ];
-    const menuHtml = menu.map(([k, t, d, c, e]) => `<button type="button" class="fmd-kk-mi" ${k === 'level' || k === 'volume' ? `data-fm-tab="${k}"` : `data-fm-go="${k}"`}><span class="sq ${c}">${e}</span><span class="tt"><b>${t}</b><small>${d}</small></span><span style="color:var(--muted);display:flex">${I.arrow}</span></button>`).join('');
-    const sites = sitesSorted();
+    const sites = allSites();
+    const listOpen = !!UI.fold['kakao:list'];
+    const calOpen = !!UI.fold['kakao:cal'];
+    const workOpen = !!UI.fold['kakao:work'];
+    const calcOpen = !!UI.fold['kakao:calc'];
     const cards = sites.length ? sites.map((x) => {
       const v = (x.calc && x.calc.v) || {};
       const L = num(v.l), W = num(v.w);
-      const st = (typeof siteEffStatus === 'function' ? siteEffStatus(x) : x.status) || '';
       return `<button type="button" class="fmd-kk-card${x.siteId === s.id ? ' on' : ''}" data-fm-site="${esc0(x.siteId)}">
-        <span class="st">${esc0(st || '현장')}</span>
+        <span class="st">${esc0(statusLabelOf(statusK(x)) || '현장')}</span>
         <span class="nm">${esc0(x.siteName || '현장')}</span>
         <span class="mt">${L && W ? esc0(L + '×' + W + 'm · ' + fN(Math.round(L * W), 0) + '㎡') : '규격 미입력'}</span>
         <span class="mt">${esc0(x.planStart || '')}</span>
       </button>`;
     }).join('') : `<div class="fmd-empty">등록된 현장이 없습니다</div>`;
+    const kkMenuFold = (key, emoji, cls, title, desc, open, body, onText) => `
+      <div class="fmd58-kkw">
+        <button type="button" class="fmd-kk-mi" data-fm-toggle="${key}" aria-expanded="${open ? 'true' : 'false'}">
+          <span class="sq ${cls}">${emoji}</span>
+          <span class="tt"><b>${title}</b><small>${desc}</small></span>
+          <span class="fmd58-kkg">${open ? (onText || '접기') : '펼치기'}${open ? I.up : I.down}</span>
+        </button>
+        <div class="fmd58-fb"${open ? '' : ' hidden'}>${body}</div>
+      </div>`;
+    const nU = unread();
     return `<div class="fmd fmd-kakao">
       <div class="fmd-kk-hello"><b>현장 관리자님, 반가워요 👋</b><small>오늘도 안전하게 작업하세요.</small></div>
       <div class="fmd-kk-hero">
@@ -39127,14 +39593,30 @@ const FM1357 = (() => {
         <small class="ad">${esc0(s.none ? '새 현장을 등록해 주세요' : (s.addr || (s.l && s.w ? s.l + '×' + s.w + 'm · ' + fN(Math.round(s.area || 0), 0) + '㎡' : '위치 미등록')))}</small>
         <button type="button" class="fmd-kk-calc" data-fm-tab="level">${I.calc}<span>역산기 실행 ›</span></button>
         <div class="fmd-kk-stats">
-          <div class="s"><small>근무일수</small><b>${wm ? fN(wm.actualDays, 1) + '일' : '—'}</b></div>
+          <button type="button" class="s" data-fm-go="workdays"><small>근무일수</small><b>${wi.none ? '—' : fN(wi.wm.actualDays, 1) + '일'}</b></button>
           <div class="s"><small>반입 차량</small><b>${s.cars !== null ? fN(s.cars) + '대' : '—'}</b></div>
-          <div class="s"><small>오늘 일정</small><b>${sc.length ? sc.length + '건' : '없음'}</b></div>
+          <button type="button" class="s" data-fm-go="calendar"><small>오늘 일정</small><b>${sc.length ? sc.length + '건' : '없음'}</b></button>
         </div>
       </div>
-      <div class="fmd-sec"><b>현장 현황</b><button type="button" data-fm-go="list">전체 보기 ›</button></div>
+
+      <div class="fmd-sec"><b>현장 현황</b><button type="button" data-fm-toggle="kakao:list">${listOpen ? '리스트 접기' : '전체 리스트 펼치기'}${listOpen ? I.up : I.down}</button></div>
       <div class="fmd-kk-cards">${cards}</div>
-      <div class="fmd-kk-menu">${menuHtml}</div>
+      ${(listOpen || !sites.length) ? `<div class="fmd58-panel">${siteListHTML(s)}</div>` : ''}
+
+      <div class="fmd-kk-menu">
+        ${kkMenuFold('kakao:cal', '📅', 'sqc3', '현장 달력', '월간 일정·일지 한눈에 보고 넣기', calOpen, monthView('kakao').html, '접기')}
+        ${kkMenuFold('kakao:work', '💰', 'sqc1', '근무일수 · 실수령', wi.none ? '이번 달 근무일수·일당 정산' : (wi.all && Number(wi.all.daily) ? `${fN(wi.wm.days, 2)}일 · 예상 ${fN(wi.all.net, 0)}원` : `${wmLabel(wi.wm)} 근무일수`), workOpen, workBlock('kk'), '접기')}
+        ${kkMenuFold('kakao:calc', '🧮', 'sqc2', '계산기 ①~⑧', '규격·물량·구배·덴바·입체면도', calcOpen, calcChips('kk'), '접기')}
+        <button type="button" class="fmd-kk-mi" data-fm-go="logs">
+          <span class="sq sqc4">📝</span><span class="tt"><b>작업일지</b><small>작업일지와 안전일지 작성</small></span><span class="fmd58-kkg">${I.arrow}</span>
+        </button>
+        <button type="button" class="fmd-kk-mi" data-fm-notice>
+          <span class="sq sqc5">🔔</span><span class="tt"><b>공지함${nU ? ' · ' + nU + '건' : ''}</b><small>오늘·내일 현장 일정 공지</small></span><span class="fmd58-kkg">${I.arrow}</span>
+        </button>
+        <button type="button" class="fmd-kk-mi" data-fm-go="backup">
+          <span class="sq sqc2">🗂️</span><span class="tt"><b>자료실·백업</b><small>JSON 내보내기·불러오기</small></span><span class="fmd58-kkg">${I.arrow}</span>
+        </button>
+      </div>
       <div id="fmDestSlotHome"></div>
     </div>`;
   }
@@ -39157,20 +39639,27 @@ const FM1357 = (() => {
     </svg>`;
   }
   function htmlPro(s, w, today) {
-    const wm = workSum();
+    const wi = workInfo();
     const sc = sched(today);
+    const sites = allSites();
+    const drawer = UI.pro === 'cal' ? 'cal' : 'list';
     const n = (v) => (v === null || v === undefined ? '—' : v);
+    const workDays = wi.none ? '—' : '이번 달 ' + fN(wi.wm.days, 2) + '일';
+    const workNet = wi.none || !wi.all || !Number(wi.all.daily) ? '일당 미입력' : '실수령 ' + fN(wi.all.net, 0) + '원';
     const tiles = [
-      ['level', '계산기', '역산·모양·다짐률 한 번에', 'big', I.calc],
-      ['level2', '덴바', '평면·단면 최종 덴바', '', I.dbar],
-      ['slope', '구배', '경사와 기울기 측정', '', I.slope],
-      ['view3d', '입체면도', '3D 높이맵·단면', '', I.cube],
-      ['logs', '작업일지', '현장 기록 간편하게', '', I.note],
+      ['tab', 'level', '계산기', '역산·모양·다짐률 한 번에', 'big', I.calc, ''],
+      ['tab', 'level', '덴바', '평면·단면 최종 덴바', 'n', I.dbar, ''],
+      ['tab', 'slope', '구배', '경사와 기울기 측정', 'n', I.slope, ''],
+      ['tab', 'view3d', '입체면도', '3D 높이맵·단면', 'n', I.cube, ''],
+      ['go', 'logs', '작업일지', '현장 기록 간편하게', 'n', I.note, ''],
+      ['go', 'workdays', '근무일수 · 실수령', workDays, 'n', I.won, workNet],
+      ['drawer', 'cal', '현장 달력', '월간 일정·일지', 'n', I.calendar, ''],
     ];
-    const tileHtml = tiles.map(([k, t, d, big, ic]) => {
-      const attr = k === 'logs' ? 'data-fm-go="logs"' : (k === 'level2' ? 'data-fm-tab="level"' : `data-fm-tab="${k}"`);
-      return `<button type="button" class="b${big ? ' big' : ''}" ${attr}>${big ? `<span class="fmd-ico em" style="background:#22d3ee10;border:1px solid #22d3ee2e;color:#67E8F9;width:46px;height:46px;border-radius:14px">${ic}</span>` : `<span class="badge2">${ic}</span>`}
-        <span><b>${t}</b><small>${d}</small></span>
+    const tileHtml = tiles.map(([kind, key, t, d, size, ic, badge]) => {
+      const attr = kind === 'tab' ? `data-fm-tab="${key}"` : kind === 'go' ? `data-fm-go="${key}"` : `data-fm-drawer="${key}"`;
+      return `<button type="button" class="b${size === 'big' ? ' big' : ''}" ${attr}>
+        ${size === 'big' ? `<span class="fmd-ico em">${ic}</span>` : `<span class="badge2">${ic}</span>`}
+        <span><b>${t}</b><small>${esc0(d)}</small>${badge ? `<small class="fmd58-tv">${esc0(badge)}</small>` : ''}</span>
         <span class="go">바로가기 ${I.arrow}</span></button>`;
     }).join('');
     return `<div class="fmd fmd-pro">
@@ -39191,14 +39680,25 @@ const FM1357 = (() => {
           <div class="m"><small>기본 구배</small><b>${n(s.rate)} %</b></div>
           <div class="m"><small>반입 차량</small><b>${s.cars !== null ? fN(s.cars) + ' 대' : '—'}</b></div>
         </div>
-        <div class="hbtn"><button type="button" class="fmd-pro-more" data-fm-go="list">현장 상세 보기 ${I.arrow}</button></div>
+        <div class="hbtn">
+          <button type="button" class="fmd58-badge" data-fm-go="workdays">이번 달 근무 ${esc0(workDays)} ›</button>
+          <button type="button" class="fmd-pro-more" data-fm-go="list">현장 상세 보기 ${I.arrow}</button>
+        </div>
       </div>
       <div class="fmd-pro-bento">${tileHtml}</div>
       <div class="fmd-pro-mini">
         <div class="c"><span class="qi">${w ? w.icon : '🌡️'}</span><span><small>날씨</small><b>${w ? fN(w.temp, 1) + '° ' + esc0(w.text) : '—'}</b></span></div>
-        <div class="c"><span class="qi">🛠️</span><span><small>이번 달 근무</small><b>${wm ? fN(wm.actualDays, 1) + '일' : '—'}</b></span></div>
-        <div class="c"><span class="qi">🔔</span><span><small>오늘 일정</small><b>${sc.length ? sc.length + '건' : '없음'}</b></span></div>
+        <div class="c"><span class="qi">🛠️</span><span><small>오늘 일정</small><b>${sc.length ? sc.length + '건' : '없음'}</b></span></div>
+        <div class="c"><span class="qi">🔔</span><span><small>공지</small><b>${unread() ? unread() + '건' : '없음'}</b></span></div>
       </div>
+      <div class="fmd58-drawer">
+        <div class="fmd58-dtabs">
+          <button type="button" class="${drawer === 'list' ? 'on' : ''}" data-fm-drawer="list">현장 리스트 ${sites.length}</button>
+          <button type="button" class="${drawer === 'cal' ? 'on' : ''}" data-fm-drawer="cal">월간 달력</button>
+        </div>
+        <div class="fmd58-dbody">${drawer === 'list' ? siteListHTML(s) : monthView('darkpro').html}</div>
+      </div>
+      ${moreStrip('pro')}
       <div id="fmDestSlotHome"></div>
     </div>`;
   }
@@ -39207,28 +39707,35 @@ const FM1357 = (() => {
   function paint() {
     const host = q('#fmDesignHome');
     if (!host) return;
+    /* 도착지(내비) 카드는 host.innerHTML 로 지워지지 않게 먼저 .home-wrap 으로 돌려놓는다 */
+    let dest = q('#v1315DestHome');
+    try {
+      const wrap = q('.home-wrap');
+      if (dest && wrap && !wrap.contains(dest)) wrap.insertBefore(dest, q('#homeGrid') || wrap.firstChild);
+    } catch (e) { /* ignore */ }
     if (mode === 'classic') {
-      // 도착지(내비) 카드를 제자리로 돌려놓고 기존 홈을 그대로 쓴다
-      try {
-        const wrap = q('.home-wrap'), dest = q('#v1315DestHome'), grid = q('#homeGrid');
-        if (wrap && dest && !wrap.contains(dest)) wrap.insertBefore(dest, grid || wrap.firstChild);
-        if (window.FM1315 && FM1315.paintDests) FM1315.paintDests();
-      } catch (e) { /* ignore */ }
-      host.innerHTML = ''; host.hidden = true; return;
+      host.innerHTML = ''; host.hidden = true;
+      try { if (window.FM1315 && FM1315.paintDests) FM1315.paintDests(); } catch (e) { /* ignore */ }
+      return;
     }
     const b = B();
-    const s = siteNow(), w = wxNow(), today = (b && b.kstToday ? b.kstToday() : new Date().toISOString().slice(0, 10));
+    const s = siteNow(), w = wxNow(), today = todayISO();
     host.hidden = false;
     host.innerHTML = mode === 'toss' ? htmlToss(s, w, today)
       : mode === 'naver' ? htmlNaver(s, w, today)
         : mode === 'kakao' ? htmlKakao(s, w, today) : htmlPro(s, w, today);
-    // 도착지(내비) 카드 호스트를 대시보드 안으로 옮겨 단 한 번만 그려지게 한다
+    /* 도착지(내비) 카드 호스트를 대시보드 안으로 옮겨 단 한 번만 그려지게 한다 */
     try {
       const slot = q('#fmDestSlotHome');
-      const dest = q('#v1315DestHome');
-      if (slot && dest && dest.parentElement !== slot) { slot.appendChild(dest); }
+      dest = q('#v1315DestHome');
+      if (slot && dest && dest.parentElement !== slot) slot.appendChild(dest);
       if (window.FM1315 && FM1315.paintDests) FM1315.paintDests();
     } catch (e) { /* ignore */ }
+  }
+  function refresh() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    try { paint(); } catch (e) { console.warn('[FM1357] paint', e); }
+    try { window.scrollTo(0, y); } catch (e) { /* ignore */ }
   }
 
   function apply(next, opts) {
@@ -39245,7 +39752,7 @@ const FM1357 = (() => {
       if (m === 'classic' && r.dataset.fmTheme) delete r.dataset.fmTheme;
     } catch (e) { /* ignore */ }
     if (o.save !== false) write(m);
-    // 기존 홈/날씨/도착지 카드 그리기 (classic 으로 돌아올 때 자리 복구 포함)
+    /* 기존 홈/날씨/도착지 카드 그리기 (classic 으로 돌아올 때 자리 복구 포함) */
     try { const b = B(); if (b && b.renderHome) b.renderHome(); } catch (e) { /* ignore */ }
     paint();
     try { document.dispatchEvent(new CustomEvent('fm-design-change', { detail: { mode: m } })); } catch (e) { /* ignore */ }
@@ -39253,44 +39760,80 @@ const FM1357 = (() => {
   }
 
   /* ---------------------------------------------------------------- 클릭 */
+  function goScreen(to) {
+    const b = B();
+    if (to === 'new') { if (b && b.openSiteForm) b.openSiteForm(); else if (window.FMUI && FMUI.openSiteForm) FMUI.openSiteForm(); return; }
+    if (b && b.go) b.go(to); else if (window.FMUI && FMUI.go) FMUI.go(to);
+  }
+  function noSiteJump() {
+    /* 현장이 하나도 없으면 새 현장 등록으로, 있지만 고르지 않았으면 현장 리스트로 */
+    const b = B();
+    const state = st();
+    if (state && state.sites && state.sites.size === 0) { if (b && b.openSiteForm) b.openSiteForm(); return true; }
+    if (b && b.go) { b.go('list'); return true; }
+    return false;
+  }
+  function openTab(tab) {
+    const b = B();
+    const state = st();
+    if (!state || !state.activeSiteId) { noSiteJump(); return; }
+    if (b && state && state.activeSiteId) b.openSite(state.activeSiteId, 'calc');
+    else if (window.FMUI && FMUI.go) FMUI.go('calc');
+    setTimeout(() => { try { if (window.FMUI && FMUI.switchTab) FMUI.switchTab(tab); } catch (err) { /* ignore */ } }, 90);
+  }
+  function toastMsg(m, bad) {
+    try { const b = B(); if (b && b.toast) b.toast(m, bad); } catch (e) { /* ignore */ }
+  }
+
   document.addEventListener('click', (e) => {
     const t = e.target && e.target.closest ? e.target : null;
     if (!t) return;
+
+    /* 접기/펼치기 */
+    const tg = t.closest('[data-fm-toggle]');
+    if (tg) {
+      e.preventDefault(); e.stopPropagation();
+      const k = tg.getAttribute('data-fm-toggle');
+      UI.fold[k] = !UI.fold[k];
+      refresh();
+      return;
+    }
+    /* 달력 달 이동 */
+    const cn = t.closest('[data-fm-calnav]');
+    if (cn) {
+      e.preventDefault(); e.stopPropagation();
+      const key = cn.getAttribute('data-fm-calkey') || 'toss';
+      const step = Number(cn.getAttribute('data-fm-calnav')) || 0;
+      UI.cal[key] = step === 0 ? 0 : (Number(UI.cal[key] || 0) || 0) + step;
+      refresh();
+      return;
+    }
+    /* 현장/달력/일지 화면 이동 */
     const goBtn = t.closest('[data-fm-go]');
     if (goBtn) {
-      const to = goBtn.getAttribute('data-fm-go');
       e.preventDefault(); e.stopPropagation();
-      try {
-        const b = B();
-        if (to === 'new') { if (b && b.openSiteForm) b.openSiteForm(); else if (window.FMUI && FMUI.openSiteForm) FMUI.openSiteForm(); return; }
-        if (b && b.go) b.go(to); else if (window.FMUI && FMUI.go) FMUI.go(to);
-      } catch (err) { /* ignore */ }
+      goScreen(goBtn.getAttribute('data-fm-go'));
       return;
     }
+    /* 계산기 탭 */
     const tabBtn = t.closest('[data-fm-tab]');
     if (tabBtn) {
-      const tab = tabBtn.getAttribute('data-fm-tab');
       e.preventDefault(); e.stopPropagation();
-      try {
-        const b = B();
-        const state = st();
-        if (b && state && state.activeSiteId) b.openSite(state.activeSiteId, 'calc');
-        else if (window.FMUI && FMUI.go) FMUI.go('calc');
-        setTimeout(() => { try { if (window.FMUI && FMUI.switchTab) FMUI.switchTab(tab); } catch (err) { /* ignore */ } }, 90);
-      } catch (err) { /* ignore */ }
+      openTab(tabBtn.getAttribute('data-fm-tab'));
       return;
     }
+    /* 이어서 작업 */
     const res = t.closest('[data-fm-resume]');
     if (res) {
       e.preventDefault(); e.stopPropagation();
-      try {
-        const b = B();
-        const state = st();
-        if (b && state && state.activeSiteId) b.openSite(state.activeSiteId, 'calc');
-        else if (window.FMUI && FMUI.go) FMUI.go('calc');
-      } catch (err) { /* ignore */ }
+      const b = B();
+      const state = st();
+      if (!state || !state.activeSiteId) { noSiteJump(); return; }
+      if (b && state && state.activeSiteId) b.openSite(state.activeSiteId, 'calc');
+      else if (window.FMUI && FMUI.go) FMUI.go('calc');
       return;
     }
+    /* 현장 열기 */
     const siteBtn = t.closest('[data-fm-site]');
     if (siteBtn) {
       e.preventDefault(); e.stopPropagation();
@@ -39302,14 +39845,72 @@ const FM1357 = (() => {
       } catch (err) { /* ignore */ }
       return;
     }
+    /* 현장 내비게이션 */
+    const navBtn = t.closest('[data-fm-nav]');
+    if (navBtn) {
+      e.preventDefault(); e.stopPropagation();
+      const id = navBtn.getAttribute('data-fm-nav');
+      try {
+        if (window.FM1311 && FM1311.directions) FM1311.directions(id);
+        else toastMsg('지도·내비를 열 수 없습니다.', true);
+      } catch (err) { toastMsg('지도·내비를 열 수 없습니다.', true); }
+      return;
+    }
+    /* 달력 날짜 — 그 날짜 빠른 메뉴(일정 추가·일지 쓰기·상태) */
+    const dayBtn = t.closest('[data-fm-day]');
+    if (dayBtn) {
+      e.preventDefault(); e.stopPropagation();
+      const iso = dayBtn.getAttribute('data-fm-day');
+      try {
+        const b = B();
+        if (b && b.openDaySheet) b.openDaySheet(iso);
+        else { if (b && b.calendarAt) b.calendarAt(iso); goScreen('calendar'); }
+      } catch (err) { /* ignore */ }
+      return;
+    }
+    /* 공지함 */
+    const noBtn = t.closest('[data-fm-notice]');
+    if (noBtn) {
+      e.preventDefault(); e.stopPropagation();
+      try { if (window.__FM1346 && __FM1346.openBox) __FM1346.openBox(); } catch (err) { /* ignore */ }
+      return;
+    }
+    /* 일당·공제 설정 */
+    const payBtn = t.closest('[data-fm-pay]');
+    if (payBtn) {
+      e.preventDefault(); e.stopPropagation();
+      try {
+        const b = B();
+        if (b && b.openSettings) b.openSettings('pay');
+      } catch (err) { /* ignore */ }
+      return;
+    }
+    /* 네이버 3탭 */
     const nv = t.closest('[data-fm-nvtab]');
     if (nv) {
       e.preventDefault(); e.stopPropagation();
       const which = nv.getAttribute('data-fm-nvtab');
+      UI.nvtab = which;
       const host = nv.closest('.fmd-nv-low');
       if (!host) return;
       host.querySelectorAll('[data-fm-nvtab]').forEach((b) => b.classList.toggle('on', b === nv));
       host.querySelectorAll('[data-fm-nvpage]').forEach((p) => { p.hidden = p.getAttribute('data-fm-nvpage') !== which; });
+      return;
+    }
+    /* 네이버 주간/월간 */
+    const nvc = t.closest('[data-fm-nvcal]');
+    if (nvc) {
+      e.preventDefault(); e.stopPropagation();
+      UI.nvcal = nvc.getAttribute('data-fm-nvcal') === 'month' ? 'month' : 'week';
+      refresh();
+      return;
+    }
+    /* 다크 프로 서랍 */
+    const dr = t.closest('[data-fm-drawer]');
+    if (dr) {
+      e.preventDefault(); e.stopPropagation();
+      UI.pro = dr.getAttribute('data-fm-drawer') === 'cal' ? 'cal' : 'list';
+      refresh();
       return;
     }
   }, true);
@@ -39344,7 +39945,7 @@ const FM1357 = (() => {
       });
       const now = scope.querySelector('#fmDesignNow');
       if (now) now.innerHTML = `지금 화면: <b>${label(m)}</b> · 고르면 바로 바뀌고 이 기기에 저장됩니다. 계산·저장된 현장 데이터는 그대로입니다.`;
-      try { const bb = B(); if (bb && bb.toast) bb.toast(label(m) + ' 화면으로 바꿨습니다.'); } catch (err) { /* ignore */ }
+      toastMsg(label(m) + ' 화면으로 바꿨습니다.');
     });
   }
 
@@ -39352,7 +39953,7 @@ const FM1357 = (() => {
   function init() {
     mode = read();
     apply(mode, { save: false });
-    // 날씨가 늦게 도착해도 대시보드가 따라오게
+    /* 날씨가 늦게 도착해도 대시보드가 따라오게 */
     try {
       if (window.FM1314 && FM1314.paint && !FM1314.paint.__v1357) {
         const prev = FM1314.paint;
@@ -39365,7 +39966,7 @@ const FM1357 = (() => {
         FM1314.paint = wrapped;
       }
     } catch (e) { /* ignore */ }
-    // 다른 탭(PC↔폰)에서 디자인을 바꾸면 따라온다
+    /* 다른 탭(PC↔폰)에서 디자인을 바꾸면 따라온다 */
     try {
       window.addEventListener('storage', (ev) => {
         if (ev.key !== KEY) return;
@@ -39377,9 +39978,10 @@ const FM1357 = (() => {
   }
 
   const api = {
-    version: VERSION, key: KEY, modes: MODES, init, apply, paint, read,
+    version: VERSION, key: KEY, modes: MODES, init, apply, paint, refresh, read,
     designPickHTML, bindDesignPick,
     get mode() { return mode; },
+    ui: UI,
     stats() { return { mode, theme: themeOf(mode), hasHost: !!q('#fmDesignHome'), classicVisible: (() => { const w = q('.home-wrap'); return !!(w && w.offsetParent !== null); })() }; },
   };
   window.FM1357 = api;
