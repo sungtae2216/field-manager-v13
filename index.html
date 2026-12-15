@@ -31308,8 +31308,6 @@ const v1346 = (() => {
       const st9 = (window.__FM139 && __FM139.state) ? __FM139.state() : null;
       if (st9) {
         const S4 = ['bottom', 'top', 'left', 'right'];
-        const bs = S4.map((k) => N(st9.board && st9.board[k])).filter((x) => x !== null);
-        if (bs.length && bs.every((x) => Math.abs(x - bs[0]) < 1e-9)) D.board = bs[0] === 0 ? '' : String(R2(-bs[0]));
         const ds = S4.map((k) => N(st9.drop && st9.drop[k])).filter((x) => x !== null);
         if (ds.length && ds.every((x) => Math.abs(x - ds[0]) < 1e-9)) {
           const d0 = ds[0];
@@ -31317,6 +31315,13 @@ const v1346 = (() => {
           else if (d0 < 0) { D.finMode = 'down'; D.finVal = String(R2(-d0)); }
           else { D.finMode = 'up'; D.finVal = String(R2(d0)); }
         }
+        const bs = S4.map((k) => N(st9.board && st9.board[k])).filter((x) => x !== null);
+        if (bs.length && bs.every((x) => Math.abs(x - bs[0]) < 1e-9)) D.board = bs[0] === 0 ? '' : String(R2(-bs[0]));
+      }
+      /* ⑥에 배수판 높이가 없으면 ②의 '사이드 맨바닥 추가 깊이'에서 되읽는다(카드 → ②로 썼던 값). */
+      if (!D.board) {
+        const fs = N(v.floorSide);
+        if (fs !== null && Math.abs(fs) > 1e-9) D.board = String(R2(fs - finOff()));
       }
     } catch (e) { /* ignore */ }
     D.dirty = false;
