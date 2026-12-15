@@ -37757,7 +37757,7 @@ const v1346 = (() => {
   const TAG = { today: '오늘 진행', delay: '연기 일정 도래', tomorrow: '내일 예정', memo: '메모' };
   const S = {
     day: '', busy: false, popupShown: false, timer: 0, soonTimer: 0, sig: '', box: null, filter: 'all',
-    runs: 0, last: null, board: 'list', dateSel: '', cal: { y: 0, m: 0 }, editId: '',
+    runs: 0, last: null, board: 'list', dateSel: '', cal: { y: 0, m: 0 }, editId: '', popupSheet: null,
   };
 
   /* ---------- 저장/읽기 ---------- */
@@ -37977,7 +37977,9 @@ const v1346 = (() => {
     if (n.from === '예정') return '예정이던 일정이 오늘 날짜가 되어 <b>진행중</b>으로 바뀌었습니다.';
     return '오늘 진행 일정입니다.';
   }
-  function rowHTML(n, inBox) {
+  function rowHTML(n, mode) {
+    const inBox = mode === 'box';
+    const showPin = mode === 'box' || mode === 'popup';
     const id = esc(n.id);
     const pinBtn = `<button class="btn sm ghost v1359-pin${pinOf(n) ? ' on' : ''}" type="button" data-v1346-pin="${id}">${pinOf(n) ? '📌 고정 해제' : '📌 띄우기'}</button>`;
     const pinBadge = pinOf(n) ? '<span class="v1359-pbadge">📌 상단 고정</span>' : '';
@@ -37992,7 +37994,7 @@ const v1346 = (() => {
       ${body ? `<div class="v1359-mb">${esc(body).replace(/\n/g, '<br>')}</div>` : ''}
       <div class="v1346-acts2">
         <button class="btn sm ghost" type="button" data-v1346-goto="${id}">날짜로 이동</button>
-        ${inBox ? pinBtn : ''}
+        ${showPin ? pinBtn : ''}
         ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-edit="${id}">수정</button>
         <button class="btn sm ghost" type="button" data-v1346-del="${id}">삭제</button>` : ''}
       </div>
@@ -38010,7 +38012,7 @@ const v1346 = (() => {
       <div class="v1346-acts2">
         <button class="btn sm" type="button" data-v1346-goto="${id}">해당 날짜로 이동</button>
         ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-read="${id}">${n.read ? '안 읽음으로' : '읽음'}</button>` : ''}
-        ${inBox ? pinBtn : ''}
+        ${showPin ? pinBtn : ''}
         ${inBox ? `<button class="btn sm ghost" type="button" data-v1346-note="${id}">${n.userMemo ? '메모 수정' : '+ 메모'}</button>
         <button class="btn sm ghost" type="button" data-v1346-del="${id}">삭제</button>` : ''}
       </div>
@@ -38025,17 +38027,28 @@ const v1346 = (() => {
     S.popupShown = true;
     const list = un.slice(0, 6);
     const rest = un.length - list.length;
-    openSheet({
+    const opened = openSheet({
       title: '🔔 공지 ' + un.length + '건',
       body: `<div class="note">오늘·내일 현장 일정 공지입니다. <b>읽음 확인</b>을 누르면 안 읽은 표시가 사라집니다.</div>
-        <div class="v1346-list">${list.map((n) => rowHTML(n, false)).join('')}</div>
+        <div class="v1346-list" data-v1359-poplist="1">${list.map((n) => rowHTML(n, 'popup')).join('')}</div>
         ${rest > 0 ? `<p class="muted" style="margin:8px 0 0">외 ${rest}건은 🔔 공지함에서 볼 수 있습니다.</p>` : ''}`,
       actions: [
         { label: '읽음 확인', kind: 'primary', onClick: () => { markAllRead(); } },
         { label: '닫기', kind: 'ghost' },
       ],
     });
+    S.popupSheet = opened.sheet;
     return true;
+  }
+  /* 팝업에서 📌 띄우기/해제를 누르면 그 자리에서 카드·머리글을 다시 그린다 */
+  function paintPopup() {
+    const sh = S.popupSheet;
+    if (!sh || !sh.isConnected) { S.popupSheet = null; return; }
+    const un = notices().filter((n) => !n.hidden && !n.read && !isMemo(n));
+    const head = sh.querySelector('.sheet-head h3');
+    if (head) head.textContent = '🔔 공지 ' + un.length + '건';
+    const list = sh.querySelector('[data-v1359-poplist]');
+    if (list) list.innerHTML = un.slice(0, 6).map((n) => rowHTML(n, 'popup')).join('');
   }
   function openBox() {
     S.filter = 'all';
@@ -38114,7 +38127,7 @@ const v1346 = (() => {
       } else { sel.hidden = true; sel.innerHTML = ''; }
     }
     host.innerHTML = list.length
-      ? list.map((n) => rowHTML(n, true)).join('')
+      ? list.map((n) => rowHTML(n, 'box')).join('')
       : '<div class="empty">' + (S.dateSel ? '이 날짜에는 공지·메모가 없습니다. [+ 이 날짜에 메모 쓰기]로 남겨 두세요.'
         : (all.length ? '이 구분에 공지가 없습니다.' : '아직 공지가 없습니다. [+ 새 공지·메모]로 직접 남기거나, 오늘·내일 현장 일정이 생기면 여기에 쌓입니다.')) + '</div>';
     if (sum) sum.textContent = '공지 ' + all.filter((n) => !isMemo(n)).length + '건 · 메모 ' + all.filter(isMemo).length + '건 · 안 읽음 ' + un + '건';
@@ -38312,6 +38325,7 @@ const v1346 = (() => {
     setBarClosed(null);            /* 직접 띄운 공지는 배너에 다시 보이게 */
     paint(true);
     paintBox();
+    paintPopup();
     try { toast(n.pinned ? '📌 상단에 띄웠습니다.' : '상단 띄우기를 해제했습니다.'); } catch (e) { /* ignore */ }
     return clone(n);
   }
@@ -38363,6 +38377,7 @@ const v1346 = (() => {
     save(list);
     paint(true);
     paintBox();
+    paintPopup();
   }
   function markAllRead() {
     const list = notices();
@@ -38371,6 +38386,7 @@ const v1346 = (() => {
     if (c) save(list);
     paint(true);
     paintBox();
+    paintPopup();
   }
   function purgeRead() {
     const list = notices();
@@ -38554,6 +38570,8 @@ const v1346 = (() => {
     boxSum: () => { const s = document.getElementById('v1346BoxSum'); return s ? s.textContent : ''; },
     boxOpen: () => !!(S.box && S.box.isConnected),
     popupShown: () => S.popupShown,
+    popupText: () => { const sh = S.popupSheet; return sh && sh.isConnected ? sh.innerText : ''; },
+    popupPins: () => { const sh = S.popupSheet; return sh ? sh.querySelectorAll('[data-v1346-pin]').length : 0; },
     popup: (force) => popup(force),
     sheetCount: () => sheetStack.length,
     resetSession: () => { S.popupShown = false; },
