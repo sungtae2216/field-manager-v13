@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.53</title>
+<title>운동장 종합관리 V13.54</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2805,7 +2805,7 @@ html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:non
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.53</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.54</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -19745,6 +19745,24 @@ function siteStatusForDate(site, iso) {
   const v = map[key];
   return v ? normStatus(v) : normStatus(site.status);
 }
+/* ===================== V13.54 현장 표시 상태 (siteEffStatus) =====================
+   제보(2026-12-15 18:47): 현장 달력의 오늘 칸은 초록 '진행중'(날짜별 상태)인데,
+   바로 아래 '선택한 현장' 카드·목록 카드·상세·계산기 헤더는 site.status(예정)만 읽어
+   같은 현장의 상태 배지가 화면마다 달랐다.
+   - 이제 현장 단위로 상태를 보여 주는 모든 화면(홈 최근 현장·리스트 카드·선택 카드·상태 필터·
+     현장 정보·계산기 헤더·작업일지 요약)은 이 함수를 쓴다.
+     오늘(또는 지정한 날짜)의 날짜별 상태가 있으면 그것 → 없으면 현장 대표 상태(site.status).
+   - 현장 전체가 완료·취소면 그 날짜 칸이 남아 있어도 그것으로 읽는다(최종 상태 우선).
+   - 반대 방향: 현장 대표 상태를 바꾸면(setSiteStatus) 오늘 날짜의 지정값을 지워 오늘도 함께 바뀐다.
+   저장 구조는 그대로다(읽는 곳만 한 곳으로 모음). */
+function siteEffStatus(site, iso) {
+  if (!site) return normStatus('');
+  const key = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? String(iso) : kstToday();
+  const whole = normStatus(site.status);
+  const day = siteStatusForDate(site, key);
+  if ((whole === '완료' || whole === '취소') && day !== whole) return whole;
+  return day;
+}
 /* 이 현장에 일정이 잡힌 날짜 목록(예정 기간 + 추가 날짜 + 일지가 있는 날) */
 function siteScheduledDates(site, logs) {
   const out = new Set();
@@ -19906,6 +19924,16 @@ function setSiteStatus(site, to, note, opts = {}) {
   const next = normStatus(to);
   if (next === from && !opts.force) return false;
   site.status = next;
+  /* V13.54: 대표 상태를 바꾸면 오늘 날짜에 따로 지정돼 있던 상태는 지워, 오늘도 이 상태를 따르게 한다
+     (현장 리스트·상세·계산기 헤더와 달력의 오늘 칸이 같은 배지를 보여 주도록).
+     지난 날짜·다른 날짜의 지정값은 그대로 둔다. */
+  const v1354Today = kstToday();
+  const v1354Map = siteStatusMap(site);
+  if (v1354Map[v1354Today]) {
+    const m = { ...v1354Map };
+    delete m[v1354Today];
+    site.scheduleStatusByDate = m;
+  }
   if (next === '완료' && !site.endDate) site.endDate = kstToday();
   pushHistory(site, { type: 'status', from, to: next, note: note || '' });
   site.updatedAt = nowISO();
@@ -20454,7 +20482,7 @@ function renderHome() {
   const prev = sorted.find((s) => s.siteId !== cur?.siteId) || null;
   const curRow = $('#recentCurrent');
   const prevRow = $('#recentPrev');
-  const label = (s) => s ? `<b>${esc(s.siteName)}</b><small>${esc(normStatus(s.status))}${s.dims && s.dims.l ? ' · ' + esc(calcAreaText(s)) : ''} · 최근 수정 ${esc(fmtStamp(s.updatedAt))}</small>` : '<b>현재 작업 현장 없음</b><small>새 현장을 등록하면 여기에서 이어서 작업합니다</small>';
+  const label = (s) => s ? `<b>${esc(s.siteName)}</b><small>${esc(siteEffStatus(s))}${s.dims && s.dims.l ? ' · ' + esc(calcAreaText(s)) : ''} · 최근 수정 ${esc(fmtStamp(s.updatedAt))}</small>` : '<b>현재 작업 현장 없음</b><small>새 현장을 등록하면 여기에서 이어서 작업합니다</small>';
   if (curRow) {
     curRow.disabled = !cur;
     curRow.querySelector('.txt').innerHTML = label(cur);
@@ -20677,13 +20705,15 @@ function openSiteDetail(siteId) {
   const logs = State.logs.filter((l) => l.siteId === site.siteId);
   const area = calcAreaText(site);
   const plan = sitePlanRange(site);
+  const eff = siteEffStatus(site);   /* V13.54: 달력·리스트와 같은 표시 상태 */
+  const whole = normStatus(site.status);
   openSheet({
     title: '현장 정보',
     body: `
-      <h3 style="margin-bottom:6px">${esc(site.siteName)} ${statusChip(site.status)}</h3>
+      <h3 style="margin-bottom:6px">${esc(site.siteName)} ${statusChip(eff)}</h3>
       <div class="note" style="margin-bottom:10px">
         <div class="kv"><span>현장 ID</span><b>${esc(site.siteId)}</b></div>
-        <div class="kv"><span>상태</span><b>${esc(normStatus(site.status))}${site.archived ? ' · 보관됨' : ''}</b></div>
+        <div class="kv"><span>상태</span><b>${esc(eff)}${site.archived ? ' · 보관됨' : ''}${eff !== whole ? ` <small class="muted">전체 ${esc(whole)}</small>` : ''}</b></div>
         <div class="kv"><span>예정 기간</span><b>${esc(plan.start || '—')} ~ ${esc(plan.end || '—')}${siteScheduleLabel(site) ? ' · ' + esc(siteScheduleLabel(site)) : ''}</b></div>
         <div class="kv"><span>규격</span><b>${esc(site.dims && site.dims.l ? `${site.dims.l} × ${site.dims.w}m · 철근 ${site.dims.total || '—'}개` : '미입력')}</b></div>
         <div class="kv"><span>면적</span><b>${esc(areaValue(site))}</b></div>
@@ -20699,7 +20729,7 @@ function openSiteDetail(siteId) {
         <label class="field"><span>예정 종료일</span><input class="input" id="dPlanEnd" type="date" value="${esc(plan.end || '')}"></label>
       </div>
       <div class="grid2">
-        <label class="field"><span>상태</span><select class="input" id="dStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === normStatus(site.status) ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
+        <label class="field"><span>상태</span><select class="input" id="dStatus">${STATUS6.map((s) => `<option value="${s.k}"${s.k === eff ? ' selected' : ''}>${s.k === '완료' ? '✓ ' : ''}${s.k}</option>`).join('')}</select></label>
         <label class="field"><span>완료일</span><input class="input" id="dEnd" type="date" value="${esc(site.endDate || '')}"></label>
       </div>
       <div class="note" id="dDelayHint" hidden style="margin-top:2px">연기로 바꾸면 위 <b>예정 시작·종료일</b>을 새 날짜로 고쳐 주세요. 저장하면 변경 이력에 남습니다.</div>
@@ -20726,11 +20756,11 @@ function openSiteDetail(siteId) {
           const pe = sheet.querySelector('#dPlanEnd').value || '';
           if (ps !== plan.start || pe !== plan.end) setSitePlan(site, ps, pe, '현장 정보에서 수정', 'plan');
           const nextStatus = normStatus(sheet.querySelector('#dStatus').value);
-          if (nextStatus !== normStatus(site.status)) setSiteStatus(site, nextStatus, '현장 정보에서 변경');
+          if (nextStatus !== siteEffStatus(site)) setSiteStatus(site, nextStatus, '현장 정보에서 변경');
           site.endDate = sheet.querySelector('#dEnd').value || '';
           site.updatedAt = nowISO();
           try { await idbPut('sites', site); } catch (e) { toast('저장에 실패했습니다.', true); return true; }
-          if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+          if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
           close(); toast('현장 정보를 저장했습니다.'); FM1311.paintAll(site);
           /* V13.38: 목록 상단 전용 달력·달력 화면도 바로 새 상태로 */
           try { renderCalendar(); } catch (e) { /* ignore */ }
@@ -20753,7 +20783,7 @@ function openSiteDetail(siteId) {
         site.siteName = name; site.updatedAt = nowISO();
         if (site.calc) site.calc.siteName = name;
         try { await idbPut('sites', site); } catch (e) { toast('이름 변경 저장 실패', true); return; }
-        if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+        if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
         toast('현장명을 변경했습니다. ID와 데이터는 그대로 유지됩니다.');
         renderHome(); renderList(); close();
       });
@@ -20804,7 +20834,7 @@ function renderList() {
   const q = L.q.trim().toLowerCase();
   let arr = Array.from(State.sites.values()).filter((s) => (L.archived ? s.archived : !s.archived));
   if (q) arr = arr.filter((s) => (s.siteName || '').toLowerCase().includes(q) || String(s.siteId).toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q) || (s.client || '').toLowerCase().includes(q));
-  if (L.status !== 'all') arr = arr.filter((s) => normStatus(s.status) === L.status);
+  if (L.status !== 'all') arr = arr.filter((s) => siteEffStatus(s) === L.status);
   if (L.from) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start >= L.from);
   if (L.to) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start <= L.to);
   arr.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
@@ -20820,7 +20850,7 @@ function renderList() {
     return `<article class="site-card" data-site="${esc(s.siteId)}">
       <h3>${esc(s.siteName)}</h3>
       <div class="meta">
-        ${statusChip(s.status)}
+        ${statusChip(siteEffStatus(s))}
         <span class="sid">${esc(s.siteId)}</span>
       </div>
       <div class="meta" style="margin-top:6px">
@@ -21514,7 +21544,7 @@ function openSitePicker(iso, opts = {}) {
   openSheet({
     title: opts.title || '현장 선택',
     body: list.length
-      ? `<div class="site-pick">${list.map((s) => `<button type="button" class="site-pick-row" data-pick="${esc(s.siteId)}"><b>${esc(s.siteName)}</b><span>${statusChip(s.status)}${iso && inPlanRange(s, iso) ? ' <em>이 날짜</em>' : ''}</span></button>`).join('')}</div>`
+      ? `<div class="site-pick">${list.map((s) => `<button type="button" class="site-pick-row" data-pick="${esc(s.siteId)}"><b>${esc(s.siteName)}</b><span>${statusChip(siteEffStatus(s))}${iso && inPlanRange(s, iso) ? ' <em>이 날짜</em>' : ''}</span></button>`).join('')}</div>`
       : '<div class="empty">등록된 현장이 없습니다.<br>새 현장을 먼저 등록해 주세요.</div>',
     actions: [{ label: '취소', kind: 'ghost' }],
     onMount: (sheet, close) => {
@@ -21621,14 +21651,18 @@ function openStatusSheet(siteId, iso) {
   /* V13.38: iso가 있으면 그 날짜의 상태만 바꾼다(달력에서 날짜를 고르고 상태 변경).
      iso가 없으면 예전과 똑같이 현장 전체 상태를 바꾼다(현장 정보·작업일지·현장 카드). */
   const dayKey = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? String(iso) : '';
-  const cur = dayKey ? siteStatusForDate(site, dayKey) : normStatus(site.status);
+  /* V13.54: 날짜를 고르지 않았을 때는 '오늘 기준 표시 상태'를 현재 값으로 보여 준다(카드·달력과 같은 값). */
+  const cur = dayKey ? siteStatusForDate(site, dayKey) : siteEffStatus(site);
   const plan = sitePlanRange(site);
   const base = plan.start || kstToday();
   const mapN = Object.keys(siteStatusMap(site)).filter((k) => siteStatusMap(site)[k]).length;
   const isLatest = dayKey ? (dayKey >= (latestSiteDate(site) || dayKey)) : false;
+  const v1354Whole = normStatus(site.status);
+  const v1354Today = siteStatusForDate(site, kstToday());
   const headNote = dayKey
     ? `<div class="note v1338-dnote"><b>${esc(dateLong(dayKey))}</b> — 이 날짜의 상태만 저장됩니다. 다른 날짜(어제·내일) 상태는 그대로입니다.${isLatest ? '<br>이 날짜가 가장 최근 일정이라 <b>현장 전체 상태</b>도 함께 바뀝니다.' : ''}</div>`
-    : (mapN ? `<div class="note v1338-dnote">날짜별로 따로 지정한 상태 <b>${mapN}일</b>이 있습니다. 지금 상태를 바꾸어도 그 날짜들은 그대로 남습니다.</div>` : '');
+    : (mapN ? `<div class="note v1338-dnote">날짜별로 따로 지정한 상태 <b>${mapN}일</b>이 있습니다. 지금 상태를 바꾸면 <b>오늘</b>과 지정하지 않은 날짜가 이 상태를 따르고, 다른 날짜에 따로 지정한 값은 그대로 남습니다.</div>` : '')
+      + (v1354Today !== v1354Whole ? `<div class="note v1338-dnote">오늘(${esc(dateShort(kstToday()))}) 상태는 <b>${esc(v1354Today)}</b>, 전체 상태는 ${esc(v1354Whole)}입니다. 위에서 상태를 고르면 <b>오늘 상태도 함께</b> 바뀝니다.</div>` : '');
   openSheet({
     title: dayKey ? `${site.siteName} · ${dateShort(dayKey)} 상태` : `${site.siteName} 상태 변경`,
     body: `
@@ -21696,7 +21730,7 @@ function openStatusSheet(siteId, iso) {
           const clr = sheet.querySelector('#stClearMap');
           if (clr && clr.checked) site.scheduleStatusByDate = {};
           try { await idbPut('sites', site); } catch (e) { toast('저장 실패', true); return true; }
-          if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+          if (String(State.activeSiteId) === site.siteId) __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
           close();
           toast(`${site.siteName} 상태를 ${normStatus(site.status)}로 저장했습니다.`);
           renderCalendar(); renderHome();
@@ -21961,10 +21995,7 @@ function siteDayInfo(siteId, date) {
 /* V13.46: 작업일지 화면의 '그 날짜 상태' — 현장 전체가 완료·취소면 날짜 칸이 남아 있어도 완료·취소로 읽는다. */
 function siteDayStatus(site, iso) {
   if (!site) return '';
-  const whole = normStatus(site.status);
-  const st = siteStatusForDate(site, iso);
-  if ((whole === '완료' || whole === '취소') && st === '진행중') return whole;
-  return st;
+  return siteEffStatus(site, iso);   /* V13.54: 표시 상태 규칙을 한 곳으로 모음 */
 }
 function siteStage(site, stArg) {
   if (!site) return '—';
@@ -22803,7 +22834,7 @@ function activateSite(siteId, notify = true) {
   State.activeSiteId = site.siteId;
   if (window.__FM) {
     __FM.open(clone(site.calc), clone(site.calc));
-    __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+    __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
   }
   if (notify) renderCalcChrome();
 }
@@ -22818,12 +22849,12 @@ async function openSite(siteId, screen = 'calc') {
   State.logsUI.siteId = site.siteId;
   try {
     __FM.open(clone(site.calc), clone(site.calc));
-    __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+    __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
   } catch (e) {
     toast('계산기 상태를 복원하지 못했습니다. 새 계산 상태로 엽니다.', true);
     site.calc = blankCalc(site);
     __FM.open(clone(site.calc), null);
-    __FM.setSiteMeta(site.siteName, site.siteId, site.status);
+    __FM.setSiteMeta(site.siteName, site.siteId, siteEffStatus(site));
   }
   State.meta.activeSiteId = site.siteId;
   if (DB.db || DB.fallback) idbPut('meta', { key: 'activeSiteId', value: site.siteId }).catch(() => {});
@@ -22834,7 +22865,7 @@ function renderCalcChrome() {
   const site = State.sites.get(String(State.activeSiteId));
   const nameEl = $('#calcSiteName'), idEl = $('#calcSiteId');
   if (nameEl) nameEl.textContent = site ? site.siteName : '현장 없음';
-  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + normStatus(site.status) : '';
+  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + siteEffStatus(site) : '';
   paintTabs(window.__FM && __FM.getTab ? __FM.getTab() : 'level');
   paintSave();
   try { FM1311.paintCalcBar(site); } catch (e) { /* 위치 바 그리기 실패는 무시 */ }
@@ -22876,7 +22907,7 @@ function syncCalcHeader(name, id) {
   const nameEl = $('#calcSiteName'), idEl = $('#calcSiteId');
   const site = State.sites.get(String(id));
   if (nameEl) nameEl.textContent = site ? site.siteName : name;
-  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + normStatus(site.status) : id;
+  if (idEl) idEl.textContent = site ? site.siteId + ' · ' + siteEffStatus(site) : id;
 }
 
 /* ---------------------------------------------------------------- backup */
@@ -23136,7 +23167,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.53 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.54 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -26054,7 +26085,7 @@ const FM1315 = (() => {
     const pv = sitePlanView(s);
     const on = selId && String(selId) === String(s.siteId);
     return `<article class="site-card v1315-card${on ? ' on' : ''}" data-site="${esc(s.siteId)}" data-sel="${esc(s.siteId)}" role="button" tabindex="0" aria-pressed="${on ? 'true' : 'false'}" aria-label="${esc(s.siteName)} 선택 — 위 달력에 이 현장 일정 표시">
-      <div class="v1315-ctop"><h3>${esc(s.siteName)}</h3>${statusChip(s.status)}<span class="v1338-pick${on ? ' on' : ''}">${on ? '✓ 달력에 표시 중' : '○ 누르면 달력에 표시'}</span></div>
+      <div class="v1315-ctop"><h3>${esc(s.siteName)}</h3>${statusChip(siteEffStatus(s))}<span class="v1338-pick${on ? ' on' : ''}">${on ? '✓ 달력에 표시 중' : '○ 누르면 달력에 표시'}</span></div>
       <div class="v1315-cmeta">
         <span class="sid">${esc(s.siteId)}</span>
         <span>${esc(pv.label)} ${esc(pv.primary)}${pv.prev ? ` <small class="v1346-lsb-prev">이전 ${esc(pv.prev)}</small>` : ''}</span>
@@ -26087,7 +26118,7 @@ const FM1315 = (() => {
       <div class="v1315-selhead">
         <span class="v1315-selbadge">선택한 현장</span>
         <b>${esc(s.siteName)}</b>
-        ${statusChip(s.status)}
+        ${statusChip(siteEffStatus(s))}
         <span class="sid">${esc(s.siteId)}</span>
         <button class="v1315-selx" type="button" data-sel-close="1" aria-label="선택 해제 · 현재 위치 날씨로">✕</button>
       </div>
@@ -26167,7 +26198,7 @@ const FM1315 = (() => {
     const q = String(L.q || '').trim().toLowerCase();
     let arr = Array.from(State.sites.values()).filter((s) => (L.archived ? s.archived : !s.archived));
     if (q) arr = arr.filter((s) => (s.siteName || '').toLowerCase().includes(q) || String(s.siteId).toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q) || (s.client || '').toLowerCase().includes(q));
-    if (L.status !== 'all') arr = arr.filter((s) => normStatus(s.status) === L.status);
+    if (L.status !== 'all') arr = arr.filter((s) => siteEffStatus(s) === L.status);
     if (L.from) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start >= L.from);
     if (L.to) arr = arr.filter((s) => !sitePlanRange(s).start || sitePlanRange(s).start <= L.to);
     arr.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
@@ -26291,6 +26322,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.54', d: '2026-12-15', t: '현장 달력 ↔ 현장 리스트 상태 연동 · 오늘 상태를 모든 화면이 같이 표시',
+      li: ['현장 달력의 오늘 칸은 **진행중**인데 바로 아래 **선택한 현장 카드·목록 카드·상세·계산기 헤더**는 **예정**으로 나오던 것을 고쳤습니다 — 이제 현장 상태 배지는 오늘(또는 그 날짜)의 날짜별 상태를 먼저 읽습니다',
+        '**목록 카드·선택한 현장 카드·상태 필터·홈 최근 현장·현장 정보·계산기 헤더·작업일지 요약**이 모두 같은 표시 상태를 쓰므로, 어느 화면에서 보든 오늘 상태가 같습니다',
+        '당일 일정으로 **자동 진행중**이 되면 현장 카드·필터도 바로 진행중으로 함께 바뀌고, 달력에서 **오늘 상태를 보류·완료 등으로 바꾸면** 모든 화면이 즉시 같이 바뀝니다',
+        '반대로 **현장 정보·상태 변경**에서 현장 대표 상태를 바꾸면 오늘 날짜 상태도 함께 바뀝니다(다른 날짜에 따로 지정한 값은 그대로)',
+        '기존 저장 구조(planStart·planEnd·scheduleDates·scheduleStatusByDate·일지·메모·Firebase 동기화)·계산·화면·V13.53 ④ 드래그와 작업일지는 그대로입니다'] },
     { v: 'V13.53', d: '2026-12-15', t: '④ 단면도 손가락 드래그 · 동일/개별 구배 · 높이 1m 상한 · 작업일지 화면 정리',
       li: ['④ 구배·센터의 짧은쪽·긴쪽 단면도(둥근 그림)를 손가락으로 직접 끌어 조절합니다 — 가운데 노란 점을 위아래로 끌면 센터 높이, 양옆 파란 점을 위아래로 끌면 그 방향 사이드 높이, 좌우로 끌면 인셋(곡면 폭)이 바뀝니다',
         '높이는 최대 100전(1m)입니다 — 센터·사이드 모두 1m를 넘지 않게 제한했습니다',
@@ -27701,7 +27738,7 @@ function openSiteQuickMemo(siteId) {
   openSheet({
     title: `${site.siteName} 메모`,
     body: `
-      <div class="muted" style="margin-bottom:8px">${esc(site.siteId)} · ${esc(normStatus(site.status))}</div>
+      <div class="muted" style="margin-bottom:8px">${esc(site.siteId)} · ${esc(siteEffStatus(site))}</div>
       <label class="field"><span>현장 전체 메모 (일반 특이사항)</span><textarea class="input" id="qNote" rows="3" placeholder="현장 전체에 공통으로 적용되는 메모">${esc(site.note || '')}</textarea></label>
       <div class="row between" style="margin:-4px 0 10px"><small class="muted">날짜별 메모는 달력에서 그 날짜를 열어 적습니다.</small></div>
       ${siteMemoArchiveHTML(site)}`,
@@ -28217,6 +28254,22 @@ window.__FM1338 = {
   clearList: () => { const x = document.querySelector('[data-sel-close]'); if (x) x.click(); },
   dayPanel: () => { const el = document.getElementById('dayPanel'); return { text: el ? el.innerText : '', logItems: document.querySelectorAll('#dayPanel .log-item').length }; },
   sheetText: () => { const s = document.querySelector('.sheet'); return s ? s.innerText : ''; },
+};
+/* V13.54 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 표시 상태·화면 배지를 읽는다) */
+window.__FM1354 = {
+  version: '13.54',
+  today: () => kstToday(),
+  eff: (id, iso) => siteEffStatus(State.sites.get(String(id)), iso),
+  whole: (id) => { const s = State.sites.get(String(id)); return s ? normStatus(s.status) : ''; },
+  mapOf: (id) => clone(siteStatusMap(State.sites.get(String(id)))),
+  autoPromoted: (id) => { const s = State.sites.get(String(id)); return (s && s.autoPromoted && typeof s.autoPromoted === 'object') ? clone(s.autoPromoted) : {}; },
+  listCard: (id) => { const c = document.querySelector(`#siteList .v1315-card[data-site="${id}"] .v1315-ctop .chip`); return c ? c.textContent.trim() : ''; },
+  selCard: () => { const c = document.querySelector('[data-sel-card] .v1315-selhead .chip'); return c ? c.textContent.trim() : ''; },
+  miniCal: (iso) => { const b = document.querySelector(`#v1338ListCal [data-lcdate="${iso}"]`); return b ? (b.dataset.lcstate || '') : ''; },
+  mainCal: (iso) => { const b = document.querySelector(`#calGrid [data-cal="${iso}"] .mark i`); return b ? (b.getAttribute('title') || '') : ''; },
+  filterStatus: (st) => { const el = document.getElementById('listStatus'); if (!el) return []; el.value = st; el.dispatchEvent(new Event('change', { bubbles: true })); return Array.from(document.querySelectorAll('#siteList .v1315-card')).map((c) => c.dataset.site); },
+  setDate: async (id, iso, st) => __FM1338.setDateStatus(id, iso, st),
+  setWhole: async (id, st) => __FM1338.setWholeStatus(id, st),
 };
 /* V13.39 검증용 API (앱 동작에는 쓰지 않는다 — 자동 테스트가 창 크기·달력 크기를 읽고 바꾼다) */
 window.__FM1339 = {
@@ -30109,7 +30162,7 @@ const FM1330 = (() => {
     const name = $('#v1330SiteName');
     const sub = $('#v1330SiteSub');
     if (name) name.textContent = site ? site.siteName : '현장 없음';
-    if (sub) sub.textContent = site ? (site.siteId + ' · ' + normStatus(site.status) + ' · ⑥→② 실시간 연동') : '현장 리스트에서 현장을 선택하세요';
+    if (sub) sub.textContent = site ? (site.siteId + ' · ' + siteEffStatus(site) + ' · ⑥→② 실시간 연동') : '현장 리스트에서 현장을 선택하세요';
     $$('#screen-split [data-split]').forEach((b) => {
       const on = Number(b.dataset.split) === cfg.n;
       b.classList.toggle('on', on);
@@ -30971,6 +31024,8 @@ const v1346 = (() => {
     lossOn: false, loss: 8, lossCustom: '',
     load: '17', loadCustom: '', a: '', areaDirect: false,
     hBase: 'center', hi: '', tr: '', open: true, dirty: false,
+    /* V13.54: 배수판 기준 — 맨바닥 깊이(전, 배수판 0전 아래 = +) · 최종 마감(0전/밑으로 −/위로 +) */
+    board: '', finMode: 'zero', finVal: '',
   };
 
   try { const s = localStorage.getItem(OPEN_KEY); if (s !== null) D.open = s !== '0'; } catch (e) { /* ignore */ }
@@ -31091,6 +31146,25 @@ const v1346 = (() => {
   }
   function loadValue() { const l = N(D.load); return l !== null && l > 0 ? l : 17; }
 
+  /* ===================== V13.54 배수판 기준 (맨바닥 · 최종 마감) =====================
+     사용자 요청(2026-12-15 18:50): "배수판에 몇 전 밑으로 지금 맨바닥인지, 그리고 최종 바닥이
+     배수판에서 몇 전 밑으로 가는지(0전 마감인지, 몇 전 밑/위로 올려 마감인지) 2가지를 추가."
+     · 맨바닥 깊이 = 지금 맨바닥이 배수판 0전보다 몇 전 **아래**인지(예: 10 → 10전 아래, 위로 올라와 있으면 −)
+     · 최종 마감 = 배수판 앞 석분 마감이 배수판 0전에서 0전 / −N전(밑으로) / +N전(위로)
+     · 배수판 접점 기본 성토(전) = 맨바닥 깊이 + 최종 마감   (10 + 0 = 10전, 10 + (−3) = 7전, 10 + 2 = 12전)
+     · 전체 평균 높이 = 배수판 접점 기본 성토 + 구배 평균(센터 높이 ÷ 2)   (10 + 12 = 22전)
+     이 값들은 ⑥ 배수판 기준의 `배수판 높이(board, −값)`·`낮춤(drop)`과 같은 값이라, [적용] 때 ⑥에도 함께 넣는다.
+     기본값(둘 다 0)이면 V13.52 계산과 100% 같다. */
+  function boardDepth() { const q = N(D.board); return q === null ? 0 : q; }          /* 배수판 0전 아래 = + */
+  function finOff() {
+    const q = N(D.finVal);
+    const a = q === null ? 0 : Math.abs(q);
+    if (D.finMode === 'down') return -a;
+    if (D.finMode === 'up') return a;
+    return 0;
+  }
+  function baseFill() { return R2(boardDepth() + finOff()); }
+
   function compute() {
     const r = lossPct() / 100;
     const load = loadValue();
@@ -31109,16 +31183,20 @@ const v1346 = (() => {
     const hin = D.mode === 'height' ? null : heightIn();
     let A = null, L = null, W = null, corner = 0, H = null, CT = null, T = null;
     let lAuto = false, wAuto = false;
+    const base0 = baseFill();          /* V13.54: 배수판 접점 기본 성토(전) */
+    let crownAvg = null;
 
     if (D.mode === 'area') {
       if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
       const T0 = P(D.tr);
       if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
-      A = R2(T0 * load * shrink * 100 / hin.avg);
+      const hTot = R2(hin.avg + base0);
+      if (!(hTot > 0)) return { ok: false, why: '전체 평균 높이가 0 이하입니다. 맨바닥 깊이·최종 마감·높이를 확인하세요.' };
+      A = R2(T0 * load * shrink * 100 / hTot);
       const rd = resolveDims(A, Lin, Win, slopeW, sq, true);
       L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
       if (rd.note && !note) note = rd.note;
-      H = hin.avg; CT = hin.ct; T = T0;
+      H = hTot; CT = hin.ct; crownAvg = hin.avg; T = T0;
     } else if (D.mode === 'height') {
       const rd = resolveDims(Adirect, Lin, Win, null, sq);
       if (rd.error) return { ok: false, why: rd.error };
@@ -31128,8 +31206,10 @@ const v1346 = (() => {
       const T0 = P(D.tr);
       if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
       T = T0;
-      H = T * load * shrink * 100 / A;
-      CT = H * 2;
+      const hTot = T * load * shrink * 100 / A;      /* 전체 평균(배수판 접점 포함) */
+      const crown = R2(hTot - base0);                /* 구배 상승분 평균 = 전체 − 접점 */
+      if (!(crown > 0)) return { ok: false, why: `배수판 기본 성토가 ${FMT(base0, 2)}전이라 전체 평균 ${FMT(hTot, 2)}전에서 구배 높이가 나오지 않습니다. 맨바닥 깊이·최종 마감을 확인하세요.` };
+      H = R2(hTot); CT = R2((hTot - base0) * 2); crownAvg = crown;
       /* 센터 높이가 나왔으니 구배 폭으로 긴 변을 다시 맞춘다(면적을 직접 넣었을 때만) */
       if (!sq && Adirect !== null) {
         const sw2 = slopeFull(CT);
@@ -31146,7 +31226,7 @@ const v1346 = (() => {
       if (rd.note && !note) note = rd.note;
       if (A === null || A <= 0) return { ok: false, why: '면적(가로·세로 또는 헤베)을 입력하세요.' };
       if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
-      H = hin.avg; CT = hin.ct;
+      H = R2(hin.avg + base0); CT = hin.ct; crownAvg = hin.avg;
       const fin0 = A * H / 100;
       const vin0 = shrink > 0 ? fin0 / shrink : fin0;
       T = Math.ceil(vin0 / load - 1e-9);
@@ -31157,6 +31237,7 @@ const v1346 = (() => {
     return {
       ok: true, A, H: R2(H), CT: R2(CT), T, L, W, corner, load, r, note, useSlope: !!sw,
       lAuto, wAuto, slopeW,
+      base: base0, crown: crownAvg === null ? R2(H - base0) : R2(crownAvg),
       fin, vin,
       t17: Math.ceil(vin / 17 - 1e-9),
       t15: Math.ceil(vin / 15 - 1e-9),
@@ -31220,6 +31301,24 @@ const v1346 = (() => {
       else if (N(v.l) !== null && N(v.w) !== null && Math.abs(N(v.area) - N(v.l) * N(v.w)) > 0.5) D.areaDirect = true;
     }
     D.tr = v.cars === undefined || v.cars === null ? '' : String(v.cars);
+    /* V13.54: ⑥ 배수판 기준(배수판 높이 board = 맨바닥, 낮춤 drop = 최종 마감)을 그대로 읽어 채운다.
+       네 방향 값이 모두 같을 때만 채우고, 다르면 비워 둔다(⑥에서 일부러 다르게 둔 값을 덮지 않는다). */
+    D.board = ''; D.finMode = 'zero'; D.finVal = '';
+    try {
+      const st9 = (window.__FM139 && __FM139.state) ? __FM139.state() : null;
+      if (st9) {
+        const S4 = ['bottom', 'top', 'left', 'right'];
+        const bs = S4.map((k) => N(st9.board && st9.board[k])).filter((x) => x !== null);
+        if (bs.length && bs.every((x) => Math.abs(x - bs[0]) < 1e-9)) D.board = bs[0] === 0 ? '' : String(R2(-bs[0]));
+        const ds = S4.map((k) => N(st9.drop && st9.drop[k])).filter((x) => x !== null);
+        if (ds.length && ds.every((x) => Math.abs(x - ds[0]) < 1e-9)) {
+          const d0 = ds[0];
+          if (Math.abs(d0) < 1e-9) { D.finMode = 'zero'; D.finVal = ''; }
+          else if (d0 < 0) { D.finMode = 'down'; D.finVal = String(R2(-d0)); }
+          else { D.finMode = 'up'; D.finVal = String(R2(d0)); }
+        }
+      }
+    } catch (e) { /* ignore */ }
     D.dirty = false;
   }
 
@@ -31261,18 +31360,33 @@ const v1346 = (() => {
   }
 
   function heightOut() {
+    const base = baseFill();
     if (D.mode === 'height') {
       const c = compute();
       if (!c.ok) return '<span class="v1351-warn">면적과 대수를 넣으면 평균·센터 높이가 역산됩니다.</span>';
-      return `평균 <b>${FMT(c.H, 2)}전</b> · 센터 <b>${FMT(c.CT, 2)}전</b>` +
-        ' <span style="color:#7f948a">(대수 × 적재량 × (1−다짐) × 100 ÷ 헤베)</span>';
+      return `전체 평균 <b>${FMT(c.H, 2)}전</b> <span style="color:#7f948a">(배수판 접점 ${FMT(c.base, 2)}전 + 구배 평균 ${FMT(c.crown, 2)}전)</span>` +
+        ` · 센터 <b>${FMT(c.CT, 2)}전</b> <span style="color:#7f948a">(구배 평균 × 2)</span>` +
+        ' <span style="color:#7f948a">— 대수 × 적재량 × (1−다짐) × 100 ÷ 헤베</span>';
     }
     const h = heightIn();
     if (!h) return `<span class="v1351-warn">${D.hBase === 'avg' ? '평균 높이(전)를 넣으면 센터 높이도 나옵니다.' : '센터 높이(전)를 넣으면 평균 높이(전)가 자동으로 나옵니다.'}</span>`;
-    if (D.hBase === 'avg') {
-      return `센터 높이 <b>${FMT(h.ct, 2)}전</b> <span style="color:#7f948a">(평균 ${FMT(h.avg, 2)}전 × 2)</span>`;
+    if (!base) {
+      if (D.hBase === 'avg') {
+        return `센터 높이 <b>${FMT(h.ct, 2)}전</b> <span style="color:#7f948a">(평균 ${FMT(h.avg, 2)}전 × 2)</span>`;
+      }
+      return `평균 높이 <b>${FMT(h.avg, 2)}전</b> <span style="color:#7f948a">(센터 ${FMT(h.ct, 2)}전 ÷ 2)</span>`;
     }
-    return `평균 높이 <b>${FMT(h.avg, 2)}전</b> <span style="color:#7f948a">(센터 ${FMT(h.ct, 2)}전 ÷ 2)</span>`;
+    return `전체 평균 <b>${FMT(R2(h.avg + base), 2)}전</b> <span style="color:#7f948a">(배수판 접점 ${FMT(base, 2)}전 + 구배 평균 ${FMT(h.avg, 2)}전)</span>` +
+      (D.hBase === 'avg' ? ` · 센터 <b>${FMT(h.ct, 2)}전</b>` : ` · 센터 <b>${FMT(h.ct, 2)}전</b> <span style="color:#7f948a">(구배 평균 × 2)</span>`);
+  }
+
+  /* V13.54: 배수판 기준 칸의 결과 줄 */
+  function baseOut() {
+    const b = baseFill();
+    const f = finOff();
+    const fin = f === 0 ? '0전 마감' : (f < 0 ? `배수판 ${FMT(-f, 2)}전 아래로 마감` : `배수판 ${FMT(f, 2)}전 위로 마감`);
+    return `배수판 접점 성토 <b>${FMT(b, 2)}전</b> <span style="color:#7f948a">(맨바닥 ${FMT(boardDepth(), 2)}전 + 마감 ${FMT(f, 2)}전 · ${fin})</span>` +
+      ` → 석분 두께 접점 ${FMT(b, 2)} → 센터 ${FMT(R2(b + (heightIn() ? heightIn().ct : 0)), 2)}전`;
   }
 
   function prevHTML(c) {
@@ -31294,6 +31408,11 @@ const v1346 = (() => {
     parts.push(`<div class="v1351-pline">센터 <b>${FMT(c.CT, 2)}전</b> → 평균 <b>${FMT(c.H, 2)}전</b>` +
       ` · 지정 <b>${FMT(c.load, 2)}루베</b> → <b>${c.tl}대</b>` +
       (c.note ? ` · <span class="v1351-warn">${esc1(c.note)}</span>` : '') + `</div>`);
+    /* V13.54: 배수판 기준(맨바닥 깊이·최종 마감)과 그로 인한 석분 두께 */
+    const f2 = finOff();
+    parts.push(`<div class="v1351-pline">배수판 접점 성토 <b>${FMT(c.base, 2)}전</b>` +
+      ` <span style="color:#7f948a">(맨바닥 ${FMT(boardDepth(), 2)}전 아래 · ${f2 === 0 ? '0전 마감' : (f2 < 0 ? `배수판 ${FMT(-f2, 2)}전 아래 마감` : `배수판 ${FMT(f2, 2)}전 위로 마감`)})</span>` +
+      ` · 석분 두께 접점 <b>${FMT(c.base, 2)}전</b> → 센터 <b>${FMT(R2(c.base + c.CT), 2)}전</b></div>`);
     return parts.join('');
   }
 
@@ -31339,7 +31458,23 @@ const v1346 = (() => {
           <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="useSlope" ${D.useSlope ? 'checked' : ''}><span>이 폭을 세로로 쓰고 ④ 구배·센터(센터 높이)도 함께 적용</span></label>
         </div>
         <div class="v1351-sec">
-          <div class="v1351-sh"><b>2. 운동장 모양</b><small>정사각형은 가로 = 세로</small></div>
+          <div class="v1351-sh"><b>2. 배수판 기준 (맨바닥 · 최종 마감)</b><small>비우면 0전 — 기존 계산과 같습니다</small></div>
+          <div class="v1351-row c2">
+            <label class="v1351-f">맨바닥 깊이(전)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="board" value="${esc1(D.board)}" placeholder="0"></label>
+            <div class="v1351-f"><span>배수판 최종 마감</span>
+              <div class="v1351-seg3">
+                ${[['zero', '0전'], ['down', '밑으로 −'], ['up', '위로 +']].map((m) => `<button type="button" data-${FLAG}="finmode" data-v="${m[0]}" class="${D.finMode === m[0] ? 'on' : ''}" aria-pressed="${D.finMode === m[0]}">${m[1]}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="v1351-row c2">
+            <label class="v1351-f">${D.finMode === 'zero' ? '마감 전(전)' : (D.finMode === 'down' ? '밑으로 몇 전(전)' : '위로 몇 전(전)')}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="finVal" value="${esc1(D.finVal)}" ${D.finMode === 'zero' ? 'readonly' : ''} placeholder="3"></label>
+            <div class="v1351-out" id="v1351BaseOut">${baseOut()}</div>
+          </div>
+          <p class="v1351-src">맨바닥 깊이 = 지금 맨바닥이 배수판 0전보다 <b>몇 전 아래</b>인지(위로 올라와 있으면 −). · [적용]하면 ⑥ 배수판 기준의 <b>배수판 높이·낮춤</b>도 같은 값으로 맞춰집니다.</p>
+        </div>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>3. 운동장 모양</b><small>정사각형은 가로 = 세로</small></div>
           <div class="v1351-seg4">
             ${SHAPES.map((s) => `<button type="button" data-${FLAG}="shape" data-v="${s[0]}" class="${D.shape === s[0] ? 'on' : ''}" aria-pressed="${D.shape === s[0]}">${s[1]}</button>`).join('')}
           </div>
@@ -31351,7 +31486,7 @@ const v1346 = (() => {
           <div class="v1351-out" id="v1351ShapeOut">${shapeOut()}</div>
         </div>
         <div class="v1351-sec">
-          <div class="v1351-sh"><b>3. 다짐 여유</b><small>기본 없음(0%) · 반입 = 설계 ÷ (1 − 다짐률)</small></div>
+          <div class="v1351-sh"><b>4. 다짐 여유</b><small>기본 없음(0%) · 반입 = 설계 ÷ (1 − 다짐률)</small></div>
           <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="lossOn" ${D.lossOn ? 'checked' : ''}><span>다짐 여유 사용</span></label>
           <div class="v1351-chiprow ${D.lossOn ? '' : 'off'}" style="margin-top:6px">
             ${[8, 10, 15].map((q) => `<button type="button" data-${FLAG}="loss" data-v="${q}" class="${D.lossOn && Number(D.loss) === q ? 'on' : ''}" aria-pressed="${D.lossOn && Number(D.loss) === q}">${q}%</button>`).join('')}
@@ -31359,7 +31494,7 @@ const v1346 = (() => {
           </div>
         </div>
         <div class="v1351-sec">
-          <div class="v1351-sh"><b>4. 적재량</b><small>트럭 한 대 루베</small></div>
+          <div class="v1351-sh"><b>5. 적재량</b><small>트럭 한 대 루베</small></div>
           <div class="v1351-chiprow">
             <button type="button" data-${FLAG}="load" data-v="17" class="${D.load === '17' ? 'on' : ''}" aria-pressed="${D.load === '17'}">17루베</button>
             <button type="button" data-${FLAG}="load" data-v="15" class="${D.load === '15' ? 'on' : ''}" aria-pressed="${D.load === '15'}">15루베</button>
@@ -31367,7 +31502,7 @@ const v1346 = (() => {
           </div>
         </div>
         <div class="v1351-sec">
-          <div class="v1351-sh"><b>5. 역산 방법</b><small>세 값 중 둘을 넣으면 나머지가 계산됩니다</small></div>
+          <div class="v1351-sh"><b>6. 역산 방법</b><small>세 값 중 둘을 넣으면 나머지가 계산됩니다</small></div>
           <div class="v1351-seg3">
             ${MODES.map((m) => `<button type="button" data-${FLAG}="mode" data-v="${m[0]}" class="${D.mode === m[0] ? 'on' : ''}" aria-pressed="${D.mode === m[0]}">${m[1]}</button>`).join('')}
           </div>
@@ -31391,7 +31526,7 @@ const v1346 = (() => {
   function barHTML(c) {
     const c2 = c || compute();
     const txt = c2.ok
-      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 센터 ${FMT(c2.CT, 2)}→평균 ${FMT(c2.H, 2)}전 · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
+      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 센터 ${FMT(c2.CT, 2)}→평균 ${FMT(c2.H, 2)}전${c2.base ? `(접점 ${FMT(c2.base, 2)})` : ''} · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
       : `<span class="v1351-new">${esc1(c2.why)}</span>`;
     return `${D.dirty ? '<i class="v1351-dot" aria-hidden="true"></i>' : ''}` +
       `<span class="v1351-sum">${D.dirty ? '<span class="v1351-new">미적용</span> · ' : ''}${txt}</span>` +
@@ -31464,6 +31599,7 @@ const v1346 = (() => {
     } else if (D.hBase === 'avg' && c.ok) setVal('h', c.CT);
     if (D.mode === 'trucks') setVal('tr', c.ok ? c.T : '');
     const so = q1('#v1351SlopeOut'); if (so) so.innerHTML = slopeOut();
+    const bo = q1('#v1351BaseOut'); if (bo) bo.innerHTML = baseOut();
     const ho = q1('#v1351ShapeOut'); if (ho) ho.innerHTML = shapeOut();
     const yo = q1('#v1351HOut'); if (yo) yo.innerHTML = heightOut();
     const pv = q1('#v1351Prev'); if (pv) pv.innerHTML = prevHTML(c);
@@ -31506,6 +31642,23 @@ const v1346 = (() => {
       try { toast('적용 중 문제가 생겼습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.', true); } catch (e2) { /* ignore */ }
       return false;
     }
+    /* V13.54: 배수판 기준(맨바닥 깊이·최종 마감)을 ⑥ 배수판 기준의 배수판 높이·낮춤에 넣고,
+       ② 물량이 같은 바닥 깊이를 쓰도록 '바닥 상태 — 사이드 맨바닥 추가 깊이'(floorSide)도 맞춘다.
+       둘 다 0전이면 비워서(='') 기존 0레벨 그대로 돌린다. */
+    try {
+      if (window.__FM139 && __FM139.setBoard && __FM139.setDrop) {
+        const bd = boardDepth();
+        const ff = finOff();
+        ['bottom', 'top', 'left', 'right'].forEach((k) => {
+          __FM139.setBoard(k, bd === 0 ? '' : String(R2(-bd)));
+          __FM139.setDrop(k, ff === 0 ? '' : String(R2(ff)));
+        });
+      }
+      if (window.__FM && __FM.applyVals) {
+        const bf = baseFill();
+        __FM.applyVals({ floorSide: Math.abs(bf) < 1e-9 ? '' : String(R2(bf)) });
+      }
+    } catch (e) { /* ⑥·② 연동 실패가 물량 적용을 막지 않는다 */ }
     D.dirty = false;
     D.a = String(R2(c.A));
     D.areaDirect = true;
@@ -31547,6 +31700,14 @@ const v1346 = (() => {
       e.preventDefault();
       D.open = !D.open;
       try { localStorage.setItem(OPEN_KEY, D.open ? '1' : '0'); } catch (err) { /* ignore */ }
+      paint();
+      return;
+    }
+    if (act === 'finmode') {
+      e.preventDefault();
+      D.finMode = b.getAttribute('data-v') || 'zero';
+      if (D.finMode === 'zero') D.finVal = '';
+      D.dirty = true;
       paint();
       return;
     }
@@ -31703,6 +31864,7 @@ const v1346 = (() => {
   window.__FM1351 = {
     version: VER,
     state() { return JSON.parse(JSON.stringify(D)); },
+    base() { return { depth: boardDepth(), fin: finOff(), fill: baseFill() }; },
     preview() { return compute(); },
     apply() { return apply(); },
     back() { return back(); },
