@@ -31461,17 +31461,15 @@ const v1346 = (() => {
           <div class="v1351-sh"><b>2. 배수판 기준 (맨바닥 · 최종 마감)</b><small>비우면 0전 — 기존 계산과 같습니다</small></div>
           <div class="v1351-row c2">
             <label class="v1351-f">맨바닥 깊이(전)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="board" value="${esc1(D.board)}" placeholder="0"></label>
-            <div class="v1351-f"><span>배수판 최종 마감</span>
-              <div class="v1351-seg3">
-                ${[['zero', '0전'], ['down', '밑으로 −'], ['up', '위로 +']].map((m) => `<button type="button" data-${FLAG}="finmode" data-v="${m[0]}" class="${D.finMode === m[0] ? 'on' : ''}" aria-pressed="${D.finMode === m[0]}">${m[1]}</button>`).join('')}
-              </div>
+            <label class="v1351-f">${D.finMode === 'zero' ? '마감 전(전)' : (D.finMode === 'down' ? '밑으로 내릴 전' : '위로 올릴 전')}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="finVal" value="${esc1(D.finVal)}" ${D.finMode === 'zero' ? 'readonly' : ''} placeholder="3"></label>
+          </div>
+          <div class="v1351-f" style="margin:0 0 4px"><span>배수판 최종 마감</span>
+            <div class="v1351-seg3">
+              ${[['zero', '0전 마감'], ['down', '밑으로 −'], ['up', '위로 +']].map((m) => `<button type="button" data-${FLAG}="finmode" data-v="${m[0]}" class="${D.finMode === m[0] ? 'on' : ''}" aria-pressed="${D.finMode === m[0]}">${m[1]}</button>`).join('')}
             </div>
           </div>
-          <div class="v1351-row c2">
-            <label class="v1351-f">${D.finMode === 'zero' ? '마감 전(전)' : (D.finMode === 'down' ? '밑으로 몇 전(전)' : '위로 몇 전(전)')}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="finVal" value="${esc1(D.finVal)}" ${D.finMode === 'zero' ? 'readonly' : ''} placeholder="3"></label>
-            <div class="v1351-out" id="v1351BaseOut">${baseOut()}</div>
-          </div>
-          <p class="v1351-src">맨바닥 깊이 = 지금 맨바닥이 배수판 0전보다 <b>몇 전 아래</b>인지(위로 올라와 있으면 −). · [적용]하면 ⑥ 배수판 기준의 <b>배수판 높이·낮춤</b>도 같은 값으로 맞춰집니다.</p>
+          <div class="v1351-out" id="v1351BaseOut">${baseOut()}</div>
+          <p class="v1351-src">맨바닥 깊이 = 지금 맨바닥이 배수판 0전보다 <b>몇 전 아래</b>인지(위로 올라와 있으면 −). · [적용]하면 ⑥ 배수판 기준의 <b>배수판 높이·낮춤</b>과 ② 바닥 깊이도 같은 값으로 맞춰집니다.</p>
         </div>
         <div class="v1351-sec">
           <div class="v1351-sh"><b>3. 운동장 모양</b><small>정사각형은 가로 = 세로</small></div>
