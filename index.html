@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.50</title>
+<title>운동장 종합관리 V13.51</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2642,6 +2642,99 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 .dl-chip.on b,.dl-chip.on em{color:#fff}
 .dl-chip.on i{color:#fff;border-color:#ffffffaa}
 .dl-empty{margin:8px 0 2px;font-size:11.5px;color:var(--muted);border:1px dashed var(--border);border-radius:10px;padding:7px 9px}
+/* ===================== V13.51 상단 고정 헤더 · 고정 적용 바 · 역산·모양·다짐률 카드 =====================
+   요구(2026-12-15): ① 계산기 첫 칸에 역산·모양·다짐률 통합 입력기 + 상단 고정 `적용`
+                    ② 모든 하위 화면 헤더(뒤로 가기) 스크롤해도 고정 + 왼쪽 가장자리 스와이프 뒤로
+   · 헤더는 화면 맨 위(top:0)에 붙고, 적용 바는 그 바로 아래(--v1351-head)에 붙는다.
+   · 계산기 탭 바는 원래 sticky 였으므로 두 줄(헤더+적용 바)만큼 내려 겹치지 않게 한다. */
+:root{--v1351-head:56px;--v1351-barh:46px}
+
+/* ---------- 1) 모든 하위 화면 헤더 고정 ---------- */
+.screen-head,#screen-calc .calc-head,.v1330-top{
+  position:sticky;top:0;z-index:40;background:var(--bg)}
+.screen-head,#screen-calc .calc-head{
+  box-shadow:0 12px 16px -16px rgba(0,0,0,.9);padding-bottom:8px}
+/* PC 달력·근무일수 2단 화면에서도 머리글은 한 줄로 붙어 있어야 한다 */
+@media(min-width:1024px){
+  html:not([data-fm-embed="1"]) .screen-head{grid-column:1/-1}
+}
+/* 계산기 탭 바(V12.17부터 sticky)는 헤더 + 적용 바 아래로 내린다 */
+#app.calc .tabbar{top:calc(var(--v1351-head) + var(--v1351-barh))}
+/* 일지 편집기(넓은 화면 전용 sticky)도 헤더에 가리지 않게 */
+@media(min-width:980px){.split .sticky{top:calc(var(--v1351-head) + 8px)}}
+
+/* ---------- 2) 상단 고정 적용 바 ---------- */
+#v1351Bar{position:sticky;top:var(--v1351-head);z-index:39;display:flex;align-items:center;gap:8px;
+  padding:6px 8px;margin:0 0 8px;border:1px solid #2f7a56;border-radius:12px;background:#0f1b15;
+  box-shadow:0 12px 18px -14px rgba(0,0,0,.95);min-height:44px}
+#v1351Bar.dirty{border-color:#d6a538;background:#1a1608}
+#v1351Bar.calm{border-color:var(--border-strong);background:#0f1412}
+.v1351-sum{flex:1;min-width:0;font-size:11.5px;line-height:1.32;color:#cfe3d8;font-weight:650;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v1351-sum b{color:#eafff3;font-weight:850}
+.v1351-sum em{font-style:normal;color:#8fd8ae}
+.v1351-new{color:#ffe6a8;font-weight:850}
+.v1351-dot{display:inline-block;flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#d6a538;
+  box-shadow:0 0 0 3px rgba(214,165,56,.18)}
+#app.calc #v1351Bar .v1351-go{flex:0 0 auto;min-height:38px;padding:0 18px;border-radius:10px;
+  border:1px solid #22c55e;background:#15803d;color:#fff;font-weight:850;font-size:14.5px;letter-spacing:.01em}
+#app.calc #v1351Bar .v1351-go[disabled]{opacity:.42;border-color:var(--border-strong);background:#1b2420}
+#app.calc #v1351Bar .v1351-go:not([disabled]):active{background:#22c55e;color:#04160d}
+
+/* ---------- 3) 역산·모양·다짐률 카드 (계산기 첫 칸) ---------- */
+#v1351Card{border:1px solid var(--border-strong);border-radius:14px;background:var(--card);margin:0 0 10px;overflow:hidden}
+.v1351-cardh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0f1412;border-bottom:1px solid #1f2a24}
+.v1351-cardh>b{font-size:13.5px;color:#dff5e8;flex:0 0 auto}
+.v1351-cardh>small{flex:1;min-width:0;font-size:10.5px;color:#8fa79a;line-height:1.3}
+#app.calc .v1351-fold{flex:0 0 auto;min-height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--border-strong);
+  background:var(--card2);font-size:11.5px;font-weight:750;color:#cfe3d8}
+.v1351-b{padding:0 10px 9px}
+.v1351-sec{padding:8px 0 7px;border-top:1px solid #1f2a24}
+.v1351-b>.v1351-sec:first-child{border-top:0;padding-top:6px}
+.v1351-sh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.v1351-sh>b{font-size:12.5px;color:#bfe8d1}
+.v1351-sh>small{font-size:10.5px;color:#7f948a;font-weight:650}
+.v1351-row{display:grid;gap:6px;margin-bottom:6px}
+.v1351-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v1351-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v1351-f{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:#8fa79a;font-weight:750}
+#app.calc .v1351-f>input{min-height:38px;height:38px;padding:4px 8px;font-size:15px;border-radius:9px;text-align:right}
+#app.calc .v1351-f>input[readonly]{background:#0d1210;color:#8fd8ae;border-style:dashed}
+.v1351-f.v1351-inline{flex:0 0 auto;flex-direction:row;align-items:center;gap:5px;font-size:10.5px}
+#app.calc .v1351-f.v1351-inline>input{width:68px;min-height:32px;height:32px;font-size:13.5px;padding:2px 6px;text-align:center}
+.v1351-seg2,.v1351-seg3,.v1351-seg4{display:grid;gap:4px;margin-bottom:6px}
+.v1351-seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v1351-seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v1351-seg4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v1351-f>.v1351-seg2{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#app.calc .v1351-seg2>button,#app.calc .v1351-seg3>button,#app.calc .v1351-seg4>button{
+  min-height:34px;padding:3px 5px;border-radius:9px;border:1px solid var(--border-strong);background:var(--card2);
+  font-size:11.5px;font-weight:750;color:#aebbb4;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.calc .v1351-seg2>button.on,#app.calc .v1351-seg3>button.on,#app.calc .v1351-seg4>button.on{
+  border-color:#22c55e;background:#15803d;color:#fff}
+.v1351-chiprow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#app.calc .v1351-chiprow>button{min-height:32px;padding:3px 11px;border-radius:999px;border:1px solid var(--border-strong);
+  background:var(--card2);font-size:12px;font-weight:750;color:#aebbb4}
+#app.calc .v1351-chiprow>button.on{border-color:#22c55e;background:#15803d;color:#fff}
+.v1351-chiprow.off>button{opacity:.5}
+.v1351-out{margin-top:5px;font-size:11.5px;line-height:1.4;color:#a9c4b7;font-weight:650}
+.v1351-out b{color:#eafff3;font-weight:850}
+.v1351-warn{color:#f0c56a;font-weight:700}
+.v1351-chk{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#bfd8cb;font-weight:700}
+.v1351-chk input{width:18px;height:18px;min-height:0;accent-color:#22c55e;flex:0 0 auto}
+.v1351-src{margin:5px 0 0;font-size:10.5px;color:#7f948a;line-height:1.4}
+#app.calc .v1351-src button{min-height:26px;padding:1px 8px;font-size:10.5px;border-radius:8px;margin-left:4px}
+.v1351-prev{margin-top:7px;padding:8px 9px;border:1px solid #24402f;border-radius:11px;background:#0b1512}
+.v1351-pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.v1351-pm>div{background:#101d17;border-radius:9px;padding:5px 7px;min-width:0}
+.v1351-pm small{display:block;font-size:9.5px;color:#7f948a;font-weight:750}
+.v1351-pm b{display:block;font-size:15px;color:#eafff3;font-variant-numeric:tabular-nums;line-height:1.2}
+.v1351-pm b em{font-style:normal;font-size:10px;color:#8fd8ae;margin-left:2px;font-weight:750}
+.v1351-pline{font-size:11px;line-height:1.5;color:#a9c4b7}
+.v1351-pline b{color:#eafff3}
+.v1351-bad{color:#ffb4b4;font-weight:750;font-size:11.5px}
+/* 분할 작업대(iframe) 안에서는 이 카드를 띄우지 않는다 — 패널마다 같은 입력기가 겹치지 않게 */
+html[data-fm-embed="1"] #v1351Bar,html[data-fm-embed="1"] #v1351Card{display:none!important}
 </style>
 </head>
 <body>
@@ -2653,7 +2746,7 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.50</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.51</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -2818,6 +2911,9 @@ html[data-fm-embed="1"] .popup{max-width:340px}
       <!-- V13.13: 계산기 상단 길찾기 바 제거 → V13.15: 접히는 한 줄 현장 정보 요약 -->
       <div id="v1315CalcInfo" class="v1315-calcinfo-host"></div>
       <!-- V13.15: 계산기 안 현장 날씨 카드는 제거(현장 목록 상단 선택 카드·상세·달력·일지에서 표시) -->
+      <!-- V13.51: 화면 위에 붙는 적용 바 + 계산기 첫 칸(역산·모양·다짐률). 입력은 미리보기만, [적용]에서만 저장 -->
+      <div id="v1351Bar" hidden></div>
+      <div id="v1351Card" hidden></div>
       <div id="tabbar" class="tabbar" role="tablist" aria-label="계산기 메뉴">
         <button type="button" role="tab" data-tab="level" aria-selected="false">⑥ 덴바·평면도</button>
         <button type="button" role="tab" data-tab="area" aria-selected="false">① 현장 규격·면적</button>
@@ -19072,6 +19168,9 @@ window.__FM1337 = {
 window.__FM1331.version='13.50';window.__FM={open(s,ui){restore(s);applyUI(s||null);render()},snapshot,persist,render,applyUI,restore,geo(){const g=geo();return{L:g.L,W:g.W,side:g.side,inset:g.inset,rise:g.rise,ref:g.ref,cx:g.cx,cy:g.cy,rot:g.rotate}},h(x,y){return H(x,y,geo())},cam(){return{...v133Cam}},setTab(t){tab=['level','area','volume','compact','slope','pit','cost','view3d'].includes(t)?t:'level';const el=$('#tabs');if(el)el.value=tab;render()},getTab(){return tab},plan(){return v131Plan()},aggCalc(load,aggLoad){return v134Calc(load||17,aggLoad||null)},aggState(){return v134State()},setSiteMeta(name,id,status){siteName=name;siteId=String(id);if(status!==undefined)siteStatus=status||'';const el=$('#siteTitle');if(el)el.textContent=siteName+' · '+siteId;if(window.FMUI&&FMUI.syncCalcHeader)FMUI.syncCalcHeader(siteName,siteId)},flush(){return persist()},blank(){return clone(initial)},isOpen(){return !!popup&&!popup.hidden},closePopup(){closePopup()},
 /* V13.30: 모든 계산 캐시를 비우고 ⑥·②·⑧을 같은 조건으로 다시 계산한다.
    상단 `🔄 물량·연동 적용` 버튼과 분할 패널의 🔄가 이 함수를 부른다. */
+/* V13.51: 역산 카드가 현재 계산 상태를 읽고(vState) 적용값을 한 번에 넣는다(applyVals). */
+vState(){return {...v};},
+applyVals(o){if(o&&typeof o==='object'){Object.keys(o).forEach((k)=>{v[k]=o[k];});}return true;},
 invalidate(){try{v135CfgCache={key:'',P:null};}catch(e){}try{v1328Memo={key:'',data:null};}catch(e){}try{v1331Memo={key:'',M:null};}catch(e){}try{v1312AggCache={key:'',zones:null};}catch(e){}try{v1312Reset();}catch(e){}return true},
 applyQuant(){try{this.invalidate();}catch(e){}try{render();}catch(e){}try{if(typeof v1329QuantRefresh==='function')v1329QuantRefresh();}catch(e){}try{persist();}catch(e){}
   let h=null,T=null,dust=null,agg=null,load=17;
@@ -22166,6 +22265,8 @@ function renderCalcChrome() {
   paintSave();
   try { FM1311.paintCalcBar(site); } catch (e) { /* 위치 바 그리기 실패는 무시 */ }
   /* V13.15: 계산기 안에는 날씨 카드를 두지 않는다(현장 목록 상단 선택 카드에서 확인). */
+  /* V13.51: 계산기 첫 칸(역산·모양·다짐률)과 상단 고정 적용 바를 그린다. */
+  try { if (window.__FM1351) __FM1351.paint(); } catch (e) { /* ignore */ }
 }
 
 /* 계산기 메뉴 탭 — 네이티브 select 대신 항상 보이는 버튼 바로 전환한다.
@@ -22461,7 +22562,7 @@ function openSettings(section) {
     body: `
       <div class="note">
         <div class="kv"><span>앱</span><b>운동장 종합관리</b></div>
-        <div class="kv"><span>버전</span><b>V13.50 (계산 코어 V12.17)</b></div>
+        <div class="kv"><span>버전</span><b>V13.51 (계산 코어 V12.17)</b></div>
         <div class="kv"><span>오프라인</span><b>${esc(offlineText())}</b></div>
         <div class="kv"><span>저장 방식</span><b>IndexedDB · 자동 저장</b></div>
         <div class="kv"><span>마지막 저장</span><b>${State.save.at ? esc(fmtClock(State.save.at)) : '—'}</b></div>
@@ -22672,6 +22773,16 @@ function bindGlobal() {
       if (g === 'new') { openSiteForm(); return; }
       /* V13.50: 작업일지·메모를 열면 그 날짜의 일정 현장을 먼저 맞춘다 */
       if (g === 'logs') { linkLogScreen(); return; }
+      /* V13.51: 종합계산기를 열 때도 현재 날짜의 일정·일지 현장을 먼저 맞춘다 */
+      if (g === 'calc') {
+        if (!State.activeSiteId) { openSiteForm(); return; }
+        const today = kstToday();
+        const hasPlan = Array.from(State.sites.values()).some((s) => s && !s.archived && inPlanRange(s, today))
+          || State.logs.some((l) => String(l.date || '').slice(0, 10) === today);
+        if (!hasPlan || String(dayLogPick(today).siteId || '') === String(State.activeSiteId || '')) { openSite(State.activeSiteId, 'calc'); return; }
+        openSite(dayLogPick(today).siteId, 'calc');
+        return;
+      }
       go(g);
       return;
     }
@@ -25595,6 +25706,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.51', d: '2026-12-15', t: '역산·모양·다짐률 카드 + 상단 고정 적용 바 · 헤더 고정·가장자리 스와이프 뒤로',
+      li: ['계산기 맨 첫 칸에 [역산·모양·다짐률] 카드를 넣었습니다 — 높이 24cm·구배 1%를 넣으면 반폭 24m·전체 폭 48m(단구배 24m)가 나옵니다',
+        '석분 대수 ↔ 면적(헤베) ↔ 평균 높이(전)를 세 방향으로 역산합니다 — 면적+높이 → 대수 / 대수+높이 → 면적 / 면적+대수 → 높이. 적재량은 17·15·지정 루베',
+        '운동장 모양 4종(직사각형·직사각형 라운드·정사각형·정사각형 라운드) — 정사각형은 가로=세로로 함께 바뀌고, 라운드는 모서리 R(m)로 (4−π)R²을 빼서 헤베를 계산합니다',
+        '다짐 여유는 기본 없음(0%)이고, 켜면 8%·10%·15% 또는 직접 입력 — 반입 물량과 대수가 그만큼 늘어납니다',
+        '이 칸에서 값을 고쳐도 저장·연동되지 않고 미리보기만 보여 줍니다 — 화면 위에 계속 붙어 있는 [적용]을 눌렀을 때만 가로·세로·헤베·모양·석분 대수·다짐률이 저장되고 ② 물량·④ 구배·⑥ 덴바·⑧ 입체면도가 다시 계산됩니다',
+        '모든 하위 화면(계산기 탭·⑥ 덴바·⑧ 입체면도·현장 리스트·달력·근무일수·일지·백업)의 머리글과 [← 메인]이 스크롤해도 화면 위에 고정됩니다',
+        '화면 왼쪽 가장자리(약 24px 안)에서 오른쪽으로 60px 넘게 스와이프하면 뒤로 가기(⑥ 점·④ 손잡이·⑧ 3D 화면·현장 카드 스와이프와는 겹치지 않습니다)',
+        ] },
     { v: 'V13.50', d: '2026-12-14', t: '달력 ↔ 작업일지·메모 · 근무일수 양방향 연동',
       li: ['달력 날짜에서 [작업일지 쓰기]를 누르거나 홈 메뉴에서 [작업일지·메모]를 열면 그 날짜의 현장이 자동으로 골라집니다 — 그 날짜에 쓴 일지의 현장 → 그 날짜 일정 현장(진행중 > 예정 > 현장답사 > 보류 > 연기 > 완료·취소) 순서입니다',
         '그 날짜에 일정이 여러 곳이면 일지 화면 위에 현장 칩으로 모두 보여 주고, 진행중 현장을 먼저 골라 둡니다 — 칩을 누르면 그 현장의 그 날짜 일지로 바로 바뀝니다',
@@ -30199,6 +30319,634 @@ const v1346 = (() => {
   };
   window.__FM1346 = api;
   return api;
+})();
+
+/* ===================== V13.51 역산·모양·다짐률 카드 · 상단 고정 적용 바 · 가장자리 스와이프 뒤로 =====================
+   사용자 요청(2026-12-15)
+   ① 계산기 맨 첫 칸에 [높이+구배 → 폭] · [운동장 모양 4종] · [다짐 여유] · [적재량] · [3방향 역산] 통합 입력기.
+      이 칸에서 값을 고쳐도 저장·연동되지 않고 **미리보기만** 한다. 화면 위에 붙어 있는 [적용]을 눌렀을 때만
+      가로·세로·헤베·모양·석분 대수·다짐률이 저장되고 ②·④·⑥·⑧ 이 다시 계산된다.
+   ② 모든 하위 화면 헤더는 CSS 로 화면 위에 고정(뒤로 가기 항상 보임), 왼쪽 가장자리(x<24px) 오른쪽 스와이프 = 뒤로 가기.
+   공식
+   · 반폭(m) = 높이(cm) ÷ 구배(%)      예) 24cm ÷ 1% = 24m, 양구배 전체 폭 = 2 × 반폭 = 48m
+   · 라운드 모서리 빠지는 면적 = (4 − π) R²   (모서리 4곳)
+   · 헤베 = 가로 × 세로 − (4 − π) R²
+   · 석분 물량 = 헤베 × 평균 높이(전) ÷ 100 (루베)
+   · 반입 물량 = 석분 물량 ÷ (1 − 다짐률)      ·  대수 = ⌈반입 물량 ÷ 적재량⌉
+   · 역산: 면적 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 높이 / 높이 = 대수 × 적재량 × (1 − 다짐률) × 100 ÷ 면적 */
+(function v1351Module() {
+  'use strict';
+
+  const q1 = (s, r) => (r || document).querySelector(s);
+  const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const N = (x) => {
+    const s = String(x === null || x === undefined ? '' : x).trim();
+    if (!s) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+  const R2 = (x) => Math.round(x * 100) / 100;
+  const FMT = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—'
+    : (Math.abs(x) < 1e-9 ? 0 : Number(x)).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
+  const K4 = 4 - Math.PI;
+  const OPEN_KEY = 'fm_v1351_card_open';
+  const SHAPES = [['rect', '직사각형'], ['rectR', '직사각형 라운드'], ['square', '정사각형'], ['squareR', '정사각형 라운드']];
+  const MODES = [['trucks', '면적+높이 → 대수'], ['area', '대수+높이 → 면적'], ['height', '면적+대수 → 높이']];
+  const FLAG = 'v1351';
+  const VER = '13.51';
+
+  const D = {
+    siteId: '', mode: 'trucks', h: '', slope: '', crown: true, useSlope: false,
+    shape: 'rect', l: '', w: '', r: '', lossOn: false, loss: 8, lossCustom: '',
+    load: '17', loadCustom: '', a: '', areaDirect: false, hi: '', tr: '', open: true, dirty: false,
+  };
+
+  try { const s = localStorage.getItem(OPEN_KEY); if (s !== null) D.open = s !== '0'; } catch (e) { /* ignore */ }
+
+  /* ---------------------------------------------------------------- 순수 계산 */
+  function isSq() { return D.shape === 'square' || D.shape === 'squareR'; }
+  function isRound() { return D.shape === 'rectR' || D.shape === 'squareR'; }
+  function cornerR() { const r = isRound() ? N(D.r) : null; return r !== null && r > 0 ? r : 0; }
+  /* R 은 짧은 변의 절반까지만 의미가 있다(그보다 크면 모서리가 서로 만난다) */
+  function effR(L, W) {
+    const r = cornerR();
+    if (!(r > 0)) return 0;
+    const l = L === undefined ? N(D.l) : L;
+    const w = W === undefined ? (isSq() ? N(D.l) : N(D.w)) : W;
+    const lim = (l !== null && l > 0 && w !== null && w > 0) ? Math.min(l, w) / 2 : Infinity;
+    return Math.min(r, lim);
+  }
+  function cornerM2(L, W) { const r = effR(L, W); return r > 0 ? K4 * r * r : 0; }
+  /* 지금 입력된 가로·세로(구배 폭을 쓰면 세로가 그 폭으로 정해진다) */
+  function dimsOf() {
+    const sw = D.useSlope ? slopeOf() : null;
+    if (isSq()) {
+      const s = sw ? R2(sw.full) : N(D.l);
+      if (s === null || s <= 0) return null;
+      return { l: s, w: s };
+    }
+    const l = N(D.l);
+    const w = sw ? R2(sw.full) : N(D.w);
+    if (l === null || l <= 0 || w === null || w <= 0) return null;
+    return { l, w };
+  }
+  function shapeAreaRaw() {
+    const d = dimsOf();
+    if (!d) return null;
+    const gross = d.l * d.w;
+    const corner = Math.min(cornerM2(d.l, d.w), gross);
+    return { gross, corner, net: Math.max(0, gross - corner) };
+  }
+  /* 반폭 = 높이(cm) ÷ 구배(%) — 24cm·1% → 24m, 양구배 전체 폭 48m */
+  function slopeOf() {
+    const h = N(D.h), p = N(D.slope);
+    if (h === null || h <= 0 || p === null || p <= 0) return null;
+    const half = h / p;
+    return { h, p, half, full: D.crown ? half * 2 : half };
+  }
+  function lossPct() {
+    if (!D.lossOn) return 0;
+    const q = N(D.loss);
+    return q === null ? 0 : Math.max(0, Math.min(45, q));
+  }
+  function loadValue() { const l = N(D.load); return l !== null && l > 0 ? l : 17; }
+
+  function compute() {
+    const r = lossPct() / 100;
+    const load = loadValue();
+    const sq = isSq();
+    const shrink = 1 - r;
+    const sw = D.useSlope ? slopeOf() : null;
+    const dim = dimsOf();
+    const sa = shapeAreaRaw();
+    let L = dim ? dim.l : null;
+    let W = dim ? dim.w : null;
+    let corner = sa ? sa.corner : 0;
+    let A = D.areaDirect && N(D.a) !== null && N(D.a) > 0 ? N(D.a) : (sa ? sa.net : null);
+    let H = N(D.hi);
+    let T = N(D.tr);
+    let note = '';
+    if (D.useSlope && !sw && (N(D.h) !== null || N(D.slope) !== null)) {
+      note = '구배 폭을 쓰려면 높이(cm)와 구배(%)를 넣으세요.';
+    }
+    if (D.mode === 'trucks') {
+      if (A === null || A <= 0) return { ok: false, why: D.useSlope && !sw ? '구배 폭을 쓰려면 높이(cm)와 구배(%)를 넣으세요.' : '면적(가로·세로 또는 면적)을 입력하세요.' };
+      if (H === null || H <= 0) return { ok: false, why: '평균 높이(전)를 입력하세요.' };
+      T = Math.ceil((A * H / 100) / shrink / load - 1e-9);
+    } else if (D.mode === 'area') {
+      if (H === null || H <= 0) return { ok: false, why: '평균 높이(전)를 입력하세요.' };
+      if (T === null || T <= 0) return { ok: false, why: '석분 대수를 입력하세요.' };
+      A = R2(T * load * shrink * 100 / H);
+      /* 역산 면적에 맞춰 가로·세로를 다시 맞춘다(모양 유지 · 구배 폭을 쓰면 세로가 그 폭) */
+      if (sq) { const s = R2(Math.sqrt(Math.max(0, A + corner))); L = s; W = s; }
+      else if (W !== null && W > 0) L = R2((A + corner) / W);
+      else if (L !== null && L > 0) W = R2((A + corner) / L);
+      else note = '가로·세로가 비어 있어 면적만 저장됩니다.';
+    } else {
+      if (A === null || A <= 0) return { ok: false, why: '면적을 입력하세요.' };
+      if (T === null || T <= 0) return { ok: false, why: '석분 대수를 입력하세요.' };
+      H = R2(T * load * shrink * 100 / A);
+    }
+    if (L !== null && W !== null) corner = Math.min(cornerM2(L, W), L * W);
+    const fin = A * H / 100;
+    const vin = shrink > 0 ? fin / shrink : fin;
+    return {
+      ok: true, A, H, T, L, W, corner, load, r, note, useSlope: !!sw,
+      fin, vin,
+      t17: Math.ceil(vin / 17 - 1e-9),
+      t15: Math.ceil(vin / 15 - 1e-9),
+      tl: Math.ceil(vin / load - 1e-9),
+      shapeArea: L !== null && W !== null ? Math.max(0, L * W - corner) : null,
+    };
+  }
+
+  /* ---------------------------------------------------------------- 상태 읽기 */
+  function currentV() {
+    try { if (window.__FM && __FM.vState) return __FM.vState(); } catch (e) { /* ignore */ }
+    const s = State.sites.get(String(State.activeSiteId));
+    return (s && s.calc && s.calc.v) || {};
+  }
+
+  function seed() {
+    const v = currentV() || {};
+    D.siteId = String(State.activeSiteId || '');
+    D.l = v.l === undefined || v.l === null ? '' : String(v.l);
+    D.w = v.w === undefined || v.w === null ? '' : String(v.w);
+    const known = ['rect', 'rectR', 'square', 'squareR'];
+    if (known.indexOf(v.shape) >= 0) D.shape = v.shape;
+    else {
+      const l = N(v.l), w = N(v.w);
+      D.shape = (l !== null && w !== null && Math.abs(l - w) < 0.01) ? 'square' : 'rect';
+    }
+    D.r = v.cornerR === undefined || v.cornerR === null ? '' : String(v.cornerR);
+    D.h = v.center === undefined || v.center === null ? '' : String(v.center);
+    D.slope = v.rate === undefined || v.rate === null ? '' : String(v.rate);
+    D.crown = String(v.slope || 'crown') !== 'single';
+    D.useSlope = !(N(v.l) !== null && N(v.l) > 0 && N(v.w) !== null && N(v.w) > 0);
+    let li = null;
+    try { li = window.__FM1347 && __FM1347.loss ? __FM1347.loss() : null; } catch (e) { li = null; }
+    D.lossOn = !!(li && li.explicit && li.pct > 0);
+    D.loss = D.lossOn ? Number(li.pct) : 8;
+    D.lossCustom = D.lossOn && [8, 10, 15].indexOf(Number(li.pct)) < 0 ? String(li.pct) : '';
+    const ld = N(v.load);
+    D.load = ld === 15 ? '15' : (ld === null || ld === 17 ? '17' : 'custom');
+    D.loadCustom = D.load === 'custom' ? String(ld) : '';
+    D.mode = 'trucks';
+    D.a = v.area === undefined || v.area === null ? '' : String(v.area);
+    D.areaDirect = false;
+    if (N(v.area) !== null && N(v.l) !== null && N(v.w) !== null
+      && Math.abs(N(v.area) - N(v.l) * N(v.w)) > 0.5) D.areaDirect = true;
+    D.hi = (v.thick !== undefined && String(v.thick).trim() !== '') ? String(v.thick)
+      : (v.center !== undefined && v.center !== null ? String(v.center) : '');
+    D.tr = v.cars === undefined || v.cars === null ? '' : String(v.cars);
+    D.dirty = false;
+  }
+
+  /* ---------------------------------------------------------------- HTML */
+  const esc1 = (x) => String(x === null || x === undefined ? '' : x)
+    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function slopeOut() {
+    const w = slopeOf();
+    if (!w) return '<span class="v1351-warn">높이(cm)와 구배(%)를 넣으면 폭이 계산됩니다.</span>';
+    return `반폭 <b>${FMT(w.half, 2)}m</b> · ${D.crown ? '양구배' : '단구배'} 전체 폭 <b>${FMT(w.full, 2)}m</b>` +
+      ` <span style="color:#7f948a">(${FMT(w.h, 2)}cm ÷ ${FMT(w.p, 2)}%${D.crown ? ' × 2' : ''})</span>`;
+  }
+
+  function shapeOut() {
+    const d = dimsOf();
+    const sw = D.useSlope ? slopeOf() : null;
+    const tail = D.useSlope
+      ? (sw ? ` · <b>구배 폭 ${FMT(sw.full, 2)}m</b>를 세로로 씁니다` : ' · 구배 폭을 쓰려면 높이·구배를 넣으세요')
+      : '';
+    if (!d) return `<span class="v1351-warn">가로·세로를 넣으면 헤베가 계산됩니다.</span>${tail}`;
+    const gross = d.l * d.w;
+    const corner = Math.min(cornerM2(d.l, d.w), gross);
+    let t = isSq() ? `한 변 ${FMT(d.l, 2)}m` : `가로 ${FMT(d.l, 2)}m · 세로 ${FMT(d.w, 2)}m`;
+    t += ` · 가로×세로 ${FMT(gross, 2)}㎡`;
+    if (isRound()) {
+      const R = effR(d.l, d.w);
+      t += ` · 라운드 4모서리 −${FMT(corner, 2)}㎡ <span style="color:#7f948a">((4−π)×${FMT(R, 2)}²)</span>`;
+      if (R < cornerR()) t += ` <span class="v1351-warn">R 은 짧은 변의 절반(${FMT(Math.min(d.l, d.w) / 2, 2)}m)까지</span>`;
+    }
+    t += ` → <b>헤베 ${FMT(gross - corner, 2)}㎡</b>`;
+    return t + tail;
+  }
+
+  function prevHTML(c) {
+    if (!c.ok) return `<div class="v1351-bad">${esc1(c.why)}</div>`;
+    const parts = [];
+    parts.push(`<div class="v1351-pm">
+      <div><small>헤베</small><b>${FMT(c.A, 2)}<em>㎡</em></b></div>
+      <div><small>평균 높이</small><b>${FMT(c.H, 2)}<em>전</em></b></div>
+      <div><small>석분 물량(다짐 후)</small><b>${FMT(c.fin, 2)}<em>루베</em></b></div>
+      <div><small>반입 물량(다짐 전)</small><b>${FMT(c.vin, 2)}<em>루베</em></b></div>
+      <div><small>17루베</small><b>${c.t17}<em>대</em></b></div>
+      <div><small>15루베</small><b>${c.t15}<em>대</em></b></div>
+    </div>`);
+    parts.push(`<div class="v1351-pline">가로 <b>${FMT(c.L, 2)}m</b> · 세로 <b>${FMT(c.W, 2)}m</b>` +
+      ` · 모양 <b>${esc1((SHAPES.find((s) => s[0] === D.shape) || SHAPES[0])[1])}</b>` +
+      (isRound() ? ` R ${FMT(cornerR(), 2)}m` : '') +
+      ` · 다짐 여유 <b>${D.lossOn ? FMT(lossPct(), 0) + '%' : '없음(0%)'}</b></div>`);
+    parts.push(`<div class="v1351-pline">지정 <b>${FMT(c.load, 2)}루베</b> → <b>${c.tl}대</b>` +
+      (c.note ? ` · <span class="v1351-warn">${esc1(c.note)}</span>` : '') + `</div>`);
+    return parts.join('');
+  }
+
+  function cardHTML() {
+    const c = compute();
+    const sq = isSq();
+    const round = isRound();
+    const swNow = D.useSlope ? slopeOf() : null;
+    const swFull = swNow ? R2(swNow.full) : null;
+    const lRo = sq && D.useSlope && !!swNow;
+    const wRo = !sq && D.useSlope && !!swNow;
+    const lVal = lRo ? (swFull === null ? '' : swFull) : D.l;
+    const wVal = wRo ? (swFull === null ? '' : swFull) : D.w;
+    const aVal = D.mode === 'area' ? (c.ok ? String(R2(c.A)) : '')
+      : (D.areaDirect ? D.a : (shapeAreaRaw() ? String(R2(shapeAreaRaw().net)) : ''));
+    const trVal = D.mode === 'trucks' ? (c.ok ? String(c.T) : '') : D.tr;
+    const hiVal = D.mode === 'height' ? (c.ok ? String(R2(c.H)) : '') : D.hi;
+    return `<div class="v1351-cardh">
+        <b>역산 · 모양 · 다짐률</b>
+        <small>${D.dirty ? '<span class="v1351-new">미적용 변경</span> · ' : ''}입력은 미리보기만 · 위 <b>적용</b>을 눌러야 저장·연동</small>
+        <button type="button" class="v1351-fold" data-${FLAG}="fold">${D.open ? '접기' : '펼치기'}</button>
+      </div>
+      <div class="v1351-b"${D.open ? '' : ' hidden'}>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>1. 높이 + 구배 → 폭</b><small>반폭 = 높이 ÷ 구배</small></div>
+          <div class="v1351-row c3">
+            <label class="v1351-f">높이(cm)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="h" value="${esc1(D.h)}" placeholder="24"></label>
+            <label class="v1351-f">구배(%)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="slope" value="${esc1(D.slope)}" placeholder="1"></label>
+            <div class="v1351-f"><span>구배 방향</span>
+              <div class="v1351-seg2">
+                <button type="button" data-${FLAG}="crown" data-v="crown" class="${D.crown ? 'on' : ''}" aria-pressed="${D.crown}">양구배</button>
+                <button type="button" data-${FLAG}="crown" data-v="single" class="${D.crown ? '' : 'on'}" aria-pressed="${!D.crown}">단구배</button>
+              </div>
+            </div>
+          </div>
+          <div class="v1351-out" id="v1351SlopeOut">${slopeOut()}</div>
+          <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="useSlope" ${D.useSlope ? 'checked' : ''}><span>이 폭을 세로로 쓰고 ④ 구배·센터(높이)도 함께 적용</span></label>
+        </div>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>2. 운동장 모양</b><small>정사각형은 가로 = 세로</small></div>
+          <div class="v1351-seg4">
+            ${SHAPES.map((s) => `<button type="button" data-${FLAG}="shape" data-v="${s[0]}" class="${D.shape === s[0] ? 'on' : ''}" aria-pressed="${D.shape === s[0]}">${s[1]}</button>`).join('')}
+          </div>
+          <div class="v1351-row ${round ? 'c3' : 'c2'}">
+            <label class="v1351-f">${sq ? '한 변(m)' : '가로(m)'}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="l" ${lRo ? `readonly value="${esc1(lVal)}"` : `value="${esc1(D.l)}"`} placeholder="0"></label>
+            ${sq ? '' : `<label class="v1351-f">세로(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="w" ${wRo ? `readonly value="${esc1(wVal)}"` : `value="${esc1(D.w)}"`} placeholder="0"></label>`}
+            ${round ? `<label class="v1351-f">모서리 R(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="r" value="${esc1(D.r)}" placeholder="0"></label>` : ''}
+          </div>
+          <div class="v1351-out" id="v1351ShapeOut">${shapeOut()}</div>
+        </div>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>3. 다짐 여유</b><small>기본 없음(0%) · 반입 = 설계 ÷ (1 − 다짐률)</small></div>
+          <label class="v1351-chk"><input type="checkbox" data-${FLAG}f="lossOn" ${D.lossOn ? 'checked' : ''}><span>다짐 여유 사용</span></label>
+          <div class="v1351-chiprow ${D.lossOn ? '' : 'off'}" style="margin-top:6px">
+            ${[8, 10, 15].map((q) => `<button type="button" data-${FLAG}="loss" data-v="${q}" class="${D.lossOn && Number(D.loss) === q ? 'on' : ''}" aria-pressed="${D.lossOn && Number(D.loss) === q}">${q}%</button>`).join('')}
+            <label class="v1351-f v1351-inline">직접(%)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="lossCustom" value="${esc1(D.lossCustom)}" placeholder="—"></label>
+          </div>
+        </div>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>4. 적재량</b><small>트럭 한 대 루베</small></div>
+          <div class="v1351-chiprow">
+            <button type="button" data-${FLAG}="load" data-v="17" class="${D.load === '17' ? 'on' : ''}" aria-pressed="${D.load === '17'}">17루베</button>
+            <button type="button" data-${FLAG}="load" data-v="15" class="${D.load === '15' ? 'on' : ''}" aria-pressed="${D.load === '15'}">15루베</button>
+            <label class="v1351-f v1351-inline">지정<input type="number" inputmode="decimal" step="any" data-${FLAG}f="loadCustom" value="${esc1(D.loadCustom)}" placeholder="—"></label>
+          </div>
+        </div>
+        <div class="v1351-sec">
+          <div class="v1351-sh"><b>5. 역산 방법</b><small>세 값 중 둘을 넣으면 나머지가 계산됩니다</small></div>
+          <div class="v1351-seg3">
+            ${MODES.map((m) => `<button type="button" data-${FLAG}="mode" data-v="${m[0]}" class="${D.mode === m[0] ? 'on' : ''}" aria-pressed="${D.mode === m[0]}">${m[1]}</button>`).join('')}
+          </div>
+          <div class="v1351-row c3">
+            <label class="v1351-f">면적(㎡)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="a" value="${esc1(aVal)}" ${D.mode === 'area' ? 'readonly' : ''} placeholder="0"></label>
+            <label class="v1351-f">평균 높이(전)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="hi" value="${esc1(hiVal)}" ${D.mode === 'height' ? 'readonly' : ''} placeholder="0"></label>
+            <label class="v1351-f">석분 대수(대)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="tr" value="${esc1(trVal)}" ${D.mode === 'trucks' ? 'readonly' : ''} placeholder="0"></label>
+          </div>
+          ${D.areaDirect && D.mode !== 'area' ? `<p class="v1351-src">면적 직접 입력 중 · <button type="button" data-${FLAG}="areaAuto">가로×세로 값으로</button></p>` : ''}
+        </div>
+        <div class="v1351-prev" id="v1351Prev">${prevHTML(c)}</div>
+      </div>`;
+  }
+
+  function barHTML(c) {
+    const c2 = c || compute();
+    const txt = c2.ok
+      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 평균 ${FMT(c2.H, 2)}전 · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
+      : `<span class="v1351-new">${esc1(c2.why)}</span>`;
+    return `${D.dirty ? '<i class="v1351-dot" aria-hidden="true"></i>' : ''}` +
+      `<span class="v1351-sum">${D.dirty ? '<span class="v1351-new">미적용</span> · ' : ''}${txt}</span>` +
+      `<button type="button" class="v1351-go" data-${FLAG}="apply"${c2.ok ? '' : ' disabled'}>적용</button>`;
+  }
+
+  /* ---------------------------------------------------------------- 그리기 */
+  function measure() {
+    try {
+      const head = q1('#screen-calc .calc-head');
+      const bar = q1('#v1351Bar');
+      const calc = q1('#screen-calc');
+      if (!head || !calc || calc.hidden) return;
+      const hh = Math.round(head.getBoundingClientRect().height) || 0;
+      const bh = bar && !bar.hidden ? Math.round(bar.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--v1351-head', hh + 'px');
+      document.documentElement.style.setProperty('--v1351-barh', bh + 'px');
+    } catch (e) { /* ignore */ }
+  }
+
+  function paintBar(c) {
+    const bar = q1('#v1351Bar');
+    if (!bar) return;
+    const cc = c || compute();
+    bar.hidden = false;
+    bar.classList.toggle('dirty', D.dirty);
+    bar.classList.toggle('calm', !D.dirty);
+    bar.innerHTML = barHTML(cc);
+    measure();
+  }
+
+  function paint() {
+    const card = q1('#v1351Card');
+    const bar = q1('#v1351Bar');
+    if (!card || !bar) return;
+    if (D.siteId !== String(State.activeSiteId || '')) seed();
+    card.hidden = false;
+    bar.hidden = false;
+    card.innerHTML = cardHTML();
+    paintBar();
+    measure();
+  }
+
+  /* 입력 중에는 카드 전체를 다시 그리지 않는다(포커스 유지) — 계산 결과 칸만 갱신 */
+  function paintOut() {
+    const c = compute();
+    const setVal = (k, val) => {
+      const el = q1('#v1351Card [data-' + FLAG + 'f="' + k + '"]');
+      if (!el || el === document.activeElement) return;
+      const next = String(val);
+      if (el.value !== next) el.value = next;
+    };
+    const sa = shapeAreaRaw();
+    const swNow = D.useSlope ? slopeOf() : null;
+    if (D.useSlope && swNow) {
+      if (isSq()) setVal('l', R2(swNow.full));
+      else setVal('w', R2(swNow.full));
+    }
+    if (D.mode === 'area') setVal('a', c.ok ? R2(c.A) : '');
+    else if (!D.areaDirect) setVal('a', sa ? R2(sa.net) : '');
+    if (D.mode === 'trucks') setVal('tr', c.ok ? c.T : '');
+    if (D.mode === 'height') setVal('hi', c.ok ? R2(c.H) : '');
+    const so = q1('#v1351SlopeOut'); if (so) so.innerHTML = slopeOut();
+    const ho = q1('#v1351ShapeOut'); if (ho) ho.innerHTML = shapeOut();
+    const pv = q1('#v1351Prev'); if (pv) pv.innerHTML = prevHTML(c);
+    paintBar(c);
+  }
+
+  /* ---------------------------------------------------------------- 적용 */
+  function apply() {
+    const c = compute();
+    if (!c.ok) { try { toast(c.why, true); } catch (e) { /* ignore */ } return false; }
+    if (!window.__FM || typeof __FM.applyVals !== 'function') {
+      try { toast('계산기를 불러오지 못했습니다. 화면을 새로고침해 주세요.', true); } catch (e) { /* ignore */ }
+      return false;
+    }
+    const vals = {};
+    if (c.L !== null && c.L > 0) vals.l = String(R2(c.L));
+    if (c.W !== null && c.W > 0) vals.w = String(R2(c.W));
+    vals.area = String(R2(c.A));
+    const dimArea = c.L !== null && c.W !== null && c.L > 0 && c.W > 0 ? Math.max(0, c.L * c.W - cornerM2()) : null;
+    vals.areaManual = (dimArea !== null && Math.abs(dimArea - c.A) <= 0.5) ? 'no' : 'yes';
+    vals.shape = D.shape;
+    vals.cornerR = isRound() ? String(cornerR()) : '';
+    vals.dustLoss = String(lossPct());
+    vals.thick = String(R2(c.H));
+    vals.cars = String(c.T);
+    vals.load = String(c.load);
+    /* 카드에서 넣은 대수를 그대로 쓰도록 ②는 수동 입력으로 둔다(②의 '자동 계산값 넣기'로 되돌릴 수 있음) */
+    vals.volAuto = 'manual';
+    if (D.useSlope) {
+      const h = N(D.h), p = N(D.slope);
+      if (h !== null && h > 0) { vals.center = String(R2(h)); vals.si = 'percent'; }
+      if (p !== null && p > 0) vals.rate = String(R2(p));
+    }
+    try {
+      __FM.applyVals(vals);
+      __FM.applyQuant();
+    } catch (e) {
+      console.error('[FM] v1351 apply', e);
+      try { toast('적용 중 문제가 생겼습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.', true); } catch (e2) { /* ignore */ }
+      return false;
+    }
+    D.dirty = false;
+    D.a = String(R2(c.A));
+    if (D.mode === 'area') D.areaDirect = true;
+    if (D.mode === 'trucks') D.tr = String(c.T);
+    if (D.mode === 'height') D.hi = String(R2(c.H));
+    paint();
+    try {
+      toast(`적용 완료 · ${FMT(c.A, 2)}㎡ · 평균 ${FMT(c.H, 2)}전 · ${FMT(c.load, 2)}루베 ${c.tl}대 (②④⑥⑧에 반영)`);
+    } catch (e) { /* ignore */ }
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- 뒤로 가기 */
+  function back() {
+    try { if (typeof sheetStack !== 'undefined' && sheetStack.length) { closeAllSheets(); return true; } } catch (e) { /* ignore */ }
+    try { if (window.__FM && __FM.isOpen && __FM.isOpen()) { __FM.closePopup(); return true; } } catch (e) { /* ignore */ }
+    const scr = State.screen;
+    if (!scr || scr === 'home') return false;
+    if (scr === 'split') {
+      const b = document.querySelector('[data-v1330-home]');
+      if (b) { b.click(); return true; }
+    }
+    go('home');
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- 이벤트 */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const b = t.closest('[data-' + FLAG + ']');
+    if (!b) return;
+    const act = b.getAttribute('data-' + FLAG);
+    if (act === 'apply') { e.preventDefault(); apply(); return; }
+    if (act === 'fold') {
+      e.preventDefault();
+      D.open = !D.open;
+      try { localStorage.setItem(OPEN_KEY, D.open ? '1' : '0'); } catch (err) { /* ignore */ }
+      paint();
+      return;
+    }
+    if (act === 'shape') {
+      e.preventDefault();
+      D.shape = b.getAttribute('data-v');
+      if (isSq() && N(D.l) !== null) D.w = D.l;
+      D.areaDirect = false;
+      D.dirty = true;
+      paint();
+      return;
+    }
+    if (act === 'crown') { e.preventDefault(); D.crown = b.getAttribute('data-v') === 'crown'; D.dirty = true; paint(); return; }
+    if (act === 'loss') {
+      e.preventDefault();
+      D.loss = Number(b.getAttribute('data-v'));
+      D.lossOn = true;
+      D.lossCustom = '';
+      D.dirty = true;
+      paint();
+      return;
+    }
+    if (act === 'load') { e.preventDefault(); D.load = b.getAttribute('data-v'); D.loadCustom = ''; D.dirty = true; paint(); return; }
+    if (act === 'mode') { e.preventDefault(); D.mode = b.getAttribute('data-v'); D.dirty = true; paint(); return; }
+    if (act === 'areaAuto') { e.preventDefault(); D.areaDirect = false; D.dirty = true; paintOut(); return; }
+  }, true);
+
+  function onField(el) {
+    const k = el.getAttribute('data-' + FLAG + 'f');
+    if (!k) return false;
+    if (k === 'lossOn') { D.lossOn = !!el.checked; if (D.lossOn && N(D.loss) === null) D.loss = 8; }
+    else if (k === 'useSlope') { D.useSlope = !!el.checked; }
+    else if (k === 'lossCustom') {
+      D.lossCustom = el.value;
+      const q = N(el.value);
+      if (q !== null) { D.loss = Math.max(0, Math.min(45, q)); D.lossOn = true; }
+    } else if (k === 'loadCustom') {
+      D.loadCustom = el.value;
+      const q = N(el.value);
+      if (q !== null && q > 0) D.load = 'custom';
+    } else if (k === 'l') {
+      D.l = el.value;
+      if (isSq()) D.w = el.value;
+      if (!D.areaDirect && D.mode !== 'area') D.a = '';
+    } else if (k === 'a') { D.a = el.value; D.areaDirect = true; }
+    else { D[k] = el.value; }
+    D.dirty = true;
+    return true;
+  }
+
+  const onInput = (e) => {
+    const t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (!onField(t)) return;
+    paintOut();
+  };
+  document.addEventListener('input', onInput, true);
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (t.type !== 'checkbox' && t.tagName !== 'SELECT') return;
+    if (!onField(t)) return;
+    paint();
+  }, true);
+
+  window.addEventListener('resize', () => { try { measure(); } catch (e) { /* ignore */ } });
+  window.addEventListener('orientationchange', () => setTimeout(() => { try { measure(); } catch (e) { /* ignore */ } }, 260));
+
+  /* ---------------------------------------------------------------- 왼쪽 가장자리 스와이프 뒤로
+     · 시작점 x < 24px, 오른쪽으로 60px 이상, 가로 우세일 때만
+     · ⑥ 덴바 점·④ 구배 손잡이·⑧ 3D 캔버스·현장/일지 카드 스와이프 위에서는 동작하지 않는다 */
+  const EDGE = 24;
+  const MIN_DX = 60;
+  const BLOCK = 'input,textarea,select,canvas,svg,#v131svg,#map,[data-drag],[data-point],[contenteditable="true"],'
+    + '.site-card,.day-site,.log-item,.v1346-row,.v1351-card,.v1351-bar';
+  let sw = null;
+  document.addEventListener('touchstart', (e) => {
+    sw = null;
+    if (!e.touches || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (!t || t.clientX > EDGE) return;
+    if (e.target && e.target.closest && e.target.closest(BLOCK)) return;
+    if (document.documentElement.classList.contains('v1327-dragging')) return;
+    sw = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!sw) return;
+    const t = e.touches && e.touches[0];
+    if (!t) { sw = null; return; }
+    const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (dy > 36 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    const s = sw;
+    sw = null;
+    if (!s) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (dx >= MIN_DX && dx >= Math.abs(dy) * 1.4) back();
+  }, { passive: true });
+
+  /* ---------------------------------------------------------------- 테스트용 API */
+  window.__FM1351 = {
+    version: VER,
+    state() { return JSON.parse(JSON.stringify(D)); },
+    preview() { return compute(); },
+    apply() { return apply(); },
+    back() { return back(); },
+    seed() { seed(); paint(); return D.siteId; },
+    paint() { paint(); return true; },
+    reload() { seed(); paint(); return true; },
+    setDraft(o) {
+      if (o && typeof o === 'object') {
+        Object.keys(o).forEach((k) => { if (k in D) D[k] = o[k]; });
+        D.dirty = true;
+      }
+      paint();
+      return JSON.parse(JSON.stringify(D));
+    },
+    open(v) {
+      D.open = v !== false;
+      try { localStorage.setItem(OPEN_KEY, D.open ? '1' : '0'); } catch (e) { /* ignore */ }
+      paint();
+    },
+    barText() { const b = q1('#v1351Bar'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    cardText() { const b = q1('#v1351Card'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    barRect() { const b = q1('#v1351Bar'); return b ? b.getBoundingClientRect().toJSON() : null; },
+    headRect() { const b = q1('#screen-calc .calc-head'); return b ? b.getBoundingClientRect().toJSON() : null; },
+    stickyTop() {
+      const el = q1('#screen-' + (State.screen || 'home') + ' .screen-head')
+        || q1('#screen-calc .calc-head') || null;
+      return el ? el.getBoundingClientRect().top : null;
+    },
+    math: {
+      slope(h, p, crown) {
+        const a = N(h), b = N(p);
+        if (a === null || b === null || a <= 0 || b <= 0) return null;
+        const half = a / b;
+        return { half, full: crown === false ? half : half * 2 };
+      },
+      corner(r) { const x = N(r); return x !== null && x > 0 ? K4 * x * x : 0; },
+      area(l, w, r, room) {
+        const a = N(l), b = N(w);
+        if (a === null || b === null) return null;
+        const corner = N(r) !== null && N(r) > 0 ? K4 * N(r) * N(r) : 0;
+        return { gross: a * b, corner, net: Math.max(0, a * b - corner) };
+      },
+      trucks(area, h, loss, load) {
+        const A = N(area), H = N(h), L = N(load);
+        if (A === null || H === null || L === null || L <= 0) return null;
+        const r = Math.max(0, Math.min(45, N(loss) || 0)) / 100;
+        const fin = A * H / 100;
+        const vin = fin / (1 - r);
+        return { fin, vin, trucks: Math.ceil(vin / L - 1e-9) };
+      },
+      reverseArea(trucks, h, loss, load) {
+        const T = N(trucks), H = N(h), L = N(load);
+        if (T === null || H === null || L === null || H <= 0) return null;
+        const r = Math.max(0, Math.min(45, N(loss) || 0)) / 100;
+        return T * L * (1 - r) * 100 / H;
+      },
+      reverseHeight(area, trucks, loss, load) {
+        const A = N(area), T = N(trucks), L = N(load);
+        if (A === null || T === null || L === null || A <= 0) return null;
+        const r = Math.max(0, Math.min(45, N(loss) || 0)) / 100;
+        return T * L * (1 - r) * 100 / A;
+      },
+    },
+  };
 })();
 
 /* ---------------------------------------------------------------- start */
