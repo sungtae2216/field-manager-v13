@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.60</title>
+<title>운동장 종합관리 V13.61</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2784,6 +2784,72 @@ html[data-fm-embed="1"] .popup{max-width:340px}
   #app.calc .v1360-seg button{padding:2px 8px}
   #app.calc .v1360-add{font-size:16px}
 }
+/* ---------- V13.61 ② 운동장 표면도(반입 위치) + ④ 짧은쪽·긴쪽 독립 + [전체 적용] ----------
+   #app.calc 를 붙인 이유: 기본 규칙(#app.calc button / #app.calc input)이
+   min-height·배경·테두리를 지정해 단순 클래스 선택자로는 덮이지 않는다. */
+
+/* ===== ② 반입 기록 열기/닫기 (기본 닫힘) ===== */
+#app.calc .v1360-listhd{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:7px 0 0;padding:2px 9px;border:1px dashed var(--border);border-radius:9px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:800;text-align:left}
+#app.calc .v1360-listhd .n{flex:1 1 auto;min-width:0;font-variant-numeric:tabular-nums}
+#app.calc .v1360-listhd .t{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted)}
+#app.calc .v1360-lstw{margin:5px 0 0}
+
+/* ===== ② 운동장 표면도 ===== */
+#app.calc .v1361{margin:9px 0 0;border:1px solid var(--border);border-radius:13px;background:var(--paper);overflow:hidden}
+#app.calc .v1361-hd{display:flex;align-items:center;gap:7px;width:100%;min-height:50px;padding:8px 11px;border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:850;letter-spacing:-.01em;text-align:left}
+#app.calc .v1361-hd .ic{flex:0 0 auto;font-size:16px;line-height:1}
+#app.calc .v1361-hd .tt{flex:1 1 auto;min-width:0}
+#app.calc .v1361-hd .bg{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+#app.calc .v1361-hd .cv{flex:0 0 auto;font-size:11px;color:var(--muted)}
+#app.calc .v1361-bd{padding:0 11px 11px;border-top:1px solid var(--border)}
+#app.calc .v1361-canvas{position:relative;margin:9px 0 0;padding:2px;border:1px solid var(--border);border-radius:11px;background:var(--soft)}
+#app.calc .v1361-canvas svg{display:block;width:100%;height:auto;overflow:visible}
+#app.calc .v1361-canvas.on{border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb, var(--green) 26%, transparent)}
+#app.calc .v1361 canvas, /* 방어: 캔버스로 바뀌어도 스크롤을 잡는다 */
+#app.calc .v1361-canvas.on svg{touch-action:none;-webkit-user-select:none;user-select:none}
+#app.calc .v1361-g rect.c{fill:transparent;stroke:var(--border);stroke-width:.4;vector-effect:non-scaling-stroke}
+#app.calc .v1361-g rect.c.out{fill:transparent;stroke:transparent}
+#app.calc .v1361-g rect.c.on{fill:var(--warn);fill-opacity:.82;stroke:var(--warn);stroke-opacity:.9;stroke-width:.5}
+#app.calc .v1361-outline{fill:none;stroke:var(--border-strong,#94a3b8);stroke-width:1.2;vector-effect:non-scaling-stroke}
+#app.calc .v1361-dim line{stroke:var(--muted);stroke-width:.7;vector-effect:non-scaling-stroke}
+#app.calc .v1361-dim text{fill:var(--muted);font-size:9px;font-weight:800;font-variant-numeric:tabular-nums}
+#app.calc .v1361-ctr{fill:var(--blue);stroke:var(--paper);stroke-width:1}
+#app.calc .v1361-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:8px 0 0}
+#app.calc .v1361-st{min-width:0;padding:6px 7px;border:1px solid var(--border);border-radius:10px;background:var(--soft)}
+#app.calc .v1361-st small{display:block;font-size:9.5px;font-weight:750;color:var(--muted);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.calc .v1361-st b{display:block;margin-top:1px;font-size:17px;font-weight:900;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+#app.calc .v1361-st i{display:block;font-style:normal;font-size:10px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}
+#app.calc .v1361-track{height:8px;margin:7px 0 0;border-radius:999px;border:1px solid var(--border);background:var(--soft);overflow:hidden}
+#app.calc .v1361-track i{display:block;height:100%;border-radius:999px;background:var(--green)}
+#app.calc .v1361-track.over i{background:var(--red,#e5484d)}
+#app.calc .v1361-note{margin:6px 0 0;font-size:11px;font-weight:700;line-height:1.45;color:var(--muted)}
+#app.calc .v1361-note b{color:var(--ink)}
+#app.calc .v1361-note.warn{color:var(--warn)}
+#app.calc .v1361-btns{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}
+#app.calc .v1361-btns button{flex:1 1 auto;min-height:44px;padding:3px 8px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--ink);font-size:12px;font-weight:850;white-space:nowrap}
+#app.calc .v1361-btns button.on{background:var(--green);border-color:var(--green);color:var(--green-ink,#052014)}
+#app.calc .v1361-btns button[data-v1361-act="check"]{flex:1 1 100%;min-height:50px;font-size:14px;border-style:dashed;border-color:var(--green);color:var(--fm-accent-dark,var(--green));background:transparent}
+#app.calc .v1361-btns button[data-v1361-act="check"].on{background:var(--green);border-style:solid;color:var(--green-ink,#052014)}
+#app.calc .v1361-hint{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+#app.calc .v1361-nowrap{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+#app.calc .v1361-nowrap b{color:var(--ink)}
+@media(max-width:360px){
+  #app.calc .v1361-st b{font-size:15px}
+  #app.calc .v1361-btns button{font-size:11px}
+}
+
+/* ===== ④ 적용 바 ===== */
+#app.calc .v1361-apply{margin:0 0 9px;padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
+#app.calc .v1361-apply.on{border-color:var(--green);background:color-mix(in srgb, var(--green) 9%, var(--soft))}
+#app.calc .v1361-ah{display:flex;align-items:center;gap:7px}
+#app.calc .v1361-ah b{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:850;color:var(--ink);letter-spacing:-.01em}
+#app.calc .v1361-ah .st{flex:0 0 auto;font-size:10.5px;font-weight:850;color:var(--warn);white-space:nowrap}
+#app.calc .v1361-as{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+#app.calc .v1361-as b{color:var(--ink)}
+#app.calc .v1361-ab{display:flex;gap:5px;margin:8px 0 0}
+#app.calc .v1361-ab button{min-height:44px;padding:3px 8px;border-radius:10px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:850;white-space:nowrap}
+#app.calc .v1361-ab .v1361-all{flex:1 1 auto;background:var(--green);border-color:var(--green);color:var(--green-ink,#052014);font-size:14px;font-weight:900}
+#app.calc .v1361-ab button.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 /* ---------- V13.59 🔔 공지함 — 직접 공지·메모 · 상단 고정 · 수정·삭제 · 공지 달력 ---------- */
 .v1359-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px}
 .v1359-seg{display:flex;gap:3px;margin-left:auto;background:var(--soft);border-radius:999px;padding:3px;border:1px solid var(--border)}
@@ -8977,7 +9043,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.60</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.61</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -18886,10 +18952,11 @@ function v1310MainInner() {
       <div><b>골재 ${M.res.total.zones}구역 ${F(M.res.total.applyQ, 1)}루베</b><small>${M.res.zones.map((z) => z.id + ' ' + F(z.avgAfter, 1) + '전').join(' · ')}</small></div>
       <div><b>석분 −${F(M.saved, 1)}루베</b><small>절감 ${F(M.savedRate, 1)}% · ${M.savedCars ?? '—'}대</small></div>
     </div>` : '';
-  return `<div class="row v138-head"><h3>석분 물량 · 차량</h3>${chips}</div>
+  return `${(window.__FM1360 ? __FM1360.html() : '')}
+      ${(window.__FM1361 ? __FM1361.html() : '')}
+      <div class="row v138-head"><h3>석분 물량 · 차량</h3>${chips}</div>
       ${v1310MainBlockHTML()}
       ${applied}
-      ${(window.__FM1360 ? __FM1360.html() : '')}
       <button type="button" class="v138-open${open ? ' open' : ''}" data-action="v138-open" aria-expanded="${open}">${open ? '－ 골재 추가 시공 설정 접기' : '＋ 골재 추가 시공 설정'}</button>
       ${open ? v138InlineHTML() : ''}
       <p class="v138-hint">포설 범위·두께·차량을 평면도에서 잡고 [골재 설정 적용]을 눌러야 ③④⑥⑦⑧에 반영됩니다.</p>
@@ -18904,6 +18971,8 @@ window.FM1360Host = {
   aggInfo: () => v1310AggInfo(),
   loss: () => v1347LossInfo(),
   truck: (q, load) => v1310Truck(q, load),
+  /* V13.61: 표면도(가로·세로 m·모양)가 지금 현장 규격을 그대로 그린다 */
+  geo: () => { const g = geo(); return { L: g.L, W: g.W, rotate: !!g.rotate }; },
 };
 v138MainInner = v1310MainInner;
 
@@ -26775,6 +26844,146 @@ window.__FM1356 = {
 /* 첫 화면이 ④면 미리 저장값을 잡아 둔다 */
 try { if (tab === 'slope') v1356CaptureBase(); } catch (e) { /* ignore */ }
 
+/* ④ 확인용 토스트 — 이 블록(계산기 코어)에는 toast 가 없어 셸 블록에 다리를 걸어 둔 것을 쓴다 */
+function v1361Toast(m) {
+  try { if (typeof window.__FM1361Toast === 'function') { window.__FM1361Toast(m); } } catch (e) { /* ignore */ }
+}
+
+/* ===================== V13.61 ④ 구배·센터 — 짧은쪽·긴쪽 독립 + [전체 적용] =====================
+   원인(2026-12-16, 재현 확인):
+    · v1355SetV / v1355SetM 이 [동일 구배]가 켜져 있으면 v1355CopyAll(k) 로 중간점 보정 d·거리 m 을
+      네 방향(하단·상단·왼쪽·오른쪽) 모두에 복사했다. 그래서 짧은쪽에 13.5를 넣으면 긴쪽 입력창이
+      8.3처럼 다른 숫자로 바뀌고, 이어서 긴쪽에 숫자를 넣으면 짧은쪽이 다시 덮여 '리셋'으로 보였다.
+      (짧은쪽 축은 폭 75.2m, 긴쪽 축은 118.5m 라 같은 보정 d 라도 곡선 높이가 다르다.)
+    · v1355SyncInputs 는 포커스가 없는 칸을 곡선 값으로 다시 써 넣으므로, 다른 칸을 누르는 순간
+      그 축의 값이 덮여 보였다.
+   고침:
+    · 중간점 보정은 같은 축 안에서만 복사한다(하단↔상단, 왼쪽↔오른쪽). 짧은쪽과 긴쪽은 서로 얽히지 않는다.
+    · [전체 적용] 을 ④ 맨 위에 두어 짧은쪽·긴쪽·센터를 한 번에 확정 저장한다(②⑥⑧ 동시 반영).
+    · 적용하지 않고 나가면 v1356Base(마지막 적용값)로 되돌린다 — V13.56 그대로. */
+
+/* ④를 떠날 때 v1356End 가 v 를 저장값으로 되돌리는데, 그 순간 화면에서 사라지는 입력칸의
+   change 이벤트가 미적용 값을 다시 v 에 덮어써 '적용하지 않고 나가도 그대로 남는' 문제가 있었다.
+   ④ 편집 중(v1356Base 있음)일 때만 입력을 받는다. */
+const v1361TypePrev = v1355Type;
+v1355Type = function () {
+  if (!v1356Base) return undefined;
+  return v1361TypePrev.apply(this, arguments);
+};
+
+/* 같은 축에만 중간점 보정을 복사한다 */
+v1355CopyAll = function (k) {
+  const bag = v1355Bag();
+  const rec = bag[k];
+  if (!rec) return;
+  const same = (k === 'bottom' || k === 'top') ? ['bottom', 'top'] : ['left', 'right'];
+  same.forEach((q) => { if (q !== k) bag[q] = { m: rec.m, d: rec.d }; });
+};
+
+function v1361ApplyAll() {
+  const b = v1356Base || v1356CaptureBase();
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  v1356Fields().forEach((k) => { b[k] = v[k]; });
+  b.si = si;
+  b.slopeSym = v.slopeSym;
+  V1353_DIRS.forEach((k) => {
+    b.sideByDir[k] = (v.sideByDir || {})[k];
+    b.insetByDir[k] = (v.insetByDir || {})[k];
+    const r = (v.midByDir || {})[k];
+    if (r === undefined) delete b.midByDir[k]; else b.midByDir[k] = v1356Clone(r);
+  });
+  try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  try { persist(); } catch (e) { /* ignore */ }
+  try {
+    if (tab === 'view3d') {
+      if (typeof v137RefreshLive === 'function') v137RefreshLive();
+      if (typeof v137Paint === 'function') v137Paint();
+    }
+  } catch (e) { /* ignore */ }
+  try { v1355SyncInputs(); } catch (e) { /* ignore */ }
+  try { v1356Badge(); } catch (e) { /* ignore */ }
+  try {
+    const m = v1355MidInfo('bottom');
+    v1361Toast(`④ 전체 적용 · 센터 ${F(v1353Num(v.center), 1)}전 · 짧은쪽 ${F(m.v, 1)}전 → ②⑥⑧에 저장했습니다`);
+  } catch (e) { /* ignore */ }
+  return true;
+}
+
+function v1361BarHTML() {
+  const d = v1356Dirty();
+  const s = v1356AxisDirty('short');
+  const l = v1356AxisDirty('long');
+  return `<div class="v1361-apply${d ? ' on' : ''}" data-v1361a>
+    <div class="v1361-ah"><b>④ 미세조정 적용</b><span class="st" data-v1361a-st${d ? '' : ' hidden'}>● 미적용 변경사항</span></div>
+    <p class="v1361-as">짧은쪽과 긴쪽은 <b>따로</b> 조정됩니다(한쪽 숫자를 넣어도 다른 쪽은 그대로). 숫자를 바꾸면 <b>미리보기</b>만 되고, <b>[전체 적용]</b>을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 저장됩니다. 적용하지 않고 나가면 마지막에 적용한 값으로 돌아갑니다.</p>
+    <div class="v1361-ab">
+      <button type="button" class="v1361-all" data-v1361a-act="all">전체 적용</button>
+      <button type="button" class="${s ? 'on' : ''}" data-v1361a-act="short">짧은쪽</button>
+      <button type="button" class="${l ? 'on' : ''}" data-v1361a-act="long">긴쪽</button>
+    </div>
+  </div>`;
+}
+function v1361PaintBar() {
+  const el = document.querySelector('[data-v1361a]');
+  if (!el) return;
+  const d = v1356Dirty();
+  el.classList.toggle('on', d);
+  const st = el.querySelector('[data-v1361a-st]');
+  if (st) st.hidden = !d;
+  const bs = el.querySelector('[data-v1361a-act="short"]');
+  if (bs) bs.classList.toggle('on', v1356AxisDirty('short'));
+  const bl = el.querySelector('[data-v1361a-act="long"]');
+  if (bl) bl.classList.toggle('on', v1356AxisDirty('long'));
+}
+/* 값이 바뀔 때마다 배지도 함께 갱신한다 */
+const v1361BadgePrev = v1356Badge;
+v1356Badge = function () {
+  const r = v1361BadgePrev.apply(this, arguments);
+  try { v1361PaintBar(); } catch (e) { /* ignore */ }
+  return r;
+};
+/* ④ 패널 맨 위에 적용 바를 붙인다 */
+const v1361SlopePrev = v131PanelSlope;
+v131PanelSlope = function () {
+  const h = v1361SlopePrev.apply(this, arguments);
+  let bar = '';
+  try { bar = v1361BarHTML(); } catch (e) { bar = ''; }
+  return bar ? bar + h : h;
+};
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-v1361a-act]') : null;
+  if (!b) return;
+  e.preventDefault();
+  const act = b.getAttribute('data-v1361a-act');
+  if (act === 'all') { v1361ApplyAll(); return; }
+  if (act === 'short' || act === 'long') { try { v1356Apply(act); } catch (err) { /* ignore */ } try { v1361PaintBar(); } catch (err) { /* ignore */ } }
+});
+
+/* ④ 확인용 API */
+window.__FM1361A = {
+  version: '13.61',
+  barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+  dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
+  axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
+  applyAll: () => { try { return v1361ApplyAll(); } catch (e) { return false; } },
+  apply: (a) => { try { return v1356Apply(a); } catch (e) { return false; } },
+  inputs: () => {
+    const out = {};
+    document.querySelectorAll('[data-v1356box]').forEach((box) => {
+      box.querySelectorAll('[data-v1355]').forEach((el) => { out[box.dataset.v1356box + '/' + el.dataset.v1355] = el.value; });
+    });
+    return out;
+  },
+  mid: (k) => { try { const i = v1355MidInfo(k); return { m: i.m, v: i.v, d: v1355MidD(k) }; } catch (e) { return null; } },
+  saved: () => {
+    try {
+      const s = window.__FM && window.__FM.snapshot ? window.__FM.snapshot() : null;
+      return s && s.v ? { center: s.v.center, midByDir: s.v.midByDir || null } : null;
+    } catch (e) { return null; }
+  },
+};
+
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
 })();
@@ -30265,7 +30474,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.60</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.61</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30305,7 +30514,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.60</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.61</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -33478,6 +33687,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.61', d: '2026-12-16', t: '🏟️ ② 물량·차량에 「운동장 표면도 · 반입 위치」 · ④ 짧은쪽·긴쪽 따로 조정 · [전체 적용]',
+      li: ['계산기 **② 물량·차량** 맨 위로 **[🚛 반입 차량 대수 체크]** 를 올렸습니다(누르면 펼침). 자재별 반입 기록은 **[📋 반입 기록 N건]** 을 눌러야 펼쳐집니다 — 기본은 접힘입니다',
+        '② 물량·차량에 **[🏟️ 운동장 표면도 · 반입 위치]** — 현장 가로·세로(m)와 모양 그대로 표면도를 그리고 위·옆에 **미터(m) 치수**를 답니다',
+        '예정 대수를 넣으면 **진행 N% (8/20대) · 남음 M% (12대)** 와 칠한 면적(%)이 함께 나오고, 표면도가 차량 진행률만큼 **색으로 채워집니다**',
+        '**[✏️ 위치 체크하기]** 를 누르고 표면도를 손가락으로 문지르면 석분이 들어간 자리가 칠해집니다 — **[🧽 지우기]**, **[자동 채움]**, **[↺ 초기화]** 로 고치고, 칠한 위치는 현장에 저장돼 다시 열어도 남습니다',
+        '④ 구배·센터의 **짧은쪽·긴쪽 미세조정이 서로 따로** 움직입니다 — 짧은쪽 숫자를 넣어도 긴쪽 숫자가 바뀌지 않고, 다른 칸을 누르거나 포커스를 옮겨도 값이 리셋되지 않습니다',
+        '④ 맨 위 **[전체 적용]** — 짧은쪽·긴쪽·센터를 한 번에 ② 물량·⑥ 덴바·⑧ 입체면도에 확정 저장합니다. 적용하지 않고 나가면 마지막에 적용한 값으로 돌아갑니다',
+        '② 계산·골재 설정·V13.59 공지함·V13.60 반입 대수는 그대로입니다'] },
     { v: 'V13.60', d: '2026-12-16', t: '🚛 ② 물량·차량에 「반입 차량 대수 체크」 — ＋1대로 대수·도착 시간 기록 · 날짜 · 오전/오후',
       li: ['계산기 **② 물량·차량** 안에 **[🚛 반입 차량 대수 체크]** — 기본은 접혀 있고 머리에 **오늘 N대** 만 보입니다(누르면 펼침)',
         '맨 위 **[＋ 1대 반입]** 을 누를 때마다 대수가 1대 늘고 **그 시각이 자동으로** 남습니다 — `1차 07:15 · 2차 07:42 …` 차수별 목록',
@@ -33825,7 +34042,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.60</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.61</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -37823,7 +38040,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.60';
+  const VERSION = '13.61';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -39678,9 +39895,9 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.60';
+  const VERSION = '13.61';
   const KEY = 'fm1360Trucks';
-  const S = { open: false, date: '', seg: 'all', pend: 0 };
+  const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
 
   /* ---------- 작은 도구 ---------- */
   const pad2 = (x) => String(x).padStart(2, '0');
@@ -39810,6 +40027,7 @@ const v1360 = (() => {
   }
 
   function cardHTML(m, date) {
+    const lo = !!S.openL[m.id];   /* 반입 기록 목록 열림 여부(기본 닫힘) */
     const tot = totalOf(m);
     const plan = numOf(m.plan);
     const rem = plan !== null && plan > 0 ? plan - tot : null;
@@ -39840,8 +40058,9 @@ const v1360 = (() => {
       <div class="v1360-track${over ? ' over' : ''}" data-v1360-track><i style="width:${pct}%"></i></div>
       <button type="button" class="v1360-add" data-v1360-act="add" data-v1360-id="${esc(m.id)}">＋ 1대 반입</button>
       <p class="v1360-dsum" data-v1360-dsum>${dsumHTML(day.length, am, day.length - am)}</p>
-      ${rows ? `<ol class="v1360-lst">${rows}</ol>`
-        : `<p class="v1360-empty">${day.length ? '이 시간대에는 기록이 없습니다.' : '이 날짜에는 아직 기록이 없습니다.'}</p>`}
+      ${day.length ? `<button type="button" class="v1360-listhd" data-v1360-act="list" data-v1360-id="${esc(m.id)}" aria-expanded="${lo ? 'true' : 'false'}"><span class="n">📋 반입 기록 ${day.length}건</span><span class="t">${lo ? '닫기 ▴' : '열기 ▾'}</span></button>` : ''}
+      <div class="v1360-lstw"${lo ? '' : ' hidden'} data-v1360-lstw>${rows ? `<ol class="v1360-lst">${rows}</ol>`
+        : `<p class="v1360-empty">${day.length ? '이 시간대에는 기록이 없습니다.' : '이 날짜에는 아직 기록이 없습니다.'}</p>`}</div>
       ${day.length ? `<button type="button" class="v1360-undo" data-v1360-act="undo" data-v1360-id="${esc(m.id)}">− 이 날짜 마지막 1대 취소</button>` : ''}
     </div>`;
   }
@@ -40034,6 +40253,7 @@ const v1360 = (() => {
     if (act === 'toggle') { S.open = !S.open; refresh(); return; }
     if (act === 'today') { S.date = kstToday(); refresh(); return; }
     if (act === 'seg') { S.seg = btn.getAttribute('data-v1360-arg') || 'all'; refresh(); return; }
+    if (act === 'list') { e.preventDefault(); S.openL[id] = !S.openL[id]; refresh(); return; }
     if (act === 'add') { e.preventDefault(); addEntry(id); return; }
     if (act === 'undo') { e.preventDefault(); undoDay(id); return; }
     if (act === 'del') { e.preventDefault(); delEntry(id, btn.getAttribute('data-v1360-eid') || ''); return; }
@@ -40105,6 +40325,506 @@ const v1360 = (() => {
   return api;
 })();
 
+/* ===================== V13.61 ② 운동장 표면도(반입 위치·차량 진행률) + ④ 짧은쪽·긴쪽 독립 =====================
+   사용자 요청(2026-12-16 09:54):
+   "물량 차량에서, 반입 대수는 가장 상단에 열기 닫기로 해서 볼 수 있게끔 해주고, 대수 리스트는 계속 지금
+    보입금에서 늘어나고 있는데 그것도 열기 닫기로 해서 볼 수 있는 거고 기본으로는 닫기로 했죠.
+    그리고 운동장 표면도도 그 미터로 그려주는데 물량 차량에 이제 같이 넣는 거야. 표면도에 차량 수 입력 시
+    색깔이 채워지고 물량이 몇 % 정도 들어가 있고 몇 %랑 몇 대가 남아 있는지 그리고 체크하기 누르면은
+    손가락으로 그리듯이 눌러서 밀면은 석분량 채워지기. 그러니까 차량 반입한 위치를 말하는 거야."
+   "구배 센터에서 보면은 긴 쪽이랑 짧은 쪽이랑 지금 연동되고 있거든. 짧은 쪽 써놨다가 긴 쪽 입력창에
+    누르면은 리셋이 되는 것 같아. 따로따로 이제 해야 되고 이거를 적용을 누르면은 이제 전체 반영이 되게끔
+    모든 데이터가 연동이 되게끔 반영을 하지 않는다면은 최근에 반영한 게 그대로 남아 있는 걸로."
+
+   ① ② 물량·차량 맨 위로 [🚛 반입 차량 대수 체크] 를 올리고(접힘 그대로), 각 자재 카드의 반입 기록은
+      [📋 반입 기록 N건 열기/닫기] 로 감싸 기본은 닫힘으로 둔다.
+   ② ② 물량·차량에 [🏟️ 운동장 표면도 · 반입 위치] 를 넣는다 — 현장 가로·세로(m)·모양대로 그린 표면도,
+      차량 진행률(%)·남은 비율(%)·남은 대수, 칠한 면적(%), [✏️ 위치 체크하기] 로 손가락 드래그 페인팅·지우개.
+      칠한 위치는 현장 계산 데이터(v.fm1361Fill)에 저장돼 새로 열어도 남는다(동기화·백업에도 실린다).
+   ③ ④ 구배·센터의 짧은쪽·긴쪽 미세조정이 서로를 덮어쓰지 않는다(중간점 보정은 같은 축에만 복사).
+      [전체 적용] 버튼을 ④ 맨 위에 두어 짧은쪽·긴쪽·센터를 한 번에 ②⑥⑧에 확정 저장한다.
+      적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
+
+   ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
+var V1361_VER = '13.61';
+var v1361Map = (() => {
+  'use strict';
+  const VERSION = V1361_VER;
+  const KEY = 'fm1361Fill';               /* v.fm1361Fill — 현장 계산 데이터 안 */
+  const OPEN_KEY = 'fm_v1361_map_open';
+  const S = { open: true, mode: 'view' }; /* mode: view | check , erase: 지우개 */
+  let erase = false;
+  let drag = null;
+  let pend = 0;
+  let lastSync = 0;
+
+  try { const s = localStorage.getItem(OPEN_KEY); if (s !== null) S.open = s !== '0'; } catch (e) { /* ignore */ }
+
+  /* ---------- 호스트(계산기 코어) 연결 ---------- */
+  const host = () => window.FM1360Host || null;
+  function liveV() { const h = host(); return h ? h.getV() : null; }
+  function dims() {
+    try {
+      const h = host();
+      const g = h && h.geo ? h.geo() : null;
+      const L = g ? Number(g.L) : NaN;
+      const W = g ? Number(g.W) : NaN;
+      if (!(L > 0) || !(W > 0)) return null;
+      return { L, W };
+    } catch (e) { return null; }
+  }
+  function shapeInfo() {
+    try {
+      const st = window.__FM1351 && window.__FM1351.state ? window.__FM1351.state() : null;
+      if (!st) return { round: false, r: 0 };
+      const round = st.shape === 'rectR' || st.shape === 'squareR';
+      const r = Number(String(st.r === null || st.r === undefined ? '' : st.r).replace(/[^0-9.]/g, '')) || 0;
+      return { round: round && r > 0, r: round ? r : 0 };
+    } catch (e) { return { round: false, r: 0 }; }
+  }
+  /* 반입 차량 대수(V13.60) — 자재 목록은 그 모듈의 확인용 API 그대로 읽는다 */
+  function mats() {
+    try {
+      const a = window.__FM1360;
+      if (!a || typeof a.mats !== 'function') return [];
+      return a.mats() || [];
+    } catch (e) { return []; }
+  }
+  function pickMat() {
+    const ms = mats();
+    if (!ms.length) return null;
+    const n = (m) => String(m.name || '');
+    return ms.find((m) => n(m).indexOf('석분') >= 0 || n(m).indexOf('마사') >= 0) || ms[0];
+  }
+  const planN = (m) => { const x = m ? Number(String(m.plan === null || m.plan === undefined ? '' : m.plan).replace(/[^0-9]/g, '')) : 0; return Number.isFinite(x) && x > 0 ? x : 0; };
+
+  /* ---------- 저장 (현장 계산 데이터 안) ---------- */
+  function store() {
+    const vv = liveV();
+    if (!vv || typeof vv !== 'object') return null;
+    let s = vv[KEY];
+    if (!s || typeof s !== 'object' || Array.isArray(s)) { s = { v: 1, auto: 1, cols: 0, rows: 0, cells: [] }; vv[KEY] = s; }
+    if (!Array.isArray(s.cells)) s.cells = [];
+    s.cells = s.cells.map((x) => Number(x)).filter((x) => Number.isFinite(x) && x >= 0);
+    if (s.auto === undefined) s.auto = 1;
+    return s;
+  }
+  function persistNow() { const h = host(); if (h) h.persist(); }
+  function persistSoon() {
+    clearTimeout(pend);
+    pend = setTimeout(() => { pend = 0; try { persistNow(); } catch (e) { /* ignore */ } }, 300);
+  }
+
+  /* ---------- 격자·모양 ---------- */
+  const COLS = 24;
+  function gridOf(L, W) {
+    const cols = COLS;
+    let rows = Math.round(cols * W / L);
+    rows = Math.max(4, Math.min(28, rows));
+    return { cols, rows };
+  }
+  function insideShape(nx, ny, L, W, r) {
+    if (!(r > 0)) return true;
+    const px = nx * L, py = ny * W;
+    const cx = Math.min(Math.max(px, r), L - r);
+    const cy = Math.min(Math.max(py, r), W - r);
+    return Math.hypot(px - cx, py - cy) <= r + 1e-6;
+  }
+  function geom() {
+    const d = dims();
+    if (!d) return null;
+    const sh = shapeInfo();
+    const r = sh.round ? Math.min(sh.r, Math.min(d.L, d.W) / 2) : 0;
+    const PAD = { l: 30, t: 16, r: 8, b: 8 };
+    const maxW = 290, maxH = 168;
+    let fw = maxW, fh = fw * d.W / d.L;
+    if (fh > maxH) { fh = maxH; fw = maxH * d.L / d.W; }
+    const g0 = gridOf(d.L, d.W);
+    const cols = g0.cols, rows = g0.rows;
+    const cw = fw / cols, ch = fh / rows;
+    const usable = [], usableSet = new Set(), order = [];
+    for (let rr = 0; rr < rows; rr++) {
+      const line = [];
+      for (let c = 0; c < cols; c++) {
+        const i = rr * cols + c;
+        if (insideShape((c + 0.5) / cols, (rr + 0.5) / rows, d.L, d.W, r)) { usable.push(i); usableSet.add(i); line.push(i); }
+      }
+      if (rr % 2) line.reverse();
+      line.forEach((i) => order.push(i));
+    }
+    return {
+      L: d.L, W: d.W, r, fw, fh, cols, rows, cw, ch,
+      x: PAD.l, y: PAD.t, vbW: PAD.l + fw + PAD.r, vbH: PAD.t + fh + PAD.b,
+      rx: r > 0 ? (r / d.L) * fw : 0,
+      usable, usableSet, order, tot: usable.length,
+    };
+  }
+  const R2 = (x) => Math.round(x * 100) / 100;
+  /* 셸 블록에는 계산기 코어의 F() 가 없다 — 같은 표기로 하나 둔다 */
+  const fmt = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—'
+    : (Math.abs(Number(x)) < 1e-9 ? 0 : Number(x)).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 1 : d }));
+
+  /* ---------- 지금 칠해진 칸 ---------- */
+  function carPct() {
+    const m = pickMat();
+    const plan = planN(m);
+    if (!m || !plan) return null;
+    return Math.min(100, Math.round((Number(m.total) || 0) / plan * 100));
+  }
+  function autoSet(g) {
+    const set = new Set();
+    const p = carPct();
+    if (p === null || !g) return set;
+    const n = Math.round((p / 100) * g.tot);
+    for (let i = 0; i < n && i < g.order.length; i++) set.add(g.order[i]);
+    return set;
+  }
+  function onSet(g) {
+    const st = store();
+    if (!st || !g) return new Set();
+    if (st.auto) return autoSet(g);
+    const keep = new Set(st.cells);
+    if (Number(st.cols) !== g.cols || Number(st.rows) !== g.rows) {
+      /* 격자가 바뀌면(가로·세로 수정) 칠한 위치는 비율로 옮긴다 */
+      const out = new Set();
+      const kc = Number(st.cols) || 0, kr = Number(st.rows) || 0;
+      if (kc > 0 && kr > 0) {
+        keep.forEach((i) => {
+          const c = i % kc, rr = (i - c) / kc;
+          const nc = Math.min(g.cols - 1, Math.round((c + 0.5) / kc * g.cols - 0.5));
+          const nr = Math.min(g.rows - 1, Math.round((rr + 0.5) / kr * g.rows - 0.5));
+          const ni = nr * g.cols + nc;
+          if (g.usableSet.has(ni)) out.add(ni);
+        });
+      }
+      return out;
+    }
+    const out = new Set();
+    keep.forEach((i) => { if (g.usableSet.has(i)) out.add(i); });
+    return out;
+  }
+
+  /* ---------- HTML ---------- */
+  const pctTxt = (x) => (x === null ? '—' : String(x) + '%');
+  function badgeText(g) {
+    if (!g) return '규격 미입력';
+    const m = pickMat();
+    if (!m) return '자재 없음';
+    const plan = planN(m);
+    const tot = Number(m.total) || 0;
+    const p = carPct();
+    if (!tot && !plan) return '기록 없음';
+    return plan ? `${esc(m.name || '자재')} ${tot}/${plan}대 · ${pctTxt(p)}` : `${esc(m.name || '자재')} ${tot}대`;
+  }
+  function cellsSVG(g, on) {
+    let out = '';
+    for (let i = 0; i < g.cols * g.rows; i++) {
+      const c = i % g.cols, rr = (i - c) / g.cols;
+      const cls = 'c' + (on.has(i) ? ' on' : '') + (g.usableSet.has(i) ? '' : ' out');
+      out += `<rect class="${cls}" data-c="${i}" x="${R2(g.x + c * g.cw)}" y="${R2(g.y + rr * g.ch)}" width="${R2(g.cw + 0.3)}" height="${R2(g.ch + 0.3)}"></rect>`;
+    }
+    return out;
+  }
+  function svgHTML(g, on) {
+    const x = g.x, y = g.y, fw = g.fw, fh = g.fh;
+    const clip = g.rx > 0
+      ? `<defs><clipPath id="v1361clip"><rect x="${R2(x)}" y="${R2(y)}" width="${R2(fw)}" height="${R2(fh)}" rx="${R2(g.rx)}"></rect></clipPath></defs>`
+      : '';
+    const clipAttr = g.rx > 0 ? ' clip-path="url(#v1361clip)"' : '';
+    return `<svg viewBox="0 0 ${R2(g.vbW)} ${R2(g.vbH)}" role="img" aria-label="운동장 표면도 · 가로 ${fmt(g.L, 1)}m 세로 ${fmt(g.W, 1)}m">${clip}
+      <rect class="v1361-outline" x="${R2(x)}" y="${R2(y)}" width="${R2(fw)}" height="${R2(fh)}" rx="${R2(g.rx)}" fill="var(--paper)"></rect>
+      <g class="v1361-g"${clipAttr}>${cellsSVG(g, on)}</g>
+      <g class="v1361-dim">
+        <line x1="${R2(x)}" y1="${R2(y - 3.5)}" x2="${R2(x + fw)}" y2="${R2(y - 3.5)}"></line>
+        <line x1="${R2(x)}" y1="${R2(y - 7)}" x2="${R2(x)}" y2="${R2(y - 0.5)}"></line>
+        <line x1="${R2(x + fw)}" y1="${R2(y - 7)}" x2="${R2(x + fw)}" y2="${R2(y - 0.5)}"></line>
+        <text x="${R2(x + fw / 2)}" y="${R2(y - 7)}" text-anchor="middle">가로 ${fmt(g.L, 1)}m</text>
+        <line x1="${R2(x - 3.5)}" y1="${R2(y)}" x2="${R2(x - 3.5)}" y2="${R2(y + fh)}"></line>
+        <line x1="${R2(x - 7)}" y1="${R2(y)}" x2="${R2(x - 0.5)}" y2="${R2(y)}"></line>
+        <line x1="${R2(x - 7)}" y1="${R2(y + fh)}" x2="${R2(x - 0.5)}" y2="${R2(y + fh)}"></line>
+        <text x="0" y="0" text-anchor="middle" transform="translate(${R2(x - 8)},${R2(y + fh / 2)}) rotate(-90)">세로 ${fmt(g.W, 1)}m</text>
+      </g>
+      <circle class="v1361-ctr" cx="${R2(x + fw / 2)}" cy="${R2(y + fh / 2)}" r="2.2"></circle>
+    </svg>`;
+  }
+  function statsHTML(g, on) {
+    const m = pickMat();
+    const plan = planN(m);
+    const tot = m ? (Number(m.total) || 0) : 0;
+    const p = carPct();
+    const rem = plan ? Math.max(0, plan - tot) : null;
+    const remPct = plan ? Math.max(0, 100 - Math.round(tot / plan * 100)) : null;
+    const area = g && g.tot ? Math.round(on.size / g.tot * 100) : 0;
+    return `<div class="v1361-st"><small>진행</small><b class="go">${pctTxt(p)}</b><i>${tot}${plan ? ' / ' + plan : ''}대</i></div>
+      <div class="v1361-st"><small>남음</small><b>${pctTxt(remPct)}</b><i>${rem === null ? '예정 대수 입력' : rem + '대'}</i></div>
+      <div class="v1361-st"><small>칠한 면적</small><b>${area}%</b><i>${on.size} / ${g ? g.tot : 0}칸</i></div>`;
+  }
+  function noteHTML(g, on) {
+    const p = carPct();
+    const area = g && g.tot ? Math.round(on.size / g.tot * 100) : 0;
+    if (p === null) return `<p class="v1361-note">예정 대수를 넣으면 차량 진행률만큼 표면도가 채워집니다. <b>[✏️ 위치 체크하기]</b>로 반입한 자리를 직접 칠할 수도 있습니다.</p>`;
+    if (S.mode === 'check') {
+      return erase
+        ? `<p class="v1361-note warn">🧽 <b>지우개</b> — 표면도를 문지르면 칠한 곳이 지워집니다.</p>`
+        : `<p class="v1361-note warn">✏️ <b>체크 중</b> — 표면도를 손가락으로 문질러 석분이 들어간 자리를 채우세요.</p>`;
+    }
+    const d = Math.abs(area - p);
+    if (!on.size) return `<p class="v1361-note">아직 칠한 곳이 없습니다. [✏️ 위치 체크하기]로 반입 위치를 칠하세요.</p>`;
+    if (d >= 8) return `<p class="v1361-note warn">차량 <b>${p}%</b> · 칠한 면적 <b>${area}%</b> — <b>${d}%p</b> 차이납니다. 위치를 ${area < p ? '더' : '조금 덜'} 칠하거나 대수를 확인하세요.</p>`;
+    return `<p class="v1361-note">차량 <b>${p}%</b> · 칠한 면적 <b>${area}%</b> — 잘 맞습니다.</p>`;
+  }
+  function btnsHTML() {
+    const chk = S.mode === 'check';
+    return `<button type="button" class="${chk ? 'on' : ''}" data-v1361-act="check">${chk ? '✓ 체크 끝내기' : '✏️ 위치 체크하기'}</button>
+      ${chk ? `<button type="button" class="${erase ? 'on' : ''}" data-v1361-act="erase">🧽 지우기</button>` : ''}
+      <button type="button" data-v1361-act="auto">자동 채움</button>
+      <button type="button" data-v1361-act="clear">↺ 초기화</button>`;
+  }
+
+  function html() {
+    const open = !!S.open;
+    const g = geom();
+    const st = store();
+    const on = g ? onSet(g) : new Set();
+    return `<section class="v1361" data-v1361 data-v1361-open="${open ? 1 : 0}" data-v1361-mode="${S.mode}">
+  <button type="button" class="v1361-hd" data-v1361-act="toggle" aria-expanded="${open}">
+    <span class="ic">🏟️</span><span class="tt">운동장 표면도 · 반입 위치</span>
+    <span class="bg" data-v1361-badge>${badgeText(g)}</span>
+    <span class="cv">${open ? '▴' : '▾'}</span>
+  </button>
+  <div class="v1361-bd"${open ? '' : ' hidden'}>
+    ${g ? `<div class="v1361-canvas${S.mode === 'check' ? ' on' : ''}" data-v1361-canvas>${svgHTML(g, on)}</div>
+      <div class="v1361-stats" data-v1361-stats>${statsHTML(g, on)}</div>
+      <div class="v1361-track${carPct() !== null && Number((pickMat() || {}).total) > planN(pickMat()) ? ' over' : ''}"><i style="width:${carPct() === null ? 0 : carPct()}%"></i></div>
+      <div data-v1361-note>${noteHTML(g, on)}</div>`
+      : `<p class="v1361-nowrap">현장 <b>가로·세로(m)</b>를 넣으면 운동장 표면도가 여기에 그려집니다. ① 기본 정보 또는 계산기 첫 카드의 규격을 채워 주세요.</p>`}
+    <div class="v1361-btns" data-v1361-btns>${g ? btnsHTML() : ''}</div>
+    <p class="v1361-hint">${S.mode === 'check'
+      ? (erase ? '지우개 — 칠한 칸을 문질러 지웁니다. 다 고쳤으면 <b>[✓ 체크 끝내기]</b>를 누르세요.'
+        : '손가락으로 표면도를 문질러 <b>석분이 들어간 자리</b>를 채우세요. 잘못 칠했으면 <b>[🧽 지우기]</b>로 지웁니다.')
+      : '표면도의 색은 <b>차량 진행률</b>만큼 자동으로 채워집니다. 반입한 자리를 직접 남기려면 <b>[✏️ 위치 체크하기]</b>를 누르고 손가락으로 문지르세요(그때는 자동 채움 대신 직접 칠한 곳으로 표시). 칠한 위치는 이 현장에 저장돼 다시 열어도 남습니다.'}</p>
+  </div>
+</section>`;
+  }
+
+  /* ---------- 다시 그리기 ---------- */
+  function refresh() {
+    const el = document.querySelector('[data-v1361]');
+    if (!el) return false;
+    const box = document.createElement('div');
+    box.innerHTML = html();
+    const fresh = box.firstElementChild;
+    if (!fresh) return false;
+    el.replaceWith(fresh);
+    return true;
+  }
+  function schedule(delay) {
+    const now = Date.now();
+    if (now - lastSync < 60) return;
+    lastSync = now;
+    setTimeout(() => { lastSync = 0; try { refresh(); } catch (e) { /* ignore */ } }, delay || 120);
+  }
+
+  /* ---------- 칠하기 ---------- */
+  function paintStats() {
+    const g = geom();
+    const on = g ? onSet(g) : new Set();
+    const el = document.querySelector('[data-v1361]');
+    if (!el || !g) return;
+    const s = el.querySelector('[data-v1361-stats]');
+    if (s) s.innerHTML = statsHTML(g, on);
+    const n = el.querySelector('[data-v1361-note]');
+    if (n) n.innerHTML = noteHTML(g, on);
+    const b = el.querySelector('[data-v1361-badge]');
+    if (b) b.innerHTML = badgeText(g);
+  }
+  function applyCell(i, onOff) {
+    const el = document.querySelector('[data-v1361] [data-c="' + i + '"]');
+    if (el) el.classList.toggle('on', !!onOff);
+  }
+  function beginManual(g) {
+    const st = store();
+    if (!st || !g) return null;
+    if (st.auto) {
+      /* 자동으로 채워져 있던 그림에서 이어서 칠한다 */
+      st.cells = Array.from(autoSet(g));
+      st.auto = 0;
+    }
+    st.cols = g.cols;
+    st.rows = g.rows;
+    return st;
+  }
+  function toggleCell(g, i, wantOn) {
+    const st = beginManual(g);
+    if (!st || i < 0) return false;
+    const cur = new Set(st.cells);
+    if (wantOn === undefined) wantOn = !cur.has(i);
+    if (wantOn) cur.add(i); else cur.delete(i);
+    st.cells = Array.from(cur);
+    applyCell(i, wantOn);
+    paintStats();
+    persistSoon();
+    return true;
+  }
+  function cellAt(svg, clientX, clientY) {
+    const g = geom();
+    if (!g || !svg) return -1;
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return -1;
+    const sx = (clientX - r.left) / r.width * g.vbW;
+    const sy = (clientY - r.top) / r.height * g.vbH;
+    const nx = (sx - g.x) / g.fw, ny = (sy - g.y) / g.fh;
+    if (!(nx >= 0 && nx < 1 && ny >= 0 && ny < 1)) return -1;
+    const c = Math.floor(nx * g.cols), rr = Math.floor(ny * g.rows);
+    const i = rr * g.cols + c;
+    return g.usableSet.has(i) ? i : -1;
+  }
+  function stroke(ev) {
+    if (!drag) return;
+    const svg = document.querySelector('[data-v1361] svg');
+    if (!svg) return;
+    const i = cellAt(svg, ev.clientX, ev.clientY);
+    if (i < 0) return;
+    const g = geom();
+    if (!g) return;
+    const st = beginManual(g);
+    if (!st) return;
+    const cur = new Set(st.cells);
+    const want = !erase;
+    if (cur.has(i) === want) return;
+    if (want) cur.add(i); else cur.delete(i);
+    st.cells = Array.from(cur);
+    applyCell(i, want);
+    paintStats();
+    drag.dirty = true;
+  }
+  function stopStroke() {
+    if (!drag) return;
+    const dirty = drag.dirty;
+    drag = null;
+    document.removeEventListener('pointermove', stroke, true);
+    document.removeEventListener('pointerup', stopStroke, true);
+    document.removeEventListener('pointercancel', stopStroke, true);
+    if (dirty) { persistSoon(); paintStats(); }
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (S.mode !== 'check') return;
+    const svg = e.target && e.target.closest ? e.target.closest('[data-v1361] svg') : null;
+    if (!svg) return;
+    e.preventDefault();
+    drag = { dirty: false };
+    stroke(e);
+    document.addEventListener('pointermove', stroke, true);
+    document.addEventListener('pointerup', stopStroke, true);
+    document.addEventListener('pointercancel', stopStroke, true);
+  });
+
+  /* ---------- 버튼 ---------- */
+  function setMode(m) {
+    S.mode = m === 'check' ? 'check' : 'view';
+    if (S.mode === 'check') erase = false;
+    refresh();
+    try {
+      if (S.mode === 'check') {
+        const c = document.querySelector('[data-v1361-canvas]');
+        if (c) c.scrollIntoView({ block: 'center' });
+        toast('표면도 체크 중 · 손가락으로 문질러 반입 위치를 채우세요');
+      }
+    } catch (e) { /* ignore */ }
+    return S.mode;
+  }
+  function autoFill() {
+    const st = store();
+    if (!st) return false;
+    st.auto = 1;
+    st.cells = [];
+    persistSoon();
+    refresh();
+    toast('표면도를 차량 진행률대로 자동으로 채웁니다');
+    return true;
+  }
+  async function clearCells() {
+    const st = store();
+    if (!st) return false;
+    if (!st.auto && st.cells.length) {
+      let ok = true;
+      try {
+        ok = await Promise.resolve(FMConfirm('표면도 초기화', `칠한 ${st.cells.length}칸을 모두 지웁니다. 차량 대수는 그대로입니다.`));
+      } catch (e) { ok = true; }
+      if (!ok) return false;
+    }
+    st.cells = [];
+    st.auto = 0;
+    persistNow();
+    refresh();
+    toast('표면도를 비웠습니다');
+    return true;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-v1361-act]') : null;
+    if (!b) return;
+    const act = b.getAttribute('data-v1361-act');
+    if (act === 'toggle') {
+      S.open = !S.open;
+      try { localStorage.setItem(OPEN_KEY, S.open ? '1' : '0'); } catch (err) { /* ignore */ }
+      refresh();
+      return;
+    }
+    e.preventDefault();
+    if (act === 'check') { setMode(S.mode === 'check' ? 'view' : 'check'); return; }
+    if (act === 'erase') { erase = !erase; refresh(); return; }
+    if (act === 'auto') { autoFill(); return; }
+    if (act === 'clear') { clearCells(); return; }
+  });
+  /* 반입 대수(＋1대)·예정 대수·자재 이름이 바뀌면 표면도도 따라 채운다 */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('[data-v1360]')) return;
+    schedule(160);
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (!t.closest('[data-v1360]')) return;
+    if (t.hasAttribute('data-v1360-plan') || t.hasAttribute('data-v1360-name')) schedule(420);
+  });
+
+  /* ---------- 확인용 API ---------- */
+  const api = {
+    version: VERSION,
+    html,
+    isOpen: () => !!S.open,
+    open: (on) => { S.open = on === undefined ? true : !!on; refresh(); return S.open; },
+    mode: () => S.mode,
+    setMode: (m) => setMode(m),
+    erase: () => erase,
+    setErase: (v) => { erase = !!v; refresh(); return erase; },
+    geom: () => { const g = geom(); return g ? { L: g.L, W: g.W, cols: g.cols, rows: g.rows, tot: g.tot, cw: g.cw, ch: g.ch } : null; },
+    carPct,
+    plan: () => { const m = pickMat(); return m ? { name: m.name, plan: planN(m), total: Number(m.total) || 0 } : null; },
+    cells: () => { const g = geom(); return g ? Array.from(onSet(g)).sort((a, b) => a - b) : []; },
+    count: () => { const g = geom(); return g ? onSet(g).size : 0; },
+    areaPct: () => { const g = geom(); return g && g.tot ? Math.round(onSet(g).size / g.tot * 100) : 0; },
+    auto: () => { const st = store(); return st ? !!st.auto : null; },
+    autoFill: () => autoFill(),
+    clear: () => clearCells(),
+    toggleCell: (i) => { const g = geom(); return g ? toggleCell(g, Number(i)) : false; },
+    cellAt: (nx, ny) => { const g = geom(); if (!g) return -1; const c = Math.floor(nx * g.cols), r = Math.floor(ny * g.rows); return r * g.cols + c; },
+    data: () => { const st = store(); return st ? JSON.parse(JSON.stringify(st)) : null; },
+    badge: () => { const b = document.querySelector('[data-v1361-badge]'); return b ? b.textContent : ''; },
+    stats: () => { const b = document.querySelector('[data-v1361-stats]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    note: () => { const b = document.querySelector('[data-v1361] [data-v1361-note]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    text: () => { const b = document.querySelector('[data-v1361]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    resetUi: () => { S.open = true; S.mode = 'view'; erase = false; },
+  };
+  window.__FM1361 = api;
+  /* ④(계산기 코어 블록)에서는 이 블록의 toast 를 못 보므로 다리를 놓아 둔다 */
+  window.__FM1361Toast = (m) => { try { toast(m); } catch (e) { /* ignore */ } };
+  return api;
+})();
+
 /* ---------------------------------------------------------------- start */
 paintHomeGrid();
 bindGlobal();
@@ -40135,7 +40855,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.60';
+  const VERSION = '13.61';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -40562,7 +41282,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.60</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.61</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
