@@ -27382,14 +27382,25 @@ window.__FM1361A = {
   })();
 
   /* ---------- [자동 계산값 넣기] · 다른 자동 입력은 초안을 버리고 따른다 ---------- */
+  /* [자동 계산값 넣기]·[② 물량 N대 넣기]는 확정값을 프로그램이 바꾸는 것이라 초안을 버리고,
+     상단 요약바도 그 값으로 다시 그린다(render로는 다시 그려지지 않는 경로가 있다). */
+  function repaintBar() {
+    try { if (window.__FM1351 && typeof __FM1351.paint === 'function') __FM1351.paint(); } catch (err) { /* ignore */ }
+    try { decorate(); } catch (err) { /* ignore */ }
+  }
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('[data-action="v131-vol-auto"]') || t.closest('[data-v1360-act="fromcalc"]')) {
       dirty = false;
-      setTimeout(() => { try { decorate(); } catch (err) { /* ignore */ } }, 160);
+      setTimeout(repaintBar, 180);
     }
   }, true);
+  /* 반입 체크 카드의 「총 예정 대수」를 직접 고치면 ② 차량 대수(수동)로 들어간다 — 바도 따라간다 */
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-v1360-plan') !== null) setTimeout(repaintBar, 260);
+  });
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t && t.matches && t.matches('[data-path="v"][data-key="' + KEY + '"]')) {
