@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.61</title>
+<title>운동장 종합관리 V13.62</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2850,6 +2850,27 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 #app.calc .v1361-ab button{min-height:44px;padding:3px 8px;border-radius:10px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:850;white-space:nowrap}
 #app.calc .v1361-ab .v1361-all{flex:1 1 auto;background:var(--green);border-color:var(--green);color:var(--green-ink,#052014);font-size:14px;font-weight:900}
 #app.calc .v1361-ab button.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+/* ---------- V13.62 표면도 철근 점 · 전체 대수 기준 · 칠한 면적 예상(참고) ---------- */
+#app.calc .v1361-rod{fill:var(--ink);stroke:var(--paper);stroke-width:.5;opacity:.82;pointer-events:none}
+#app.calc .v1361-rod.v1361-ctr{fill:var(--blue);stroke:var(--paper);stroke-width:1;opacity:1}
+#app.calc .v1362-rodnote{margin:5px 0 0;font-size:10.5px;font-weight:700;line-height:1.45;color:var(--muted)}
+#app.calc .v1362-rodnote b{color:var(--ink)}
+#app.calc .v1362-dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:-1px;margin:0 3px 0 1px;border:1px solid var(--paper)}
+#app.calc .v1362-dot.rod{background:var(--ink)}
+#app.calc .v1362-dot.ctr{background:var(--blue)}
+#app.calc .v1362-basis{margin:6px 0 0;font-size:10.5px;font-weight:700;line-height:1.45;color:var(--muted)}
+#app.calc .v1362-basis b{color:var(--ink)}
+#app.calc .v1362-est{margin:7px 0 0;padding:7px 9px;border:1px dashed var(--border);border-radius:10px;background:var(--soft);line-height:1.4}
+#app.calc .v1362-est .tt{display:block;font-size:10px;font-weight:800;color:var(--muted)}
+#app.calc .v1362-est b{display:block;font-size:14px;font-weight:900;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+#app.calc .v1362-est small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;line-height:1.4;color:var(--muted)}
+#app.calc .v1362-prev{margin:8px 0 0;padding:7px 9px;border:1px dashed var(--border);border-radius:10px;background:var(--soft);font-size:11.5px;font-weight:750;line-height:1.45;color:var(--ink)}
+#app.calc .v1362-prev b{color:var(--ink);font-weight:900}
+#app.calc .v1362-prev small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:var(--muted)}
+#app.calc .v1362-plsrc{margin:4px 0 0;font-size:10px;font-weight:750;color:var(--muted)}
+#app.calc .v1362-mpresets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 0}
+#app.calc .v1362-mpresets>span{font-size:10.5px;font-weight:750;color:var(--muted)}
+#app.calc .v1362-mpresets button{min-height:36px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:var(--soft);color:var(--ink);font-size:11.5px;font-weight:800;white-space:nowrap}
 /* ---------- V13.59 🔔 공지함 — 직접 공지·메모 · 상단 고정 · 수정·삭제 · 공지 달력 ---------- */
 .v1359-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px}
 .v1359-seg{display:flex;gap:3px;margin-left:auto;background:var(--soft);border-radius:999px;padding:3px;border:1px solid var(--border)}
@@ -9043,7 +9064,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.61</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.62</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -9389,7 +9410,7 @@ const mc=m=>z(m.days)>0?z(m.rate)*z(m.days)+z(m.move):0;function estimate(){cons
 function costView(){main.innerHTML=`<h2>견적 및 매출</h2><div class="two">${input('전체 헤베','area')}${input('헤베당 단가(원)','price')}</div>${select('부가세','vat',[['excluded','별도'],['included','포함']])}<div class="row"><h2>장비별 사용 비용</h2>${btn('장비 추가','add-machine')}</div>${machines.map(m=>`<div class="panel"><div class="row"><b>${esc(m.name||'추가 장비')}</b>${btn('삭제','del-machine',m.id,'danger')}</div><div class="two">${input('장비명','name',m.name,'m:'+m.id,'text')}${select('구분','kind',[['외부','외부 임대'],['자체','자체 장비']],m.kind,'m:'+m.id)}</div><div class="three">${input('일단가(만)','rate',m.rate,'m:'+m.id)}${input('사용일수','days',m.days,'m:'+m.id)}${input('운반비(만)','move',m.move,'m:'+m.id)}</div><p>장비비 <b id="machine${m.id}">${F(mc(m))}만원</b></p></div>`).join('')}<h2>인건비</h2><div class="three">${input('인원','people')}${input('일당(만)','daily')}${input('일수','workdays')}</div><h2>자재 및 기타 비용(만원)</h2><div class="two">${[['material','자재비'],['transport','운반비'],['hotel','숙소비'],['food','식사비'],['fuel','기름값'],['extra','기타 비용']].map(([k,t])=>input(t,k)).join('')}</div><div class="panel" id="cost"></div>`;costResult()}
 function costResult(){const e=estimate(),el=$('#cost');if(!el)return;machines.forEach(m=>{const a=$('#machine'+m.id);if(a)a.textContent=F(mc(m))+'만원'});el.innerHTML=`<p>외부 장비 ${F(e.rent)}만원 / 자체 장비 ${F(e.own)}만원</p><p>장비비 합계 <b>${F(e.rent+e.own)}만원</b></p><p>인건비 <b>${F(e.labor)}만원</b></p><p>자재·기타 ${F(e.other)}만원</p><div class="two">${metric('매출 공급가액',F(e.rev)+'만원')}${metric('총원가',F(e.cost)+'만원')}${metric('예상 이익',F(e.profit)+'만원')}${metric('이익률',F(e.rev>0&&e.profit!==null?e.profit/e.rev*100:null)+'%')}</div><p>부가세 포함 ${F(e.rev===null?null:e.rev*1.1)}만원</p><p>헤베당 원가 ${F(n('area')>0&&e.cost!==null?e.cost*10000/n('area'):null)}원</p><p>헤베당 이익 ${F(n('area')>0&&e.profit!==null?e.profit*10000/n('area'):null)}원</p><small>${layersOn()&&v.layerCost==='yes'?'층별 자재·운반비 연동: 기존 수동 자재·운반비 제외. 미입력 층 단가가 있으면 총원가·이익 미확정.':'사용일수 0일 제외 · 미입력 비용 잠정 0원'} · 부가세 제외 원가 기준</small>`}
 
-const types=[['mixed','혼합골재'],['a15','15mm 골재'],['a25','25mm 골재'],['a40','40mm 골재'],['a40plus','40mm 초과 골재'],['dust','석분'],['masa','마사토'],['custom','기타 직접 입력']];
+const types=[['mixed','혼합골재'],['a15','15mm 골재'],['a25','25mm 골재'],['a40','40mm 골재'],['a40plus','40mm 초과 골재'],['regen','재생골재'],['dust','석분'],['masa','마사토'],['custom','기타 직접 입력']];
 const layersOn=()=>v.layerActive==='yes';
 const layerName=r=>r.type==='custom'?(r.custom||'기타 자재'):types.find(t=>t[0]===r.type)?.[1]||'미지정 자재';
 const positive=x=>num(x)!==null&&num(x)>=0?num(x):null;
@@ -10709,6 +10730,7 @@ const V134_TYPES = [
   ['20mm', '20mm'],
   ['25mm', '25mm'],
   ['40mm', '40mm'],
+  ['regen', '재생골재'],
   ['mix', '기타 혼합골재'],
 ];
 const V134_LABEL = V134_TYPES.reduce((o, [k, label]) => { o[k] = label; return o; }, {});
@@ -11106,6 +11128,7 @@ const V135_MAT = {
   a25: { name: '25mm 골재', color: '#5b6165', edge: '#80878c', stone: true },
   a40: { name: '40mm 골재', color: '#60666a', edge: '#858c91', stone: true },
   a40plus: { name: '40mm 초과 골재', color: '#656b6f', edge: '#8a9196', stone: true },
+  regen: { name: '재생골재', color: '#7f6f5f', edge: '#a4937f', stone: true },
   dust: { name: '석분', color: '#b7b0a6', edge: '#d5cec3' },
   masa: { name: '마사토', color: '#a9803f', edge: '#cba365' },
   custom: { name: '기타 자재', color: '#6b7280', edge: '#8b93a1' },
@@ -15448,7 +15471,7 @@ function v138InlineHTML() {
     ${sec(6, '두께 기준 계산', '목표 두께 → 물량·차량', `<div id="v138mode">${v138ModeHTML()}</div>`)}
     ${sec(7, '물량 직접 입력', '루베 → 두께·차량', v138DirectHTML('volume'))}
     ${sec(8, '차량 대수 기준 계산', '대수 × 적재량 → 물량', v138DirectHTML('cars'))}
-    ${sec(9, '골재 종류', '13·20·25·40mm · 혼합', v138TypeHTML())}
+    ${sec(9, '골재 종류', '13·20·25·40mm · 혼합 · 재생골재', v138TypeHTML())}
     ${sec(10, '다짐률 및 단가', '체적 감소율 · 원/루베', v138RateHTML())}
     ${sec(11, '최소 석분 마감 두께', '남겨야 하는 석분', v138MinHTML())}
     ${sec(12, '골재 포설 가능 높이 및 체적', '설계면 − 지반 − 최소 석분', `<div id="v138capbox">${v138CapHTML()}</div>`)}
@@ -17130,7 +17153,7 @@ window.__FM138 = {
    ㉱ ① 현장 규격·면적 메뉴를 규격·면적·철근·1전 물량·기본 평면도까지 한 화면으로 정리한다.
    기존 계산식·저장 구조·측량값은 바꾸지 않고 표시와 기준만 분리한다. */
 
-const V139_MATTYPE = { '13mm': 'a15', '20mm': 'a25', '25mm': 'a40', '40mm': 'a40plus', mix: 'mixed' };
+const V139_MATTYPE = { '13mm': 'a15', '20mm': 'a25', '25mm': 'a40', '40mm': 'a40plus', regen: 'regen', mix: 'mixed' };
 const V139_SIDES = [
   { k: 'left', name: '왼쪽', axis: 'long' },
   { k: 'right', name: '오른쪽', axis: 'long' },
@@ -18971,8 +18994,35 @@ window.FM1360Host = {
   aggInfo: () => v1310AggInfo(),
   loss: () => v1347LossInfo(),
   truck: (q, load) => v1310Truck(q, load),
-  /* V13.61: 표면도(가로·세로 m·모양)가 지금 현장 규격을 그대로 그린다 */
-  geo: () => { const g = geo(); return { L: g.L, W: g.W, rotate: !!g.rotate }; },
+  /* V13.61: 표면도(가로·세로 m·모양)가 지금 현장 규격을 그대로 그린다
+     V13.62: ①·⑥ 철근 총개수로 만든 철근 좌표(model().rods, 0~1)도 함께 넘겨 표면도에 자동 연동 */
+  geo: () => {
+    const g = geo();
+    return {
+      L: g.L, W: g.W, rotate: !!g.rotate, C: g.C || 0, nx: g.nx || 0, ny: g.ny || 0,
+      rods: (g.rods || []).map((r) => ({ x: r.x, y: r.y, center: r.name === '센터' })),
+    };
+  },
+  /* V13.62: ② 물량·차량의 「차량 대수」 칸(cars)을 사용자가 직접 입력한 경우(volAuto='manual' · 값>0) 그 대수.
+     표면도 전체 기준 대수와 반입 체크의 ``총 예정 대수``가 이 값을 우선 사용한다. */
+  manualCars: () => {
+    try {
+      if (v.volAuto !== 'manual') return null;
+      const q = n('cars');
+      return (q !== null && q > 0) ? Math.ceil(q - 1e-9) : null;
+    } catch (e) { return null; }
+  },
+  /* 카드의 ``총 예정 대수``에서 직접 고칠 때 ② 차량 대수(cars)로 되돌려 넣는다. 빈 값이면 지운다. */
+  setManualCars: (val) => {
+    try {
+      const s = String(val === null || val === undefined ? '' : val).replace(/[^0-9.]/g, '');
+      const q = Number(s);
+      if (s === '' || !Number.isFinite(q) || !(q > 0)) { v.cars = ''; v.volAuto = 'manual'; }
+      else { v.cars = String(Math.ceil(q - 1e-9)); v.volAuto = 'manual'; }
+      try { v131SyncInputs(); } catch (e) { /* ignore */ }
+      return true;
+    } catch (e) { return false; }
+  },
 };
 v138MainInner = v1310MainInner;
 
@@ -26094,9 +26144,63 @@ function v1355MidD(k) {
   const d = v1355Num(r.d);
   return d === null ? 0 : d;
 }
+/* V13.62: 중간점 보정을 '단조 3차 Hermite(PCHIP)' 로 바꾼다.
+   기존 cos 보정은 꼭짓점(tm)에서 기울기가 0인데 설계면은 그 지점에서 아직 오르는 중이라,
+   중간점 = 센터(같은 높이)일 때 사이가 부풀었다가 센터에서 꺼지는 오버슈트(가운데 움푹 파임)가 생겼다.
+   이제 (띄움 지점 · 중간점 · 센터) 세 높이를 knots로 잡고 Fritsch–Carlson 단조 보간을 써서
+   제어점 높이를 절대 넘지 않게(오버슈트 0) 한다. 중간점 = 센터면 그 구간은 정확히 수평이다. */
+var v1355BaseBusy = 0;
+function v1355BaseAxis(posM, axis, g) {
+  if (v1355BaseBusy > 0) return null;
+  const gg = g || geo();
+  const len = axis === 'long' ? gg.L : gg.W;
+  if (!(len > 0)) return null;
+  const pos = v131Clamp(posM / len, 0, 1);
+  const cx = gg.cx ?? 0.5, cy = gg.cy ?? 0.5;
+  v1355BaseBusy++;
+  v1355InH++;
+  let h = null;
+  try { h = axis === 'long' ? v1355HPrev(pos, cy, gg) : v1355HPrev(cx, pos, gg); }
+  catch (e) { h = null; }
+  finally { v1355InH--; v1355BaseBusy--; }
+  const q = Number(h);
+  return (h === null || h === undefined || !Number.isFinite(q)) ? null : q;
+}
+/* knots (0, tm, 1) 세 개 — Fritsch–Carlson 기울기 제한(α²+β² ≤ 9)으로 오버슈트 0 */
+function v1355Pchip3(t, tm, y0, y1, y2, m0) {
+  const h0 = tm, h1 = 1 - tm;
+  const d0 = (y1 - y0) / h0, d1 = (y2 - y1) / h1;
+  let s0 = m0, s1, s2 = 0;
+  if (d0 * d1 <= 0) s1 = 0;
+  else {
+    const w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+    s1 = (w1 + w2) / (w1 / d0 + w2 / d1);
+  }
+  if (Math.abs(d0) < 1e-12) { s0 = 0; s1 = 0; }
+  else {
+    let a = s0 / d0, b = s1 / d0;
+    if (a < 0) { a = 0; s0 = 0; }
+    if (b < 0) { b = 0; s1 = 0; }
+    if (a * a + b * b > 9) { const q = 3 / Math.hypot(a, b); s0 = q * a * d0; s1 = q * b * d0; }
+  }
+  if (Math.abs(d1) < 1e-12) { s1 = 0; s2 = 0; }
+  else {
+    let a = s1 / d1, b = s2 / d1;
+    if (a < 0) { a = 0; s1 = 0; }
+    if (b < 0) { b = 0; s2 = 0; }
+    if (a * a + b * b > 9) { const q = 3 / Math.hypot(a, b); s1 = q * a * d1; s2 = q * b * d1; }
+  }
+  if (t <= tm) {
+    const u = v131Clamp(t / h0, 0, 1), u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * h0 * s0 + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * h0 * s1;
+  }
+  const u = v131Clamp((t - tm) / h1, 0, 1), u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * y1 + (u3 - 2 * u2 + u) * h1 * s1 + (-2 * u3 + 3 * u2) * y2 + (u3 - u2) * h1 * s2;
+}
 /* 한 축 위 위치(pos 0~1)에서의 곡선 보정(전). 양 끝점·센터에서는 정확히 0. */
 function v1355AxisAdj(pos, axis, g) {
   if (!(pos >= 0) || !(pos <= 1)) return 0;
+  if (v1355BaseBusy > 0) return 0;
   const gg = g || geo();
   const long = axis === 'long';
   const len = long ? gg.L : gg.W;
@@ -26117,8 +26221,14 @@ function v1355AxisAdj(pos, axis, g) {
   const m = v1355MidM(k, gg);
   if (m === null) return 0;
   const tm = v131Clamp((m - sp.off) / sp.span, 0.02, 0.98);
-  const u = t <= tm ? (t / tm) : ((1 - t) / (1 - tm));
-  return d * (1 - Math.cos(Math.PI * v131Clamp(u, 0, 1))) / 2;
+  /* 보정 전 설계면: 띄움 지점(H0) → 센터(C0) 2차 ease-out 곡선을 그대로 기준으로 삼는다 */
+  const H0 = v1355BaseAxis(sp.off, axis, gg);
+  const C0 = v1355BaseAxis(cm, axis, gg);
+  if (H0 === null || C0 === null) return 0;
+  const baseAt = (x) => H0 + (C0 - H0) * (1 - (1 - x) * (1 - x));
+  const y0 = H0, y1 = baseAt(tm) + d, y2 = C0;
+  const want = v1355Pchip3(t, tm, y0, y1, y2, 2 * (C0 - H0));
+  return want - baseAt(t);
 }
 /* 설계면 보정 — v135Blend와 같은 가중(kx)으로 두 축을 섞는다 */
 function v1355Adj(x, y, g) {
@@ -26187,13 +26297,13 @@ function v1355SetMidV(k, target) {
     const m0 = v1355MidM(k);
     rec = bag[k] = { m: String(v131Round(m0 === null ? 0 : m0, 2)), d: '0' };
   }
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 6; i++) {
     const cur = v1355MidInfo(k).v;
     if (cur === null || cur === undefined) break;
     const err = t - cur;
-    if (Math.abs(err) < 0.02) break;
+    if (Math.abs(err) < 0.004) break;
     const d = v1353Num(rec.d) || 0;
-    rec.d = String(v1353R1(v131Clamp(d + err, -V1355_MAX_D, V1355_MAX_D)));
+    rec.d = String(v131Round(v131Clamp(d + err, -V1355_MAX_D, V1355_MAX_D), 2));
     v1355Invalidate();
   }
   v1355Invalidate();
@@ -26914,6 +27024,8 @@ function v1361BarHTML() {
   const d = v1356Dirty();
   const s = v1356AxisDirty('short');
   const l = v1356AxisDirty('long');
+  let prev = '';
+  try { prev = v1362PrevText(v1362DustPreview()); } catch (e) { prev = ''; }
   return `<div class="v1361-apply${d ? ' on' : ''}" data-v1361a>
     <div class="v1361-ah"><b>④ 미세조정 적용</b><span class="st" data-v1361a-st${d ? '' : ' hidden'}>● 미적용 변경사항</span></div>
     <p class="v1361-as">짧은쪽과 긴쪽은 <b>따로</b> 조정됩니다(한쪽 숫자를 넣어도 다른 쪽은 그대로). 숫자를 바꾸면 <b>미리보기</b>만 되고, <b>[전체 적용]</b>을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 저장됩니다. 적용하지 않고 나가면 마지막에 적용한 값으로 돌아갑니다.</p>
@@ -26922,6 +27034,7 @@ function v1361BarHTML() {
       <button type="button" class="${s ? 'on' : ''}" data-v1361a-act="short">짧은쪽</button>
       <button type="button" class="${l ? 'on' : ''}" data-v1361a-act="long">긴쪽</button>
     </div>
+    <p class="v1362-prev" data-v1362-prev>${prev}<small>② 석분 기준 예시 · [전체 적용] 전에는 저장·반영되지 않습니다</small></p>
   </div>`;
 }
 function v1361PaintBar() {
@@ -26960,9 +27073,76 @@ document.addEventListener('click', (e) => {
   if (act === 'short' || act === 'long') { try { v1356Apply(act); } catch (err) { /* ignore */ } try { v1361PaintBar(); } catch (err) { /* ignore */ } }
 });
 
+/* ---------------------------------------------------------- V13.62 ④ 미적용 미리보기 — 석분 증감 예시
+   지금 편집 중인 짧은쪽·긴쪽(센터·중간점) 값까지 모두 반영해 적용했을 때의 석분 양을
+   마지막 적용값과 비교해 예시로만 보여준다. 저장·적용은 하지 않는다. */
+var v1362PrevTimer = 0;
+function v1362DustSnap() {
+  try {
+    const M = v1310AggInfo();
+    if (!M || M.dustQ === null || M.dustQ === undefined || !Number.isFinite(Number(M.dustQ))) return null;
+    const load = M.load > 0 ? M.load : 17;
+    return { q: Number(M.dustQ), trucks: v1310Truck(Number(M.dustQ), load), load };
+  } catch (e) { return null; }
+}
+function v1362DustPreview() {
+  if (tab !== 'slope' || !v1356Base) return null;
+  const draft = v1356Capture();
+  const base = v1356Base;
+  let cur = null, nxt = null;
+  try {
+    v1356Write(base);
+    try { v1355Invalidate(); } catch (e) { /* ignore */ }
+    cur = v1362DustSnap();
+  } catch (e) { cur = null; }
+  try {
+    v1356Write(draft);
+    try { v1355Invalidate(); } catch (e) { /* ignore */ }
+    nxt = v1362DustSnap();
+    try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  } catch (e) { nxt = null; }
+  if (!cur || !nxt) return null;
+  const dT = nxt.trucks - cur.trucks;
+  const dV = nxt.q - cur.q;
+  return { cur, nxt, curTrucks: cur.trucks, nextTrucks: nxt.trucks, dTrucks: dT, dVol: dV, dirty: v1356Dirty() };
+}
+function v1362PrevText(p) {
+  if (!p) return '미적용 미리보기 — 석분 양을 계산할 수 없습니다';
+  const sgT = (x) => (x > 0 ? '+' : x < 0 ? '−' : '+') + Math.abs(x) + '대';
+  const sgV = (x) => (x > 0.05 ? '+' : x < -0.05 ? '−' : '+') + F(Math.abs(x), 1) + '루베';
+  const none = Math.abs(p.dTrucks) === 0 && Math.abs(p.dVol) < 0.05;
+  if (!p.dirty) return `현재 석분 <b>${p.curTrucks}대</b> (${F(p.cur.q, 1)}루베) · 변동 없음`;
+  if (none) return `미적용 미리보기: 적용 시 현재 <b>${p.curTrucks}대</b> → <b>${p.nextTrucks}대</b> (변동 없음 · ${sgT(0)} · ${sgV(0)})`;
+  return `미적용 미리보기: 적용 시 현재 <b>${p.curTrucks}대</b> → <b>${p.nextTrucks}대</b> (<b>${sgT(p.dTrucks)}</b> · <b>${sgV(p.dVol)}</b>)`;
+}
+function v1362PaintPrev() {
+  const el = document.querySelector('[data-v1362-prev]');
+  if (!el) return;
+  let p = null;
+  try { p = v1362DustPreview(); } catch (e) { p = null; }
+  el.innerHTML = v1362PrevText(p) + '<small>② 석분 기준 예시 · [전체 적용] 전에는 저장·반영되지 않습니다</small>';
+}
+function v1362PaintPrevSoon() {
+  if (tab !== 'slope') return;
+  clearTimeout(v1362PrevTimer);
+  v1362PrevTimer = setTimeout(() => { v1362PrevTimer = 0; try { v1362PaintPrev(); } catch (e) { /* ignore */ } }, 160);
+}
+const v1362BadgePrev = v1356Badge;
+v1356Badge = function () {
+  const r = v1362BadgePrev.apply(this, arguments);
+  try { v1362PaintPrevSoon(); } catch (e) { /* ignore */ }
+  return r;
+};
+window.__FM1362 = {
+  version: '13.62',
+  preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
+  previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+  snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
+};
+
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.61',
+  version: '13.62',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -30474,7 +30654,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.61</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.62</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30514,7 +30694,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.61</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.62</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -33687,6 +33867,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.62', d: '2026-12-16', t: '🏟️ ② 표면도 — 철근 위치 자동 연동 · 전체 석분 대수 기준 · 칠한 면적 예상(참고) · ④ 미리보기 · 동레벨 곡선 오버슈트 제거 · 재생골재',
+      li: ['② **운동장 표면도**에 ①·⑥의 **철근 총개수**로 만든 철근 위치가 자동으로 표시됩니다 — 센터는 파란 점으로 구분하고, 철근 수를 바꾸면 점 개수·위치가 바로 따라옵니다',
+        '표면도의 진행률은 당일 예정 대수가 아니라 **현장 전체 석분 대수** 기준입니다 — **② 차량 대수에 직접 입력한 대수(예: 100대)가 가장 먼저** 적용되고, 없으면 ② 물량 계산값을 씁니다. 반입 체크 카드의 총 예정 대수도 같은 값을 따라가고, 직접 고치면 그 대수가 우선합니다(지우거나 [자동 계산값 넣기]를 누르면 ② 계산 대수로 복귀)',
+        '**[칠한 면적 기준 예상(참고)]** — 표면도에 칠한 면적 비율만큼 대략 몇 대 들어왔고 몇 대 남았는지 보여 줍니다(예: 약 98대 반입 · 약 53대 남음). 화면 참고용으로만 표시하고 실제 반입 기록·물량에는 반영하지 않습니다',
+        '④ 구배·센터의 **[전체 적용] 바로 아래에 미적용 미리보기** — 지금 편집 중인 짧은쪽·긴쪽 값을 모두 적용했다면 석분이 몇 대·몇 루베 늘고 주는지 예시로 보여 줍니다(예: 현재 51대 → 59대 · +8대 · +143.6루베). 적용 전에는 저장·반영되지 않습니다',
+        '④ 단면도와 ⑧ 입체면도의 중간점 곡선을 **단조 3차 보간(PCHIP)** 으로 바꿔, 중간점과 센터가 같은 높이일 때 그 사이가 부풀거나 가운데가 움푹 파이지 않고 정확히 수평으로 이어집니다',
+        '**재생골재**를 자재 종류(자재층)·골재 종류·반입 체크의 빠른 자재 프리셋(석분·골재·재생골재)·작업일지 자재 목록에 추가했습니다 — 기존 석분·골재 데이터와 계산은 그대로입니다',
+        '② 물량·반입 대수 체크·④ 전체 적용·V13.59 공지함·5종 디자인은 그대로입니다'] },
     { v: 'V13.61', d: '2026-12-16', t: '🏟️ ② 물량·차량에 「운동장 표면도 · 반입 위치」 · ④ 짧은쪽·긴쪽 따로 조정 · [전체 적용]',
       li: ['계산기 **② 물량·차량** 맨 위로 **[🚛 반입 차량 대수 체크]** 를 올렸습니다(누르면 펼침). 자재별 반입 기록은 **[📋 반입 기록 N건]** 을 눌러야 펼쳐집니다 — 기본은 접힘입니다',
         '② 물량·차량에 **[🏟️ 운동장 표면도 · 반입 위치]** — 현장 가로·세로(m)와 모양 그대로 표면도를 그리고 위·옆에 **미터(m) 치수**를 답니다',
@@ -34042,7 +34230,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.61</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.62</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -36845,7 +37033,7 @@ const v1329TEL = (() => {
   }
 
   /* ---------- 작업·자재·담당자 */
-  const MATS = ['혼합골재', '석분', '골재', '레미콘', '배수판', '배수로', '잔디', '마사토', '철근', '콘크리트', '경계석', '파쇄석'];
+  const MATS = ['혼합골재', '석분', '재생골재', '골재', '레미콘', '배수판', '배수로', '잔디', '마사토', '철근', '콘크리트', '경계석', '파쇄석'];
   const ACTS = ['반입', '운반', '포설', '다짐', '검측', '측량', '미팅', '회의', '검사', '안전교육', '답사', '준공', '시공', '마감', '철거', '타설', '양생', '검수', '상차'];
   function findTitle(text) {
     const mats = MATS.filter((x) => text.indexOf(x) >= 0);
@@ -38040,7 +38228,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.61';
+  const VERSION = '13.62';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -39895,8 +40083,9 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.61';
+  const VERSION = '13.62';
   const KEY = 'fm1360Trucks';
+  const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
 
   /* ---------- 작은 도구 ---------- */
@@ -40004,6 +40193,42 @@ const v1360 = (() => {
     } catch (e) { return null; }
   }
 
+  /* ---------- V13.62: 현장 전체 예정 대수 — ② 차량 대수 직접 입력 · ② 물량 계산값이 우선 ---------- */
+  function manualCars() {
+    try {
+      const h = host();
+      if (!h || typeof h.manualCars !== 'function') return null;
+      const q = h.manualCars();
+      return (q !== null && q !== undefined && Number.isFinite(Number(q)) && Number(q) > 0) ? Math.round(Number(q)) : null;
+    } catch (e) { return null; }
+  }
+  const isDustName = (m) => { const s = String((m && m.name) || ''); return s.indexOf('석분') >= 0 || s.indexOf('마사') >= 0; };
+  /* V13.62: 이 자재의 현장 전체 예정 대수.
+     석분·마사 → ② 「차량 대수」에 사용자가 직접 입력한 대수(우선) → ② 물량 계산 대수 → 저장된 예정 대수
+     골재 등 그 밖의 자재 → 저장된 예정 대수(m.plan) 그대로 */
+  function effPlan(m) {
+    if (!m) return { n: 0, src: '' };
+    if (isDustName(m)) {
+      const mc = manualCars();
+      if (mc !== null) return { n: mc, src: 'manual' };
+      const cv = calcTrucks(m.name);
+      const c = Number(cv);
+      if (Number.isFinite(c) && c > 0) return { n: Math.round(c), src: 'calc' };
+    }
+    const p = numOf(m.plan);
+    if (p !== null && p > 0) return { n: p, src: 'plan' };
+    return { n: 0, src: '' };
+  }
+  /* 카드의 「총 예정 대수」를 직접 고치면 ② 차량 대수(수동)로도 되돌려 넣는다 — 빈 값이면 지워 자동(② 계산)으로 복귀 */
+  function syncCarsManual(m, digits) {
+    try {
+      const h = host();
+      if (!h || typeof h.setManualCars !== 'function' || !isDustName(m)) return false;
+      h.setManualCars(digits === '' ? '' : String(digits));
+      return true;
+    } catch (e) { return false; }
+  }
+
   /* ---------- HTML 조각 ---------- */
   function badgeText(todayN, totN, planN, any) {
     if (!any) return '아직 기록 없음';
@@ -40029,8 +40254,9 @@ const v1360 = (() => {
   function cardHTML(m, date) {
     const lo = !!S.openL[m.id];   /* 반입 기록 목록 열림 여부(기본 닫힘) */
     const tot = totalOf(m);
-    const plan = numOf(m.plan);
-    const rem = plan !== null && plan > 0 ? plan - tot : null;
+    const ef = effPlan(m);
+    const plan = ef.n > 0 ? ef.n : null;     /* V13.62: ② 차량 대수 직접 입력 · ② 물량 계산값 우선 */
+    const rem = plan !== null ? plan - tot : null;
     const seq = seqOf(m, date);
     const day = dayList(m, date);
     const am = dayAM(day);
@@ -40047,14 +40273,15 @@ const v1360 = (() => {
       </li>`).join('');
     return `<div class="v1360-mat" data-v1360-mat="${esc(m.id)}">
       <div class="v1360-mh">
-        <input class="v1360-nm" type="text" data-v1360-name data-v1360-id="${esc(m.id)}" value="${esc(m.name)}" placeholder="자재 이름 (예: 골재)" maxlength="14" aria-label="자재 이름">
+        <input class="v1360-nm" type="text" data-v1360-name data-v1360-id="${esc(m.id)}" value="${esc(m.name)}" placeholder="자재 이름 (석분·골재·재생골재)" maxlength="14" aria-label="자재 이름" list="v1362MatPresets">
         <button type="button" class="v1360-del" data-v1360-act="delmat" data-v1360-id="${esc(m.id)}" aria-label="이 자재 삭제">✕</button>
       </div>
       <div class="v1360-plrow">
-        <label class="v1360-pl">총 예정 대수<input type="number" inputmode="numeric" min="0" step="1" data-v1360-plan data-v1360-id="${esc(m.id)}" value="${esc(m.plan)}" placeholder="예: 65"></label>
+        <label class="v1360-pl">총 예정 대수<input type="number" inputmode="numeric" min="0" step="1" data-v1360-plan data-v1360-id="${esc(m.id)}" value="${esc(plan === null ? '' : plan)}" placeholder="예: 65"></label>
         ${cv !== null && cv > 0 ? `<button type="button" class="v1360-from" data-v1360-act="fromcalc" data-v1360-id="${esc(m.id)}">② 물량 ${cv}대 넣기</button>` : ''}
       </div>
       <p class="v1360-pnum" data-v1360-pnum>${pnumHTML(tot, plan, rem)}</p>
+      ${isDustName(m) ? `<p class="v1362-plsrc" data-v1362-plsrc>${ef.src === 'manual' ? '② 차량 대수에 직접 입력한 값이 적용 중입니다' : ef.src === 'calc' ? '② 물량 계산값이 자동 적용 중입니다 — 여기서 고치면 그 대수가 우선합니다' : ''}</p>` : ''}
       <div class="v1360-track${over ? ' over' : ''}" data-v1360-track><i style="width:${pct}%"></i></div>
       <button type="button" class="v1360-add" data-v1360-act="add" data-v1360-id="${esc(m.id)}">＋ 1대 반입</button>
       <p class="v1360-dsum" data-v1360-dsum>${dsumHTML(day.length, am, day.length - am)}</p>
@@ -40071,7 +40298,7 @@ const v1360 = (() => {
     const date = curDate();
     const today = kstToday();
     const totN = s.mats.reduce((a, m) => a + totalOf(m), 0);
-    const planN = s.mats.reduce((a, m) => a + (numOf(m.plan) || 0), 0);
+    const planN = s.mats.reduce((a, m) => a + (effPlan(m).n || 0), 0);   /* V13.62 */
     const todayN = s.mats.reduce((a, m) => a + dayList(m, today).length, 0);
     const open = !!S.open;
     const cards = s.mats.map((m) => cardHTML(m, date)).join('');
@@ -40094,7 +40321,9 @@ const v1360 = (() => {
     ${cards}
     ${allLine}
     <button type="button" class="v1360-addmat" data-v1360-act="addmat">＋ 자재 추가</button>
-    <p class="v1360-hint">차가 들어올 때마다 [＋ 1대 반입]을 누르면 그 시각이 차수별로 쌓입니다. 예정 대수는 이 현장 전체 기준이라, 날짜를 바꿔도 현재 대수는 그대로 이어집니다.</p>
+    <div class="v1362-mpresets" data-v1362-mpresets><span>빠른 자재</span>${MAT_PRESETS.map((nm) => `<button type="button" data-v1360-act="addpreset" data-v1360-pname="${esc(nm)}">＋ ${esc(nm)}</button>`).join('')}</div>
+    <datalist id="v1362MatPresets">${MAT_PRESETS.map((nm) => `<option value="${esc(nm)}"></option>`).join('')}</datalist>
+    <p class="v1360-hint">차가 들어올 때마다 [＋ 1대 반입]을 누르면 그 시각이 차수별로 쌓입니다. 예정 대수는 이 현장 전체 기준이라, 날짜를 바꿔도 현재 대수는 그대로 이어집니다.<br>석분 예정 대수는 <b>② 물량 계산값 또는 ②의 차량 대수에 직접 넣은 대수</b>가 자동으로 들어오고, 여기서 직접 고치면 그 대수가 우선합니다(비우면 자동으로 돌아갑니다).</p>
   </div>
 </section>`;
   }
@@ -40118,7 +40347,7 @@ const v1360 = (() => {
     const today = kstToday();
     const date = curDate();
     const totN = s.mats.reduce((a, m) => a + totalOf(m), 0);
-    const planN = s.mats.reduce((a, m) => a + (numOf(m.plan) || 0), 0);
+    const planN = s.mats.reduce((a, m) => a + (effPlan(m).n || 0), 0);   /* V13.62 */
     const todayN = s.mats.reduce((a, m) => a + dayList(m, today).length, 0);
     const bg = host.querySelector('[data-v1360-badge]');
     if (bg) bg.textContent = badgeText(todayN, totN, planN, totN > 0);
@@ -40126,8 +40355,9 @@ const v1360 = (() => {
       const card = host.querySelector('[data-v1360-mat="' + m.id + '"]');
       if (!card) return;
       const tot = totalOf(m);
-      const plan = numOf(m.plan);
-      const rem = plan !== null && plan > 0 ? plan - tot : null;
+      const ep = effPlan(m);
+      const plan = ep.n > 0 ? ep.n : null;
+      const rem = plan !== null ? plan - tot : null;
       const pn = card.querySelector('[data-v1360-pnum]');
       if (pn) pn.innerHTML = pnumHTML(tot, plan, rem);
       const tr = card.querySelector('[data-v1360-track]');
@@ -40185,6 +40415,18 @@ const v1360 = (() => {
     refresh();
     return true;
   }
+  /* V13.62: 프리셋 이름(석분·골재·재생골재)으로 자재 카드를 바로 추가한다 */
+  function addMatPreset(name) {
+    const s = store();
+    if (!s) return false;
+    const nm = String(name || '').slice(0, 14);
+    if (!nm) return false;
+    s.mats.push({ id: uid(), name: nm, plan: '', days: {} });
+    saveNow();
+    refresh();
+    toast(`「${nm}」 자재 카드를 추가했습니다`);
+    return true;
+  }
   function addMat() {
     const s = store();
     if (!s) return false;
@@ -40226,9 +40468,11 @@ const v1360 = (() => {
     const val = calcTrucks(m.name);
     if (val === null) return false;
     m.plan = String(val);
+    /* V13.62: ② 물량 대수를 ② 차량 대수(직접 입력)로도 넣어 표면도·반입 체크가 같은 대수를 쓴다 */
+    if (isDustName(m)) syncCarsManual(m, String(val));
     saveNow();
     refresh();
-    toast(`② 물량의 ${m.name || '자재'} 반입 ${val}대를 예정 대수로 넣었습니다.`);
+    toast(`② 물량의 ${m.name || '자재'} 반입 ${val}대를 총 예정 대수로 넣었습니다.`);
     return true;
   }
   function setTime(mid, eid, t) {
@@ -40258,6 +40502,7 @@ const v1360 = (() => {
     if (act === 'undo') { e.preventDefault(); undoDay(id); return; }
     if (act === 'del') { e.preventDefault(); delEntry(id, btn.getAttribute('data-v1360-eid') || ''); return; }
     if (act === 'addmat') { e.preventDefault(); addMat(); return; }
+    if (act === 'addpreset') { e.preventDefault(); addMatPreset(btn.getAttribute('data-v1360-pname') || ''); return; }
     if (act === 'delmat') { e.preventDefault(); delMat(id); return; }
     if (act === 'fromcalc') { e.preventDefault(); fromCalc(id); return; }
   });
@@ -40270,6 +40515,8 @@ const v1360 = (() => {
       const digits = String(t.value || '').replace(/[^0-9]/g, '').slice(0, 4);
       m.plan = digits;
       if (t.value !== digits) t.value = digits;
+      /* V13.62: 여기서 직접 고친 대수는 ② 차량 대수(수동)로도 반영 — 비우면 자동(② 계산 대수)으로 복귀 */
+      if (isDustName(m)) syncCarsManual(m, digits);
       paintCounts();
       persistSoon();
       return;
@@ -40305,8 +40552,10 @@ const v1360 = (() => {
     seg: (s) => { if (s === undefined) return S.seg; S.seg = s; refresh(); return S.seg; },
     mats: () => (store() || { mats: [] }).mats.map((m) => ({
       id: m.id, name: m.name, plan: m.plan, total: totalOf(m),
+      effPlan: effPlan(m).n, effSrc: effPlan(m).src,
       days: Object.keys(m.days || {}).reduce((o, d) => { o[d] = dayList(m, d).length; return o; }, {}),
     })),
+    planOf: (mid) => { const m = mat(mid); return effPlan(m); },
     entries: (mid, date) => { const m = mat(mid); return m ? dayList(m, date || curDate()).map((e) => ({ ...e })) : []; },
     seq: (mid, eid, date) => { const m = mat(mid); return m ? (seqOf(m, date)[eid] || 0) : 0; },
     add: (mid) => addEntry(mid),
@@ -40316,6 +40565,9 @@ const v1360 = (() => {
     delMat: (mid) => delMat(mid),
     fromCalc: (mid) => fromCalc(mid),
     calcValue: (name) => calcTrucks(name),
+    addPreset: (name) => addMatPreset(name),
+    presets: () => MAT_PRESETS.slice(),
+    refresh: () => refresh(),
     badge: () => { const b = document.querySelector('[data-v1360-badge]'); return b ? b.textContent : ''; },
     text: () => { const h = document.querySelector('[data-v1360]'); return h ? h.innerText : ''; },
     data: () => { const s = store(); return s ? JSON.parse(JSON.stringify(s)) : null; },
@@ -40346,7 +40598,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.61';
+var V1361_VER = '13.62';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -40370,7 +40622,12 @@ var v1361Map = (() => {
       const L = g ? Number(g.L) : NaN;
       const W = g ? Number(g.W) : NaN;
       if (!(L > 0) || !(W > 0)) return null;
-      return { L, W };
+      /* V13.62: ①·⑥ 철근 총개수로 만든 철근 좌표(0~1)도 함께 받는다 */
+      const rods = g && Array.isArray(g.rods)
+        ? g.rods.map((r) => ({ x: Number(r.x), y: Number(r.y), center: !!r.center }))
+          .filter((r) => Number.isFinite(r.x) && Number.isFinite(r.y))
+        : [];
+      return { L, W, C: Number(g && g.C) || 0, nx: Number(g && g.nx) || 0, ny: Number(g && g.ny) || 0, rods };
     } catch (e) { return null; }
   }
   function shapeInfo() {
@@ -40397,6 +40654,31 @@ var v1361Map = (() => {
     return ms.find((m) => n(m).indexOf('석분') >= 0 || n(m).indexOf('마사') >= 0) || ms[0];
   }
   const planN = (m) => { const x = m ? Number(String(m.plan === null || m.plan === undefined ? '' : m.plan).replace(/[^0-9]/g, '')) : 0; return Number.isFinite(x) && x > 0 ? x : 0; };
+  /* V13.62: 표면도의 전체 기준 대수.
+     - ② 물량·차량에서 산출한 현장 전체 들어올 석분 대수('② 물량 N대' 버튼과 같은 값)를 우선 쓴다.
+     - ② 물량이 아직 없을 때만 반입 차량 대수 체크 카드의 예정 대수(m.plan)로 돌아간다.
+     - 어느 쪽도 실제 반입 기록(v.fm1360Trucks)이나 물량 계산값을 바꾸지 않는다(읽기 전용). */
+  function wholePlan(m) {
+    if (!m) return { n: 0, src: '' };
+    /* V13.62: 반입 체크 모듈(planOf)과 같은 기준 — ② 차량 대수 직접 입력(manual) → ② 물량 계산값(calc) → 예정 대수(plan) */
+    try {
+      const a = window.__FM1360;
+      if (a && typeof a.planOf === 'function') {
+        const ep = a.planOf(m.id);
+        if (ep && Number(ep.n) > 0) return { n: Math.round(Number(ep.n)), src: ep.src || 'calc' };
+      }
+    } catch (e) { /* ignore */ }
+    let cv = null;
+    try {
+      const a = window.__FM1360;
+      if (a && typeof a.calcValue === 'function') cv = a.calcValue(m.name);
+    } catch (e) { cv = null; }
+    const c = Number(cv);
+    if (Number.isFinite(c) && c > 0) return { n: Math.round(c), src: 'calc' };
+    const p = planN(m);
+    if (p > 0) return { n: p, src: 'plan' };
+    return { n: 0, src: '' };
+  }
 
   /* ---------- 저장 (현장 계산 데이터 안) ---------- */
   function store() {
@@ -40457,6 +40739,7 @@ var v1361Map = (() => {
       x: PAD.l, y: PAD.t, vbW: PAD.l + fw + PAD.r, vbH: PAD.t + fh + PAD.b,
       rx: r > 0 ? (r / d.L) * fw : 0,
       usable, usableSet, order, tot: usable.length,
+      C: d.C, nx: d.nx, ny: d.ny, rods: d.rods,
     };
   }
   const R2 = (x) => Math.round(x * 100) / 100;
@@ -40467,7 +40750,7 @@ var v1361Map = (() => {
   /* ---------- 지금 칠해진 칸 ---------- */
   function carPct() {
     const m = pickMat();
-    const plan = planN(m);
+    const plan = wholePlan(m).n;    /* V13.62: 당일 예정이 아닌 현장 전체 석분 대수 기준 */
     if (!m || !plan) return null;
     return Math.min(100, Math.round((Number(m.total) || 0) / plan * 100));
   }
@@ -40510,7 +40793,7 @@ var v1361Map = (() => {
     if (!g) return '규격 미입력';
     const m = pickMat();
     if (!m) return '자재 없음';
-    const plan = planN(m);
+    const plan = wholePlan(m).n;
     const tot = Number(m.total) || 0;
     const p = carPct();
     if (!tot && !plan) return '기록 없음';
@@ -40523,6 +40806,21 @@ var v1361Map = (() => {
       const cls = 'c' + (on.has(i) ? ' on' : '') + (g.usableSet.has(i) ? '' : ' out');
       out += `<rect class="${cls}" data-c="${i}" x="${R2(g.x + c * g.cw)}" y="${R2(g.y + rr * g.ch)}" width="${R2(g.cw + 0.3)}" height="${R2(g.ch + 0.3)}"></rect>`;
     }
+    return out;
+  }
+  /* V13.62: ①·⑥ 철근 총개수(model().rods) 위치에 철근 점을 찍는다 — 센터 철근은 파란 점으로 강조.
+     철근 총개수가 비어 있을 때만 예전처럼 가운데 파란 점 하나를 둔다. */
+  function rodDotsSVG(g) {
+    const rods = Array.isArray(g.rods) ? g.rods : [];
+    const x = g.x, y = g.y, fw = g.fw, fh = g.fh;
+    if (!rods.length) return `<circle class="v1361-ctr" cx="${R2(x + fw / 2)}" cy="${R2(y + fh / 2)}" r="2.2"></circle>`;
+    let out = '';
+    rods.forEach((r) => {
+      const cx = x + fw * Number(r.x), cy = y + fh * Number(r.y);
+      out += r.center
+        ? `<circle class="v1361-rod v1361-ctr" data-rod="c" cx="${R2(cx)}" cy="${R2(cy)}" r="2.9"></circle>`
+        : `<circle class="v1361-rod" data-rod="r" cx="${R2(cx)}" cy="${R2(cy)}" r="1.9"></circle>`;
+    });
     return out;
   }
   function svgHTML(g, on) {
@@ -40544,12 +40842,12 @@ var v1361Map = (() => {
         <line x1="${R2(x - 7)}" y1="${R2(y + fh)}" x2="${R2(x - 0.5)}" y2="${R2(y + fh)}"></line>
         <text x="0" y="0" text-anchor="middle" transform="translate(${R2(x - 8)},${R2(y + fh / 2)}) rotate(-90)">세로 ${fmt(g.W, 1)}m</text>
       </g>
-      <circle class="v1361-ctr" cx="${R2(x + fw / 2)}" cy="${R2(y + fh / 2)}" r="2.2"></circle>
+      ${rodDotsSVG(g)}
     </svg>`;
   }
   function statsHTML(g, on) {
     const m = pickMat();
-    const plan = planN(m);
+    const plan = wholePlan(m).n;
     const tot = m ? (Number(m.total) || 0) : 0;
     const p = carPct();
     const rem = plan ? Math.max(0, plan - tot) : null;
@@ -40559,10 +40857,42 @@ var v1361Map = (() => {
       <div class="v1361-st"><small>남음</small><b>${pctTxt(remPct)}</b><i>${rem === null ? '예정 대수 입력' : rem + '대'}</i></div>
       <div class="v1361-st"><small>칠한 면적</small><b>${area}%</b><i>${on.size} / ${g ? g.tot : 0}칸</i></div>`;
   }
+  function basisHTML() {
+    const m = pickMat();
+    if (!m) return '';
+    const wp = wholePlan(m);
+    if (!wp.n) return '';
+    const tot = Number(m.total) || 0;
+    return `표면도 전체 기준 <b>${wp.n}대</b>${wp.src === 'manual' ? ' (② 차량 대수 직접 입력)' : wp.src === 'calc' ? ' (② 물량에서 산출)' : ' (예정 대수)'} · 누적 반입 <b>${tot}대</b>`;
+  }
+  /* V13.62: 칠한 면적 비율만큼 '대략 몇 대 들어왔고 몇 대 남았는지' — 화면 참고용(저장·반영 안 함) */
+  function estInfo(g, on) {
+    const m = pickMat();
+    const wp = wholePlan(m);
+    if (!m || !wp.n || !g) return null;
+    const frac = g.tot ? on.size / g.tot : 0;
+    const inN = Math.round(wp.n * frac);
+    const remN = Math.max(0, wp.n - inN);
+    return { plan: wp.n, src: wp.src, areaPct: Math.round(frac * 100), inN, remN };
+  }
+  function estHTML(g, on) {
+    const e = estInfo(g, on);
+    if (!e) return '';
+    return `<div class="v1362-est" data-v1362-est><span class="tt">칠한 면적 기준 예상(참고)</span>
+      <b>약 ${e.inN}대 반입 · 약 ${e.remN}대 남음</b>
+      <small>전체 ${e.plan}대 × 칠한 면적 ${e.areaPct}% (반올림) · 화면 참고용이라 실제 반입 기록·물량은 그대로입니다</small></div>`;
+  }
+  function rodNoteHTML(g) {
+    if (!g) return '';
+    const rods = Array.isArray(g.rods) ? g.rods : [];
+    if (!rods.length) return `<p class="v1362-rodnote" data-v1362-rodnote>①·⑥의 <b>철근 총개수</b>를 넣으면 철근 위치가 표면도에 자동으로 표시됩니다.</p>`;
+    const center = rods.some((r) => r.center);
+    return `<p class="v1362-rodnote" data-v1362-rodnote><i class="v1362-dot rod"></i>철근 <b>${rods.length}개</b> 자동 연동 (${g.nx}열 × ${g.ny}행)${center ? ' · <i class="v1362-dot ctr"></i>센터' : ''}</p>`;
+  }
   function noteHTML(g, on) {
     const p = carPct();
     const area = g && g.tot ? Math.round(on.size / g.tot * 100) : 0;
-    if (p === null) return `<p class="v1361-note">예정 대수를 넣으면 차량 진행률만큼 표면도가 채워집니다. <b>[✏️ 위치 체크하기]</b>로 반입한 자리를 직접 칠할 수도 있습니다.</p>`;
+    if (p === null) return `<p class="v1361-note">② 물량을 계산하거나 예정 대수를 넣으면 전체 대수만큼 표면도가 채워집니다. <b>[✏️ 위치 체크하기]</b>로 반입한 자리를 직접 칠할 수도 있습니다.</p>`;
     if (S.mode === 'check') {
       return erase
         ? `<p class="v1361-note warn">🧽 <b>지우개</b> — 표면도를 문지르면 칠한 곳이 지워집니다.</p>`
@@ -40594,8 +40924,11 @@ var v1361Map = (() => {
   </button>
   <div class="v1361-bd"${open ? '' : ' hidden'}>
     ${g ? `<div class="v1361-canvas${S.mode === 'check' ? ' on' : ''}" data-v1361-canvas>${svgHTML(g, on)}</div>
+      <div data-v1362-rodwrap>${rodNoteHTML(g)}</div>
+      <p class="v1362-basis" data-v1362-basis>${basisHTML()}</p>
       <div class="v1361-stats" data-v1361-stats>${statsHTML(g, on)}</div>
-      <div class="v1361-track${carPct() !== null && Number((pickMat() || {}).total) > planN(pickMat()) ? ' over' : ''}"><i style="width:${carPct() === null ? 0 : carPct()}%"></i></div>
+      <div data-v1362-estwrap>${estHTML(g, on)}</div>
+      <div class="v1361-track${carPct() !== null && Number((pickMat() || {}).total) > wholePlan(pickMat()).n ? ' over' : ''}"><i style="width:${carPct() === null ? 0 : carPct()}%"></i></div>
       <div data-v1361-note>${noteHTML(g, on)}</div>`
       : `<p class="v1361-nowrap">현장 <b>가로·세로(m)</b>를 넣으면 운동장 표면도가 여기에 그려집니다. ① 기본 정보 또는 계산기 첫 카드의 규격을 채워 주세요.</p>`}
     <div class="v1361-btns" data-v1361-btns>${g ? btnsHTML() : ''}</div>
@@ -40637,6 +40970,8 @@ var v1361Map = (() => {
     if (n) n.innerHTML = noteHTML(g, on);
     const b = el.querySelector('[data-v1361-badge]');
     if (b) b.innerHTML = badgeText(g);
+    const w = el.querySelector('[data-v1362-estwrap]');
+    if (w) w.innerHTML = estHTML(g, on);
   }
   function applyCell(i, onOff) {
     const el = document.querySelector('[data-v1361] [data-c="' + i + '"]');
@@ -40790,6 +41125,14 @@ var v1361Map = (() => {
     if (!t.closest('[data-v1360]')) return;
     if (t.hasAttribute('data-v1360-plan') || t.hasAttribute('data-v1360-name')) schedule(420);
   });
+  /* V13.62: ①·⑥에서 철근 총개수(v.total)·가로·세로(v.l·v.w)를 바꾸면 표면도의 철근 점을 다시 그린다 */
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.getAttribute('data-path') !== 'v') return;
+    const k = t.getAttribute('data-key') || '';
+    if (k === 'total' || k === 'l' || k === 'w') schedule(320);
+  });
 
   /* ---------- 확인용 API ---------- */
   const api = {
@@ -40813,6 +41156,13 @@ var v1361Map = (() => {
     toggleCell: (i) => { const g = geom(); return g ? toggleCell(g, Number(i)) : false; },
     cellAt: (nx, ny) => { const g = geom(); if (!g) return -1; const c = Math.floor(nx * g.cols), r = Math.floor(ny * g.rows); return r * g.cols + c; },
     data: () => { const st = store(); return st ? JSON.parse(JSON.stringify(st)) : null; },
+    whole: () => { const m = pickMat(); const w = wholePlan(m); return { n: w.n, src: w.src, total: m ? Number(m.total) || 0 : 0, cardPlan: m ? planN(m) : 0 }; },
+    est: () => { const g = geom(); const on = g ? onSet(g) : new Set(); return estInfo(g, on); },
+    estText: () => { const b = document.querySelector('[data-v1362-est]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    basis: () => { const b = document.querySelector('[data-v1362-basis]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    rodNote: () => { const b = document.querySelector('[data-v1362-rodnote]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    rods: () => { const g = geom(); return g ? { C: g.C, nx: g.nx, ny: g.ny, n: g.rods.length, center: g.rods.filter((r) => r.center).length } : null; },
+    refreshNow: () => refresh(),
     badge: () => { const b = document.querySelector('[data-v1361-badge]'); return b ? b.textContent : ''; },
     stats: () => { const b = document.querySelector('[data-v1361-stats]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
     note: () => { const b = document.querySelector('[data-v1361] [data-v1361-note]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -40824,6 +41174,25 @@ var v1361Map = (() => {
   window.__FM1361Toast = (m) => { try { toast(m); } catch (e) { /* ignore */ } };
   return api;
 })();
+
+/* V13.62: ② 차량 대수(cars) 값이 바뀌거나 [자동 계산값 넣기]를 누르면 반입 체크 카드·표면도도 함께 다시 그린다 */
+function v1362RefreshSections() {
+  try { if (window.__FM1360 && typeof __FM1360.refresh === 'function') __FM1360.refresh(); } catch (e) { /* ignore */ }
+  try { if (window.__FM1361 && typeof __FM1361.refreshNow === 'function') __FM1361.refreshNow(); } catch (e) { /* ignore */ }
+}
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches('[data-path="v"][data-key="cars"]')) setTimeout(v1362RefreshSections, 40);
+});
+let v1362RfT = 0;
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches('[data-path="v"][data-key="cars"]')) { clearTimeout(v1362RfT); v1362RfT = setTimeout(v1362RefreshSections, 320); }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-action="v131-vol-auto"]') : null;
+  if (b) setTimeout(v1362RefreshSections, 120);
+});
 
 /* ---------------------------------------------------------------- start */
 paintHomeGrid();
@@ -40855,7 +41224,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.61';
+  const VERSION = '13.62';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -41282,7 +41651,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.61</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.62</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
