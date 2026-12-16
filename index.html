@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.62</title>
+<title>운동장 종합관리 V13.63</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9064,7 +9064,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.62</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.63</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -13654,6 +13654,13 @@ function v137Paint() {
   const heat = v1324UI.mode === 'heat';
   const rear = (side) => v1324UI.hide && v1324Rear(side, C.yaw, C.pitch);
   const rearXY = (x,y) => v1324RearXY(x,y,rear);
+  /* V13.63: 옆에서 보기(상하 ±5° 안)에서는 먼 쪽 배수로 선·측면 벽을 그리지 않는다.
+     같은 0레벨 배수로가 2°만 기울어도 화면에서 위아래 두 줄로 갈라져 '배수로가 중간에 솟은' 것처럼 보였다.
+     실측 덴바가 없으면 배수로는 어차피 한 높이(0레벨)이므로 한 줄만 그리는 것이 맞다. */
+  const edgeOn = !cad && Math.abs(Math.sin(Number(C.pitch) || 0)) < 0.09;
+  const rimRear = (side) => {
+    try { return rear(side) || (edgeOn && v1324Rear(side, C.yaw, C.pitch)); } catch (err) { return rear(side); }
+  };
   v1324Sync(C);
   try { v1317BarSync(); } catch (err) { /* ignore */ }
   /* V13.17: 이 화면의 모든 수치가 쓰는 하나의 0점(배수판 기준 0 · 센터 기준 센터 높이). */
@@ -13860,7 +13867,7 @@ function v137Paint() {
       { side: 'right', n: ny, at: (j) => [nx, j], f: 0.86 },
     ];
     wallEdges.forEach((ed) => {
-      if (rear(ed.side)) return;
+      if (rimRear(ed.side)) return;
       for (let i = 0; i < ed.n; i++) {
         const q0 = ed.at(i), q1 = ed.at(i + 1);
         const h0 = Hm[q0[1]][q0[0]], h1 = Hm[q1[1]][q1[0]];
@@ -13990,14 +13997,37 @@ function v137Paint() {
     }
   }
 
-  /* V13.16: 표면 테두리 — 면의 경계를 또렷하게 그려 입체감을 살린다. */
+  /* V13.16: 표면 테두리 — 면의 경계를 또렷하게 그려 입체감을 살린다.
+     V13.63: 배수로(외곽) 선은 한 변의 높이가 모두 같으면 **두 끝점만 이은 직선**으로 긋는다 —
+     격자점을 하나씩 이어 미세하게 흔들리던 선을 없애 '칼같은 일직선'으로 만든다. */
   if (!R.tg.explode && spread > 1e-6) {
     ctx.save();
     ctx.strokeStyle = 'rgba(236,255,246,0.55)';
     ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    const paths=[['bottom',surf[0]],['top',surf[ny]],['left',surf.map(r=>r[0])],['right',surf.map(r=>r[nx])]];
-    paths.forEach(([side,pts])=>{if(rear(side))return;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();});
+    const edgeAt = [
+      ['bottom', (t) => [t, 0], surf[0]],
+      ['top', (t) => [t, ny], surf[ny]],
+      ['left', (t) => [0, t], surf.map((r) => r[0])],
+      ['right', (t) => [nx, t], surf.map((r) => r[nx])],
+    ];
+    edgeAt.forEach(([side, at, pts]) => {
+      if (rimRear(side)) return;
+      let lo = Infinity, hi = -Infinity;
+      for (let t = 0; t <= nx; t++) {
+        const q = at(t);
+        const h = Hm[q[1]][q[0]];
+        if (h < lo) lo = h;
+        if (h > hi) hi = h;
+      }
+      ctx.beginPath();
+      if (hi - lo < 0.05) {
+        const a = pts[0], b = pts[pts.length - 1];
+        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+      } else {
+        pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+      }
+      ctx.stroke();
+    });
     ctx.restore();
   }
 
@@ -14008,7 +14038,7 @@ function v137Paint() {
     ctx.lineWidth = 1.1;
     const bc = [proj(-L / 2, -W / 2, zLo), proj(L / 2, -W / 2, zLo), proj(L / 2, W / 2, zLo), proj(-L / 2, W / 2, zLo)];
     [['bottom', 0, 1], ['right', 1, 2], ['top', 2, 3], ['left', 3, 0]].forEach(([side, a, b]) => {
-      if (rear(side)) return;
+      if (rimRear(side)) return;
       ctx.beginPath(); ctx.moveTo(bc[a].x, bc[a].y); ctx.lineTo(bc[b].x, bc[b].y); ctx.stroke();
     });
     ctx.restore();
@@ -14026,7 +14056,7 @@ function v137Paint() {
     ctx.lineWidth = 1.15;
     ctx.beginPath();
     const ring0 = [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(([X, Y]) => proj(X, Y, Zof(0)));
-    ['bottom','right','top','left'].forEach((side,i)=>{if(rear(side))return;ctx.moveTo(ring0[i].x,ring0[i].y);ctx.lineTo(ring0[(i+1)%4].x,ring0[(i+1)%4].y);});
+    ['bottom','right','top','left'].forEach((side,i)=>{if(rimRear(side))return;ctx.moveTo(ring0[i].x,ring0[i].y);ctx.lineTo(ring0[(i+1)%4].x,ring0[(i+1)%4].y);});
     ctx.stroke();
     ctx.restore();
     /* 기준선 이름은 모델 위가 아니라 캔버스 왼쪽 위에 고정해 곡선·수치를 가리지 않는다. */
@@ -18847,6 +18877,27 @@ function v1310PolishCompare() {
 function v1310Truck(q, load) {
   return q === null || load === null || !(load > 0) ? null : Math.ceil(q / load - 1e-9);
 }
+/* V13.63: ② 「차량 대수」에 직접 넣고 [적용]으로 **확정된** 대수.
+   volAuto='manual' 이고 값이 0보다 클 때만 올림 대수를 돌려주고, 그 밖에는 null(자동 계산).
+   석분 결과 카드 · 상단 고정 요약바 · 반입 차량 대수 체크 · 운동장 표면도가 모두 이 한 값을 본다.
+   입력 중인 칸의 글자는 여기에 들어오지 않는다(적용 전에는 이전 확정값 유지). */
+function v1363Cars() {
+  try {
+    if (v.volAuto !== 'manual') return null;
+    const raw = String(v.cars === null || v.cars === undefined ? '' : v.cars).replace(/[^0-9.\-]/g, '');
+    const q = raw === '' ? null : Number(raw);
+    return (q !== null && Number.isFinite(q) && q > 0) ? Math.ceil(q - 1e-9) : null;
+  } catch (err) { return null; }
+}
+/* V13.63: 다짐 여유(체적 감소율) — 직접 입력한 대수는 '반입 대수'이므로
+   다짐 후(설계) 물량 = 대수 × 적재량 × (1 − 다짐률) */
+function v1363Shrink() {
+  try { const L = v1347LossInfo(); return Math.max(0, 1 - (Number(L.pct) || 0) / 100); } catch (err) { return 1; }
+}
+/* V13.63: 확정된 차량 대수에 쓸 적재량(② 지정 적재량) */
+function v1363Load() {
+  try { const l = n('load'); return l !== null && l > 0 ? l : 17; } catch (err) { return 17; }
+}
 function v1310AggInfo() {
   const s = v138State();
   const rates = (() => { try { return v136Rates(v136Cfg()); } catch (err) { return { dust: 0, agg: 0 }; } })();
@@ -18856,11 +18907,17 @@ function v1310AggInfo() {
   const A = v131Area();
   const type = (() => { try { return v134State().type; } catch (err) { return ''; } })();
   const on = s.on === 'yes' && !!res && res.ok;
+  const load = (() => { const l = n('load'); return l !== null && l > 0 ? l : 17; })();
   /* V13.28: 골재 적용 중에는 구역 합산값을 그대로 써서 위 카드와 아래 구역 카드가 같은 루베·대수가 된다. */
-  const dustQ = on && res ? res.saved.after : (c ? c.dq : null);
+  const designQ = on && res ? res.saved.after : (c ? c.dq : null);
+  /* V13.63: ② 차량 대수를 직접 넣어 [적용]한 경우(석분 단독)에는 그 대수 × 지정 적재량이 석분 기준이다.
+     103대 × 17루베 = 1,751루베(반입) → 다짐 후 = 1,751 × (1 − 다짐률).
+     설계면에서 적분한 값(designQ)은 카드에 참고로 함께 남긴다.
+     골재를 적용 중이면 구역 적분값이 기준이므로 직접 입력 대수는 쓰지 않는다. */
+  const manualCars = on ? null : v1363Cars();
+  const dustQ = manualCars !== null ? manualCars * load * v1363Shrink() : designQ;
   const aggQ = on && res ? res.total.applyQ : 0;
   const totalQ = dustQ === null ? null : dustQ + (aggQ || 0);
-  const load = (() => { const l = n('load'); return l !== null && l > 0 ? l : 17; })();
   const T = on && res && res.T !== null ? res.T : (c ? c.T : null);
   /* V13.31: 절감은 '설계 다짐 후 체적 − 골재 적용 후 다짐 후 석분 체적'으로 계산한다(반입량 혼용 금지). */
   const saved = on && res && res.saved && res.saved.vol !== null && res.saved.vol !== undefined
@@ -18869,6 +18926,16 @@ function v1310AggInfo() {
   const baseCars = v1310Truck(T, load), dustCars = v1310Truck(dustQ, load);
   return {
     on, res, c, A, type, dustQ, aggQ, totalQ, load, T, saved, rates,
+    /* V13.63: ② 차량 대수 직접 입력(적용 완료) 기준 — 카드에 근거 줄을 함께 그린다 */
+    manual: manualCars !== null ? {
+      cars: manualCars,
+      load,
+      loose: manualCars * load,
+      design: dustQ,
+      designQ,
+      designCars: v1310Truck(designQ, load),
+      shrink: v1363Shrink(),
+    } : null,
     /* V13.31: 골재 적용 중이면 구역별 적분의 '다짐 후' 체적을 그대로 쓴다(석분 감소율 기준). */
     dustAfterQ: on && res && res.saved && res.saved.afterComp !== null && res.saved.afterComp !== undefined
       ? res.saved.afterComp
@@ -18902,10 +18969,11 @@ function v1310CardsInner() {
   const big = (l, val, unit) => `<div class="v1310-bigline"><small>${l}</small><b>${val}<em>${unit || ''}</em></b></div>`;
   const kv = (l, val) => `<div class="v1310-kvline"><span>${l}</span><b>${val}</b></div>`;
   const dustCard = `<div class="v1310-card dust" data-v1310card="dust">
-      <div class="v1310-cardh"><b>석분</b><span>${M.on ? '골재 적용 후' : '석분 단독'}</span></div>
+      <div class="v1310-cardh"><b>석분</b><span>${M.on ? '골재 적용 후' : (M.manual ? '② 차량 대수 기준' : '석분 단독')}</span></div>
+      ${M.manual ? `<p class="v1310-src v1363-basis" data-v1363-basis>② 차량 대수 <b>${M.manual.cars}대</b> 적용 · ${M.manual.cars} × ${F(M.manual.load, 2)}루베 = <b>${F(M.manual.loose, 2)}루베</b>(반입) → 다짐 후 <b>${F(M.manual.design, 2)}루베</b> · 설계면 기준 ${F(M.manual.designQ, 2)}루베(${M.manual.designCars === null ? '—' : M.manual.designCars + '대'}) — [자동 계산값 넣기]로 되돌릴 수 있습니다</p>` : ''}
       ${big('석분 필요 물량', F(M.dustQ, 2), '루베')}
-      ${big('석분 필요 차량', M.dustQ === null ? '—' : String(v1310Truck(M.dustQ, load) ?? '—'), '대')}
-      ${kv('석분 주문 차량(다짐 전)', (v1310Truck(dustLoose, load) ?? '—') + '대')}
+      ${big('석분 필요 차량', M.manual ? String(M.manual.cars) : (M.dustQ === null ? '—' : String(v1310Truck(M.dustQ, load) ?? '—')), '대')}
+      ${kv('석분 주문 차량(다짐 전)', M.manual ? (M.manual.cars + '대') : ((v1310Truck(dustLoose, load) ?? '—') + '대'))}
       ${kv(M.on ? '골재 적용 후 실제 석분 평균 두께' : '실제 석분 평균 두께', M.dustAvg === null ? '—' : F(M.dustAvg, 2) + '전')}
       ${kv('17루베 기준', (v1310Truck(M.dustQ, 17) ?? '—') + '대')}
       ${kv('15루베 기준', (v1310Truck(M.dustQ, 15) ?? '—') + '대')}
@@ -18947,6 +19015,7 @@ function v1310CardsInner() {
       ${kv('석분 절감률', M.savedRate === null ? '—' : F(M.savedRate, 1) + '%')}
     </div>`;
   return `<div class="v1310-cards" data-v1310cards>${dustCard}${aggCard}${allCard}</div>
+    ${M.manual ? `<p class="v1310-src v1363-basis" data-v1363-basis2>석분 카드·전체 자재 합계는 <b>② 차량 대수 ${M.manual.cars}대(적용)</b> 기준입니다 — 아래 설계면 값은 참고입니다. 차량 대수를 비우고 [적용]하면 자동 계산으로 돌아갑니다.</p>` : ''}
     <p class="v1310-src" data-v1328-basis>설계 기준 · <b>${esc(v1328HeightLabel(info))}</b> ${F(h, 2)}전 × ${F(A, 2)}㎡ = <b>전체 설계 필요 물량 ${F(M.T, 2)}루베</b>${esc(v1329BasisExtra())}</p>
     <p class="v1310-src">전체 헤베 ${F(A, 2)}㎡ · 평균 성토 높이 ${F(h, 2)}전 · 골재 반영 후 석분 두께 ${F(M.dustAvg, 2)}전</p>
     <p class="v1310-src">‘설계 평균 석분 두께’는 목표 마감면 − 실측 바닥(덴바) 평균(= 전체 물량 T ÷ 전체 면적), ‘골재 적용 후 실제’는 골재를 깐 뒤 남는 석분 두께입니다. 석분은 골재 구역별로 계산합니다.</p>`;
@@ -27134,7 +27203,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.62',
+  version: '13.63',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27142,7 +27211,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.62',
+  version: '13.63',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27163,6 +27232,226 @@ window.__FM1361A = {
     } catch (e) { return null; }
   },
 };
+
+/* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
+   사용자 요청(2026-12-16 13:55 · #17373 · #17389 · #17399)
+     "왜 이거는 석분댓 넣으명 적용이 안돠는거야?"
+     "여기 차량대수 압력하고 적용 하면 바로 연동돠게해줘"
+     "적용전에는 항상 이전입력이 우선이야"
+
+   ① ② 물량·차량의 「차량 대수」 칸에 적은 값은 그 칸에서만 기다린다(초안).
+      [적용](상단 적용 바)이나 [🔄 연동 적용]을 누르는 순간 그 대수가 확정(v.cars · volAuto='manual')되고,
+      네 곳이 한꺼번에 따라간다 — 반입 차량 대수 체크 · 운동장 표면도 · 석분 결과 카드 · 상단 고정 요약바.
+   ② [적용] 전에는 네 곳 모두 **이전에 확정된 값**을 그대로 보여 준다(칸 밑에 '적용 전' 안내를 띄운다).
+      적용하지 않고 다른 탭에 다녀오거나 화면을 다시 그리면 칸도 확정값으로 돌아온다.
+   ③ 칸을 비우고 [적용]하면 자동(② 물량 계산)으로 복귀한다.
+   ④ 이미 확정된 직접 입력 대수는 역산 카드의 [적용]으로 덮어쓰지 않는다(이전 입력 우선).
+      역산 대수로 바꾸려면 칸을 비우고 [적용]하면 된다.
+   ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
+(function v1363Module() {
+  'use strict';
+  const VERSION = '13.63';
+  const KEY = 'cars';
+  let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
+  let lastField = null;
+
+  const numOf = (x) => {
+    const s = String(x === null || x === undefined ? '' : x).replace(/[^0-9.\-]/g, '');
+    if (s === '' || s === '-' || s === '.' || s === '-.') return null;
+    const q = Number(s);
+    return Number.isFinite(q) ? q : null;
+  };
+  function field() { try { return document.querySelector('[data-path="v"][data-key="' + KEY + '"]'); } catch (e) { return null; } }
+  function fieldVal() {
+    const el = field();
+    return el ? String(el.value === null || el.value === undefined ? '' : el.value) : null;
+  }
+  function confirmed() { try { return (typeof v1363Cars === 'function') ? v1363Cars() : null; } catch (e) { return null; } }
+  function pending() {
+    if (!dirty) return null;
+    const val = fieldVal();
+    if (val === null) return null;
+    return { val, q: numOf(val) };
+  }
+  /* 확정 — [적용]·[🔄 연동 적용]에서만 불린다 */
+  function commit() {
+    if (!v || typeof v !== 'object') return { changed: false, mode: 'auto', cars: null };
+    const p = pending();
+    if (!p) return { changed: false, mode: (v.volAuto === 'manual' ? 'manual' : 'auto'), cars: confirmed() };
+    if (p.q === null || !(p.q > 0)) {
+      v.cars = '';
+      v.volAuto = 'auto';
+      dirty = false;
+      return { changed: true, mode: 'auto', cars: null };
+    }
+    v.cars = String(Math.ceil(p.q - 1e-9));
+    v.volAuto = 'manual';
+    dirty = false;
+    return { changed: true, mode: 'manual', cars: Number(v.cars) };
+  }
+
+  /* ---------- 칸 밑 안내 줄 ---------- */
+  function noteHTML() {
+    const p = pending();
+    const c = confirmed();
+    if (p) {
+      const txt = (p.q !== null && p.q > 0) ? `${Math.ceil(p.q - 1e-9)}대` : '빈 값';
+      return `<p class="v1363-note pend" data-v1363-note>⏳ <b>적용 전</b> — 입력 <b>${txt}</b>는 아직 저장·연동되지 않았습니다. `
+        + `위 <b>[적용]</b>(또는 🔄 <b>연동 적용</b>)을 누르면 반입 체크·표면도·석분 카드·상단 바가 함께 바뀝니다`
+        + (c !== null ? ` · 지금 적용된 값 <b>${c}대</b>` : '') + `</p>`;
+    }
+    if (c !== null) {
+      return `<p class="v1363-note on" data-v1363-note>✓ <b>차량 대수 ${c}대 적용됨</b> — 반입 체크·표면도·석분 카드·상단 바에 함께 반영 중입니다. `
+        + `비우고 [적용]하면 자동 계산으로 돌아갑니다</p>`;
+    }
+    return `<p class="v1363-note" data-v1363-note>차량 대수를 직접 넣고 <b>[적용]</b>을 누르면 그 대수가 우선합니다 — 지금은 ② 물량 계산값을 씁니다</p>`;
+  }
+  function decorate() {
+    const el = field();
+    if (!el) { lastField = null; return; }
+    if (el !== lastField) {
+      /* 칸이 새로 그려졌다(탭 이동·현장 전환·화면 다시 그리기) → 적지 않은 값은 버리고 확정값으로 */
+      lastField = el;
+      dirty = false;
+    }
+    const cur = String(el.value === null || el.value === undefined ? '' : el.value);
+    const conf = String(v && v.cars !== null && v.cars !== undefined ? v.cars : '');
+    if (dirty && cur === conf) dirty = false;
+    const wrap = el.closest('.two') || el.parentElement;
+    const host = wrap && wrap.parentElement ? wrap.parentElement : null;
+    if (!host) return;
+    let notes = document.querySelectorAll('[data-v1363-note]');
+    let note = notes[0] || null;
+    for (let i = 1; i < notes.length; i++) { try { notes[i].remove(); } catch (e) { /* ignore */ } }
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'v1363-note';
+      note.setAttribute('data-v1363-note', '');
+      const simple = document.getElementById('simple');
+      const ref = (simple && simple.parentElement === host) ? simple : (wrap.nextSibling || null);
+      host.insertBefore(note, ref);
+    }
+    note = document.querySelector('[data-v1363-note]');
+    if (note) note.outerHTML = noteHTML();
+  }
+
+  /* ---------- 입력은 여기서 멈춘다(확정값을 건드리지 않는다) ---------- */
+  const baseChange = (typeof changeInput === 'function') ? changeInput : null;
+  changeInput = function (e) {
+    const ds = (e && e.dataset) ? e.dataset : null;
+    if (ds && ds.path === 'v' && ds.key === KEY) {
+      dirty = true;
+      try { decorate(); } catch (err) { /* ignore */ }
+      return;
+    }
+    return baseChange ? baseChange.apply(this, arguments) : undefined;
+  };
+
+  /* ---------- 화면을 다시 그리면 안내 줄도 다시 ---------- */
+  const baseRender = render;
+  render = function () {
+    const r = baseRender.apply(this, arguments);
+    try { decorate(); } catch (e) { /* ignore */ }
+    return r;
+  };
+
+  /* ---------- 🔄 연동 적용도 같은 약속: 누를 때 확정 ---------- */
+  function hookFM() {
+    const fm = window.__FM;
+    if (!fm || typeof fm.applyQuant !== 'function') return false;
+    if (fm.applyQuant.__v1363) return true;
+    const base = fm.applyQuant;
+    const wrapped = function () {
+      let r0 = null;
+      try { r0 = commit(); } catch (e) { r0 = null; }
+      const out = base.apply(this, arguments);
+      /* 상단 요약바는 render로 다시 그려지지 않는 경로가 있어, 대수가 확정되면 직접 그린다 */
+      try { if (r0 && r0.changed && window.__FM1351 && typeof __FM1351.paint === 'function') __FM1351.paint(); } catch (e) { /* ignore */ }
+      try { decorate(); } catch (e) { /* ignore */ }
+      return out;
+    };
+    wrapped.__v1363 = true;
+    fm.applyQuant = wrapped;
+    return true;
+  }
+  hookFM();
+  let hookN = 0;
+  (function retryHook() {
+    if (hookFM() || ++hookN > 120) return;
+    setTimeout(retryHook, 80);
+  })();
+
+  /* ---------- [자동 계산값 넣기] · 다른 자동 입력은 초안을 버리고 따른다 ---------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-action="v131-vol-auto"]') || t.closest('[data-v1360-act="fromcalc"]')) {
+      dirty = false;
+      setTimeout(() => { try { decorate(); } catch (err) { /* ignore */ } }, 160);
+    }
+  }, true);
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches('[data-path="v"][data-key="' + KEY + '"]')) {
+      dirty = true;
+      setTimeout(() => { try { decorate(); } catch (err) { /* ignore */ } }, 0);
+    }
+  });
+
+  /* ---------- V13.63 잠금 화면 색(다섯 디자인 공통) ---------- */
+  (function style() {
+    const css = [
+      '#app.calc .v1363-note,#app .v1363-note{margin:7px 2px 2px;padding:6px 9px;border:1px dashed var(--border);border-radius:9px;background:var(--soft);font-size:11px;font-weight:700;line-height:1.5;color:var(--muted)}',
+      '#app .v1363-note b{color:var(--ink)}',
+      '#app .v1363-note.pend{border-color:var(--warn,#d6a538);background:rgba(214,165,56,.13);color:var(--ink)}',
+      '#app .v1363-note.pend b{color:var(--warn,#d6a538)}',
+      '#app .v1363-note.on{border-color:var(--fm-accent-border,var(--border));background:var(--fm-accent-tint,var(--soft));color:var(--ink)}',
+      '#app .v1363-note.on b{color:var(--fm-accent-strong,var(--green))}',
+      '#app.calc .v1310-src.v1363-basis{margin:3px 0 6px;padding:5px 8px;border:1px dashed var(--fm-accent-border,var(--border));border-radius:8px;background:var(--fm-accent-tint,var(--soft));color:var(--ink)}',
+      '#app.calc .v1310-src.v1363-basis b{color:var(--fm-accent-strong,var(--green))}',
+      '#app.calc #v1351Bar .v1363-sumbadge{font-style:normal;margin-left:3px;padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:800;background:var(--fm-accent-tint,var(--soft));color:var(--fm-accent-strong,var(--green));border:1px solid var(--fm-accent-border,var(--border))}',
+      '#app.calc .v1351-pline.v1363-prev{margin-top:4px;padding:4px 7px;border:1px dashed var(--border);border-radius:8px;background:var(--soft)}',
+    ].join('\n');
+    const add = () => {
+      try {
+        if (document.getElementById('v1363style')) return;
+        const s = document.createElement('style');
+        s.id = 'v1363style';
+        s.textContent = css;
+        document.head.appendChild(s);
+      } catch (e) { /* ignore */ }
+    };
+    if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
+  })();
+
+  /* ---------- 확인용 API ---------- */
+  window.__FM1363 = {
+    version: VERSION,
+    cars: () => confirmed(),
+    load: () => (typeof v1363Load === 'function' ? v1363Load() : 17),
+    pending: () => { const p = pending(); return p ? { val: p.val, q: p.q } : null; },
+    commit: () => commit(),
+    state: () => ({
+      cars: (v && v.cars !== undefined) ? v.cars : '',
+      volAuto: (v && v.volAuto !== undefined) ? v.volAuto : '',
+      manual: confirmed(),
+      pending: pending() ? true : false,
+      note: (function () { const el = document.querySelector('[data-v1363-note]'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; })(),
+    }),
+    note: () => { const el = document.querySelector('[data-v1363-note]'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    noteClass: () => { const el = document.querySelector('[data-v1363-note]'); return el ? el.className : ''; },
+    barText: () => { const el = document.querySelector('#v1351Bar'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    dust: () => {
+      try {
+        const M = v1310AggInfo();
+        return { q: M.dustQ, cars: M.manual ? M.manual.cars : null, avg: M.dustAvg, loose: M.manual ? M.manual.loose : null, designQ: M.manual ? M.manual.designQ : null };
+      } catch (e) { return null; }
+    },
+    dustText: () => { const el = document.querySelector('[data-v1310card="dust"]'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    refill: () => { try { if (window.__FM1360 && __FM1360.refresh) __FM1360.refresh(); } catch (e) { /* ignore */ } try { if (window.__FM1361 && __FM1361.refreshNow) __FM1361.refreshNow(); } catch (e) { /* ignore */ } return true; },
+  };
+  try { decorate(); } catch (e) { /* ignore */ }
+})();
 
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -30654,7 +30943,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.62</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.63</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30694,7 +30983,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.62</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.63</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -33867,6 +34156,13 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.63', d: '2026-12-16', t: '🚛 ② 차량 대수 [적용] 연동 — 반입 체크 · 표면도 · 석분 결과 카드 · 상단 요약바가 한 대수로',
+      li: ['**② 물량·차량의 「차량 대수」에 직접 넣은 대수(예: 103대)가 [적용]을 누르면 네 곳에 한꺼번에 적용됩니다** — 반입 차량 대수 체크 · 운동장 표면도 · 석분 결과 카드 · 화면 위 고정 요약바(17루베 103대)',
+        '석분 결과 카드도 그 대수 기준으로 바뀝니다 — 103대 × 17루베 = **1,751.00루베**(반입) → 다짐 후 물량과 평균 두께(1,751 ÷ 전체 헤베)까지 한 번에 계산하고, 설계면 기준 값(예: 1,902.24루베 · 112대)은 같은 줄에 참고로 남깁니다',
+        '**[적용] 전에는 항상 이전 입력이 우선** — 차량 대수 칸에 적는 중에는 반입 체크·표면도·석분 카드·상단 바가 아직 바뀌지 않고 이전에 적용한 값을 그대로 보여 줍니다. 칸 밑에 「⏳ 적용 전 · 입력 103대는 아직 저장·연동되지 않았습니다」라고 알려 줍니다',
+        '적용하지 않고 다른 탭에 다녀오거나 화면을 다시 그리면 칸도 마지막에 적용한 값으로 돌아옵니다',
+        '칸을 비우고 [적용]하면 자동(② 물량 계산)으로 복귀하고, 이미 적용된 직접 입력 대수는 역산 카드의 [적용]으로 덮어쓰지 않습니다(역산 대수로 바꾸려면 칸을 비우고 적용)',
+        '표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP 곡선·재생골재·5종 디자인은 그대로입니다'] },
     { v: 'V13.62', d: '2026-12-16', t: '🏟️ ② 표면도 — 철근 위치 자동 연동 · 전체 석분 대수 기준 · 칠한 면적 예상(참고) · ④ 미리보기 · 동레벨 곡선 오버슈트 제거 · 재생골재',
       li: ['② **운동장 표면도**에 ①·⑥의 **철근 총개수**로 만든 철근 위치가 자동으로 표시됩니다 — 센터는 파란 점으로 구분하고, 철근 수를 바꾸면 점 개수·위치가 바로 따라옵니다',
         '표면도의 진행률은 당일 예정 대수가 아니라 **현장 전체 석분 대수** 기준입니다 — **② 차량 대수에 직접 입력한 대수(예: 100대)가 가장 먼저** 적용되고, 없으면 ② 물량 계산값을 씁니다. 반입 체크 카드의 총 예정 대수도 같은 값을 따라가고, 직접 고치면 그 대수가 우선합니다(지우거나 [자동 계산값 넣기]를 누르면 ② 계산 대수로 복귀)',
@@ -34230,7 +34526,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.62</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.63</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38228,7 +38524,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.62';
+  const VERSION = '13.63';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -39522,6 +39818,13 @@ const v1346 = (() => {
     parts.push(`<div class="v1351-pline">배수판 접점 성토 <b>${FMT(c.base, 2)}전</b>` +
       ` <span style="color:#7f948a">(맨바닥 ${FMT(boardDepth(), 2)}전 아래 · ${f2 === 0 ? '0전 마감' : (f2 < 0 ? `배수판 ${FMT(-f2, 2)}전 아래 마감` : `배수판 ${FMT(f2, 2)}전 위로 마감`)})</span>` +
       ` · 석분 두께 접점 <b>${FMT(c.base, 2)}전</b> → 센터 <b>${FMT(R2(c.base + c.CT), 2)}전</b></div>`);
+    /* V13.63: ② 차량 대수를 직접 넣어 적용 중이면, 여기 역산 대수(위 17루베 N대)로 덮어쓰지 않는다. */
+    let mcNow = null;
+    try { mcNow = (window.__FM1363 && typeof __FM1363.cars === 'function') ? __FM1363.cars() : null; } catch (e) { mcNow = null; }
+    if (mcNow !== null) {
+      parts.push(`<div class="v1351-pline v1363-prev">② 차량 대수 <b>${mcNow}대</b> 직접 입력 적용 중 — [적용]해도 이 대수가 그대로 유지됩니다.` +
+        ` <span style="color:#7f948a">역산 대수로 바꾸려면 ② 차량 대수를 비우고 [적용]하세요</span></div>`);
+    }
     return parts.join('');
   }
 
@@ -39632,8 +39935,20 @@ const v1346 = (() => {
 
   function barHTML(c) {
     const c2 = c || compute();
+    /* V13.63: ② 차량 대수를 직접 넣어 [적용]한 경우에는 그 대수를 그대로 보여 준다(입력 대수 우선).
+       적용 전에는 확정값만 보이므로, 칸에 새로 적은 대수는 [적용]을 누를 때 바뀥다. */
+    let mc = null;
+    let mload = c2.load;
+    try {
+      const h3 = window.__FM1363;
+      if (h3 && typeof h3.cars === 'function') mc = h3.cars();
+      if (mc !== null && typeof h3.load === 'function') mload = h3.load();
+    } catch (e) { mc = null; }
+    const carsTxt = mc !== null
+      ? `${FMT(mload, 2)}루베 <b>${mc}대</b><i class="v1363-sumbadge">② 입력</i>`
+      : `${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`;
     const txt = c2.ok
-      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 센터 ${FMT(c2.CT, 2)}→평균 ${FMT(c2.H, 2)}전${c2.base ? `(접점 ${FMT(c2.base, 2)})` : ''} · ${FMT(c2.load, 2)}루베 <b>${c2.tl}대</b>`
+      ? `${FMT(c2.L, 2)}×${FMT(c2.W, 2)}m · <b>${FMT(c2.A, 2)}㎡</b> · 센터 ${FMT(c2.CT, 2)}→평균 ${FMT(c2.H, 2)}전${c2.base ? `(접점 ${FMT(c2.base, 2)})` : ''} · ${carsTxt}`
       : `<span class="v1351-new">${esc1(c2.why)}</span>`;
     return `${D.dirty ? '<i class="v1351-dot" aria-hidden="true"></i>' : ''}` +
       `<span class="v1351-sum">${D.dirty ? '<span class="v1351-new">미적용</span> · ' : ''}${txt}</span>` +
@@ -39732,10 +40047,27 @@ const v1346 = (() => {
     vals.cornerR = isRound() ? String(cornerR()) : '';
     vals.dustLoss = String(lossPct());
     vals.thick = String(R2(c.H));
-    vals.cars = String(c.T);
     vals.load = String(c.load);
-    /* 카드에서 넣은 대수를 그대로 쓰도록 ②는 수동 입력으로 둔다(②의 '자동 계산값 넣기'로 되돌릴 수 있음) */
-    vals.volAuto = 'manual';
+    /* V13.63: ② 「차량 대수」에 직접 적은 값은 여기 [적용]을 눌렀을 때만 확정된다(적용 전에는 이전 확정값 유지).
+       · 잠금 풀린 새 대수가 있으면 그 대수를 저장하고, 반입 체크·표면도·석분 카드·상단 바 4곳이 함께 따라간다.
+       · 잠금 칸이 비어 있으면 자동(② 물량 계산)으로 되돌린다.
+       · 이미 확정된 직접 입력 대수는 이 카드 계산으로 덮어쓰지 않는다(이전 입력 우선). */
+    let v1363r = null;
+    try { v1363r = (window.__FM1363 && __FM1363.commit) ? __FM1363.commit() : null; } catch (e) { v1363r = null; }
+    let mcKeep = null;
+    try { mcKeep = (window.__FM1363 && typeof __FM1363.cars === 'function') ? __FM1363.cars() : null; } catch (e) { mcKeep = null; }
+    if (v1363r && v1363r.changed) {
+      /* 방금 칸에 적은 대수를 확정 */
+      if (v1363r.mode === 'auto') vals.volAuto = 'auto';
+      else vals.volAuto = 'manual';
+    } else if (mcKeep !== null) {
+      /* ② 직접 입력 대수 유지 — vals.cars 를 넣지 않는다 */
+      vals.volAuto = 'manual';
+    } else {
+      vals.cars = String(c.T);
+      /* 카드에서 넣은 대수를 그대로 쓰도록 ②는 수동 입력으로 둔다(②의 '자동 계산값 넣기'로 되돌릴 수 있음) */
+      vals.volAuto = 'manual';
+    }
     /* 센터 높이(전)를 ④ 에도 넣는다 — 구배를 쓰면 구배(%) 기준, 아니면 센터 높이 직접 기준 */
     const p = P(D.slope);
     vals.center = String(R2(c.CT));
@@ -39776,7 +40108,12 @@ const v1346 = (() => {
     if (D.mode === 'trucks') D.tr = String(c.T);
     paint();
     try {
-      toast(`적용 완료 · ${FMT(c.A, 2)}㎡ · 센터 ${FMT(c.CT, 2)}전 → 평균 ${FMT(c.H, 2)}전 · ${FMT(c.load, 2)}루베 ${c.tl}대 (②④⑥⑧에 반영)`);
+      const appTxt = (v1363r && v1363r.changed)
+        ? (v1363r.mode === 'auto'
+          ? '② 차량 대수 자동 계산으로 복귀'
+          : `② 차량 대수 ${v1363r.cars}대 적용 — 반입·표면도·석분 카드·상단 바 연동`)
+        : (mcKeep !== null ? `② 차량 대수 ${mcKeep}대 유지` : `${FMT(c.load, 2)}루베 ${c.tl}대`);
+      toast(`적용 완료 · ${FMT(c.A, 2)}㎡ · 센터 ${FMT(c.CT, 2)}전 → 평균 ${FMT(c.H, 2)}전 · ${appTxt} (②④⑥⑧에 반영)`);
     } catch (e) { /* ignore */ }
     return true;
   }
@@ -40083,7 +40420,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.62';
+  const VERSION = '13.63';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -40598,7 +40935,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.62';
+var V1361_VER = '13.63';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41224,7 +41561,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.62';
+  const VERSION = '13.63';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -41651,7 +41988,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.62</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.63</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
