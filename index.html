@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.69</title>
+<title>운동장 종합관리 V13.70</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -3050,6 +3050,27 @@ html[data-fm-theme="darkpro"] #app.calc .v1369-pv,html[data-fm-theme="darkpro"] 
 .sheet input[type="date"]::-webkit-date-and-time-value,.sheet input[type="month"]::-webkit-date-and-time-value{min-width:0;text-align:left}
 .sheet .field,.v1364-form .field,.v1364-row2,.v1364-row2>.field,.v1364-taxrow{min-width:0}
 .v1364-form{max-width:100%}
+/* ---------- V13.70 대표 모드 수입·지출 항목 펼쳐보기(칩) · 지우기(숨김) · ＋추가/복원 ---------- */
+.v1370-catfield>span{display:block}
+.v1370-cats{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.v1370-chip{display:inline-flex;align-items:stretch;border:1.5px solid var(--border);border-radius:999px;background:var(--paper);overflow:hidden;max-width:100%}
+.v1370-chip.on{border-color:var(--fm-accent,var(--green));background:var(--fm-accent-tint,#e7f5ee);box-shadow:0 0 0 1px var(--fm-accent,var(--green)) inset}
+.v1370-chip.legacy{border-style:dashed}
+.v1370-catb{border:0;background:transparent;border-radius:0;min-height:38px;padding:6px 11px;font-size:13.5px;font-weight:750;color:var(--ink);white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+.v1370-chip.on .v1370-catb{color:var(--fm-accent-strong,var(--green));font-weight:850}
+.v1370-catx{border:0;border-left:1px solid var(--border);background:transparent;border-radius:0;min-height:38px;min-width:32px;padding:0 8px;font-size:16px;line-height:1;color:var(--muted);font-weight:800;-webkit-tap-highlight-color:transparent}
+.v1370-catx:active{background:var(--soft)}
+.v1370-chip.on .v1370-catx{border-left-color:var(--fm-accent-border,var(--border));color:var(--fm-accent-strong,var(--green))}
+.v1370-cataddbtn{border:1.5px dashed var(--fm-accent-border,var(--border));background:var(--soft);color:var(--fm-accent-strong,var(--green));border-radius:999px;min-height:38px;padding:6px 13px;font-size:13px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.v1370-catadd{margin:7px 0 0;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--soft)}
+.v1370-catadd-row{display:flex;gap:6px;align-items:center}
+.v1370-catadd-row input{flex:1 1 auto;min-width:0;min-height:38px;padding:6px 9px;font-size:14px}
+.v1370-catadd-row .btn{flex:0 0 auto;min-height:38px;white-space:nowrap}
+.v1370-catadd-hid{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.v1370-catadd-hid>span{flex:0 0 100%;font-size:11px;font-weight:750;color:var(--muted)}
+.v1370-rest{border:1px solid var(--border);border-radius:999px;background:var(--paper);min-height:34px;padding:4px 10px;font-size:12.5px;font-weight:750;color:var(--ink)}
+.v1370-rest:before{content:'↩ ';color:var(--fm-accent-strong,var(--green))}
+.v1370-cathint{flex:0 0 100%;font-size:12px;color:var(--muted);margin:0;font-weight:600}
 #app.calc .v1362-plsrc{margin:4px 0 0;font-size:10px;font-weight:750;color:var(--muted)}
 #app.calc .v1362-mpresets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 0}
 #app.calc .v1362-mpresets>span{font-size:10.5px;font-weight:750;color:var(--muted)}
@@ -9247,7 +9268,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.69</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.70</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -11458,6 +11479,16 @@ function v135AxisH(t, c, len, low, high, center) {
   return v135AxisSeg(t * len, len, cm, high.off, high.base, high.h, center);
 }
 
+/* V13.70: 두 축 가중치 — 변(ax=1 또는 ay=1)에서 그 변에 수직인 축의 값만 남기고,
+   안쪽에서는 예전처럼 부드럽게 섞는다. 모서리 둘레에서 두 변 접점이 다르면 0.5로 평균한다. */
+function v1370BlendW(ax, ay) {
+  if (ax <= 1e-9) return 0;
+  if (ay <= 1e-9) return 1;
+  if (ax >= 1 - 1e-9 && ay >= 1 - 1e-9) return 0.5;
+  const ux = ax * ax * (1 - ay * ay);
+  const uy = ay * ay * (1 - ax * ax);
+  return (ux + uy) > 1e-12 ? ux / (ux + uy) : 0.5;
+}
 function v135Blend(x, y, g, P) {
   const L = g.L, W = g.W, cx = g.cx ?? 0.5, cy = g.cy ?? 0.5;
   const hx = v135AxisH(x, cx, L, P.dirs.left, P.dirs.right, P.center);
@@ -11469,7 +11500,10 @@ function v135Blend(x, y, g, P) {
      (C¹ 불연속) 3D 높이맵·등고선이 텐트/나비 능선으로 뾰족하게 꺾였다.
      제곱 비율은 같은 0.5·1 값을 유지하면서 대각선에서 매끄럽게 넘어간다(C¹).
      중심선(x=½, y=½)과 변·센터 값은 예전과 똑같다(그 선에서는 가중치가 1/0). */
-  const kx = (ax * ax) / (ax * ax + ay * ay);
+  /* V13.70: 경계(변)에서 가중치 0 — 윗변(y=1)은 hy(그 변 접점)만, 왼쪽 변(x=0)은 hx만 남아
+     배수로 변이 모서리~변 중앙~모서리 전 구간 일직선이 된다. 안쪽은 경계로 갈수록
+     그 축 곡선으로 매끄럽게 넘어가 둥근 돔이 된다. */
+  const kx = v1370BlendW(ax, ay);
   return P.center + (hx - P.center) * kx + (hy - P.center) * (1 - kx);
 }
 
@@ -13809,7 +13843,9 @@ function v1326Raster(ctx,quads,w,h,dpr) {
     }
   }
   for(const q of quads){if(q.pts.length!==4)continue;const [a,b,c,d]=q.pts,col=q.colors||Array(4).fill(v1326RGB(q.fill));if(q.flip){tri(a,b,d,col[0],col[1],col[3]);tri(b,c,d,col[1],col[2],col[3]);}else{tri(a,b,c,col[0],col[1],col[2]);tri(a,c,d,col[0],col[2],col[3]);}}
-  g.putImageData(im,0,0);ctx.drawImage(c,0,0,w,h);
+  g.putImageData(im,0,0);
+  /* V13.70: 기본 입체면도는 100% 불투명 — 알파/합성 상태를 끄고(z-버퍼 결과 그대로) 덮는다. */
+  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(c,0,0,w,h);ctx.restore();
 }
 function v137Paint() {
   if (tab !== 'view3d') return;
@@ -14043,6 +14079,9 @@ function v137Paint() {
   /* V13.49: 4개 외곽 변의 불투명 측면 벽(스커트) — 상단 곡면과 바탕면을 잇는다.
      V13.24.1 '뒤쪽 변 숨기기'가 켜져 있으면 그 변은 그리지 않는다(깊이 정렬은 픽셀 z-버퍼). */
   if (!R.tg.explode && !cad) {
+    /* V13.70: 옆면 자재 밴드가 덮는 구간(thickTotal)은 스커트를 거기서부터 아래로만 그린다 —
+       같은 평면에 두 면이 겹쳐 흰 점(z-파이팅)으로 비쳐 보이던 문제 제거. */
+    const skirtTop = (C.tg.layer && !R.tg.explode) ? drawTotal : 0;
     const wallBase = displayStage === 'fill' ? V135_MAT.masa.color : topMat.color;
     const wallCol = (h, f) => {
       const u = v131Clamp((h - hmin) / spread, 0, 1);
@@ -14060,11 +14099,13 @@ function v137Paint() {
         const q0 = ed.at(i), q1 = ed.at(i + 1);
         const h0 = Hm[q0[1]][q0[0]], h1 = Hm[q1[1]][q1[0]];
         const X0 = PX(q0[0]), Y0 = PY(q0[1]), X1 = PX(q1[0]), Y1 = PY(q1[1]);
-        const p0 = proj(X0, Y0, Zof(h0)), p1 = proj(X1, Y1, Zof(h1));
+        /* V13.70: 스커트 윗변은 자재 밴드 아래(skirtTop)에서 시작 — 밴드와 겹치지 않아 불투명 단면. */
+        const t0 = h0 - skirtTop, t1 = h1 - skirtTop;
+        const p0 = proj(X0, Y0, Zof(t0)), p1 = proj(X1, Y1, Zof(t1));
         const p2 = proj(X1, Y1, zLo), p3 = proj(X0, Y0, zLo);
         const cb = wallCol(hmin, ed.f);
         addQuad([p0, p1, p2, p3], wallBase, null, (p0.d + p1.d + p2.d + p3.d) / 4,
-          [wallCol(h0, ed.f), wallCol(h1, ed.f), cb, cb], false);
+          [wallCol(t0, ed.f), wallCol(t1, ed.f), cb, cb], false);
         wallCount++;
       }
     });
@@ -24816,7 +24857,22 @@ function v1345Anchors(g) {
   return out;
 }
 
-/* 보정값(전) — 역거리 가중(1/d²). 수정 지점 위에서는 정확히 그 delta. */
+/* V13.70: 수동 보정(역거리 가중)의 경계 창.
+   배수로 변(경계)에서는 0, 첫 철근 줄·열부터 안쪽에서는 1 — 변 위에서 0전(사이드/접점)으로
+   빈 구간 없이 일직선이 되고, 철근 수정 지점의 목표값은 정확히 그대로 존중된다. */
+function v1370EdgeWin(x, y, g) {
+  const q = g || {};
+  let nx = Number(q.nx) > 0 ? Number(q.nx) : 0;
+  let ny = Number(q.ny) > 0 ? Number(q.ny) : 0;
+  if (!nx && q.L > 0 && q.dx > 0) nx = Math.round(q.L / q.dx - 1);
+  if (!ny && q.W > 0 && q.dy > 0) ny = Math.round(q.W / q.dy - 1);
+  const sx = nx > 0 ? 1 / (nx + 1) : 0.5;
+  const sy = ny > 0 ? 1 / (ny + 1) : 0.5;
+  const sm = (t) => { const u = t <= 0 ? 0 : t >= 1 ? 1 : t; return u * u * (3 - 2 * u); };
+  return sm(Math.min(x, 1 - x) / sx) * sm(Math.min(y, 1 - y) / sy);
+}
+/* 보정값(전) — 역거리 가중(1/d²). 수정 지점 위에서는 정확히 그 delta.
+   V13.70: 경계 창(v1370EdgeWin)을 곱해 배수로 변에서 0 — 변의 M자 파도(보정 새어나옴) 제거. */
 function v1345Bump(x, y, g) {
   if (v1345Mute > 0) return 0;
   const q = g || geo();
@@ -24834,7 +24890,7 @@ function v1345Bump(x, y, g) {
     const w = 1 / d2;
     sw += w; sv += w * a.d;
   }
-  return sw > 0 ? sv / sw : 0;
+  return sw > 0 ? (sv / sw) * v1370EdgeWin(x, y, q) : 0;
 }
 
 /* 설계면 높이(전)에 보정값을 더한다 — null 은 그대로 */
@@ -26496,7 +26552,7 @@ function v1355Adj(x, y, g) {
   const jy = v1355AxisAdj(y, 'short', gg);
   const jx = v1355AxisAdj(x, 'long', gg);
   if (!jx && !jy) return 0;
-  const kx = (ax * ax) / (ax * ax + ay * ay);
+  const kx = v1370BlendW(ax, ay);   /* V13.70: 변에서 반대 축 보정이 새지 않게 */
   return jx * kx + jy * (1 - kx);
 }
 
@@ -27398,7 +27454,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.69',
+  version: '13.70',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27406,7 +27462,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.69',
+  version: '13.70',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27520,7 +27576,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.69',
+  version: '13.70',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -28318,7 +28374,7 @@ if (!v1369Inited) {
 
 /* ---------------------------------------------------------- 검증용 API */
 window.__FM1369 = {
-  version: '13.69',
+  version: '13.70',
   calc: function () { try { return v1369Calc(); } catch (e) { return null; } },
   sel: function () { try { return v1369SelectedRods().map((p) => p.id); } catch (e) { return []; } },
   count: function () { try { return v1369SelectedRods().length; } catch (e) { return 0; } },
@@ -28366,7 +28422,7 @@ window.__FM1369 = {
   geom: function () { try { const G = v1369Geom(); if (!G) return null; return { L: G.L, W: G.W, nx: G.nx, ny: G.ny, dx: G.dx, dy: G.dy, area: G.area, cell: G.cell, strip: G.strip }; } catch (e) { return null; } },
   mode: function (m) { v1369.mode = m === 'del' ? 'del' : 'add'; try { v1369PaintVisual(); } catch (e) { /* ignore */ } return v1369.mode; },
 };
-try { if (window.__FM1361A) window.__FM1361A.version = '13.69'; } catch (e) { /* ignore */ }
+try { if (window.__FM1361A) window.__FM1361A.version = '13.70'; } catch (e) { /* ignore */ }
 
 
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
@@ -28386,7 +28442,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.69'; } catch (e) { /*
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.69';
+  const VERSION = '13.70';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -32114,7 +32170,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.69</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.70</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -32155,7 +32211,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.69</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.70</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -35336,6 +35392,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.70', d: '2026-12-16', t: '배수로 일직선·둥근 석분 면(근본 설계면) · ⑧ 입체면도 완전 불투명 · 대표 모드 수입·지출 항목 펼쳐보기(지우기·추가·복원)',
+      li: ['**배수로 변 일직선 · 둥근 석분 면(근본 설계면 수정)** — 실측 덴바가 없는 배수로 변은 모서리~변 중앙~모서리 전 구간이 **0전(사이드 기준) 일직선**이 되고, 안쪽 석분 면은 4변에서 센터까지 중간 울렁임 없이 매끄러운 둥근 돔으로 내려가도록 설계면 보간을 바로잡았습니다(④·⑧ 입체면도·4면 종단도·전체도면 PDF 모두 같은 설계면). 철근 수동 보정·④ 중간점 보정·배수판 실측값은 그대로 존중합니다',
+        '**⑧ 입체면도 완전 불투명** — 옆에서 낮은 각도로 봤을 때 면이 반투명해 뒤쪽 격자·선이 비쳐 보이던 문제(겹치는 면 z-파이팅·알파 합성)를 없애 100% 불투명 솔리드로 그립니다',
+        '**대표 모드 수입·지출 등록의 항목 펼쳐보기** — 드롭다운 대신 항목 칩을 한눈에 펼쳐 놓고, 칩 옆 **×** 로 불필요한 항목을 지우면(숨김) 목록에서 사라집니다. 선택된 항목이 지워지면 남은 첫 항목으로 자동 전환되며 과거 거래에 저장된 항목 이름은 그대로 유지됩니다',
+        '**＋ 추가** — 새 항목 이름을 직접 입력해 추가하고, 지워서 숨긴 기본 항목도 클릭 한 번으로 다시 목록에 복원합니다. 숨김·추가 목록은 저장(JSON 내보내기/불러오기·클라우드 동기화 포함)되어 앱을 다시 열어도 유지됩니다'] },
     { v: 'V13.69', d: '2026-12-16', t: '④ 철근 드래그 선택·높이 조정 — 2가지 석분 방법 비교(추가 반입 vs 배수판~가장자리 사이 석분 당겨 쓰기) · 전 도면 연동',
       li: ['④ 구배·센터의 **「드래그 구배·센터」 등고선 평면**을 지우고 그 자리에 **운동장 철근 평면도**를 넣었습니다 — 현장 가로×세로 크기와 철근 개수(예: 7열 × 5행 = 35개)가 자동으로 표시됩니다',
         '평면도에서 **손가락으로 누른 채 드래그**하면 지나가는 철근이 한 번에 선택(체크)됩니다 — **[＋ 선택]·[－ 해제]** 드래그 모드, **[전체선택]·[선택초기화]** 버튼, 한 개를 톡 누르면 그 철근만 선택/해제',
@@ -35752,7 +35813,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.69</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.70</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -39750,7 +39811,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.69';
+  const VERSION = '13.70';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -41646,7 +41707,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.69';
+  const VERSION = '13.70';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -42161,7 +42222,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.69';
+var V1361_VER = '13.70';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -42787,7 +42848,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.69';
+  const VERSION = '13.70';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -43214,7 +43275,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.69</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.70</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -43717,7 +43778,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.69';
+  const VERSION = '13.70';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
@@ -43734,6 +43795,57 @@ const FM1364 = (() => {
   /* V13.66: 실제 회사 장부 항목 — 저장된 예전 거래의 항목 이름은 그대로 읽고 보여 준다 */
   const F_IN = ['계약금·선금', '중도금·기성금', '잔금', '추가공사비', '기타 수입'];
   const F_OUT = ['자재비', '장비대', '운반비', '인건비', '외주비', '식대', '숙박비', '유류비·차량유지비', '소모품·비품', '임차료·관리비', '보험·세금', '접대비·영업비', '기타 경비·수수료'];
+  /* V13.70: 대표 모드 수입·지출 항목 펼쳐보기(칩) — 숨김(지우기)·추가·복원을 db.catCfg 에 저장 */
+  function normCatArr(a) {
+    const out = [];
+    (Array.isArray(a) ? a : []).forEach((x) => { const t = String(x === null || x === undefined ? '' : x).trim(); if (t && out.indexOf(t) < 0) out.push(t); });
+    return out;
+  }
+  function normCatCfg(c) {
+    const o = c && typeof c === 'object' ? c : {};
+    const one = (k) => { const s2 = o[k] && typeof o[k] === 'object' ? o[k] : {}; return { hidden: normCatArr(s2.hidden), add: normCatArr(s2.add) }; };
+    return { in: one('in'), out: one('out') };
+  }
+  function catCfgOf(kind) {
+    db.catCfg = normCatCfg(db.catCfg);
+    return db.catCfg[kind === 'out' ? 'out' : 'in'];
+  }
+  function catList(kind) {
+    const kk = kind === 'out' ? 'out' : 'in';
+    const base = kk === 'out' ? F_OUT : F_IN;
+    const cfg = catCfgOf(kk);
+    const out = [];
+    base.concat(cfg.add).forEach((c) => { if (cfg.hidden.indexOf(c) < 0 && out.indexOf(c) < 0) out.push(c); });
+    return out;
+  }
+  function catHide(kind, name) {
+    const kk = kind === 'out' ? 'out' : 'in';
+    const nm = String(name || '').trim();
+    if (!nm) return catList(kk);
+    const cfg = catCfgOf(kk);
+    if (cfg.hidden.indexOf(nm) < 0) cfg.hidden.push(nm);
+    saveDB();
+    return catList(kk);
+  }
+  function catRestore(kind, name) {
+    const kk = kind === 'out' ? 'out' : 'in';
+    const nm = String(name || '').trim();
+    const cfg = catCfgOf(kk);
+    cfg.hidden = cfg.hidden.filter((x) => x !== nm);
+    saveDB();
+    return catList(kk);
+  }
+  function catAdd(kind, name) {
+    const kk = kind === 'out' ? 'out' : 'in';
+    const nm = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (!nm) return { ok: false, why: '항목 이름을 입력하세요.', list: catList(kk) };
+    const cfg = catCfgOf(kk);
+    cfg.hidden = cfg.hidden.filter((x) => x !== nm);
+    const base = kk === 'out' ? F_OUT : F_IN;
+    if (base.indexOf(nm) < 0 && cfg.add.indexOf(nm) < 0) cfg.add.push(nm);
+    saveDB();
+    return { ok: true, name: nm, list: catList(kk) };
+  }
   /* 현재 값이 목록에 없으면(예전 저장분) 그 값을 맨 앞에 넣어 선택 상태로 보여 준다 */
   function catOptions(list, cur) {
     const l = (list || []).slice();
@@ -43766,7 +43878,7 @@ const FM1364 = (() => {
   const siteNameOf = (id) => { try { const b = window.FM1357Bridge; const st = b && b.state && b.state(); const s = st && st.sites.get(String(id)); return s ? String(s.siteName || '') : ''; } catch (e) { return ''; } };
 
   /* ---------------------------------------------------------------- store */
-  function emptyDB() { return { v: 1, accounts: [], quotes: [], finance: [], equip: [], contacts: [], vendors: [], staff: [], company: {}, updatedAt: 0 }; }
+  function emptyDB() { return { v: 1, accounts: [], quotes: [], finance: [], equip: [], contacts: [], vendors: [], staff: [], company: {}, catCfg: { in: { hidden: [], add: [] }, out: { hidden: [], add: [] } }, updatedAt: 0 }; }
   function normalize(d) {
     const o = d && typeof d === 'object' ? d : {};
     return {
@@ -43779,6 +43891,7 @@ const FM1364 = (() => {
       vendors: Array.isArray(o.vendors) ? o.vendors.filter((v) => v && v.id) : [],
       staff: Array.isArray(o.staff) ? o.staff.filter((s) => s && s.id) : [],
       company: o.company && typeof o.company === 'object' ? o.company : {},
+      catCfg: normCatCfg(o.catCfg),
       updatedAt: Number(o.updatedAt) || 0,
     };
   }
@@ -45961,7 +46074,7 @@ const FM1364 = (() => {
     const o = opts || {};
     const src = id ? (db.finance || []).find((r) => r.id === id) : null;
     const defKind = o.kind === 'out' ? 'out' : 'in';
-    const d = src ? clone(src) : { kind: defKind, date: todayISO(), category: defKind === 'out' ? F_OUT[0] : F_IN[0], client: '', vendorId: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
+    const d = src ? clone(src) : { kind: defKind, date: todayISO(), category: (catList(defKind)[0] || ''), client: '', vendorId: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
     if (src) d.kind = src.kind === 'out' ? 'out' : 'in';
     const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(d.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
     sheet({
@@ -45976,7 +46089,17 @@ const FM1364 = (() => {
           <label class="field"><span>날짜</span><input class="input" id="v1364FDate" type="date" value="${es(d.date)}"></label>
           <label class="field"><span>금액(원)</span><input class="input" id="v1364FAmount" inputmode="numeric" value="${es(d.amount)}" placeholder="예: 3500000"></label>
         </div>
-        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${catOptions(d.kind === 'out' ? F_OUT : F_IN, d.category)}</select></label>
+        <div class="field v1370-catfield"><span>항목</span>
+          <div class="v1370-cats" id="v1364FCatChips" role="radiogroup" aria-label="항목 선택"></div>
+          <input type="hidden" id="v1364FCat" value="${es(d.category || '')}">
+          <div class="v1370-catadd" id="v1370CatAddWrap" hidden>
+            <div class="v1370-catadd-row">
+              <input class="input" id="v1370CatNew" type="text" maxlength="24" placeholder="새 항목 이름 (예: 테스트경비)" aria-label="새 항목 이름" autocomplete="off">
+              <button class="btn sm primary" type="button" id="v1370CatAddBtn">추가</button>
+            </div>
+            <div class="v1370-catadd-hid" id="v1370CatHidden"></div>
+          </div>
+        </div>
         <div class="field"><span>거래처</span>
           <div class="v1364-inline">
             <input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기">
@@ -46008,6 +46131,7 @@ const FM1364 = (() => {
           const amount = num(v('#v1364FAmount'));
           if (amount === null || amount <= 0) { accMsgLocal(en2.el, 'v1364FMsg', '금액을 입력하세요.', true); return true; }
           if (!v('#v1364FDate')) { accMsgLocal(en2.el, 'v1364FMsg', '날짜를 선택하세요.', true); return true; }
+          if (!v('#v1364FCat')) { accMsgLocal(en2.el, 'v1364FMsg', '항목을 선택하거나 [＋ 추가]로 새 항목을 넣으세요.', true); return true; }
           const rec = src ? clone(src) : { id: uid('fin'), createdAt: nowISO() };
           rec.kind = d.kind;
           rec.date = v('#v1364FDate');
@@ -46032,31 +46156,100 @@ const FM1364 = (() => {
       onMount: (en2) => {
         const el = en2.el;
         const openedAt = Date.now();
-        /* V13.69 (#17892): 열 때 제목·구분·항목을 한 번에 맞춘다 —
-           📈 수입 등록이면 구분=수입(초록)·항목=계약금·선금(수입 5종), 🧾 지출 등록이면 구분=지출·항목=자재비(지출 13종).
-           구분을 바꾸면 제목도 함께 바꿔(📈 수입 등록 ↔ 🧾 지출 등록) 화면이 서로 어긋나지 않게 한다. */
+        /* V13.70: 항목을 <select> 대신 칩으로 펼쳐 보여 주고 —
+           · 칩을 누르면 선택(초록 강조) · 칩 옆 × 를 누르면 목록에서 지움(숨김 목록에 저장)
+           · [＋ 추가] — 새 항목 이름 직접 입력 추가 + 지운 항목 클릭 한 번으로 복원
+           · 지운/추가한 항목은 db.catCfg 에 저장되어 다시 열어도 유지, 과거 거래의 항목 이름은 그대로 둔다. */
+        const catInput = el.querySelector('#v1364FCat');
+        const chipsEl = el.querySelector('#v1364FCatChips');
+        const addWrap = el.querySelector('#v1370CatAddWrap');
+        const hidEl = el.querySelector('#v1370CatHidden');
+        const newIn = el.querySelector('#v1370CatNew');
+        let addOpen = false;
+        const curCat = () => String((catInput && catInput.value) || d.category || '');
+        const setCat = (name) => { if (catInput) catInput.value = name || ''; d.category = name || ''; };
+        const paintCats = () => {
+          const kk = d.kind === 'out' ? 'out' : 'in';
+          const list = catList(kk);
+          const cur = curCat();
+          /* 과거 거래에 이미 저장된 항목 이름(숨김 목록에 있는 이름 포함)은 그대로 보여 주고 유지한다 */
+          const show = list.slice();
+          if (cur && show.indexOf(cur) < 0) show.unshift(cur);
+          let html = show.map((c) => {
+            const on = c === cur;
+            const legacy = list.indexOf(c) < 0;
+            return `<span class="v1370-chip${on ? ' on' : ''}${legacy ? ' legacy' : ''}" data-v1370-chip="${es(c)}">` +
+              `<button type="button" role="radio" aria-checked="${on}" class="v1370-catb" data-v1370-pick="${es(c)}">${es(c)}</button>` +
+              `<button type="button" class="v1370-catx" data-v1370-del="${es(c)}" aria-label="${es(c)} 항목 지우기" title="항목 지우기">×</button></span>`;
+          }).join('');
+          if (!show.length) html += '<p class="v1370-cathint">표시할 항목이 없습니다. [＋ 추가]로 새 항목을 넣거나 지운 항목을 되돌리세요.</p>';
+          html += `<button type="button" class="v1370-cataddbtn" id="v1370CatAddToggle" aria-expanded="${addOpen}">＋ 추가</button>`;
+          if (chipsEl) chipsEl.innerHTML = html;
+          if (hidEl) {
+            const cfg = catCfgOf(kk);
+            const base = kk === 'out' ? F_OUT : F_IN;
+            const names = cfg.hidden.filter((x) => base.indexOf(x) >= 0 || cfg.add.indexOf(x) >= 0);
+            hidEl.innerHTML = names.length
+              ? '<span>지운 항목 — 누르면 목록에 다시 표시됩니다</span>' + names.map((c) => `<button type="button" class="v1370-rest" data-v1370-restore="${es(c)}">${es(c)}</button>`).join('')
+              : '<span>지운 항목 없음</span>';
+          }
+          if (addWrap) addWrap.hidden = !addOpen;
+        };
         const syncKind = (kind, keepCat, setTitle) => {
           const kk = kind === 'out' ? 'out' : 'in';
           d.kind = kk;
           $$('[data-v1364-fkind]', el).forEach((b) => b.classList.toggle('on', b.dataset.v1364Fkind === kk));
-          const cat = el.querySelector('#v1364FCat');
-          if (cat) {
-            const list = kk === 'out' ? F_OUT : F_IN;
-            const cur = keepCat ? cat.value : '';
-            cat.innerHTML = catOptions(list, cur);
-            if (cat.selectedIndex < 0) cat.selectedIndex = 0;
-          }
+          const list = catList(kk);
+          let cur = keepCat ? curCat() : '';
+          if (!cur) cur = list[0] || '';
+          setCat(cur);
+          paintCats();
           const hd = el.querySelector('.sheet-head h3');
           if (hd && !src && setTitle) hd.textContent = kk === 'out' ? '🧾 지출 등록' : '📈 수입 등록';
           el.dataset.v1364FormKind = kk;
         };
         syncKind(d.kind, true, o.kind === 'in' || o.kind === 'out');
         el.addEventListener('click', (e) => {
-          const k = e.target.closest('[data-v1364-fkind]');
+          const t = e.target && e.target.closest ? e.target : null;
+          if (!t) return;
+          const pick = t.closest('[data-v1370-pick]');
+          if (pick) { setCat(pick.dataset.v1370Pick); paintCats(); return; }
+          const del = t.closest('[data-v1370-del]');
+          if (del) {
+            const nm = del.dataset.v1370Del;
+            const wasCur = curCat() === nm;
+            const list = catHide(d.kind, nm);
+            /* 현재 선택된 항목이 지워지면 남은 첫 항목으로 자동 전환 */
+            if (wasCur) setCat(list[0] || '');
+            paintCats();
+            return;
+          }
+          const rest = t.closest('[data-v1370-restore]');
+          if (rest) { catRestore(d.kind, rest.dataset.v1370Restore); paintCats(); return; }
+          const tg = t.closest('#v1370CatAddToggle');
+          if (tg) {
+            addOpen = !addOpen; paintCats();
+            if (addOpen && newIn) setTimeout(() => { try { newIn.focus(); } catch (err) { /* ignore */ } }, 30);
+            return;
+          }
+          const ab = t.closest('#v1370CatAddBtn');
+          if (ab) {
+            const r = catAdd(d.kind, newIn ? newIn.value : '');
+            if (!r.ok) { toast(r.why, true); if (newIn) { try { newIn.focus(); } catch (err) { /* ignore */ } } return; }
+            if (newIn) newIn.value = '';
+            setCat(r.name); paintCats();
+            return;
+          }
+          const k = t.closest('[data-v1364-fkind]');
           if (!k) return;
           /* V13.69: iOS에서 폼이 열리는 순간 앞 탭의 지연 클릭이 구분 버튼에 닿는 경우를 무시 */
           if (Date.now() - openedAt < 500) return;
           syncKind(k.dataset.v1364Fkind === 'out' ? 'out' : 'in', false, true);
+        });
+        if (newIn) newIn.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          const ab = el.querySelector('#v1370CatAddBtn'); if (ab) ab.click();
         });
         const pv = el.querySelector('#v1365FPickVendor');
         if (pv) pv.addEventListener('click', () => openVendorPicker({
@@ -46078,6 +46271,7 @@ const FM1364 = (() => {
       contacts: clone(db.contacts || []),
       vendors: clone(db.vendors || []),
       staff: clone(db.staff || []),
+      catCfg: clone(db.catCfg || normCatCfg(null)),
     };
   }
   function download(name, text, mime) {
@@ -46189,6 +46383,7 @@ const FM1364 = (() => {
     const rc = mergeById(db.contacts, Array.isArray(data.contacts) ? data.contacts : []);
     const rs = mergeById(db.staff, Array.isArray(data.staff) ? data.staff : []);
     if (data.company && typeof data.company === 'object') db.company = Object.assign({}, db.company, data.company);
+    if (data.catCfg && typeof data.catCfg === 'object') db.catCfg = normCatCfg(data.catCfg);
     saveDB(); paintAll();
     return {
       quotes: rq, finance: rf, equip: re, vendors: rv, contacts: rc, staff: rs,
@@ -47305,6 +47500,7 @@ const FM1364 = (() => {
     unlockAdmin: (pw) => { if (!adminCheckPw(pw)) return false; adminUnlocked = true; paintAdmin(); return true; },
     clearAdminPw: () => { try { localStorage.removeItem(ADMIN_KEY); } catch (e) { /* ignore */ } adminUnlocked = false; paintAdmin(); },
     sha256: (s) => sha256Hex(s), FIN_CATS: { in: F_IN.slice(), out: F_OUT.slice() }, catOptions,
+    catList: (kind) => catList(kind), catCfg: () => clone(db.catCfg || normCatCfg(null)), catHide, catRestore, catAdd,
     paintAll, paintHome, refreshAcc,
     KEY: DB_KEY,
   };
