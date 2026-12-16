@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.64</title>
+<title>운동장 종합관리 V13.65</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9064,7 +9064,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.64</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.65</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -27208,7 +27208,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.64',
+  version: '13.65',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27216,7 +27216,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.64',
+  version: '13.65',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27255,7 +27255,7 @@ window.__FM1361A = {
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.64';
+  const VERSION = '13.65';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -28504,6 +28504,16 @@ function openSiteDetail(siteId) {
         <div class="kv"><span>최근 수정</span><b>${esc(fmtStamp(site.updatedAt))}</b></div>
       </div>
       <label class="field"><span>발주처</span><input class="input" id="dClient" value="${esc(site.client || '')}" placeholder="발주처"></label>
+      <div class="field"><span>담당자 (발주처·현장) <small class="muted">— 이름 칸을 누르면 저장된 담당자 목록</small></span>
+        <div class="v1364-inline">
+          <input class="input v1364-readonly" id="dManager" value="${esc(site.manager || '')}" placeholder="이름 클릭 → 저장된 담당자 목록" readonly>
+          <button class="btn sm" type="button" id="dContactAdd">+ 담당자 추가</button>
+        </div>
+        <div class="grid2" style="margin-top:6px">
+          <input class="input" id="dManagerPos" value="${esc(site.managerPos || '')}" placeholder="직급">
+          <input class="input" id="dManagerPhone" type="tel" inputmode="tel" value="${esc(site.managerPhone || '')}" placeholder="전화번호">
+        </div>
+      </div>
       ${FM1311.detailHTML(site)}
       <label class="field"><span>일반 특이사항 (현장 전체)</span><textarea class="input" id="dNote" placeholder="현장 전체 특이사항. 날짜별 일지는 작업일지 화면에서 기록합니다.">${esc(site.note || '')}</textarea></label>
       ${siteMemoArchiveHTML(site)}
@@ -28529,6 +28539,9 @@ function openSiteDetail(siteId) {
       {
         label: '저장', kind: 'primary', onClick: async (close, sheet) => {
           site.client = sheet.querySelector('#dClient').value.trim();
+          site.manager = sheet.querySelector('#dManager').value.trim();
+          site.managerPos = sheet.querySelector('#dManagerPos').value.trim();
+          site.managerPhone = sheet.querySelector('#dManagerPhone').value.trim();
           let location;
           try { location = FM1311.readEditor(sheet.querySelector('[data-v1311-form]') || sheet); }
           catch (err) { toast(err.message, true); return true; }
@@ -28553,6 +28566,17 @@ function openSiteDetail(siteId) {
     ],
     onMount: (sheet, close) => {
       sheet.querySelector('#dCalc').addEventListener('click', () => { close(); openSite(site.siteId, 'calc'); });
+      const dMgr = sheet.querySelector('#dManager');
+      if (dMgr && window.FM1365 && FM1365.openContactPicker) {
+        const fillMgr = (c) => {
+          dMgr.value = c.name || '';
+          const p = sheet.querySelector('#dManagerPos'); if (p) p.value = c.position || '';
+          const ph = sheet.querySelector('#dManagerPhone'); if (ph) ph.value = c.phone || '';
+        };
+        dMgr.addEventListener('click', () => FM1365.openContactPicker({ preset: { company: (sheet.querySelector('#dClient') || {}).value || '' }, onPick: fillMgr }));
+        const dAdd = sheet.querySelector('#dContactAdd');
+        if (dAdd) dAdd.addEventListener('click', () => FM1365.openContactForm({ preset: { company: (sheet.querySelector('#dClient') || {}).value || '' }, onSaved: fillMgr }));
+      }
       sheet.querySelector('#dLogs').addEventListener('click', () => { close(); openLogDate(State.logsUI.date || kstToday(), { siteId: site.siteId, edit: true }); });
       sheet.querySelector('#dStatusBtn').addEventListener('click', () => { close(); openStatusSheet(site.siteId); });
       const stSel = sheet.querySelector('#dStatus');
@@ -30959,7 +30983,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.64</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.65</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30999,7 +31023,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.64</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.65</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -34172,6 +34196,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.65', d: '2026-12-16', t: '🏢 내 회사 정보 · 📄 실제 표준 견적서(A4) · 📷 사진 촬영 견적 복사 · 👤 담당자 목록 · 📇 업체·거래처 관리 대장',
+      li: ['대표 경영·관리에 **[🏢 내 회사 정보]** 와 **[📇 업체·거래처]** 를 추가했습니다 — 내 회사 정보에는 회사명·사업자등록번호·대표자·업태/종목·주소·전화·팩스·이메일·입금 계좌·직인(글자 또는 이미지)을 넣고, 같은 화면에서 우리 회사 **등록 장비**와 **직원**(승인 회원 + 직접 등록 직원)을 한눈에 보고 바로 등록·관리합니다',
+        '저장한 회사 정보는 **표준 견적서**의 공급자 칸·직인·입금계좌에 자동으로 들어갑니다',
+        '**견적서 인쇄 미리보기**를 실제 국내 시공·건설회사 A4 표준 양식으로 바꿨습니다 — 제목 「견 적 서」, 공급받는자·공급자(등록번호·상호·성명·사업장·업태/종목·직인), **일금 ○○원정 (₩금액, 부가세 포함/별도)**, 품명·규격·단위·수량·단가·공급가액·세액·비고 표, 특이사항·유효기간·결제조건·입금계좌',
+        '견적서 작성 화면에 **[📷 사진 촬영·이미지 복사]** — 사진을 찍거나 고르면 미리보기와 함께 글자를 읽고(가능한 환경), **복사한 견적서 글자를 붙여넣으면 한 줄마다 품명·규격·수량·단위·단가·금액을 자동으로 나눠 항목에 일괄 추가**합니다(미니앱 오프라인에서도 붙여넣기 방식은 그대로 동작)',
+        '**담당자 [+ 담당자 추가]** — 직급·이름·전화번호를 저장해 두고, 견적서·거래처·현장 정보의 **담당자 이름 칸을 누르면 저장된 담당자 목록**이 떠서 터치 한 번으로 자동 입력됩니다',
+        '**[📇 업체·거래처 관리 대장]** — 업체명(회사명)·구분(발주처/자재처/장비처/외주/기타)·사업자번호·대표자·업태/종목·담당자·회사 전화·팩스·이메일·주소·결제계좌·메모를 관리하고, 업체별 **누적 수입/지출/미수·미지급**을 함께 봅니다. 검색·구분 필터, 견적서·거래 등록 때 거래처 목록에서 원터치 불러오기, JSON/CSV(UTF-8 BOM) 내보내기·불러오기 지원',
+        '기존 V13.64 회원가입·승인·직원/대표 모드·견적·재무·장비·현장 계산·저장 구조는 그대로입니다'] },
     { v: 'V13.64', d: '2026-12-16', t: '👔 회원가입 · 관리자 승인 · 직원/대표 모드 · 💼 대표 경영(견적·재무·내보내기) · 🚜 장비 등록/사용정보',
       li: ['**설정(⚙) → 계정관리**에서 **회원가입**(아이디 또는 이메일 · 비밀번호 · 이름 · 직원/대표 선택)과 로그인을 할 수 있습니다',
         '가입만으로는 바로 쓸 수 없습니다 — **관리자(대표)가 승인**해야 하며, 그전에는 「관리자 승인 대기 중입니다」 잠금 화면이 뜹니다(로그아웃 후 대표 모드에서 승인)',
@@ -34551,7 +34583,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.64</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.65</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38549,7 +38581,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.64';
+  const VERSION = '13.65';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -40445,7 +40477,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.64';
+  const VERSION = '13.65';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -40960,7 +40992,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.64';
+var V1361_VER = '13.65';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41586,7 +41618,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.64';
+  const VERSION = '13.65';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -42013,7 +42045,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.64</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.65</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -42501,7 +42533,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.64';
+  const VERSION = '13.65';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
@@ -42517,6 +42549,8 @@ const FM1364 = (() => {
   const Q_STATUS = [['draft', '작성중'], ['sent', '발송'], ['confirmed', '확정']];
   const F_IN = ['기성금', '선금', '잔금', '기타'];
   const F_OUT = ['자재비', '장비대', '인건비', '운반비', '경비'];
+  const V_TYPES = ['발주처', '자재처', '장비처', '외주', '기타'];
+  const COMPANY_DEF = { name: '', owner: '', bizNo: '', bizType: '', bizItem: '', address: '', phone: '', fax: '', email: '', bankName: '', bankAccount: '', bankHolder: '', stampText: '', stampImg: '' };
   const PAGE = { home: false };
 
   /* ---------------------------------------------------------------- helpers */
@@ -42541,7 +42575,7 @@ const FM1364 = (() => {
   const siteNameOf = (id) => { try { const b = window.FM1357Bridge; const st = b && b.state && b.state(); const s = st && st.sites.get(String(id)); return s ? String(s.siteName || '') : ''; } catch (e) { return ''; } };
 
   /* ---------------------------------------------------------------- store */
-  function emptyDB() { return { v: 1, accounts: [], quotes: [], finance: [], equip: [], company: {}, updatedAt: 0 }; }
+  function emptyDB() { return { v: 1, accounts: [], quotes: [], finance: [], equip: [], contacts: [], vendors: [], staff: [], company: {}, updatedAt: 0 }; }
   function normalize(d) {
     const o = d && typeof d === 'object' ? d : {};
     return {
@@ -42550,6 +42584,9 @@ const FM1364 = (() => {
       quotes: Array.isArray(o.quotes) ? o.quotes.filter((q) => q && q.id) : [],
       finance: Array.isArray(o.finance) ? o.finance.filter((f) => f && f.id) : [],
       equip: Array.isArray(o.equip) ? o.equip.filter((e) => e && e.id) : [],
+      contacts: Array.isArray(o.contacts) ? o.contacts.filter((c) => c && c.id) : [],
+      vendors: Array.isArray(o.vendors) ? o.vendors.filter((v) => v && v.id) : [],
+      staff: Array.isArray(o.staff) ? o.staff.filter((s) => s && s.id) : [],
       company: o.company && typeof o.company === 'object' ? o.company : {},
       updatedAt: Number(o.updatedAt) || 0,
     };
@@ -42874,6 +42911,397 @@ const FM1364 = (() => {
     return { inc, out, net: inc - out, dueIn, dueOut, count: rows.length };
   }
 
+  /* ================================================================ V13.65 내 회사 정보 · 담당자 · 업체·거래처 · 사진 복사 */
+  function companyData() { return Object.assign({}, COMPANY_DEF, db.company && typeof db.company === 'object' ? db.company : {}); }
+  function contactById(id) { return (db.contacts || []).find((c) => c.id === id) || null; }
+  function vendorById(id) { return (db.vendors || []).find((v) => v.id === id) || null; }
+  function contactLabel(c) { return c ? [c.position, c.name].filter(Boolean).join(' ') : ''; }
+  function korAmount(n) {
+    const v0 = Math.round(Math.abs(Number(n) || 0));
+    if (!v0) return '영';
+    const D = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    const U = ['', '십', '백', '천'];
+    const grp = (v) => { let s = ''; const str = String(v).padStart(4, '0'); for (let i = 0; i < 4; i++) { const d = Number(str[i]); if (d) s += D[d] + U[3 - i]; } return s; };
+    const eok = Math.floor(v0 / 100000000), man = Math.floor((v0 % 100000000) / 10000), rest = v0 % 10000;
+    let out = '';
+    if (eok) out += grp(eok) + '억';
+    if (man) out += grp(man) + '만';
+    if (rest) out += grp(rest);
+    return out;
+  }
+  function ensureContact(c) {
+    const name = String(c && c.name || '').trim(); if (!name) return null;
+    const phone = String(c && c.phone || '').trim();
+    const hit = (db.contacts || []).find((x) => String(x.name || '').trim() === name && String(x.phone || '').trim() === phone);
+    if (hit) { if (!hit.position && c.position) hit.position = String(c.position).trim(); if (!hit.company && c.company) hit.company = String(c.company).trim(); hit.updatedAt = nowISO(); return hit; }
+    const rec = { id: uid('ct'), position: String(c.position || '').trim(), name, phone, company: String(c.company || '').trim(), createdAt: nowISO(), updatedAt: nowISO() };
+    if (!Array.isArray(db.contacts)) db.contacts = [];
+    db.contacts.push(rec);
+    return rec;
+  }
+
+  /* ---------------------------------------------------------------- 담당자 저장 목록 */
+  let activeContactPick = null;
+  let activeVendorPick = null;
+  function closeSheetByKey(k) { const e = [...stack].reverse().find((x) => x.key === k); if (e) e.close(); }
+  function contactPickHTML() {
+    const list = (db.contacts || []).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+    return `<p class="v1364-note">저장된 담당자를 누르면 이름·직급·전화번호가 바로 채워집니다. 모두 <b>${list.length}명</b></p>
+      ${list.length ? `<div class="v1364-picks">${list.map((c) => `<div class="v1364-pickrow">
+          <button class="v1364-pickmain" type="button" data-v1364-pick="contact" data-id="${es(c.id)}">
+            <b>${es([c.position, c.name].filter(Boolean).join(' ') || '(이름 없음)')}</b>
+            <small>${c.phone ? es(c.phone) : '전화번호 없음'}${c.company ? ' · ' + es(c.company) : ''}</small>
+          </button>
+          <button class="v1364-editbtn" type="button" data-v1364-ctedit="${es(c.id)}" aria-label="담당자 수정">✏️</button>
+        </div>`).join('')}</div>` : '<p class="v1364-empty">저장된 담당자가 없습니다. [+ 새 담당자 추가]로 직급·이름·전화번호를 등록하세요.</p>'}`;
+  }
+  function refreshPickerSheet(kind) {
+    if (kind === 'contact') { const e = [...stack].reverse().find((x) => x.key === 'contactPick'); if (e) e.set(`<div id="v1365ContactPick">${contactPickHTML()}</div>`); }
+    else if (kind === 'vendor') { const e = [...stack].reverse().find((x) => x.key === 'vendorPick'); if (e) e.set(vendorPickHTML()); }
+  }
+  function openContactForm(opts) {
+    const o = opts || {};
+    const c = o.id ? contactById(o.id) : null;
+    const d = c ? clone(c) : { position: '', name: '', phone: '', company: (o.preset && o.preset.company) || '' };
+    sheet({
+      title: c ? '👤 담당자 수정' : '👤 담당자 추가',
+      key: 'contactForm',
+      body: `<div class="v1364-form on" id="v1365ContactForm">
+        <div class="v1364-row2">
+          <label class="field"><span>직급</span><input class="input" id="v1365CtPos" value="${es(d.position)}" placeholder="예: 소장 · 과장 · 현장대리인"></label>
+          <label class="field"><span>이름 *</span><input class="input" id="v1365CtName" value="${es(d.name)}" placeholder="예: 이OO"></label>
+        </div>
+        <label class="field"><span>전화번호</span><input class="input" id="v1365CtPhone" type="tel" inputmode="tel" value="${es(d.phone)}" placeholder="예: 010-1234-5678"></label>
+        <label class="field"><span>소속 업체 (선택)</span><input class="input" id="v1365CtCompany" value="${es(d.company)}" placeholder="예: OO건설"></label>
+        <p class="v1364-msg" id="v1365CtMsg" hidden></p>
+        <p class="v1364-note">저장한 담당자는 견적서·거래처·현장 정보의 담당자 이름 칸을 누르면 바로 나오는 목록에 쌓입니다.</p>
+      </div>`,
+      actions: [
+        c ? { label: '삭제', kind: 'danger', onClick: async () => {
+          const ok = await ask('담당자 삭제', (contactLabel(c) || c.name) + ' 담당자를 목록에서 삭제할까요?', '삭제', true);
+          if (!ok) return true;
+          db.contacts = (db.contacts || []).filter((x) => x.id !== c.id);
+          saveDB(); paintAll(); toast('담당자를 삭제했습니다.'); refreshPickerSheet('contact'); return false;
+        } } : null,
+        { label: '취소', kind: 'ghost' },
+        { label: c ? '저장' : '추가', kind: 'primary', onClick: (en) => {
+          const v = (q) => String((en.el.querySelector(q) || {}).value || '').trim();
+          const name = v('#v1365CtName');
+          if (!name) { accMsgLocal(en.el, 'v1365CtMsg', '이름을 입력하세요.', true); return true; }
+          const rec = c ? contactById(c.id) : { id: uid('ct'), createdAt: nowISO() };
+          rec.position = v('#v1365CtPos'); rec.name = name; rec.phone = v('#v1365CtPhone'); rec.company = v('#v1365CtCompany');
+          rec.updatedAt = nowISO();
+          if (!c) db.contacts.push(rec);
+          saveDB(); paintAll();
+          toast(o.id ? '담당자 정보를 저장했습니다.' : '담당자를 저장했습니다. 이제 이름 칸을 누르면 목록에서 바로 고를 수 있습니다.');
+          try { if (o.onSaved) o.onSaved(clone(rec)); } catch (e) { /* ignore */ }
+          refreshPickerSheet('contact');
+          return false;
+        } },
+      ].filter(Boolean),
+    });
+  }
+  function openContactPicker(opts) {
+    activeContactPick = opts || {};
+    return sheet({
+      title: '👤 저장된 담당자 목록',
+      key: 'contactPick',
+      body: `<div id="v1365ContactPick">${contactPickHTML()}</div>`,
+      actions: [
+        { label: '+ 새 담당자 추가', onClick: () => {
+          const cur = activeContactPick || {};
+          openContactForm({ preset: cur.preset, onSaved: (rec) => { const cb = cur.onPick; closeSheetByKey('contactPick'); if (cb) cb(rec); } });
+          return true;
+        } },
+        { label: '닫기', kind: 'ghost' },
+      ],
+    });
+  }
+
+  /* ---------------------------------------------------------------- 업체·거래처 관리 대장 */
+  let vendorQuery = '', vendorType = 'all';
+  function vendorFinance(v) {
+    const rows = (db.finance || []).filter((f) => (f.vendorId && f.vendorId === v.id) || (f.client && String(f.client).trim() === String(v.name || '').trim()));
+    return financeSummary(rows);
+  }
+  function vendorFiltered() {
+    const q = vendorQuery.trim().toLowerCase();
+    return (db.vendors || []).filter((v) => {
+      if (vendorType !== 'all' && (v.type || '기타') !== vendorType) return false;
+      if (!q) return true;
+      return [v.name, v.type, v.bizNo, v.ceo, v.contactName, v.contactPhone, v.phone, v.address, v.memo].filter(Boolean).join(' ').toLowerCase().includes(q);
+    }).sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+  }
+  function vendorListHTML() {
+    const list = vendorFiltered();
+    const total = (db.vendors || []).length;
+    if (!total) return '<p class="v1364-empty">등록된 업체·거래처가 없습니다. [+ 업체 등록]으로 회사명부터 보통 관리 대장처럼 등록하세요.</p>';
+    if (!list.length) return '<p class="v1364-empty">검색 조건에 맞는 업체가 없습니다.</p>';
+    return `<p class="v1364-note">모두 <b>${list.length}</b>곳${list.length !== total ? ' / 전체 ' + total + '곳' : ''} · 누적 수입·지출은 재무 거래의 거래처 이름과 자동으로 맞춰 집계합니다.</p>
+      ${list.map((v) => {
+        const s = vendorFinance(v);
+        const tel = String(v.phone || '').replace(/[^0-9+]/g, '');
+        const ctTel = String(v.contactPhone || '').replace(/[^0-9+]/g, '');
+        return `<div class="v1365-vcard" data-vn="${es(v.id)}">
+          <div class="v1365-vtop"><b>${es(v.name)}</b><span class="v1364-badge in">${es(v.type || '기타')}</span>
+            <span class="v1365-vact"><button class="v1364-editbtn" type="button" data-v1364-vendor="edit" data-id="${es(v.id)}" aria-label="업체 수정">✏️</button><button class="v1364-editbtn" type="button" data-v1364-vendor="del" data-id="${es(v.id)}" aria-label="업체 삭제">🗑️</button></span></div>
+          <div class="v1365-vmeta">${[v.bizNo ? '사업자 ' + es(v.bizNo) : '', v.ceo ? '대표 ' + es(v.ceo) : '', v.bizType ? es(v.bizType) : ''].filter(Boolean).join(' · ') || '사업자 정보 미등록'}</div>
+          <div class="v1365-vrow"><span>담당자</span><b>${es([v.contactPos, v.contactName].filter(Boolean).join(' ') || '—')}${v.contactPhone ? ` · <a class="v1364-tel" href="tel:${es(ctTel)}">${es(v.contactPhone)}</a>` : ''}</b></div>
+          <div class="v1365-vrow"><span>회사 연락처</span><b>${v.phone ? `<a class="v1364-tel" href="tel:${es(tel)}">${es(v.phone)}</a>` : '—'}${v.fax ? ' · fax ' + es(v.fax) : ''}${v.email ? ' · ' + es(v.email) : ''}</b></div>
+          ${v.address ? `<div class="v1365-vrow"><span>주소</span><b>${es(v.address)}</b></div>` : ''}
+          ${v.bankAccount ? `<div class="v1365-vrow"><span>결제계좌</span><b>${es(v.bankAccount)}</b></div>` : ''}
+          ${v.memo ? `<div class="v1365-vrow"><span>메모</span><b>${es(v.memo)}</b></div>` : ''}
+          <div class="v1365-vsum"><span>수입 <b>${won(s.inc)}</b></span><span>지출 <b>${won(s.out)}</b></span><span>미수 <b>${won(s.dueIn)}</b></span><span>미지급 <b>${won(s.dueOut)}</b></span></div>
+        </div>`;
+      }).join('')}`;
+  }
+  function vendorSheetBody() {
+    return `<div class="v1364-sec-h"><b>📇 업체·거래처 관리 대장</b><span class="v1364-count">${(db.vendors || []).length}곳</span></div>
+      <p class="v1364-note">실제 거래처 관리대장처럼 업체명·구분·사업자번호·대표자·담당자·연락처·계좌·메모를 한곳에 두고, 업체별 누적 수입/지출/미수·미지급을 함께 봅니다.</p>
+      <div class="v1364-filters">
+        <input class="input" id="v1365VendorSearch" type="search" value="${es(vendorQuery)}" placeholder="업체명·담당자·전화 검색">
+        <select class="input" id="v1365VendorType"><option value="all">전체 구분</option>${V_TYPES.map((t) => `<option value="${es(t)}"${vendorType === t ? ' selected' : ''}>${es(t)}</option>`).join('')}</select>
+      </div>
+      <div class="v1364-row2" style="margin:0 0 9px">
+        <button class="btn primary" type="button" data-v1364-vendor="new">+ 업체 등록</button>
+        <button class="btn" type="button" data-v1364-vendor="csv">CSV 내보내기</button>
+      </div>
+      <div id="v1365VendorList">${vendorListHTML()}</div>`;
+  }
+  function refreshVendorSheet() { const wrap = $('#v1365VendorWrap'); if (wrap) wrap.innerHTML = vendorSheetBody(); }
+  function openVendors() {
+    sheet({
+      title: '📇 업체·거래처 관리 대장',
+      key: 'vendors',
+      wide: true,
+      body: `<div id="v1365VendorWrap">${vendorSheetBody()}</div>`,
+      actions: [
+        { label: 'JSON 내보내기', onClick: () => { download('업체거래처_' + todayISO() + '.json', JSON.stringify({ app: 'field-manager-v13', kind: 'vendors', version: VERSION, exportedAt: nowISO(), vendors: clone(db.vendors || []), contacts: clone(db.contacts || []) }, null, 2)); toast('업체·거래처 JSON을 내보냈습니다.'); return true; } },
+        { label: '닫기', kind: 'ghost' },
+      ],
+      onMount: (en) => {
+        const el = en.el;
+        if (el.dataset.v1365VendorBound) return;
+        el.dataset.v1365VendorBound = '1';
+        el.addEventListener('input', (e) => {
+          if (e.target.id === 'v1365VendorSearch') { vendorQuery = e.target.value || ''; const l = el.querySelector('#v1365VendorList'); if (l) l.innerHTML = vendorListHTML(); }
+        });
+        el.addEventListener('change', (e) => {
+          if (e.target.id === 'v1365VendorType') { vendorType = e.target.value || 'all'; const l = el.querySelector('#v1365VendorList'); if (l) l.innerHTML = vendorListHTML(); }
+        });
+      },
+    });
+  }
+  function vendorPickHTML() {
+    const list = (db.vendors || []).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+    return `<p class="v1364-note">업체를 누르면 발주처(거래처) 이름과 담당자·연락처가 바로 채워집니다. <b>${list.length}곳</b></p>
+      ${list.length ? `<div class="v1364-picks">${list.map((v) => `<button class="v1364-pickmain" type="button" data-v1364-pick="vendor" data-id="${es(v.id)}"><b>${es(v.name)} <span class="v1364-badge">${es(v.type || '거래처')}</span></b><small>${es([v.contactPos, v.contactName, v.contactPhone].filter(Boolean).join(' ') || v.phone || '담당자 없음')}</small></button>`).join('')}</div>` : '<p class="v1364-empty">등록된 업체·거래처가 없습니다. [+ 업체 등록]으로 회사명부터 등록하세요.</p>'}`;
+  }
+  function openVendorPicker(opts) {
+    activeVendorPick = opts || {};
+    return sheet({
+      title: '📇 업체·거래처 목록',
+      key: 'vendorPick',
+      body: vendorPickHTML(),
+      actions: [
+        { label: '+ 업체 등록', onClick: () => { const cur = activeVendorPick || {}; openVendorForm('', { presetName: cur.presetName || '', onSaved: (v) => { const cb = cur.onPick; closeSheetByKey('vendorPick'); if (cb) cb(v); } }); return true; } },
+        { label: '닫기', kind: 'ghost' },
+      ],
+    });
+  }
+  function openVendorForm(id, opts) {
+    const o = opts || {};
+    const v = id ? vendorById(id) : null;
+    const d = v ? clone(v) : { name: o.presetName || '', type: o.presetType || '발주처', bizNo: '', ceo: '', bizType: '', contactName: '', contactPos: '', contactPhone: '', phone: '', fax: '', email: '', address: '', bankAccount: '', memo: '' };
+    sheet({
+      title: v ? '📇 업체·거래처 수정' : '📇 업체·거래처 등록',
+      key: 'vendorForm',
+      wide: true,
+      body: `<div class="v1364-form on" id="v1365VendorForm">
+        <div class="v1364-row2">
+          <label class="field"><span>업체명(회사명) *</span><input class="input" id="v1365VnName" value="${es(d.name)}" placeholder="예: OO건설(주)"></label>
+          <label class="field"><span>구분</span><select class="input" id="v1365VnType">${V_TYPES.map((t) => `<option value="${es(t)}"${d.type === t ? ' selected' : ''}>${es(t)}</option>`).join('')}</select></label>
+        </div>
+        <div class="v1364-row2">
+          <label class="field"><span>사업자번호</span><input class="input" id="v1365VnBizNo" value="${es(d.bizNo)}" placeholder="000-00-00000"></label>
+          <label class="field"><span>대표자</span><input class="input" id="v1365VnCeo" value="${es(d.ceo)}" placeholder="예: 박OO"></label>
+        </div>
+        <label class="field"><span>업태·종목</span><input class="input" id="v1365VnBiz" value="${es(d.bizType)}" placeholder="예: 건설업 / 토목·조경공사"></label>
+        <div class="field"><span>담당자</span>
+          <div class="v1364-inline">
+            <input class="input v1364-readonly" id="v1365VnCtName" value="${es(d.contactName)}" placeholder="이름 클릭 → 저장된 담당자 목록" readonly>
+            <button class="btn sm" type="button" id="v1365VnCtAdd">+ 담당자 추가</button>
+          </div>
+          <div class="v1364-row2" style="margin-top:6px">
+            <input class="input" id="v1365VnCtPos" value="${es(d.contactPos)}" placeholder="직급">
+            <input class="input" id="v1365VnCtPhone" type="tel" value="${es(d.contactPhone)}" placeholder="전화번호">
+          </div>
+        </div>
+        <div class="v1364-row2">
+          <label class="field"><span>회사 전화</span><input class="input" id="v1365VnPhone" type="tel" value="${es(d.phone)}"></label>
+          <label class="field"><span>팩스</span><input class="input" id="v1365VnFax" type="tel" value="${es(d.fax)}"></label>
+        </div>
+        <label class="field"><span>이메일</span><input class="input" id="v1365VnEmail" type="email" value="${es(d.email)}"></label>
+        <label class="field"><span>주소</span><input class="input" id="v1365VnAddr" value="${es(d.address)}"></label>
+        <label class="field"><span>결제계좌</span><input class="input" id="v1365VnBank" value="${es(d.bankAccount)}" placeholder="예: 국민 123-45-6789 (주)OO건설"></label>
+        <label class="field"><span>메모</span><input class="input" id="v1365VnMemo" value="${es(d.memo)}"></label>
+        <p class="v1364-msg" id="v1365VnMsg" hidden></p>
+      </div>`,
+      actions: [
+        v ? { label: '삭제', kind: 'danger', onClick: async () => {
+          const ok = await ask('거래처 삭제', '"' + v.name + '" 업체를 거래처 대장에서 삭제할까요?\n재무 거래 내역은 남습니다.', '삭제', true);
+          if (!ok) return true;
+          db.vendors = (db.vendors || []).filter((x) => x.id !== v.id);
+          saveDB(); paintAll(); toast('거래처를 삭제했습니다.'); refreshVendorSheet(); refreshPickerSheet('vendor'); return false;
+        } } : null,
+        { label: '취소', kind: 'ghost' },
+        { label: v ? '저장' : '등록', kind: 'primary', onClick: (en) => {
+          const val = (q) => String((en.el.querySelector(q) || {}).value || '').trim();
+          const name = val('#v1365VnName');
+          if (!name) { accMsgLocal(en.el, 'v1365VnMsg', '업체명(회사명)을 입력하세요.', true); return true; }
+          const rec = v ? vendorById(v.id) : { id: uid('vn'), createdAt: nowISO() };
+          rec.name = name; rec.type = val('#v1365VnType') || '기타'; rec.bizNo = val('#v1365VnBizNo'); rec.ceo = val('#v1365VnCeo'); rec.bizType = val('#v1365VnBiz');
+          rec.contactName = val('#v1365VnCtName'); rec.contactPos = val('#v1365VnCtPos'); rec.contactPhone = val('#v1365VnCtPhone');
+          rec.phone = val('#v1365VnPhone'); rec.fax = val('#v1365VnFax'); rec.email = val('#v1365VnEmail'); rec.address = val('#v1365VnAddr');
+          rec.bankAccount = val('#v1365VnBank'); rec.memo = val('#v1365VnMemo');
+          rec.updatedAt = nowISO();
+          if (!v) db.vendors.push(rec);
+          if (rec.contactName) ensureContact({ name: rec.contactName, position: rec.contactPos, phone: rec.contactPhone, company: rec.name });
+          saveDB(); paintAll();
+          toast(v ? '거래처 정보를 저장했습니다.' : '업체·거래처를 등록했습니다.');
+          try { if (o.onSaved) o.onSaved(clone(rec)); } catch (e) { /* ignore */ }
+          refreshVendorSheet(); refreshPickerSheet('vendor');
+          return false;
+        } },
+      ].filter(Boolean),
+      onMount: (en) => {
+        const el = en.el;
+        const ctName = el.querySelector('#v1365VnCtName');
+        const fillCt = (c) => { if (ctName) ctName.value = c.name || ''; const p = el.querySelector('#v1365VnCtPos'); if (p) p.value = c.position || ''; const ph = el.querySelector('#v1365VnCtPhone'); if (ph) ph.value = c.phone || ''; };
+        if (ctName) ctName.addEventListener('click', () => openContactPicker({ preset: { company: String((el.querySelector('#v1365VnName') || {}).value || '') }, onPick: fillCt }));
+        const add = el.querySelector('#v1365VnCtAdd');
+        if (add) add.addEventListener('click', () => openContactForm({ preset: { company: String((el.querySelector('#v1365VnName') || {}).value || '') }, onSaved: fillCt }));
+      },
+    });
+  }
+
+  /* ---------------------------------------------------------------- 내 회사 정보 + 직원(직접 등록) */
+  function openStaffForm(id) {
+    const s = id ? (db.staff || []).find((x) => x.id === id) : null;
+    const d = s ? clone(s) : { position: '', name: '', phone: '', memo: '' };
+    sheet({
+      title: s ? '👷 직원 정보 수정' : '👷 직원 직접 등록',
+      key: 'staffForm',
+      body: `<div class="v1364-form on">
+        <div class="v1364-row2">
+          <label class="field"><span>직급</span><input class="input" id="v1365StPos" value="${es(d.position)}" placeholder="예: 반장 · 기사"></label>
+          <label class="field"><span>이름 *</span><input class="input" id="v1365StName" value="${es(d.name)}" placeholder="예: 김OO"></label>
+        </div>
+        <label class="field"><span>전화번호</span><input class="input" id="v1365StPhone" type="tel" value="${es(d.phone)}" placeholder="예: 010-1234-5678"></label>
+        <label class="field"><span>메모 (선택)</span><input class="input" id="v1365StMemo" value="${es(d.memo || '')}" placeholder="예: 포장 담당"></label>
+        <p class="v1364-msg" id="v1365StMsg" hidden></p>
+      </div>`,
+      actions: [
+        s ? { label: '삭제', kind: 'danger', onClick: async () => {
+          const ok = await ask('직원 삭제', (s.name || '직원') + '을(를) 우리 회사 직원 목록에서 삭제할까요?', '삭제', true);
+          if (!ok) return true;
+          db.staff = (db.staff || []).filter((x) => x.id !== s.id);
+          saveDB(); paintAll(); toast('직원을 삭제했습니다.'); return false;
+        } } : null,
+        { label: '취소', kind: 'ghost' },
+        { label: s ? '저장' : '등록', kind: 'primary', onClick: (en) => {
+          const v = (q) => String((en.el.querySelector(q) || {}).value || '').trim();
+          if (!v('#v1365StName')) { accMsgLocal(en.el, 'v1365StMsg', '이름을 입력하세요.', true); return true; }
+          const rec = s ? (db.staff || []).find((x) => x.id === s.id) : { id: uid('st'), createdAt: nowISO() };
+          rec.position = v('#v1365StPos'); rec.name = v('#v1365StName'); rec.phone = v('#v1365StPhone'); rec.memo = v('#v1365StMemo'); rec.updatedAt = nowISO();
+          if (!s) db.staff.push(rec);
+          saveDB(); paintAll(); toast(s ? '직원 정보를 저장했습니다.' : '직원을 등록했습니다.'); return false;
+        } },
+      ].filter(Boolean),
+    });
+  }
+  function companyExtraHTML() {
+    const eq = db.equip || [];
+    const accs = (db.accounts || []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const stf = db.staff || [];
+    const accRows = accs.map((a) => `<div class="v1365-strow"><b>${es(a.name || a.loginId)}</b><span class="v1364-badge ${a.status === 'approved' ? 'ok' : 'wait'}">${(ST[a.status] || ST.pending).label}</span><small>${ROLE[a.role] ? ROLE[a.role].label : '직원'} · ${es(a.loginId)}</small></div>`).join('');
+    const stfRows = stf.map((s) => `<div class="v1365-strow"><b>${es([s.position, s.name].filter(Boolean).join(' '))}</b><small>${s.phone ? `<a class="v1364-tel" href="tel:${es(String(s.phone).replace(/[^0-9+]/g, ''))}">${es(s.phone)}</a>` : '전화번호 없음'}${s.memo ? ' · ' + es(s.memo) : ''}</small><button class="v1364-editbtn" type="button" data-v1364-staff="edit" data-id="${es(s.id)}" aria-label="직원 수정">✏️</button></div>`).join('');
+    return `<div class="v1365-co-sec">
+        <div class="v1364-sec-h"><b>🚜 우리 회사 등록 장비</b><span class="v1364-count">${eq.length}대</span><button class="v1364-mini" type="button" data-v1364-eq="new">+ 장비 등록</button></div>
+        ${eq.length ? `<div class="v1364-chips">${eq.map((e) => `<button class="v1364-chip" type="button" data-v1364-eq="info" data-id="${es(e.id)}"><b>${es(e.name)}</b><small>${es([e.driver, e.company].filter(Boolean).join(' · ') || '사용자 미등록')}</small>${e.phone ? `<em>${es(e.phone)}</em>` : ''}</button>`).join('')}</div>` : '<p class="v1364-empty">등록된 장비가 없습니다. [+ 장비 등록]으로 장비명·사용자 이름·회사명·전화번호를 등록하세요.</p>'}
+      </div>
+      <div class="v1365-co-sec">
+        <div class="v1364-sec-h"><b>👥 우리 회사 직원</b><span class="v1364-count">${accs.length + stf.length}명</span><button class="v1364-mini" type="button" data-v1364-staff="new">+ 직원 등록</button></div>
+        <p class="v1364-note">회원가입해 승인된 계정과 직접 등록한 직원이 함께 보입니다. 회원 승인·역할 변경은 <b>회원 승인·역할 관리</b>에서 합니다.</p>
+        <button class="btn sm" type="button" data-v1364-co="accounts" style="margin-bottom:7px">🗂️ 회원 승인·역할 관리 열기</button>
+        ${accRows ? `<div class="v1365-stlist"><div class="v1365-sublbl">가입 회원</div>${accRows}</div>` : ''}
+        ${stfRows ? `<div class="v1365-stlist"><div class="v1365-sublbl">직접 등록 직원</div>${stfRows}</div>` : '<p class="v1364-empty">직접 등록한 직원이 없습니다. [+ 직원 등록]으로 직급·이름·전화번호를 넣어 두세요.</p>'}
+      </div>`;
+  }
+  function paintCompanyExtra() { const box = $('#v1365CoExtra'); if (box) box.innerHTML = companyExtraHTML(); }
+  function openCompany() {
+    const co = companyData();
+    let pendingStamp = co.stampImg || '';
+    return sheet({
+      title: '🏢 내 회사 정보',
+      key: 'company',
+      wide: true,
+      body: `<div class="v1364-form on" id="v1365CompanyForm">
+        <div class="v1364-row2">
+          <label class="field"><span>회사명 (상호) *</span><input class="input" id="v1364CoName" value="${es(co.name)}" placeholder="예: OO조경건설(주)"></label>
+          <label class="field"><span>사업자등록번호</span><input class="input" id="v1365CoBizNo" value="${es(co.bizNo)}" placeholder="000-00-00000"></label>
+        </div>
+        <div class="v1364-row2">
+          <label class="field"><span>대표자명 (성명)</span><input class="input" id="v1364CoOwner" value="${es(co.owner)}" placeholder="예: 김성태"></label>
+          <label class="field"><span>전화번호</span><input class="input" id="v1364CoPhone" type="tel" value="${es(co.phone)}" placeholder="예: 031-000-0000"></label>
+        </div>
+        <div class="v1364-row2">
+          <label class="field"><span>업태</span><input class="input" id="v1365CoBizType" value="${es(co.bizType)}" placeholder="예: 건설업"></label>
+          <label class="field"><span>종목</span><input class="input" id="v1365CoBizItem" value="${es(co.bizItem)}" placeholder="예: 조경·토목·운동장 시공"></label>
+        </div>
+        <label class="field"><span>사업장 주소</span><input class="input" id="v1364CoAddr" value="${es(co.address)}" placeholder="예: 경기도 이천시 …"></label>
+        <div class="v1364-row2">
+          <label class="field"><span>팩스</span><input class="input" id="v1365CoFax" type="tel" value="${es(co.fax)}"></label>
+          <label class="field"><span>이메일</span><input class="input" id="v1365CoEmail" type="email" value="${es(co.email)}" placeholder="예: office@example.com"></label>
+        </div>
+        <div class="v1365-sublbl">입금 계좌 (견적서 하단에 표시)</div>
+        <div class="v1364-row2">
+          <label class="field"><span>은행</span><input class="input" id="v1365CoBank" value="${es(co.bankName)}" placeholder="예: 국민은행"></label>
+          <label class="field"><span>예금주</span><input class="input" id="v1365CoHolder" value="${es(co.bankHolder)}" placeholder="예: OO조경건설"></label>
+        </div>
+        <label class="field"><span>계좌번호</span><input class="input" id="v1365CoAccount" value="${es(co.bankAccount)}" placeholder="예: 123-45-6789"></label>
+        <div class="v1365-sublbl">직인 / 도장</div>
+        <label class="field"><span>도장 글자 (이미지가 없을 때 표시)</span><input class="input" id="v1365CoStampText" value="${es(co.stampText)}" placeholder="예: OO조경건설 대표이사 인"></label>
+        <div class="v1364-row2">
+          <label class="field"><span>도장 이미지 업로드 (선택)</span><input class="input" type="file" id="v1365CoStampFile" accept="image/*"></label>
+          <div class="field"><span>미리보기</span><div id="v1365CoStampPrev" class="v1365-stampprev">${pendingStamp ? `<img src="${es(pendingStamp)}" alt="직인 미리보기">` : '<small class="muted">도장 이미지 없음 — 글자 도장으로 표시됩니다</small>'}</div></div>
+        </div>
+        <p class="v1364-msg" id="v1365CoMsg" hidden></p>
+        <p class="v1364-note">저장한 회사 정보는 <b>표준 견적서</b>의 공급자 칸·직인·입금계좌에 자동으로 들어갑니다.</p>
+      </div>
+      <div id="v1365CoExtra">${companyExtraHTML()}</div>`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        { label: '저장', kind: 'primary', onClick: (en) => {
+          const v = (q) => String((en.el.querySelector(q) || {}).value || '').trim();
+          db.company = { name: v('#v1364CoName'), bizNo: v('#v1365CoBizNo'), owner: v('#v1364CoOwner'), phone: v('#v1364CoPhone'), bizType: v('#v1365CoBizType'), bizItem: v('#v1365CoBizItem'), address: v('#v1364CoAddr'), fax: v('#v1365CoFax'), email: v('#v1365CoEmail'), bankName: v('#v1365CoBank'), bankHolder: v('#v1365CoHolder'), bankAccount: v('#v1365CoAccount'), stampText: v('#v1365CoStampText'), stampImg: pendingStamp || '' };
+          saveDB(); paintAll(); toast('내 회사 정보를 저장했습니다. 표준 견적서 공급자 칸에 반영됩니다.');
+          return false;
+        } },
+      ],
+      onMount: (en) => {
+        const f = en.el.querySelector('#v1365CoStampFile');
+        if (f) f.addEventListener('change', () => {
+          const file = f.files && f.files[0]; if (!file) return;
+          const fr = new FileReader();
+          fr.onload = () => { pendingStamp = String(fr.result || ''); const pv = en.el.querySelector('#v1365CoStampPrev'); if (pv) pv.innerHTML = `<img src="${es(pendingStamp)}" alt="직인 미리보기">`; };
+          fr.onerror = () => toast('도장 이미지를 읽지 못했습니다.', true);
+          fr.readAsDataURL(file);
+        });
+      },
+    });
+  }
+
   /* ---------------------------------------------------------------- home */
   function bossHTML() {
     const qs = db.quotes || [];
@@ -42889,7 +43317,9 @@ const FM1364 = (() => {
         <button class="v1364-kpi" type="button" data-v1364-go="finance"><small>미수금</small><b>${wonK(all.dueIn)}원</b><em>미지급 ${wonK(all.dueOut)}원</em></button>
       </div>
       <div class="v1364-menu">
-        <button type="button" data-v1364-go="quotes"><span class="qi">📄</span><b>견적서 관리</b><small>작성·계산·인쇄·CSV</small></button>
+        <button type="button" data-v1364-go="quotes"><span class="qi">📄</span><b>견적서 관리</b><small>표준 양식·인쇄·CSV</small></button>
+        <button type="button" data-v1364-go="company"><span class="qi">🏢</span><b>내 회사 정보</b><small>회사·직인·계좌·장비·직원</small></button>
+        <button type="button" data-v1364-go="vendors"><span class="qi">📇</span><b>업체·거래처</b><small>거래처 관리 대장</small></button>
         <button type="button" data-v1364-go="finance"><span class="qi">💰</span><b>회사 재무·거래</b><small>수입·지출·미수금</small></button>
         <button type="button" data-v1364-go="io"><span class="qi">🔄</span><b>내보내기·불러오기</b><small>JSON·CSV 백업</small></button>
       </div>
@@ -43369,8 +43799,9 @@ const FM1364 = (() => {
     const seq = (db.quotes || []).filter((q) => monthOf(q.date) === monthOf(d)).length + 1;
     return {
       id: uid('q'), no: 'Q' + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10) + '-' + pad2(seq), date: d,
-      client: '', contact: '', siteId: '', siteName: '', items: [{ name: '', spec: '', qty: '1', unit: '', price: '' }],
-      vat: 'exclude', note: '', status: 'draft', createdAt: nowISO(), updatedAt: nowISO(),
+      client: '', vendorId: '', contact: '', contactPos: '', contactName: '', contactPhone: '', siteId: '', siteName: '',
+      items: [{ name: '', spec: '', qty: '1', unit: '', price: '' }],
+      vat: 'exclude', note: '', valid: '견적일로부터 30일', payTerms: '', status: 'draft', createdAt: nowISO(), updatedAt: nowISO(),
     };
   }
   function findQuote(id) { return (db.quotes || []).find((q) => q.id === id) || null; }
@@ -43390,8 +43821,8 @@ const FM1364 = (() => {
       title: '📄 견적서 관리',
       key: 'quotes',
       wide: true,
-      body: `<div class="v1364-sec-h"><b>견적서 ${qs.length}건</b><span class="v1364-count">합계 ${wonK(sum)}원</span><button class="v1364-mini" type="button" data-v1364-quote="company">회사 정보</button></div>
-        <p class="v1364-note">현장을 연결하면 현장명이 자동으로 들어갑니다. 합계·부가세는 항목에서 자동 계산됩니다.</p>
+      body: `<div class="v1364-sec-h"><b>견적서 ${qs.length}건</b><span class="v1364-count">합계 ${wonK(sum)}원</span><button class="v1364-mini" type="button" data-v1364-quote="company">🏢 회사 정보</button></div>
+        <p class="v1364-note">현장을 연결하면 현장명이 자동으로 들어갑니다. 합계·부가세는 항목에서 자동 계산되고, 인쇄 미리보기는 <b>표준 A4 견적서</b> 양식입니다. 회사 정보를 저장하면 공급자 칸·직인·입금계좌에 자동으로 들어갑니다.</p>
         <div class="v1364-qlist">${qs.length ? qs.map(quoteRowHTML).join('') : '<p class="v1364-empty">작성한 견적서가 없습니다. [+ 새 견적서]로 만드세요.</p>'}</div>
         <div class="v1364-row2" style="margin-top:10px">
           <button class="btn primary" type="button" data-v1364-quote="new">+ 새 견적서</button>
@@ -43411,25 +43842,59 @@ const FM1364 = (() => {
       <button class="icon-x" type="button" data-v1364-item="del" data-i="${i}" aria-label="항목 삭제">✕</button>
     </div>`;
   }
+  function fillQuoteContact(root, c) {
+    const n = root.querySelector('#v1364QContactName'); if (n) n.value = c.name || '';
+    const p = root.querySelector('#v1364QContactPos'); if (p) p.value = c.position || '';
+    const ph = root.querySelector('#v1364QContactPhone'); if (ph) ph.value = c.phone || '';
+    toast('담당자를 불러왔습니다: ' + (contactLabel(c) || c.name || ''));
+  }
+  function fillQuoteVendor(root, q, v) {
+    if (!v) return;
+    const c = root.querySelector('#v1364QClient'); if (c) c.value = v.name || '';
+    q.vendorId = v.id || '';
+    if (v.contactName) fillQuoteContact(root, { name: v.contactName, position: v.contactPos, phone: v.contactPhone });
+    else toast('거래처를 불러왔습니다: ' + (v.name || ''));
+  }
   function openQuoteEditor(id) {
     const q = id ? clone(findQuote(id)) : newQuote();
     if (!q) { toast('견적서를 찾지 못했습니다.', true); return; }
     const isNew = !id;
+    if (!Array.isArray(q.items) || !q.items.length) q.items = [{ name: '', spec: '', qty: '1', unit: '', price: '' }];
+    if (!q.contactName && !q.contactPos && !q.contactPhone && q.contact) q.contactName = q.contact;
+    if (q.valid === undefined) q.valid = '견적일로부터 30일';
+    if (q.payTerms === undefined) q.payTerms = '';
     const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(q.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
+    const co = companyData();
     const body = `<div class="v1364-form on" id="v1364QForm">
       <div class="v1364-row2">
         <label class="field"><span>견적번호</span><input class="input" id="v1364QNo" value="${es(q.no)}"></label>
         <label class="field"><span>날짜</span><input class="input" id="v1364QDate" type="date" value="${es(q.date)}"></label>
       </div>
-      <div class="v1364-row2">
-        <label class="field"><span>발주처</span><input class="input" id="v1364QClient" value="${es(q.client)}" placeholder="예: OO건설"></label>
-        <label class="field"><span>담당자 / 연락처</span><input class="input" id="v1364QContact" value="${es(q.contact)}" placeholder="예: 이OO 010-0000-0000"></label>
+      <div class="field"><span>발주처 (공급받는자)</span>
+        <div class="v1364-inline">
+          <input class="input" id="v1364QClient" value="${es(q.client)}" placeholder="예: OO건설 — 오른쪽 📇으로 거래처 목록에서 불러오기">
+          <button class="btn sm" type="button" data-v1364-qact="vendor" id="v1365QVendorBtn">📇 거래처</button>
+        </div>
+      </div>
+      <div class="field"><span>담당자 <small class="muted">— 이름 칸을 누르면 저장된 담당자 목록이 뜹니다</small></span>
+        <div class="v1364-inline">
+          <input class="input v1364-readonly" id="v1364QContactName" value="${es(q.contactName || '')}" placeholder="이름 클릭 → 저장된 담당자 목록" readonly>
+          <button class="btn sm" type="button" data-v1364-contact-add="quote" id="v1365QContactAdd">+ 담당자 추가</button>
+        </div>
+        <div class="v1364-row2" style="margin-top:6px">
+          <input class="input" id="v1364QContactPos" value="${es(q.contactPos || '')}" placeholder="직급 (예: 소장)">
+          <input class="input" id="v1364QContactPhone" type="tel" inputmode="tel" value="${es(q.contactPhone || '')}" placeholder="담당자 전화번호">
+        </div>
       </div>
       <label class="field"><span>현장</span><select class="input" id="v1364QSite"><option value="">현장 미연결</option>${siteOpts}</select></label>
       <label class="field"><span>현장명 직접 입력 (선택)</span><input class="input" id="v1364QSiteName" value="${es(q.siteName)}" placeholder="현장 목록에 없으면 직접 입력"></label>
-      <div class="field"><span>항목</span>
+      <div class="field"><span>항목 <small class="muted">— 사진·복사한 견적서 글자로 한 번에 채우기</small></span>
+        <div class="v1364-row2" style="margin-bottom:6px">
+          <button class="btn sm" type="button" data-v1364-qact="photo" id="v1365QPhotoBtn">📷 사진 촬영·이미지 복사</button>
+          <button class="btn sm" type="button" data-v1364-item="add">+ 항목 추가</button>
+        </div>
+        <input type="file" id="v1364QPhoto" accept="image/*" capture="environment" hidden>
         <div class="v1364-items" id="v1364QItems">${(q.items || []).map(itemRowHTML).join('')}</div>
-        <button class="btn sm" type="button" data-v1364-item="add">+ 항목 추가</button>
       </div>
       <div class="v1364-taxrow">
         <span>부가세</span>
@@ -43439,8 +43904,13 @@ const FM1364 = (() => {
         </span>
       </div>
       <div class="v1364-totals" id="v1364QTotals"></div>
+      <div class="v1364-row2">
+        <label class="field"><span>유효기간</span><input class="input" id="v1364QValid" value="${es(q.valid || '견적일로부터 30일')}" placeholder="예: 견적일로부터 30일"></label>
+        <label class="field"><span>결제조건</span><input class="input" id="v1364QPay" value="${es(q.payTerms || '')}" placeholder="예: 계약금 30% / 잔금 70%"></label>
+      </div>
       <label class="field"><span>특이사항</span><textarea class="input" id="v1364QNote" placeholder="예: 운반비 별도, 착공 후 30일">${es(q.note)}</textarea></label>
       <label class="field"><span>상태</span><select class="input" id="v1364QStatus">${Q_STATUS.map(([k, l]) => `<option value="${k}"${q.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="v1364-note">${co.name ? '공급자: <b>' + es(co.name) + '</b> — 회사 정보가 표준 견적서에 들어갑니다.' : '아직 내 회사 정보가 없습니다. 견적서 목록의 [🏢 회사 정보]에서 넣으면 표준 견적서 공급자 칸에 자동으로 들어갑니다.'}</p>
       <p class="v1364-msg" id="v1364QMsg" hidden></p>
     </div>`;
     const entry = sheet({
@@ -43458,7 +43928,7 @@ const FM1364 = (() => {
           setTimeout(openQuotes, 40);
           return false;
         } },
-        { label: '인쇄 미리보기', onClick: (en) => { syncQuoteFromForm(en.el, q); openQuotePrint(q); return false; } },
+        { label: '인쇄 미리보기', onClick: (en) => { syncQuoteFromForm(en.el, q); openQuotePrint(q); return true; } },
         { label: '저장', kind: 'primary', onClick: (en) => {
           if (!syncQuoteFromForm(en.el, q)) return true;
           const i = db.quotes.findIndex((x) => x.id === q.id);
@@ -43479,10 +43949,15 @@ const FM1364 = (() => {
     q.no = v('#v1364QNo').trim();
     q.date = v('#v1364QDate') || todayISO();
     q.client = v('#v1364QClient').trim();
-    q.contact = v('#v1364QContact').trim();
+    q.contactName = v('#v1364QContactName').trim();
+    q.contactPos = v('#v1364QContactPos').trim();
+    q.contactPhone = v('#v1364QContactPhone').trim();
+    q.contact = [q.contactPos, q.contactName, q.contactPhone].filter(Boolean).join(' ');
     q.siteId = v('#v1364QSite');
     q.siteName = v('#v1364QSiteName').trim() || siteNameOf(q.siteId);
     q.note = v('#v1364QNote');
+    q.valid = v('#v1364QValid').trim();
+    q.payTerms = v('#v1364QPay').trim();
     q.status = v('#v1364QStatus') || 'draft';
     const rows = $$('#v1364QItems .v1364-irow', root);
     q.items = rows.map((r) => ({
@@ -43523,7 +43998,25 @@ const FM1364 = (() => {
         r.dataset.qi = i;
         const del = r.querySelector('[data-v1364-item="del"]');
         if (del) del.dataset.i = i;
+        const amt = r.querySelector('.v1364-iamt');
+        if (amt) amt.setAttribute('data-qa', i);
       });
+    };
+    const addItems = (items) => {
+      const cur = $$('#v1364QItems .v1364-irow', root);
+      if (cur.length === 1) {
+        const f = cur[0].querySelector('[data-qf="name"]'), p = cur[0].querySelector('[data-qf="price"]'), qt = cur[0].querySelector('[data-qf="qty"]');
+        if (!(f && f.value) && !(p && p.value) && !(qt && qt.value && qt.value !== '1')) cur[0].remove();
+      }
+      let idx = $$('#v1364QItems .v1364-irow', root).length;
+      items.forEach((it) => {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = itemRowHTML(it, idx++);
+        itemsBox.appendChild(tmp.firstElementChild);
+      });
+      reindex();
+      paintQuoteTotals(root, q);
+      const msg = root.querySelector('#v1364QMsg'); if (msg) msg.hidden = true;
     };
     root.addEventListener('input', (e) => {
       if (e.target.closest('#v1364QItems')) paintQuoteTotals(root, q);
@@ -43551,35 +44044,265 @@ const FM1364 = (() => {
         q.vat = vat.dataset.v1364Vat === 'include' ? 'include' : 'exclude';
         $$('[data-v1364-vat]', root).forEach((b) => b.classList.toggle('on', b === vat));
         paintQuoteTotals(root, q);
+        return;
+      }
+      const qa = e.target.closest('[data-v1364-qact]');
+      if (qa) {
+        const k = qa.dataset.v1364Qact;
+        if (k === 'photo') { const f = root.querySelector('#v1364QPhoto'); if (f) f.click(); return; }
+        if (k === 'vendor') { openVendorPicker({ presetName: String((root.querySelector('#v1364QClient') || {}).value || ''), onPick: (v) => fillQuoteVendor(root, q, v) }); return; }
+      }
+      if (e.target.closest('#v1364QContactName')) {
+        openContactPicker({ preset: { company: String((root.querySelector('#v1364QClient') || {}).value || '') }, onPick: (c) => fillQuoteContact(root, c) });
+        return;
+      }
+      if (e.target.closest('[data-v1364-contact-add]')) {
+        openContactForm({ preset: { company: String((root.querySelector('#v1364QClient') || {}).value || '') }, onSaved: (c) => fillQuoteContact(root, c) });
+        return;
       }
     });
+    const photoInput = root.querySelector('#v1364QPhoto');
+    if (photoInput) photoInput.addEventListener('change', () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      const fr = new FileReader();
+      fr.onload = () => { openPhotoCopy(String(fr.result || ''), { addItems }); try { photoInput.value = ''; } catch (e) { /* ignore */ } };
+      fr.onerror = () => toast('사진을 읽지 못했습니다.', true);
+      fr.readAsDataURL(file);
+    });
   }
+
+  /* ---------------------------------------------------------------- 사진 촬영·복사 견적서 → 스마트 텍스트 파서 */
+  function parseQuoteLine(line) {
+    let s = String(line === null || line === undefined ? '' : line).replace(/\u00a0/g, ' ').trim();
+    if (!s) return null;
+    if (/^(품\s*명|품\s*목|규\s*격|수\s*량|단\s*위|단\s*가|공급가액|세\s*액|합\s*계|소\s*계|총\s*액|부가세|일\s*금|견\s*적|공급자|공급받는|비\s*고|특이사항|유효기간|결제조건|입금계좌|계\s*좌|은\s*행|예금주|전\s*화|주\s*소|상\s*호|대\s*표|담당자|현장명|발주처)/.test(s)) return null;
+    s = s.replace(/^\s*(?:[•·■□▪◦*>-]|\d+[.)])\s*/, '');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    const UNIT_LIST = ['대', '회', '개', '식', '일', 'EA', 'ea', '톤', '박스', '포', '롤', '개소', '공', '세트', 'SET', 'm', 'm2', '㎡', 'm²', 'kg', '루베', '㎥', '본', '가닥', '장', '벌', '회차', '번', '건', '곳', '명'];
+    const isNum = (t) => /^[₩]?\d[\d,]*(?:\.\d+)?\s*원?$/.test(String(t).trim());
+    const toNum = (t) => { const n = Number(String(t).replace(/[₩원,\s]/g, '')); return Number.isFinite(n) ? n : null; };
+    const splitQtyUnit = (t) => {
+      const m = String(t).trim().match(/^(\d[\d,]*(?:\.\d+)?)\s*([가-힣A-Za-z㎡²㎥]+)$/);
+      if (!m) return null;
+      if (toNum(m[1]) === null) return null;
+      if (!UNIT_LIST.includes(m[2])) return null;
+      return [m[1], m[2]];
+    };
+    let toks = s.split(/\t+| {2,}/).map((x) => x.trim()).filter(Boolean);
+    if (toks.length < 2) toks = s.split(' ').map((x) => x.trim()).filter(Boolean);
+    const out = [];
+    toks.forEach((t) => {
+      t.split(' ').filter(Boolean).forEach((p) => {
+        const su = splitQtyUnit(p);
+        if (su) { out.push(su[0]); out.push(su[1]); } else out.push(p);
+      });
+    });
+    const T = out;
+    if (T.length < 2) return null;
+    const numIdx = [];
+    T.forEach((t, i) => { if (isNum(t)) numIdx.push(i); });
+    if (!numIdx.length) return null;
+    const val = (i) => toNum(T[i]);
+    let qty = '1', price = '', unit = '', dataStart = numIdx[0], amount = null;
+    if (numIdx.length >= 3) {
+      const iAmt = numIdx[numIdx.length - 1], iPrice = numIdx[numIdx.length - 2], iQty = numIdx[numIdx.length - 3];
+      amount = val(iAmt); price = val(iPrice); qty = T[iQty].replace(/[₩원,]/g, '');
+      dataStart = iQty;
+      const after = T[iQty + 1], before = T[iQty - 1];
+      if (after !== undefined && !isNum(after) && (UNIT_LIST.includes(after) || after.length <= 3) && iQty + 1 < iPrice) unit = after;
+      else if (before !== undefined && !isNum(before) && UNIT_LIST.includes(before)) unit = before;
+    } else if (numIdx.length === 2) {
+      const a = numIdx[0], b = numIdx[1];
+      const bNext = T[b + 1], aNext = T[a + 1], aPrev = T[a - 1], bPrev = T[b - 1];
+      const bUnit = (bNext !== undefined && !isNum(bNext) && UNIT_LIST.includes(bNext)) ? bNext : null;
+      const aUnit = (aNext !== undefined && !isNum(aNext) && UNIT_LIST.includes(aNext)) ? aNext : null;
+      const bPrevUnit = (bPrev !== undefined && !isNum(bPrev) && UNIT_LIST.includes(bPrev) && bPrev !== a) ? bPrev : null;
+      if (bUnit) { qty = T[b].replace(/[₩원,]/g, ''); unit = bUnit; price = val(a); dataStart = a; }
+      else if (aUnit && val(a) <= 1000) { qty = T[a].replace(/[₩원,]/g, ''); unit = aUnit; price = val(b); dataStart = a; }
+      else if (aUnit && bPrevUnit) { qty = '1'; unit = bPrevUnit; price = val(b); dataStart = b; }
+      else if (val(a) <= 1000 && val(b) > val(a) && !/,/.test(T[a]) && aPrev !== undefined) { qty = T[a].replace(/[₩원,]/g, ''); if (aNext && !isNum(aNext) && UNIT_LIST.includes(aNext)) unit = aNext; price = val(b); dataStart = a; }
+      else { price = val(a); amount = val(b); dataStart = a; const p = T[a - 1]; if (p !== undefined && !isNum(p) && UNIT_LIST.includes(p)) unit = p; }
+    } else {
+      price = val(numIdx[0]); dataStart = numIdx[0];
+      const p = T[numIdx[0] - 1]; if (p !== undefined && !isNum(p) && UNIT_LIST.includes(p)) unit = p;
+    }
+    let lead = T.slice(0, dataStart);
+    if (unit && lead.length && lead[lead.length - 1] === unit) lead = lead.slice(0, -1);
+    lead = lead.filter((t) => !/^(품명|품\s*목|규격|수량|단위|단가|금액|공급가액|세액|비고)$/.test(t));
+    if (!lead.length) return null;
+    const name = lead[0];
+    const spec = lead.slice(1).join(' ').trim();
+    if (!price && !amount) return null;
+    return { name, spec, qty: String(qty || '1'), unit: unit || '', price: price === null || price === undefined ? '' : String(price) };
+  }
+  function parseQuoteText(text) {
+    const items = [];
+    String(text || '').split(/\r?\n/).forEach((line) => {
+      const it = parseQuoteLine(line);
+      if (it) items.push(it);
+    });
+    return items;
+  }
+  function loadScriptOnce(src) {
+    return new Promise((res, rej) => {
+      let done = false;
+      const s = document.createElement('script');
+      s.src = src; s.async = true;
+      const timer = setTimeout(() => { if (!done) { done = true; try { s.remove(); } catch (e) { /* ignore */ } rej(new Error('timeout')); } }, 9000);
+      s.onload = () => { if (done) return; done = true; clearTimeout(timer); res(true); };
+      s.onerror = () => { if (done) return; done = true; clearTimeout(timer); try { s.remove(); } catch (e) { /* ignore */ } rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+  }
+  async function runPhotoOCR(dataUrl, imgEl) {
+    if ('TextDetector' in window) {
+      try {
+        const det = new window.TextDetector();
+        const img = imgEl && imgEl.complete ? imgEl : await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl; });
+        const blocks = await det.detect(img);
+        const txt = (blocks || []).map((b) => b.rawText || '').join('\n').trim();
+        if (txt) return txt;
+      } catch (e) { /* 아래 Tesseract 시도 */ }
+    }
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const web = /^https?:$/.test(location.protocol) && !/(^|\.)localhost$|^127\./i.test(location.hostname) && online;
+    if (web) {
+      try {
+        if (!window.Tesseract) await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+        if (window.Tesseract && window.Tesseract.recognize) {
+          const r = await window.Tesseract.recognize(dataUrl, 'kor+eng');
+          const txt = r && r.data && r.data.text ? String(r.data.text) : '';
+          if (txt.trim()) return txt;
+        }
+      } catch (e) { /* 안내로 */ }
+    }
+    return '';
+  }
+  function openPhotoCopy(dataUrl, opts) {
+    const addCb = opts && opts.addItems ? opts.addItems : null;
+    return sheet({
+      title: '📷 사진 촬영·견적서 복사',
+      key: 'photoCopy',
+      wide: true,
+      body: `<div class="v1365-photo">
+        <img class="v1365-photoimg" id="v1365PhotoImg" src="${es(dataUrl)}" alt="견적서 사진 미리보기">
+        <div class="v1364-row2" style="margin:0 0 6px">
+          <button class="btn" type="button" id="v1365OcrBtn">🔍 사진에서 글자 읽기(OCR)</button>
+          <button class="btn" type="button" id="v1365PhotoClear">글자 지우기</button>
+        </div>
+        <p class="v1364-msg" id="v1365OcrMsg" hidden></p>
+        <label class="field"><span>복사한 견적서 글자 붙여넣기 (또는 직접 입력)</span>
+          <textarea class="input v1365-phototext" id="v1365PhotoText" rows="6" placeholder="예:&#10;석분 40mm 60 대 17,000 1,020,000&#10;운반비 2 회 150,000 300,000&#10;한 줄에 품목 하나씩 — 품명 규격 수량 단위 단가 금액 순서로 자동으로 나눕니다."></textarea>
+        </label>
+        <div class="v1364-sec-h"><b>자동으로 나눈 항목 미리보기</b><span class="v1364-count" id="v1365PhotoCnt">0줄</span></div>
+        <div id="v1365PhotoPrev" class="v1365-photoprev"><p class="v1364-empty">글자를 붙여넣으면 줄마다 품명·규격·수량·단위·단가·금액을 나눠 보여 줍니다.</p></div>
+        <p class="v1364-note">아이폰은 사진 앱에서 견적서 사진을 길게 눌러 <b>라이브 텍스트 복사</b>한 뒤 위 칸에 붙여넣으면 됩니다. 미니앱(오프라인)에서는 자동 OCR 대신 이 붙여넣기 방식이 항상 동작합니다.</p>
+      </div>`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        { label: '항목으로 일괄 추가', kind: 'primary', onClick: (en) => {
+          const ta = en.el.querySelector('#v1365PhotoText');
+          const items = parseQuoteText(ta ? ta.value : '');
+          if (!items.length) { accMsgLocal(en.el, 'v1365OcrMsg', '품목으로 읽을 수 있는 줄이 없습니다. 예: 석분 40mm 60 대 17,000 1,020,000 처럼 한 줄에 하나씩 넣어 주세요.', true); return true; }
+          if (addCb) addCb(items);
+          toast(items.length + '개 항목을 견적서에 넣었습니다.');
+          return false;
+        } },
+      ],
+      onMount: (en) => {
+        const el = en.el;
+        const ta = el.querySelector('#v1365PhotoText');
+        const prev = el.querySelector('#v1365PhotoPrev');
+        const cnt = el.querySelector('#v1365PhotoCnt');
+        const msg = el.querySelector('#v1365OcrMsg');
+        const render = () => {
+          const items = parseQuoteText(ta ? ta.value : '');
+          if (cnt) cnt.textContent = items.length + '줄';
+          if (prev) prev.innerHTML = items.length ? `<div class="v1364-tablewrap"><table class="v1364-table v1365-ptable2"><thead><tr><th>품명</th><th>규격</th><th>수량</th><th>단위</th><th>단가</th><th>금액</th></tr></thead><tbody>${items.map((it) => `<tr><td>${es(it.name)}</td><td>${es(it.spec)}</td><td class="r">${es(it.qty)}</td><td>${es(it.unit)}</td><td class="r">${it.price ? won(it.price) : ''}</td><td class="r">${won(n0(it.qty) * n0(it.price))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="v1364-empty">글자를 붙여넣으면 줄마다 품명·규격·수량·단위·단가·금액을 나눠 보여 줍니다.</p>';
+        };
+        if (ta) ta.addEventListener('input', () => { if (msg) msg.hidden = true; render(); });
+        const clear = el.querySelector('#v1365PhotoClear'); if (clear) clear.addEventListener('click', () => { if (ta) ta.value = ''; if (msg) msg.hidden = true; render(); });
+        const ocr = el.querySelector('#v1365OcrBtn');
+        if (ocr) ocr.addEventListener('click', async () => {
+          if (msg) { msg.hidden = false; msg.dataset.tone = ''; msg.textContent = '사진에서 글자를 읽는 중입니다…'; }
+          try {
+            const txt = await runPhotoOCR(dataUrl, el.querySelector('#v1365PhotoImg'));
+            if (txt && txt.trim()) { if (ta) ta.value = txt.trim(); render(); if (msg) msg.textContent = '사진에서 글자를 읽었습니다. 잘못 읽은 줄은 아래에서 고치세요.'; }
+            else if (msg) { msg.dataset.tone = 'err'; msg.textContent = '이 환경에서는 자동 글자 인식(OCR)을 쓸 수 없습니다. 아이폰 사진 앱의 라이브 텍스트로 글자를 복사해 아래 칸에 붙여넣거나 직접 입력하세요.'; }
+          } catch (e) {
+            if (msg) { msg.dataset.tone = 'err'; msg.textContent = '이 환경에서는 자동 글자 인식(OCR)을 쓸 수 없습니다. 아이폰 사진 앱의 라이브 텍스트로 글자를 복사해 아래 칸에 붙여넣거나 직접 입력하세요.'; }
+          }
+        });
+      },
+    });
+  }
+
   function openQuotePrint(q) {
     const t = quoteTotals(q);
-    const co = db.company || {};
+    const co = companyData();
     const siteName = q.siteName || siteNameOf(q.siteId) || '';
-    const html = `<div class="v1364-printpage">
-      <h1>${es(co.name || '견 적 서')}</h1>
-      ${co.name ? '<p class="v1364-pco">견적서</p>' : ''}
-      <table class="v1364-ptop"><tbody>
-        <tr><th>견적번호</th><td>${es(q.no)}</td><th>날짜</th><td>${es(q.date)}</td></tr>
-        <tr><th>발주처</th><td>${es(q.client || '—')}</td><th>담당자</th><td>${es(q.contact || '—')}</td></tr>
-        <tr><th>현장명</th><td colspan="3">${es(siteName || '—')}</td></tr>
-        ${co.name ? `<tr><th>공급자</th><td colspan="3">${es(co.name)}${co.owner ? ' · 대표 ' + es(co.owner) : ''}${co.phone ? ' · ' + es(co.phone) : ''}${co.address ? ' · ' + es(co.address) : ''}</td></tr>` : ''}
+    const vatWord = t.vatIncluded ? '포함' : '별도';
+    const supplyOut = t.vatIncluded ? Math.max(0, t.supply - t.tax) : t.supply;
+    const contactTxt = [q.contactPos, q.contactName, q.contactPhone].filter(Boolean).join(' ') || q.contact || '—';
+    const itemRows = t.items.map((it) => {
+      const amt = it.amount;
+      const rowTax = t.vatIncluded ? Math.max(0, Math.round(amt - amt / 1.1)) : Math.round(amt * 0.1);
+      const rowSupply = t.vatIncluded ? Math.max(0, amt - rowTax) : amt;
+      return `<tr><td>${es(it.name || '')}</td><td>${es(it.spec || '')}</td><td class="c">${es(it.unit || '')}</td><td class="r">${es(it.qty || '')}</td><td class="r">${it.price ? won(it.price) : ''}</td><td class="r">${won(rowSupply)}</td><td class="r">${won(rowTax)}</td><td></td></tr>`;
+    }).join('');
+    const stamp = co.stampImg ? `<img class="v1365-stampimg" src="${es(co.stampImg)}" alt="직인">` : `<span class="v1365-stamp">${es(co.stampText || (co.name ? co.name + ' 대표이사 인' : '대표자 인'))}</span>`;
+    const html = `<div class="v1364-printpage v1365-std" data-v1365-quote-print>
+      <div class="v1365-doc-top">
+        <table class="v1365-doc-meta"><tbody>
+          <tr><th>견적번호</th><td>${es(q.no)}</td></tr>
+          <tr><th>견적일자</th><td>${es(q.date)}</td></tr>
+          <tr><th>유효기간</th><td>${es(q.valid || '견적일로부터 30일')}</td></tr>
+        </tbody></table>
+        <h1>견 적 서</h1>
+      </div>
+      <table class="v1365-party"><tbody>
+        <tr>
+          <th rowspan="3" class="v1365-side">공급<br>받는자</th>
+          <td colspan="2"><b class="v1365-big">${es(q.client || '(발주처)')}</b> 귀하</td>
+          <th rowspan="3" class="v1365-side">공급자</th>
+          <td rowspan="3" class="v1365-supplier">
+            <table class="v1365-sup"><tbody>
+              <tr><th>등록번호</th><td>${es(co.bizNo || '')}</td></tr>
+              <tr><th>상호(법인명)</th><td>${es(co.name || '')}</td></tr>
+              <tr><th>성명(대표자)</th><td>${es(co.owner || '')}</td></tr>
+              <tr><th>사업장 주소</th><td>${es(co.address || '')}</td></tr>
+              <tr><th>업태 / 종목</th><td>${es([co.bizType, co.bizItem].filter(Boolean).join(' / '))}</td></tr>
+              <tr><th>전화 / 팩스</th><td>${es([co.phone, co.fax].filter(Boolean).join(' / '))}</td></tr>
+              <tr><th>이메일</th><td>${es(co.email || '')}</td></tr>
+            </tbody></table>
+            <div class="v1365-stampwrap">${stamp}</div>
+          </td>
+        </tr>
+        <tr><td class="v1365-lab">담당자</td><td>${es(contactTxt)}</td></tr>
+        <tr><td class="v1365-lab">현장명</td><td>${es(siteName || '—')}</td></tr>
       </tbody></table>
-      <table class="v1364-ptable"><thead><tr><th>품명</th><th>규격</th><th>수량</th><th>단위</th><th>단가</th><th>금액</th></tr></thead><tbody>
-        ${t.items.map((it) => `<tr><td>${es(it.name || '')}</td><td>${es(it.spec || '')}</td><td class="r">${es(it.qty || '')}</td><td>${es(it.unit || '')}</td><td class="r">${it.price ? won(it.price) : ''}</td><td class="r">${won(it.amount)}</td></tr>`).join('')}
-        <tr class="sum"><td colspan="5">공급가액</td><td class="r">${won(t.supply)}</td></tr>
-        <tr><td colspan="5">부가세 ${t.vatIncluded ? '(포함)' : '(10%)'}</td><td class="r">${won(t.tax)}</td></tr>
-        <tr class="sum"><td colspan="5">합계</td><td class="r">${won(t.total)}</td></tr>
+      <div class="v1365-amount"><span class="v1365-amount-l">일금</span><b>${es(korAmount(t.total))}원정</b><span class="v1365-amount-r">(₩ ${Math.round(t.total).toLocaleString('ko-KR')} , 부가세 ${vatWord})</span></div>
+      <table class="v1364-ptable v1365-items"><thead><tr><th>품명</th><th>규격</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th><th>비고</th></tr></thead>
+        <tbody>
+          ${itemRows || '<tr><td colspan="8" class="c">항목이 없습니다.</td></tr>'}
+          <tr class="sum"><td colspan="5">공급가액 합계</td><td class="r">${won(supplyOut)}</td><td class="r">${won(t.tax)}</td><td></td></tr>
+          <tr class="sum"><td colspan="5">합계 (부가세 ${vatWord})</td><td class="r" colspan="2">${won(t.total)}</td><td></td></tr>
+        </tbody></table>
+      <table class="v1365-foot"><tbody>
+        <tr><th>특이사항</th><td>${es(q.note || '')}</td></tr>
+        <tr><th>유효기간</th><td>${es(q.valid || '견적일로부터 30일')}</td></tr>
+        <tr><th>결제조건</th><td>${es(q.payTerms || '')}</td></tr>
+        <tr><th>입금계좌</th><td>${co.bankAccount ? es([co.bankName, co.bankAccount, co.bankHolder ? '(' + co.bankHolder + ')' : ''].filter(Boolean).join(' ')) : ''}</td></tr>
       </tbody></table>
-      ${q.note ? `<p class="v1364-pnote">특이사항: ${es(q.note)}</p>` : ''}
+      <p class="v1365-thanks">위와 같이 견적합니다.</p>
     </div>`;
     let host = $('#v1364Print');
     if (!host) { host = document.createElement('div'); host.id = 'v1364Print'; document.body.appendChild(host); }
     host.innerHTML = html;
     sheet({
-      title: '🖨️ 견적서 미리보기',
+      title: '🖨️ 견적서 미리보기 (표준 양식)',
       key: 'quotePrint',
       wide: true,
       body: `<div class="v1364-printpreview">${html}</div>`,
@@ -43591,29 +44314,6 @@ const FM1364 = (() => {
             window.print();
             setTimeout(() => document.body.classList.remove('v1364-printing'), 1200);
           } catch (e) { toast('이 환경에서는 인쇄 창을 열 수 없습니다. 화면을 캡처해 쓰세요.', true); }
-          return false;
-        } },
-      ],
-    });
-  }
-  function openCompany() {
-    const co = Object.assign({ name: '', owner: '', phone: '', address: '' }, db.company || {});
-    sheet({
-      title: '🏢 우리 회사 정보 (견적서에 표시)',
-      key: 'company',
-      body: `<div class="v1364-form on">
-        <label class="field"><span>회사명</span><input class="input" id="v1364CoName" value="${es(co.name)}" placeholder="예: OO조경건설"></label>
-        <label class="field"><span>대표자</span><input class="input" id="v1364CoOwner" value="${es(co.owner)}"></label>
-        <label class="field"><span>전화번호</span><input class="input" id="v1364CoPhone" type="tel" value="${es(co.phone)}"></label>
-        <label class="field"><span>주소</span><input class="input" id="v1364CoAddr" value="${es(co.address)}"></label>
-      </div>`,
-      actions: [
-        { label: '취소', kind: 'ghost' },
-        { label: '저장', kind: 'primary', onClick: (en) => {
-          const v = (s) => String((en.el.querySelector(s) || {}).value || '').trim();
-          db.company = { name: v('#v1364CoName'), owner: v('#v1364CoOwner'), phone: v('#v1364CoPhone'), address: v('#v1364CoAddr') };
-          saveDB(); toast('회사 정보를 저장했습니다.');
-          setTimeout(openQuotes, 40);
           return false;
         } },
       ],
@@ -43689,7 +44389,7 @@ const FM1364 = (() => {
   }
   function openFinanceForm(id) {
     const src = id ? (db.finance || []).find((r) => r.id === id) : null;
-    const d = src ? clone(src) : { kind: 'in', date: todayISO(), category: F_IN[0], client: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
+    const d = src ? clone(src) : { kind: 'in', date: todayISO(), category: F_IN[0], client: '', vendorId: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
     const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(d.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
     sheet({
       title: src ? '💰 거래 수정' : '💰 거래 등록',
@@ -43704,7 +44404,12 @@ const FM1364 = (() => {
           <label class="field"><span>금액(원)</span><input class="input" id="v1364FAmount" inputmode="numeric" value="${es(d.amount)}" placeholder="예: 3500000"></label>
         </div>
         <label class="field"><span>항목</span><select class="input" id="v1364FCat">${F_IN.map((c) => `<option value="${es(c)}"${d.category === c ? ' selected' : ''}>${es(c)}</option>`).join('')}</select></label>
-        <label class="field"><span>거래처</span><input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기"></label>
+        <div class="field"><span>거래처</span>
+          <div class="v1364-inline">
+            <input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기">
+            <button class="btn sm" type="button" id="v1365FPickVendor">📇 거래처</button>
+          </div>
+        </div>
         <label class="field"><span>현장</span><select class="input" id="v1364FSite"><option value="">현장 미연결</option>${siteOpts}</select></label>
         <label class="field"><span>현장명 직접 입력 (선택)</span><input class="input" id="v1364FSiteName" value="${es(d.siteName)}"></label>
         <label class="field"><span>상태</span><select class="input" id="v1364FStatus">
@@ -43736,6 +44441,8 @@ const FM1364 = (() => {
           rec.date = v('#v1364FDate');
           rec.category = v('#v1364FCat');
           rec.client = v('#v1364FClient');
+          const hv = (db.vendors || []).find((x) => String(x.name || '').trim() === rec.client);
+          rec.vendorId = d.vendorId && vendorById(d.vendorId) ? d.vendorId : (hv ? hv.id : '');
           rec.siteId = v('#v1364FSite');
           rec.siteName = v('#v1364FSiteName') || siteNameOf(rec.siteId);
           rec.amount = String(amount);
@@ -43764,6 +44471,11 @@ const FM1364 = (() => {
             cat.innerHTML = list.map((c) => `<option value="${es(c)}">${es(c)}</option>`).join('');
           }
         });
+        const pv = el.querySelector('#v1365FPickVendor');
+        if (pv) pv.addEventListener('click', () => openVendorPicker({
+          presetName: String((el.querySelector('#v1364FClient') || {}).value || ''),
+          onPick: (v) => { const c = el.querySelector('#v1364FClient'); if (c) c.value = v.name || ''; d.vendorId = v.id || ''; toast('거래처를 불러왔습니다: ' + (v.name || '')); },
+        }));
       },
     });
   }
@@ -43776,6 +44488,9 @@ const FM1364 = (() => {
       quotes: clone(db.quotes || []),
       finance: clone(db.finance || []),
       equip: clone(db.equip || []),
+      contacts: clone(db.contacts || []),
+      vendors: clone(db.vendors || []),
+      staff: clone(db.staff || []),
     };
   }
   function download(name, text, mime) {
@@ -43806,6 +44521,16 @@ const FM1364 = (() => {
       toast('거래표 CSV를 내보냈습니다.');
       return true;
     }
+    if (kind === 'vendors') {
+      const rows = [['업체명', '구분', '사업자번호', '대표자', '업태·종목', '담당자직급', '담당자이름', '담당자전화', '회사전화', '팩스', '이메일', '주소', '결제계좌', '메모', '누적수입', '누적지출', '미수', '미지급']];
+      (db.vendors || []).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''))).forEach((v) => {
+        const s = vendorFinance(v);
+        rows.push([v.name, v.type || '', v.bizNo || '', v.ceo || '', v.bizType || '', v.contactPos || '', v.contactName || '', v.contactPhone || '', v.phone || '', v.fax || '', v.email || '', v.address || '', v.bankAccount || '', v.memo || '', s.inc, s.out, s.dueIn, s.dueOut]);
+      });
+      download('업체거래처_대장_' + stamp + '.csv', '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+      toast('업체·거래처 CSV를 내보냈습니다.');
+      return true;
+    }
     const rows = [['견적번호', '날짜', '발주처', '담당자', '현장', '품명', '규격', '수량', '단위', '단가', '금액', '부가세', '합계', '상태']];
     (db.quotes || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach((q) => {
       const t = quoteTotals(q);
@@ -43830,18 +44555,57 @@ const FM1364 = (() => {
     });
     return { added, updated };
   }
+  function parseCSV(text) {
+    const rows = []; let row = [], cur = '', q = false;
+    const s = String(text || '').replace(/^\ufeff/, '');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (q) { if (ch === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && s[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some((x) => String(x).trim() !== '')) rows.push(row); row = []; }
+      else cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); if (row.some((x) => String(x).trim() !== '')) rows.push(row); }
+    return rows;
+  }
+  function importVendorCSV(text) {
+    const rows = parseCSV(text);
+    if (rows.length < 2) throw new Error('CSV에 불러올 업체가 없습니다.');
+    const head = rows[0].map((h) => String(h).replace(/^\ufeff/, '').trim());
+    const col = (names) => { for (const n of names) { const i = head.findIndex((h) => h.replace(/\s+/g, '') === n); if (i >= 0) return i; } return -1; };
+    const iName = col(['업체명', '업체명(회사명)', '회사명']);
+    if (iName < 0) throw new Error('CSV에 「업체명」 열이 없습니다.');
+    const idx = { type: col(['구분']), bizNo: col(['사업자번호']), ceo: col(['대표자']), bizType: col(['업태·종목', '업태/종목']), contactPos: col(['담당자직급']), contactName: col(['담당자이름']), contactPhone: col(['담당자전화']), phone: col(['회사전화']), fax: col(['팩스']), email: col(['이메일']), address: col(['주소']), bankAccount: col(['결제계좌']), memo: col(['메모']) };
+    let added = 0, updated = 0;
+    rows.slice(1).forEach((r) => {
+      const name = String(r[iName] || '').trim(); if (!name) return;
+      const get = (k) => (idx[k] >= 0 ? String(r[idx[k]] || '').trim() : '');
+      let rec = (db.vendors || []).find((v) => String(v.name || '').trim() === name);
+      if (!rec) { rec = { id: uid('vn'), createdAt: nowISO() }; db.vendors.push(rec); added++; } else { updated++; }
+      rec.name = name; rec.type = V_TYPES.includes(get('type')) ? get('type') : (rec.type || '기타');
+      ['bizNo', 'ceo', 'bizType', 'contactPos', 'contactName', 'contactPhone', 'phone', 'fax', 'email', 'address', 'bankAccount', 'memo'].forEach((k) => { if (idx[k] >= 0) rec[k] = get(k); });
+      rec.updatedAt = nowISO();
+      if (rec.contactName) ensureContact({ name: rec.contactName, position: rec.contactPos, phone: rec.contactPhone, company: rec.name });
+    });
+    saveDB(); paintAll();
+    return { added, updated };
+  }
   function importPayload(obj) {
     const data = obj && obj.data ? obj.data : obj;
     if (!data || typeof data !== 'object') throw new Error('JSON 형식이 아닙니다.');
-    if (!Array.isArray(data.quotes) && !Array.isArray(data.finance) && !Array.isArray(data.equip)) throw new Error('견적·재무·장비 자료가 없습니다.');
+    if (!Array.isArray(data.quotes) && !Array.isArray(data.finance) && !Array.isArray(data.equip) && !Array.isArray(data.vendors) && !Array.isArray(data.contacts) && !Array.isArray(data.staff)) throw new Error('견적·재무·장비·거래처 자료가 없습니다.');
     const rq = mergeById(db.quotes, Array.isArray(data.quotes) ? data.quotes : []);
     const rf = mergeById(db.finance, Array.isArray(data.finance) ? data.finance : []);
     const re = mergeById(db.equip, Array.isArray(data.equip) ? data.equip : []);
+    const rv = mergeById(db.vendors, Array.isArray(data.vendors) ? data.vendors : []);
+    const rc = mergeById(db.contacts, Array.isArray(data.contacts) ? data.contacts : []);
+    const rs = mergeById(db.staff, Array.isArray(data.staff) ? data.staff : []);
     if (data.company && typeof data.company === 'object') db.company = Object.assign({}, db.company, data.company);
     saveDB(); paintAll();
     return {
-      quotes: rq, finance: rf, equip: re,
-      text: `견적 ${rq.added + rq.updated}건 · 거래 ${rf.added + rf.updated}건 · 장비 ${re.added + re.updated}대를 불러왔습니다.`,
+      quotes: rq, finance: rf, equip: re, vendors: rv, contacts: rc, staff: rs,
+      text: `견적 ${rq.added + rq.updated}건 · 거래 ${rf.added + rf.updated}건 · 장비 ${re.added + re.updated}대 · 업체 ${rv.added + rv.updated}곳 · 담당자 ${rc.added + rc.updated}명 · 직원 ${rs.added + rs.updated}명을 불러왔습니다.`,
     };
   }
   function openIO() {
@@ -43849,17 +44613,22 @@ const FM1364 = (() => {
       title: '🔄 내보내기 · 불러오기',
       key: 'io',
       wide: true,
-      body: `<div class="v1364-sec-h"><b>대표 경영 데이터</b><span class="v1364-count">견적 ${(db.quotes || []).length} · 거래 ${(db.finance || []).length} · 장비 ${(db.equip || []).length}</span></div>
-        <p class="v1364-note">견적서·회사 재무 거래·장비 마스터를 파일로 내보내고, 다른 기기나 백업에서 그대로 불러옵니다. 계정(아이디·비밀번호)은 안전을 위해 내보내지 않습니다.</p>
+      body: `<div class="v1364-sec-h"><b>대표 경영 데이터</b><span class="v1364-count">견적 ${(db.quotes || []).length} · 거래 ${(db.finance || []).length} · 장비 ${(db.equip || []).length} · 업체 ${(db.vendors || []).length}</span></div>
+        <p class="v1364-note">견적서·회사 재무 거래·장비·<b>업체·거래처·담당자·직원·회사 정보</b>를 파일로 내보내고, 다른 기기나 백업에서 그대로 불러옵니다. 계정(아이디·비밀번호)은 안전을 위해 내보내지 않습니다.</p>
         <div class="v1364-row2">
           <button class="btn primary" type="button" data-v1364-io="json">JSON 내보내기</button>
           <button class="btn" type="button" data-v1364-io="fin-csv">거래표 CSV</button>
         </div>
         <div class="v1364-row2" style="margin-top:8px">
           <button class="btn" type="button" data-v1364-io="quote-csv">견적서 CSV</button>
+          <button class="btn" type="button" data-v1364-io="vendor-csv">업체·거래처 CSV</button>
+        </div>
+        <div class="v1364-row2" style="margin-top:8px">
           <button class="btn" type="button" data-v1364-io="pick">JSON 불러오기</button>
+          <button class="btn" type="button" data-v1364-io="vendor-pick">거래처 CSV 불러오기</button>
         </div>
         <input type="file" id="v1364ImportFile" accept=".json,application/json" hidden>
+        <input type="file" id="v1365ImportVendorCsv" accept=".csv,text/csv" hidden>
         <p class="v1364-msg" id="v1364IOMsg" hidden></p>`,
       actions: [{ label: '닫기', kind: 'ghost' }],
       onMount: (en) => {
@@ -43873,9 +44642,24 @@ const FM1364 = (() => {
             toast('대표 경영 데이터 JSON을 내보냈습니다.');
           } else if (act === 'fin-csv') exportCSV('finance');
           else if (act === 'quote-csv') exportCSV('quotes');
+          else if (act === 'vendor-csv') exportCSV('vendors');
           else if (act === 'pick') { const f = el.querySelector('#v1364ImportFile'); if (f) f.click(); }
+          else if (act === 'vendor-pick') { const f = el.querySelector('#v1365ImportVendorCsv'); if (f) f.click(); }
         });
         el.addEventListener('change', (e) => {
+          if (e.target.id === 'v1365ImportVendorCsv') {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const fr = new FileReader();
+            fr.onload = () => {
+              try { const r = importVendorCSV(String(fr.result || '')); const txt2 = `업체 ${r.added}곳 추가 · ${r.updated}곳 수정했습니다.`; accMsgLocal(el, 'v1364IOMsg', txt2); toast(txt2); }
+              catch (err) { accMsgLocal(el, 'v1364IOMsg', err.message || 'CSV를 불러오지 못했습니다.', true); }
+            };
+            fr.onerror = () => accMsgLocal(el, 'v1364IOMsg', '파일을 읽지 못했습니다.', true);
+            fr.readAsText(file);
+            try { e.target.value = ''; } catch (err) { /* ignore */ }
+            return;
+          }
           if (e.target.id !== 'v1364ImportFile') return;
           const file = e.target.files && e.target.files[0];
           if (!file) return;
@@ -43920,6 +44704,50 @@ const FM1364 = (() => {
       if (k === 'quotes') openQuotes();
       else if (k === 'finance') openFinance();
       else if (k === 'io') openIO();
+      else if (k === 'company') openCompany();
+      else if (k === 'vendors') openVendors();
+      return;
+    }
+    const vnb = t.closest('[data-v1364-vendor]');
+    if (vnb) {
+      e.preventDefault();
+      const k = vnb.dataset.v1364Vendor;
+      if (k === 'new') openVendorForm('', {});
+      else if (k === 'edit') openVendorForm(vnb.dataset.id, {});
+      else if (k === 'csv') exportCSV('vendors');
+      else if (k === 'del') {
+        const v = vendorById(vnb.dataset.id); if (!v) return;
+        ask('거래처 삭제', '"' + v.name + '" 업체를 거래처 대장에서 삭제할까요?\n재무 거래 내역은 남습니다.', '삭제', true).then((ok) => {
+          if (!ok) return;
+          db.vendors = (db.vendors || []).filter((x) => x.id !== v.id); saveDB(); paintAll(); refreshVendorSheet(); refreshPickerSheet('vendor'); toast('거래처를 삭제했습니다.');
+        });
+      }
+      return;
+    }
+    const staff = t.closest('[data-v1364-staff]');
+    if (staff) { e.preventDefault(); openStaffForm(staff.dataset.v1364Staff === 'edit' ? staff.dataset.id : ''); return; }
+    const coAcc = t.closest('[data-v1364-co="accounts"]');
+    if (coAcc) {
+      e.preventDefault(); closeAllSheets();
+      setTimeout(() => { const sb = $('#btnSettings'); if (sb) sb.click(); setTimeout(() => { const tab = $('[data-fmset-tab="account"]'); if (tab) tab.click(); }, 450); }, 60);
+      return;
+    }
+    const pick = t.closest('[data-v1364-pick="contact"]');
+    if (pick) {
+      e.preventDefault(); const c = contactById(pick.dataset.id); if (!c) return;
+      const cb = activeContactPick && activeContactPick.onPick;
+      closeSheetByKey('contactPick');
+      if (cb) { try { cb(clone(c)); } catch (err) { /* ignore */ } }
+      return;
+    }
+    const cte = t.closest('[data-v1364-ctedit]');
+    if (cte) { e.preventDefault(); openContactForm({ id: cte.dataset.v1364Ctedit, onSaved: () => refreshPickerSheet('contact') }); return; }
+    const vpick = t.closest('[data-v1364-pick="vendor"]');
+    if (vpick) {
+      e.preventDefault(); const v = vendorById(vpick.dataset.id); if (!v) return;
+      const cb = activeVendorPick && activeVendorPick.onPick;
+      closeSheetByKey('vendorPick');
+      if (cb) { try { cb(clone(v)); } catch (err) { /* ignore */ } }
       return;
     }
     const eq = t.closest('[data-v1364-eq]');
@@ -43945,6 +44773,7 @@ const FM1364 = (() => {
     try { paintHome(); } catch (e) { /* ignore */ }
     try { paintLogEq(); } catch (e) { /* ignore */ }
     try { paintEquipSet(); } catch (e) { /* ignore */ }
+    try { paintCompanyExtra(); } catch (e) { /* ignore */ }
     try { paintGate(); } catch (e) { /* ignore */ }
   }
 
@@ -44065,6 +44894,84 @@ const FM1364 = (() => {
 .v1364-ptable td.r,.v1364-ptable th.r{text-align:right;font-variant-numeric:tabular-nums}
 .v1364-ptable tr.sum td{font-weight:800;background:#fafafa}
 .v1364-pnote{font-size:11.5px;color:#333;margin:6px 0 0}
+.v1364-inline{display:flex;gap:6px;align-items:center;min-width:0}
+.v1364-inline .input{flex:1 1 auto;min-width:0}
+.v1364-inline .btn{flex:0 0 auto;min-height:36px;font-size:12px;padding:5px 9px;white-space:nowrap}
+.v1364-readonly{cursor:pointer;background:var(--soft)}
+.v1364-picks{display:flex;flex-direction:column;gap:6px}
+.v1364-pickrow{display:flex;gap:6px;align-items:stretch;min-width:0}
+.v1364-pickmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--ink)}
+.v1364-pickmain b{font-size:13px;overflow-wrap:anywhere}
+.v1364-pickmain small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.v1365-vcard{border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin:0 0 8px;background:var(--card2);min-width:0}
+.v1365-vtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v1365-vtop>b{font-size:14px;overflow-wrap:anywhere;min-width:0}
+.v1365-vact{margin-left:auto;display:inline-flex;gap:4px}
+.v1365-vmeta{font-size:11px;color:var(--muted);margin:3px 0 4px;overflow-wrap:anywhere}
+.v1365-vrow{display:flex;gap:6px;font-size:12px;padding:2px 0;min-width:0}
+.v1365-vrow>span{flex:0 0 72px;color:var(--muted);font-size:11px}
+.v1365-vrow>b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.v1365-vsum{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:11px;color:var(--muted)}
+.v1365-vsum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.v1365-co-sec{margin-top:14px;border-top:1px solid var(--border);padding-top:11px}
+.v1365-sublbl{font-size:11.5px;font-weight:800;color:var(--muted);margin:6px 0 5px}
+.v1365-stlist{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.v1365-strow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;padding:7px 9px;background:var(--card2);font-size:12px}
+.v1365-strow b{font-size:12.5px}
+.v1365-strow small{color:var(--muted);font-size:11px}
+.v1365-strow .v1364-editbtn{margin-left:auto}
+.v1365-stampprev{min-height:54px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:10px;padding:4px}
+.v1365-stampprev img{max-height:52px;max-width:120px}
+.v1365-photoimg{display:block;max-width:100%;max-height:260px;margin:0 auto 8px;border-radius:10px;border:1px solid var(--border);object-fit:contain}
+.v1365-phototext{min-height:120px;font-size:13px;line-height:1.5}
+.v1365-photoprev{margin:0 0 6px}
+.v1365-ptable2 th,.v1365-ptable2 td{font-size:11px;padding:5px 4px}
+.v1365-std{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#111}
+.v1365-std .v1365-doc-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+.v1365-std .v1365-doc-meta{border-collapse:collapse;font-size:10.5px;margin:0;width:auto}
+.v1365-std .v1365-doc-meta th,.v1365-std .v1365-doc-meta td{border:0;padding:1px 4px;text-align:left;background:transparent;white-space:nowrap}
+.v1365-std .v1365-doc-meta th{color:#555;font-weight:600;width:auto}
+.v1365-std h1{font-size:26px;letter-spacing:.42em;margin:0 10px 0 0;flex:0 0 auto;text-align:center;font-weight:800;color:#111}
+.v1365-std table{border-collapse:collapse;width:100%;margin:0 0 8px;font-size:11.5px}
+.v1365-std th,.v1365-std td{border:1px solid #9a9a9a;padding:5px 6px;text-align:left;vertical-align:top;white-space:normal;word-break:keep-all}
+.v1365-std th{background:#f2f4f3;font-weight:700}
+.v1365-std .v1365-party td[colspan]{background:#fff}
+.v1365-std .v1365-side{width:52px;text-align:center;vertical-align:middle;line-height:1.25;padding:4px 3px}
+.v1365-std .v1365-big{font-size:14px}
+.v1365-std .v1365-lab{width:54px;background:#f7f8f7;font-weight:600;color:#333}
+.v1365-std .v1365-supplier{position:relative;padding:0}
+.v1365-std .v1365-sup{margin:0}
+.v1365-std .v1365-sup th,.v1365-std .v1365-sup td{border:0;border-bottom:1px solid #ddd;padding:3px 5px;font-size:11px}
+.v1365-std .v1365-sup tr:last-child th,.v1365-std .v1365-sup tr:last-child td{border-bottom:0}
+.v1365-std .v1365-sup th{background:transparent;width:78px;color:#555;font-weight:600}
+.v1365-std .v1365-stampwrap{display:flex;justify-content:flex-end;padding:3px 8px 6px 0}
+.v1365-std .v1365-stampimg{max-height:54px;max-width:54px}
+.v1365-std .v1365-stamp{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:1.15;color:#c0392b;border:1.5px solid #c0392b;border-radius:7px;padding:4px;min-width:46px;max-width:80px;transform:rotate(-4deg);word-break:keep-all}
+.v1365-std .v1365-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;border:1.5px solid #333;padding:7px 10px;margin:0 0 8px;font-size:13px;background:#fafafa}
+.v1365-std .v1365-amount-l{font-weight:700;color:#333}
+.v1365-std .v1365-amount b{font-size:15px;letter-spacing:.02em}
+.v1365-std .v1365-amount-r{margin-left:auto;font-size:11.5px;color:#333}
+.v1365-std .v1365-items th,.v1365-std .v1365-items td{padding:4px 4px;font-size:11px}
+.v1365-std .v1365-items td.r,.v1365-std .v1365-items th.r{text-align:right;font-variant-numeric:tabular-nums}
+.v1365-std .v1365-items td.c,.v1365-std .v1365-items th.c{text-align:center}
+.v1365-std .v1365-items tr.sum td{font-weight:800;background:#f7f7f7}
+.v1365-std .v1365-foot th{width:78px}
+.v1365-std .v1365-thanks{text-align:center;font-size:12.5px;margin:10px 0 0;color:#222}
+@media(max-width:480px){
+  .v1365-std h1{font-size:20px;letter-spacing:.3em;margin-right:4px}
+  .v1365-std table{font-size:10px}
+  .v1365-std .v1365-items th,.v1365-std .v1365-items td{padding:3px 2px;font-size:9.5px}
+  .v1365-std .v1365-sup th,.v1365-std .v1365-sup td{font-size:9.5px;padding:2px 3px}
+  .v1365-std .v1365-sup th{width:58px}
+  .v1365-std .v1365-doc-top{flex-direction:column-reverse;align-items:center}
+}
+@media print{
+  .v1364-printing .v1365-std{font-size:11pt}
+  .v1365-std h1{font-size:26pt}
+  .v1365-std table{font-size:10.5pt}
+  .v1365-std .v1365-items th,.v1365-std .v1365-items td{font-size:10pt;padding:5px 5px}
+  .v1365-std .v1365-sup th,.v1365-std .v1365-sup td{font-size:10pt}
+}
 #v1364Print{display:none}
 @media(max-width:430px){
   .v1364-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -44186,14 +45093,21 @@ const FM1364 = (() => {
     quotes: () => clone(db.quotes || []),
     finance: () => clone(db.finance || []),
     equipment: () => clone(db.equip || []),
-    quoteTotals, financeSummary, exportPayload, importPayload, exportCSV,
+    contacts: () => clone(db.contacts || []),
+    vendors: () => clone(db.vendors || []),
+    staff: () => clone(db.staff || []),
+    company: () => clone(db.company || {}),
+    quoteTotals, financeSummary, exportPayload, importPayload, exportCSV, importVendorCSV, parseQuoteText, korAmount,
     addUse, applyToLog,
     openQuotes, openFinance, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
+    openCompany, openVendors, openVendorForm, openVendorPicker, openContactForm, openContactPicker, openStaffForm, openQuotePrint, openPhotoCopy,
     paintAll, paintHome, refreshAcc,
     KEY: DB_KEY,
   };
   window.__FM1364 = api;
   window.FM1364 = api;
+  window.__FM1365 = api;
+  window.FM1365 = api;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
