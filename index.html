@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.65</title>
+<title>운동장 종합관리 V13.66</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9064,8 +9064,8 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.65</span></h1>
-          <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
+          <h1>운동장 종합관리<span class="badge">V13.66</span></h1>
+          <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="menu" aria-label="대표 목록 열기" hidden>👔 대표 목록</button></div>
         </div>
       </div>
       <button class="icon-btn v1346-bell" type="button" data-v1346-bell data-v1346-open="box" aria-label="공지함"><span class="v1346-bellic" aria-hidden="true">🔔</span><span class="v1346-badge" hidden>0</span></button>
@@ -27208,7 +27208,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.65',
+  version: '13.66',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27216,7 +27216,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.65',
+  version: '13.66',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27255,7 +27255,7 @@ window.__FM1361A = {
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.65';
+  const VERSION = '13.66';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -30983,12 +30983,13 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.65</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.66</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
         <button type="button" role="tab" data-fmset-tab="update" aria-selected="false">업데이트·공지</button>
         <button type="button" role="tab" data-fmset-tab="etc" aria-selected="false">기타</button>
+        <button type="button" role="tab" data-fmset-tab="admin" aria-selected="false" id="fmsetTabAdmin" hidden>🔐 관리자</button>
       </div>
 
       <div class="fmset-page on" data-fmset-page="design">
@@ -31023,7 +31024,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.65</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.66</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -31045,6 +31046,10 @@ function openSettings(section) {
         <p class="muted">설치는 HTTPS 주소에서 열었을 때만 가능합니다. 한 번 설치·캐시한 뒤에는 인터넷 없이 계산·기록·저장이 됩니다.</p>
         <h3 style="margin:16px 0 6px">데이터 안전</h3>
         <p class="muted">자동 저장은 이 기기 브라우저 안에만 됩니다. 기기를 바꾸거나 저장소를 지우면 사라질 수 있으니 백업·불러오기에서 JSON으로 정기 백업하세요.</p>
+      </div>
+
+      <div class="fmset-page" data-fmset-page="admin">
+        <div id="v1366AdminHost"></div>
       </div>`,
     actions: [
       { label: '닫기', kind: 'primary' },
@@ -31062,7 +31067,11 @@ function openSettings(section) {
         });
         pages.forEach((p) => { p.classList.toggle('on', p.getAttribute('data-fmset-page') === name); });
       };
-      tabs.forEach((b) => b.addEventListener('click', () => showPage(b.getAttribute('data-fmset-tab'))));
+      tabs.forEach((b) => b.addEventListener('click', () => {
+        showPage(b.getAttribute('data-fmset-tab'));
+        /* V13.66: 탭이 다섯 개(🔐 관리자 포함)라 좁은 화면에서 마지막 탭이 화면 밖에 있다 — 고른 탭이 보이게 옮긴다 */
+        try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* ignore */ }
+      }));
       try { FM1311.bindSettings(sheet); } catch (e) { /* ignore */ }
       try { if (window.FM1318) window.FM1318.bind(sheet); } catch (e) { /* ignore */ }
       try { if (window.FM1357 && FM1357.bindDesignPick) FM1357.bindDesignPick(sheet); } catch (e) { /* ignore */ }
@@ -34196,6 +34205,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.66', d: '2026-12-16', t: '👔 대표 목록 상단 배치 · 💰 회사 재무 항목 18종 · 🔐 관리자(개발자) 모드 비밀번호 잠금',
+      li: ['메인 상단 「운동장 종합관리」 옆에 **[👔 대표 목록]** 버튼을 넣었습니다 — 기본·토스·네이버·카카오·다크 5종 디자인 어디서나 같은 자리에 보이고, 누르면 **견적서 · 내 회사 정보 · 업체·거래처 대장 · 회사 재무 관리표 · 내보내기·불러오기**가 한 화면에 정리되어 바로 들어갑니다(직원 모드에서는 버튼이 숨습니다)',
+        '**회사 재무·거래 항목**을 실제 회사 장부로 넓혔습니다 — 지출 13종(자재비·장비대·운반비·인건비·외주비·식대·숙박비·유류비/차량유지비·소모품/비품·임차료/관리비·보험/세금·접대비/영업비·기타 경비/수수료), 수입 5종(계약금/선금·중도금/기성금·잔금·추가공사비·기타 수입). 예전에 저장한 거래의 항목 이름은 그대로 남습니다',
+        '설정(⚙)에 **[🔐 관리자]** 탭을 새로 만들었습니다 — **회원 승인·역할 관리**, **업데이트 공지 작성·편집·삭제**, **전체 데이터 백업·초기화·고급 동기화/디버그 정보**를 이 안으로 모아 일반 직원·현장 사용자가 건드리지 못하게 했습니다',
+        '관리자 비밀번호를 직접 **등록**하고 **변경**할 수 있습니다 — 처음에는 그냥 들어가서 등록하고, 등록한 뒤에는 비밀번호를 넣어야만 관리자 기능이 열립니다(틀리면 차단). 비밀번호는 평문으로 저장하지 않고 **salt + SHA-256 해시**만 기기에 둡니다',
+        'V13.65 내 회사 정보·표준 견적서·담당자·업체 대장·현장 계산·저장 구조는 그대로입니다'] },
     { v: 'V13.65', d: '2026-12-16', t: '🏢 내 회사 정보 · 📄 실제 표준 견적서(A4) · 📷 사진 촬영 견적 복사 · 👤 담당자 목록 · 📇 업체·거래처 관리 대장',
       li: ['대표 경영·관리에 **[🏢 내 회사 정보]** 와 **[📇 업체·거래처]** 를 추가했습니다 — 내 회사 정보에는 회사명·사업자등록번호·대표자·업태/종목·주소·전화·팩스·이메일·입금 계좌·직인(글자 또는 이미지)을 넣고, 같은 화면에서 우리 회사 **등록 장비**와 **직원**(승인 회원 + 직접 등록 직원)을 한눈에 보고 바로 등록·관리합니다',
         '저장한 회사 정보는 **표준 견적서**의 공급자 칸·직인·입금계좌에 자동으로 들어갑니다',
@@ -34583,7 +34598,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.65</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.66</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38581,7 +38596,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.65';
+  const VERSION = '13.66';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -40477,7 +40492,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.65';
+  const VERSION = '13.66';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -40992,7 +41007,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.65';
+var V1361_VER = '13.66';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41618,7 +41633,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.65';
+  const VERSION = '13.66';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -42045,7 +42060,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.65</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.66</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -42478,6 +42493,21 @@ const FM1357 = (() => {
     mode = read();
     apply(mode, { save: false });
     /* 날씨가 늦게 도착해도 대시보드가 따라오게 */
+    /* V13.66: 앱이 홈을 다시 그릴 때(현장 선택·일지 저장·상태 변경 뒤) 디자인 대시보드도 같은 값으로 다시 그린다.
+       V13.58~65 는 날씨 카드가 다시 그려질 때만 따라와서, 날씨가 실패한 화면에서는 숫자가 옛 값으로 남았다. */
+    try {
+      const br = window.FM1357Bridge;
+      if (br && br.renderHome && !br.renderHome.__v1366) {
+        const prevHome = br.renderHome;
+        const wrappedHome = function () {
+          const r = prevHome.apply(this, arguments);
+          if (mode !== 'classic') setTimeout(() => { try { paint(); } catch (e) { /* ignore */ } }, 20);
+          return r;
+        };
+        wrappedHome.__v1366 = true;
+        br.renderHome = wrappedHome;
+      }
+    } catch (e) { /* ignore */ }
     try {
       if (window.FM1314 && FM1314.paint && !FM1314.paint.__v1357) {
         const prev = FM1314.paint;
@@ -42533,7 +42563,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.65';
+  const VERSION = '13.66';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
@@ -42547,8 +42577,15 @@ const FM1364 = (() => {
     rejected: { label: '승인 안 됨', tone: 'no' },
   };
   const Q_STATUS = [['draft', '작성중'], ['sent', '발송'], ['confirmed', '확정']];
-  const F_IN = ['기성금', '선금', '잔금', '기타'];
-  const F_OUT = ['자재비', '장비대', '인건비', '운반비', '경비'];
+  /* V13.66: 실제 회사 장부 항목 — 저장된 예전 거래의 항목 이름은 그대로 읽고 보여 준다 */
+  const F_IN = ['계약금·선금', '중도금·기성금', '잔금', '추가공사비', '기타 수입'];
+  const F_OUT = ['자재비', '장비대', '운반비', '인건비', '외주비', '식대', '숙박비', '유류비·차량유지비', '소모품·비품', '임차료·관리비', '보험·세금', '접대비·영업비', '기타 경비·수수료'];
+  /* 현재 값이 목록에 없으면(예전 저장분) 그 값을 맨 앞에 넣어 선택 상태로 보여 준다 */
+  function catOptions(list, cur) {
+    const l = (list || []).slice();
+    if (cur && l.indexOf(cur) < 0) l.unshift(cur);
+    return l.map((c) => `<option value="${es(c)}"${cur === c ? ' selected' : ''}>${es(c)}</option>`).join('');
+  }
   const V_TYPES = ['발주처', '자재처', '장비처', '외주', '기타'];
   const COMPANY_DEF = { name: '', owner: '', bizNo: '', bizType: '', bizItem: '', address: '', phone: '', fax: '', email: '', bankName: '', bankAccount: '', bankHolder: '', stampText: '', stampImg: '' };
   const PAGE = { home: false };
@@ -43381,7 +43418,7 @@ const FM1364 = (() => {
         <div class="kv"><span>신청 시각</span><b>${es(stamp(acc.createdAt))}</b></div>
         <div class="kv"><span>상태</span><b>${ST[acc.status] ? ST[acc.status].label : acc.status}</b></div>
       </div>
-      <p class="v1364-gatenote">승인은 이 기기의 <b>대표 모드</b>(로그아웃 상태)에서 <b>설정(⚙) → 계정관리 → 회원 승인·역할 관리</b>에서 할 수 있습니다.</p>
+      <p class="v1364-gatenote">승인은 이 기기의 <b>대표 모드</b>(로그아웃 상태)에서 <b>설정(⚙) → 🔐 관리자</b>에서 할 수 있습니다.</p>
       <button class="btn block primary" type="button" data-v1364-gate="out">로그아웃 (관리자로 승인하기)</button>
       <button class="btn block" type="button" data-v1364-gate="retry">승인 상태 다시 확인</button>
     </div>`;
@@ -43455,10 +43492,10 @@ const FM1364 = (() => {
         <div class="v1364-row2"><button class="btn primary" type="button" data-v1364-acc="do-signup">가입 신청</button><button class="btn ghost" type="button" data-v1364-acc="open-login">로그인</button></div>
         <p class="v1364-msg" id="v1364SignupMsg" hidden></p>
       </div>`;
-    const manage = isOwner() ? `<div class="v1364-sec-h" style="margin-top:16px"><b>🗂️ 회원 승인·역할 관리</b><span class="v1364-badge ${pend ? 'wait' : 'ok'}">${pend ? '대기 ' + pend + '명' : '대기 없음'}</span></div>
-      <p class="v1364-note">가입 신청을 <b>승인</b>해야 그 계정으로 앱을 쓸 수 있습니다. 승인된 회원도 <b>직원 ↔ 대표</b>로 언제든 바꿀 수 있습니다.</p>
-      ${db.accounts.length ? db.accounts.slice().sort((a, b) => (a.status === 'pending' ? -1 : 0) - (b.status === 'pending' ? -1 : 0) || String(b.createdAt).localeCompare(String(a.createdAt))).map(accRowHTML).join('')
-        : '<p class="v1364-empty">가입 신청한 회원이 없습니다.</p>'}` : '';
+    /* V13.66: 회원 승인·역할 관리는 설정 → 🔐 관리자(비밀번호 잠금) 안으로 옮겼다 */
+    const manage = isOwner() ? `<div class="v1364-sec-h" style="margin-top:16px"><b>🗂️ 회원 승인·역할 관리</b><span class="v1364-badge ok">🔐 관리자 모드</span></div>
+      <p class="v1364-note">회원 승인·역할 변경·공지 작성·백업/초기화는 <b>설정(⚙) → 🔐 관리자</b>에서 <b>비밀번호를 넣은 뒤</b> 할 수 있습니다.</p>
+      <button class="btn block" type="button" data-v1364-acc="admin">🔐 관리자 모드 열기</button>` : '';
     return `<div id="v1364Acc" class="v1364-acc">${head}${who}${forms}${manage}</div>`;
   }
 
@@ -43474,7 +43511,11 @@ const FM1364 = (() => {
     const host = root && root.querySelector ? root.querySelector('#v1364Acc') : $('#v1364Acc');
     if (!host || host.dataset.v1364Bound) return;
     host.dataset.v1364Bound = '1';
-    host.addEventListener('click', async (e) => {
+    host.addEventListener('click', accClick);
+  }
+  /* V13.66: 계정관리(#v1364Acc)와 관리자 모드(#v1366AdminHost)가 같은 회원 버튼 처리를 함께 쓴다 */
+  async function accClick(e) {
+    {
       const roleBtn = e.target.closest('[data-v1364-role]');
       if (roleBtn) {
         e.preventDefault();
@@ -43489,6 +43530,7 @@ const FM1364 = (() => {
         if (act === 'open-login') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (g) g.hidden = true; if (f) { f.hidden = !f.hidden; const i = $('#v1364LoginId', f); if (i) i.focus(); } return; }
         if (act === 'open-signup') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (f) f.hidden = true; if (g) { g.hidden = !g.hidden; const i = $('#v1364SuId', g); if (i) i.focus(); } return; }
         if (act === 'mode') { setGuestMode(guestMode === 'owner' ? 'staff' : 'owner'); refreshAcc(); toast(guestMode === 'owner' ? '대표 모드로 전환했습니다.' : '직원 모드로 전환했습니다. 메인의 대표 경영 메뉴가 숨겨집니다.'); return; }
+        if (act === 'admin') { openAdminTab(); return; }
         if (act === 'out') { logout(); refreshAcc(); toast('로그아웃했습니다.'); return; }
         if (act === 'do-login') {
           const id = String(($('#v1364LoginId', host) || {}).value || '');
@@ -43530,11 +43572,12 @@ const FM1364 = (() => {
         }
         if (act === 'role') { const r = b.dataset.role; if (setRole(id, r)) toast('역할을 ' + ROLE[r].label + '로 바꿨습니다.'); refreshAcc(); return; }
       } catch (err) { toast((err && err.message) || '처리하지 못했습니다.', true); }
-    });
+    }
   }
   function refreshAcc() {
     const host = $('#v1364Acc');
-    if (!host) { paintAll(); return; }
+    if (!host) { paintAdmin(); paintAll(); return; }
+    paintAdmin();
     const open = { login: $('#v1364LoginForm') && !$('#v1364LoginForm').hidden, signup: $('#v1364SignupForm') && !$('#v1364SignupForm').hidden };
     const parent = host.parentNode;
     const tmp = document.createElement('div');
@@ -43557,6 +43600,15 @@ const FM1364 = (() => {
         tmp.innerHTML = accHTML();
         accPage.insertBefore(tmp.firstElementChild, accPage.firstChild);
         bindAcc(sheetEl);
+      }
+      const adminTab = sheetEl.querySelector('[data-fmset-tab="admin"]');
+      if (adminTab) adminTab.hidden = !isOwner();
+      const adminPage = sheetEl.querySelector('[data-fmset-page="admin"]');
+      if (adminPage && !sheetEl.dataset.v1366Admin) {
+        sheetEl.dataset.v1366Admin = '1';
+        adminUnlocked = false;        /* 설정 창을 새로 열면 관리자 모드는 다시 잠근다 */
+        adminNoticeEdit = null;
+        paintAdmin(sheetEl);
       }
       const etc = sheetEl.querySelector('[data-fmset-page="etc"]');
       if (etc && !etc.querySelector('#v1364EquipSet')) {
@@ -44403,7 +44455,7 @@ const FM1364 = (() => {
           <label class="field"><span>날짜</span><input class="input" id="v1364FDate" type="date" value="${es(d.date)}"></label>
           <label class="field"><span>금액(원)</span><input class="input" id="v1364FAmount" inputmode="numeric" value="${es(d.amount)}" placeholder="예: 3500000"></label>
         </div>
-        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${F_IN.map((c) => `<option value="${es(c)}"${d.category === c ? ' selected' : ''}>${es(c)}</option>`).join('')}</select></label>
+        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${catOptions(F_IN, d.category)}</select></label>
         <div class="field"><span>거래처</span>
           <div class="v1364-inline">
             <input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기">
@@ -44468,7 +44520,7 @@ const FM1364 = (() => {
           const cat = el.querySelector('#v1364FCat');
           if (cat) {
             const list = d.kind === 'out' ? F_OUT : F_IN;
-            cat.innerHTML = list.map((c) => `<option value="${es(c)}">${es(c)}</option>`).join('');
+            cat.innerHTML = catOptions(list, '');
           }
         });
         const pv = el.querySelector('#v1365FPickVendor');
@@ -44729,7 +44781,7 @@ const FM1364 = (() => {
     const coAcc = t.closest('[data-v1364-co="accounts"]');
     if (coAcc) {
       e.preventDefault(); closeAllSheets();
-      setTimeout(() => { const sb = $('#btnSettings'); if (sb) sb.click(); setTimeout(() => { const tab = $('[data-fmset-tab="account"]'); if (tab) tab.click(); }, 450); }, 60);
+      setTimeout(openAdminTab, 140);      /* V13.66: 회원 관리 = 설정 → 🔐 관리자 */
       return;
     }
     const pick = t.closest('[data-v1364-pick="contact"]');
@@ -44768,8 +44820,420 @@ const FM1364 = (() => {
     }
   });
 
+  /* ================================================================ V13.66 대표 목록 · 🔐 관리자(개발자) 모드
+     · 메인 상단 [👔 대표 목록] — 대표 모드에서만 보이고, 5종 디자인 어디서나 대표 경영·관리로 한 번에 들어간다.
+     · 설정(⚙) → [🔐 관리자] — 회원 승인·역할 관리, 업데이트 공지 작성/편집/삭제, 전체 백업·초기화·동기화/디버그.
+       비밀번호는 평문으로 저장하지 않는다 — salt + SHA-256(2,048회) 해시만 이 기기(localStorage)에 둔다. */
+  const ADMIN_KEY = 'fm1366_admin_v1';
+  const ADMIN_ITER = 2048;
+  let adminUnlocked = false;        /* 이 설정 창을 닫으면 다시 잠근다(저장하지 않음) */
+  let adminNoticeEdit = null;       /* 공지 작성·수정 중인 값 */
+
+  /* SHA-256 (순수 JS) — https가 아닌 곳·미니앱 웹뷰에서도 crypto.subtle 없이 같은 값을 낸다 */
+  const SHA_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  function sha256Hex(input) {
+    const rr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+    const msg = [];
+    const s = String(input);
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) msg.push(c);
+      else if (c < 0x800) msg.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff) {
+        const c2 = s.charCodeAt(++i) || 0;
+        const cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        msg.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else msg.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    const bits = msg.length * 8;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    msg.push(0, 0, 0, 0, (bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);  /* 길이는 8바이트(64비트) */
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const w = new Array(64);
+    for (let off = 0; off < msg.length; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = ((msg[off + i * 4] << 24) | (msg[off + i * 4 + 1] << 16) | (msg[off + i * 4 + 2] << 8) | msg[off + i * 4 + 3]) >>> 0;
+      for (let i = 16; i < 64; i++) w[i] = (w[i - 16] + (rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10))) >>> 0;
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) >>> 0;
+        const ch = ((e & f) ^ (~e & g)) >>> 0;
+        const t1 = (h + S1 + ch + SHA_K[i] + w[i]) >>> 0;
+        const S0 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) >>> 0;
+        const mj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        const t2 = (S0 + mj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map((x) => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
+  }
+
+  /* ---- 관리자 비밀번호 저장(salt + SHA-256) ---- */
+  function adminRec() {
+    try {
+      const raw = localStorage.getItem(ADMIN_KEY);
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      return o && o.hash && o.salt ? o : null;
+    } catch (e) { return null; }
+  }
+  function adminStore(rec) {
+    try { localStorage.setItem(ADMIN_KEY, JSON.stringify(rec)); return true; }
+    catch (e) { toast('관리자 비밀번호를 저장하지 못했습니다. 이 브라우저의 저장 공간을 확인하세요.', true); return false; }
+  }
+  function adminRandHex(bytes) {
+    try {
+      const a = new Uint8Array(bytes);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      return Array.prototype.map.call(a, (x) => ('0' + x.toString(16)).slice(-2)).join('');
+    } catch (e) {
+      let s = '';
+      for (let i = 0; i < bytes * 2; i++) s += '0123456789abcdef'.charAt(Math.floor(Math.random() * 16));
+      return s;
+    }
+  }
+  function adminHash(pw, salt, iter) {
+    const n = Math.max(1, Number(iter) || ADMIN_ITER);
+    let h = sha256Hex(String(salt) + ':' + String(pw));
+    for (let i = 1; i < n; i++) h = sha256Hex(h + ':' + String(salt));
+    return h;
+  }
+  function adminSetPw(pw) {
+    const salt = adminRandHex(16);
+    const rec = { v: 1, salt: salt, iter: ADMIN_ITER, hash: adminHash(pw, salt, ADMIN_ITER), at: nowISO() };
+    return adminStore(rec) ? rec : null;
+  }
+  function adminCheckPw(pw) {
+    const rec = adminRec();
+    if (!rec || pw === null || pw === undefined || pw === '') return false;
+    try { return adminHash(pw, rec.salt, rec.iter) === rec.hash; } catch (e) { return false; }
+  }
+  function adminMsg(id, text, bad) {
+    const el = $('#' + id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+    el.dataset.tone = bad ? 'err' : '';
+  }
+
+  /* ---- 메인 상단 [👔 대표 목록] ---- */
+  function paintOwnerChip() {
+    const b = $('#v1366OwnerBtn');
+    if (!b) return;
+    b.hidden = !isOwner();
+  }
+  function ownerMenuHTML() {
+    const qs = db.quotes || [];
+    const fm = financeSummary((db.finance || []).filter((f) => monthOf(f.date) === thisMonth()));
+    const all = financeSummary(db.finance || []);
+    const rows = [
+      ['quotes', '📄', '견적서 관리', '표준 견적서 · 인쇄 · CSV', qs.length + '건'],
+      ['company', '🏢', '내 회사 정보', '회사·직인·계좌·장비·직원', (companyData().name || '미등록')],
+      ['vendors', '📇', '업체·거래처 대장', '거래처 관리 · 누적 수입/지출', (db.vendors || []).length + '곳'],
+      ['finance', '💰', '회사 재무 관리표', '수입·지출·미수·미지급', (db.finance || []).length + '건'],
+      ['io', '🔄', '내보내기·불러오기', 'JSON·CSV 백업·복원', ''],
+    ];
+    return `<div class="v1366-om">
+      <div class="v1366-om-kpis">
+        <div><small>견적</small><b>${qs.length}건</b></div>
+        <div><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b></div>
+        <div><small>미수금</small><b>${wonK(all.dueIn)}원</b></div>
+      </div>
+      <div class="v1366-om-list">
+        ${rows.map((r) => `<button type="button" data-v1366-go="${r[0]}"><span class="qi">${r[1]}</span><span class="tx"><b>${es(r[2])}</b><small>${es(r[3])}</small></span>${r[4] ? `<span class="n">${es(r[4])}</span>` : ''}<span class="ar">›</span></button>`).join('')}
+      </div>
+      <button class="v1366-om-admin" type="button" data-v1366-go="admin"><span class="qi">🔐</span><span class="tx"><b>관리자(개발자) 모드</b><small>회원 승인 · 공지 · 백업/초기화 (비밀번호)</small></span><span class="ar">›</span></button>
+      <p class="v1366-fine">직원 모드에서는 이 버튼과 대표 메뉴가 숨습니다. 설정(⚙) → 계정관리에서 대표/직원 모드를 바꿀 수 있습니다.</p>
+    </div>`;
+  }
+  function openOwnerMenu() {
+    if (!isOwner()) { toast('대표 모드에서만 열 수 있습니다.', true); return; }
+    sheet({ title: '👔 대표 목록', key: 'ownerMenu', body: ownerMenuHTML(), actions: [{ label: '닫기', kind: 'ghost' }] });
+  }
+  function openAdminTab() {
+    closeAllSheets();
+    setTimeout(() => {
+      const sb = $('#btnSettings');
+      if (sb) sb.click();
+      setTimeout(() => {
+        const tab = $('[data-fmset-tab="admin"]');
+        if (tab && !tab.hidden) tab.click();
+      }, 450);
+    }, 120);
+  }
+
+  /* ---- 🔐 관리자 모드 화면 ---- */
+  function manageHTML() {
+    return `<p class="v1364-note">가입 신청을 <b>승인</b>해야 그 계정으로 앱을 쓸 수 있습니다. 승인된 회원도 <b>직원 ↔ 대표</b>로 언제든 바꿀 수 있습니다.</p>
+      ${db.accounts.length ? db.accounts.slice().sort((a, b) => (a.status === 'pending' ? -1 : 0) - (b.status === 'pending' ? -1 : 0) || String(b.createdAt).localeCompare(String(a.createdAt))).map(accRowHTML).join('')
+        : '<p class="v1364-empty">가입 신청한 회원이 없습니다.</p>'}`;
+  }
+  function noticeFormHTML(d) {
+    return `<div class="v1366-nform">
+      <label class="field"><span>날짜</span><input class="input" id="v1366NDate" type="date" value="${es(String(d.date || todayISO()).slice(0, 10))}"></label>
+      <label class="field"><span>제목</span><input class="input" id="v1366NTitle" value="${es(d.title || '')}" maxlength="60" placeholder="예: 오전 자재 반입 · 안전 교육"></label>
+      <label class="field"><span>내용</span><textarea class="input" id="v1366NBody" rows="4" placeholder="현장에서 함께 봐야 할 내용을 적어 두세요.">${es(d.body || '')}</textarea></label>
+      <label class="v1366-chk"><input type="checkbox" id="v1366NPin"${d.pinned ? ' checked' : ''}><span>📌 홈 상단에 띄우기(고정)</span></label>
+      <p class="v1366-msg" id="v1366NMsg" hidden></p>
+      <div class="v1366-nbtns"><button class="btn sm primary" type="button" data-v1366-admin="noticeSave">${d.id ? '수정 저장' : '저장'}</button><button class="btn sm ghost" type="button" data-v1366-admin="noticeCancel">취소</button></div>
+    </div>`;
+  }
+  function noticeListHTML() {
+    if (adminNoticeEdit) return noticeFormHTML(adminNoticeEdit);
+    const api = window.__FM1346;
+    const memos = (api && api.memos) ? api.memos() : [];
+    const list = memos.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return `<div class="v1366-nhead">
+        <button class="btn sm primary" type="button" data-v1366-admin="noticeNew">+ 공지 작성</button>
+        <small class="muted">${memos.length}건</small>
+      </div>
+      <p class="v1366-fine">여기서 쓴 공지는 홈 상단 한 줄 배너·🔔 공지함에 그대로 나타나고, 저장한 기기·클라우드 동기화에 함께 들어갑니다.</p>
+      ${list.length ? list.map((n) => `<div class="v1366-nrow">
+        <div class="tx"><b>${n.pinned ? '📌 ' : ''}${es(n.title || '(제목 없음)')}</b><small>${es(String(n.date || '').slice(0, 10))}${n.body ? ' · ' + es(String(n.body).slice(0, 40)) : ''}</small></div>
+        <button type="button" data-v1366-admin="noticeEdit" data-id="${es(n.id)}" aria-label="공지 수정">✏️</button>
+        <button type="button" data-v1366-admin="noticeDel" data-id="${es(n.id)}" aria-label="공지 삭제">🗑️</button>
+      </div>`).join('') : '<p class="v1366-fine">아직 작성한 공지·메모가 없습니다.</p>'}`;
+  }
+  function paintNotices() {
+    const host = $('#v1366Notices');
+    if (host) host.innerHTML = noticeListHTML();
+  }
+  function adminDiagHTML() {
+    let bytes = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        bytes += k.length + String(localStorage.getItem(k) || '').length;
+      }
+    } catch (e) { /* ignore */ }
+    let sitesN = 0;
+    try { const b = window.FM1357Bridge; const stt = b && b.state ? b.state() : null; sitesN = stt ? stt.sites.size : 0; } catch (e) { /* ignore */ }
+    let design = 'classic';
+    try { design = localStorage.getItem('fm_design_mode') || 'classic'; } catch (e) { /* ignore */ }
+    const sw = (() => { try { const c = navigator.serviceWorker && navigator.serviceWorker.controller; return c ? (String(c.scriptURL || '').split('/').pop() || '등록됨') : '미등록'; } catch (e) { return '—'; } })();
+    const idb = (() => { try { return !!window.indexedDB; } catch (e) { return false; } })();
+    return `<div class="v1366-diag">
+      <div class="kv"><span>앱 버전</span><b>V${es(VERSION)}</b></div>
+      <div class="kv"><span>화면 디자인</span><b>${es(design)}</b></div>
+      <div class="kv"><span>등록 현장</span><b>${sitesN}곳</b></div>
+      <div class="kv"><span>회원(계정)</span><b>${(db.accounts || []).length}명</b></div>
+      <div class="kv"><span>견적 · 거래 · 업체</span><b>${(db.quotes || []).length} · ${(db.finance || []).length} · ${(db.vendors || []).length}</b></div>
+      <div class="kv"><span>이 기기 저장량</span><b>${Math.round(bytes / 1024).toLocaleString('ko-KR')} KB</b></div>
+      <div class="kv"><span>IndexedDB</span><b>${idb ? '사용 가능' : '차단 · 로컬 저장으로 동작'}</b></div>
+      <div class="kv"><span>서비스워커</span><b>${es(sw)}</b></div>
+    </div>`;
+  }
+  function adminToolsHTML() {
+    return `<div class="v1366-tools">
+        <button type="button" data-v1366-admin="backup"><b>💾 전체 데이터 백업</b><small>현장·일지·견적·재무·업체 JSON</small></button>
+        <button type="button" data-v1366-admin="openio"><b>🔄 내보내기·불러오기</b><small>JSON · CSV 복원</small></button>
+        <button type="button" data-v1366-admin="sync"><b>☁️ 고급 동기화</b><small>클라우드 로그인 · 기기 동기화</small></button>
+        <button type="button" data-v1366-admin="diag"><b>🐞 디버그 정보</b><small>버전 · 저장량 · 캐시</small></button>
+      </div>
+      <div id="v1366Diag" class="v1366-diagbox" hidden>${adminDiagHTML()}</div>
+      <div class="v1366-danger">
+        <b>🗑️ 이 기기 데이터 초기화</b>
+        <p>이 브라우저에 저장된 현장·측정·일지·견적·재무·회원·관리자 비밀번호를 모두 지웁니다. <b>되돌릴 수 없습니다.</b> 먼저 위의 <b>전체 데이터 백업</b>을 받아 두세요.</p>
+        <div class="v1366-rrow"><input class="input" id="v1366ResetWord" placeholder="초기화 라고 입력"><button class="btn sm danger" type="button" data-v1366-admin="reset">지우기</button></div>
+      </div>`;
+  }
+  function adminLockHTML() {
+    const rec = adminRec();
+    return `<div class="v1366-lock">
+      <div class="ic">🔐</div>
+      <b>관리자(개발자) 모드</b>
+      <p>관리자 전용 기능은 <b>비밀번호</b>를 넣어야 열립니다.${rec ? '<br>등록 ' + es(stamp(rec.at)) : ''}</p>
+      <label class="field"><span>관리자 비밀번호</span><input class="input" id="v1366Pw" type="password" autocomplete="off" placeholder="비밀번호"></label>
+      <p class="v1366-msg" id="v1366PwMsg" hidden></p>
+      <button class="btn block primary" type="button" data-v1366-admin="unlock">🔓 잠금 해제</button>
+      <small class="v1366-fine">비밀번호를 잊었다면 이 기기의 앱 데이터를 초기화해야 합니다(모든 데이터가 지워지므로 먼저 설정 → 백업).</small>
+    </div>`;
+  }
+  function adminContentHTML() {
+    const rec = adminRec();
+    const pend = db.accounts.filter((a) => a.status === 'pending').length;
+    return `<div class="v1366-ahead">
+        <div class="tx"><b>🔐 관리자(개발자) 모드</b><small>${rec ? '비밀번호 잠금 · 등록 ' + es(stamp(rec.at)) : '아직 비밀번호가 등록되지 않았습니다'}</small></div>
+        ${rec ? '<button class="btn sm" type="button" data-v1366-admin="lock">🔒 다시 잠그기</button>' : ''}
+      </div>
+      ${rec ? `<details class="v1366-det"><summary>🔑 관리자 비밀번호 변경</summary>
+        <div class="v1366-detbody">
+          <label class="field"><span>현재 비밀번호</span><input class="input" id="v1366OldPw" type="password" autocomplete="off"></label>
+          <label class="field"><span>새 비밀번호 (4자 이상)</span><input class="input" id="v1366NewPw" type="password" autocomplete="new-password"></label>
+          <label class="field"><span>새 비밀번호 확인</span><input class="input" id="v1366NewPw2" type="password" autocomplete="new-password"></label>
+          <p class="v1366-msg" id="v1366PwMsg" hidden></p>
+          <button class="btn block" type="button" data-v1366-admin="changepw">비밀번호 변경 저장</button>
+        </div></details>`
+      : `<div class="v1366-setpw">
+          <b>🔑 관리자 비밀번호 등록</b>
+          <p>지금 등록해 두면 다음부터 이 화면은 <b>비밀번호를 넣어야</b> 열립니다. 비밀번호는 평문으로 저장하지 않고 <b>salt + SHA-256 해시</b>만 이 기기에 둡니다. 나중에 위의 <b>비밀번호 변경</b>에서 바꿀 수 있습니다.</p>
+          <label class="field"><span>새 비밀번호 (4자 이상)</span><input class="input" id="v1366NewPw" type="password" autocomplete="new-password"></label>
+          <label class="field"><span>새 비밀번호 확인</span><input class="input" id="v1366NewPw2" type="password" autocomplete="new-password"></label>
+          <p class="v1366-msg" id="v1366PwMsg" hidden></p>
+          <button class="btn block primary" type="button" data-v1366-admin="savepw">비밀번호 등록</button>
+        </div>`}
+      <h4 class="v1366-h4">🗂️ 회원 승인·역할 관리 <span class="v1366-tag2">${pend ? '대기 ' + pend + '명' : '대기 없음'}</span></h4>
+      <div id="v1366Members">${manageHTML()}</div>
+      <h4 class="v1366-h4">📢 업데이트 공지 작성·편집·삭제</h4>
+      <div id="v1366Notices">${noticeListHTML()}</div>
+      <h4 class="v1366-h4">💾 백업 · 초기화 · 동기화 · 디버그</h4>
+      ${adminToolsHTML()}`;
+  }
+  function adminPageHTML() {
+    if (!isOwner()) return `<div class="v1366-lock"><div class="ic">🔐</div><b>관리자(개발자) 모드</b><p>대표(관리자) 모드에서만 열 수 있습니다. <b>설정 → 계정관리</b>에서 <b>대표 모드</b>로 바꾸면 열립니다.</p></div>`;
+    const rec = adminRec();
+    if (rec && !adminUnlocked) return adminLockHTML();
+    return adminContentHTML();
+  }
+  function paintAdmin(root) {
+    try {
+      const host = root && root.querySelector ? root.querySelector('#v1366AdminHost') : $('#v1366AdminHost');
+      if (!host) return;
+      host.innerHTML = adminPageHTML();
+      bindAdmin(root);
+    } catch (e) { console.warn('[FM1366] admin', e); }
+  }
+  function bindAdmin(root) {
+    const host = root && root.querySelector ? root.querySelector('#v1366AdminHost') : $('#v1366AdminHost');
+    if (!host || host.dataset.v1366Bound) return;
+    host.dataset.v1366Bound = '1';
+    host.addEventListener('click', adminClick);
+  }
+  function resetLocalData() {
+    try {
+      const del = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (/^(fm_?13|fm_desc|fm_design_mode)/i.test(k)) del.push(k);
+      }
+      del.forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+    } catch (e) { /* ignore */ }
+    try { if (window.indexedDB) window.indexedDB.deleteDatabase(DB_NAME); } catch (e) { /* ignore */ }
+    toast('이 기기 데이터를 초기화했습니다. 앱을 새로 불러옵니다.');
+    setTimeout(() => { try { location.reload(); } catch (e) { /* ignore */ } }, 800);
+  }
+  async function adminClick(e) {
+    const t = e.target && e.target.closest ? e.target.closest('[data-v1366-admin],[data-v1364-acc]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-v1364-acc')) { accClick(e); return; }
+    e.preventDefault();
+    const act = t.dataset.v1366Admin;
+    try {
+      if (act === 'unlock') {
+        const el = $('#v1366Pw');
+        const pw = String((el || {}).value || '');
+        if (!pw) { adminMsg('v1366PwMsg', '비밀번호를 입력하세요.', true); return; }
+        if (!adminCheckPw(pw)) {
+          adminMsg('v1366PwMsg', '비밀번호가 맞지 않습니다. 다시 입력하세요.', true);
+          if (el) { el.value = ''; el.focus(); }
+          return;
+        }
+        adminUnlocked = true;
+        adminMsg('v1366PwMsg', '');
+        paintAdmin();
+        toast('관리자 모드 잠금을 풀었습니다.');
+        return;
+      }
+      if (act === 'lock') { adminUnlocked = false; adminNoticeEdit = null; paintAdmin(); toast('관리자 모드를 다시 잠갔습니다.'); return; }
+      if (act === 'savepw' || act === 'changepw') {
+        const oldPw = String((($('#v1366OldPw') || {}).value) || '');
+        const pw = String((($('#v1366NewPw') || {}).value) || '');
+        const pw2 = String((($('#v1366NewPw2') || {}).value) || '');
+        if (act === 'changepw' && !adminCheckPw(oldPw)) { adminMsg('v1366PwMsg', '현재 비밀번호가 맞지 않습니다.', true); return; }
+        if (pw.length < 4) { adminMsg('v1366PwMsg', '새 비밀번호는 4자 이상으로 정하세요.', true); return; }
+        if (pw !== pw2) { adminMsg('v1366PwMsg', '새 비밀번호 확인이 서로 다릅니다.', true); return; }
+        if (!adminSetPw(pw)) return;
+        adminUnlocked = true;
+        paintAdmin();
+        toast(act === 'changepw' ? '관리자 비밀번호를 바꿨습니다. 다음부터 새 비밀번호로 열립니다.' : '관리자 비밀번호를 등록했습니다. 다음부터 비밀번호를 넣어야 열립니다.');
+        return;
+      }
+      if (act === 'noticeNew') { adminNoticeEdit = { date: todayISO(), title: '', body: '', pinned: false }; paintNotices(); return; }
+      if (act === 'noticeEdit') {
+        const api = window.__FM1346;
+        const list = (api && api.memos) ? api.memos() : [];
+        const n = list.find((x) => String(x.id) === String(t.dataset.id));
+        if (!n) return;
+        adminNoticeEdit = { id: n.id, date: String(n.date || todayISO()).slice(0, 10), title: String(n.title || ''), body: String(n.body || ''), pinned: !!n.pinned };
+        paintNotices();
+        return;
+      }
+      if (act === 'noticeCancel') { adminNoticeEdit = null; paintNotices(); return; }
+      if (act === 'noticeSave') {
+        const v = (s) => String((($(s) || {}).value) || '').trim();
+        const date = v('#v1366NDate') || todayISO();
+        const title = v('#v1366NTitle');
+        const body = v('#v1366NBody');
+        const pinned = !!((($('#v1366NPin') || {}).checked));
+        const api = window.__FM1346;
+        if (!api) { toast('공지 기능을 찾지 못했습니다.', true); return; }
+        if (!title && !body) { adminMsg('v1366NMsg', '제목이나 내용을 한 줄이라도 적어 주세요.', true); return; }
+        const editId = adminNoticeEdit && adminNoticeEdit.id;
+        if (editId) { if (api.update) api.update(editId, { date: date, title: title, body: body, pinned: pinned }); }
+        else if (api.add) api.add({ date: date, title: title, body: body, pinned: pinned });
+        adminNoticeEdit = null;
+        paintNotices();
+        toast(editId ? '공지를 수정했습니다.' : '공지를 저장했습니다. 홈 상단 배너·🔔 공지함에 나타납니다.');
+        return;
+      }
+      if (act === 'noticeDel') {
+        const api = window.__FM1346;
+        if (!api || !api.remove) return;
+        try { await api.remove(t.dataset.id); } catch (err) { /* ignore */ }
+        setTimeout(paintNotices, 80);
+        return;
+      }
+      if (act === 'backup') {
+        try {
+          download('운동장_전체백업_' + todayISO() + '.json', JSON.stringify(exportPayload(), null, 2));
+          toast('전체 데이터를 JSON으로 내보냈습니다. (계정 비밀번호·관리자 비밀번호는 들어가지 않습니다)');
+        } catch (err) { toast('백업 파일을 만들지 못했습니다.', true); }
+        return;
+      }
+      if (act === 'openio') { closeAllSheets(); setTimeout(() => openIO(), 140); return; }
+      if (act === 'sync') { const tab = $('[data-fmset-tab="account"]'); if (tab) tab.click(); return; }
+      if (act === 'diag') { const d = $('#v1366Diag'); if (d) d.hidden = !d.hidden; return; }
+      if (act === 'reset') {
+        const w = String((($('#v1366ResetWord') || {}).value) || '').replace(/\s/g, '');
+        if (w !== '초기화') { toast('확인 문구로 「초기화」를 입력해야 지워집니다.', true); return; }
+        const ok = await ask('이 기기 데이터 초기화', '이 브라우저의 현장·측정·일지·견적·재무·회원·관리자 비밀번호를 모두 지웁니다.\n되돌릴 수 없습니다. 전체 데이터 백업(JSON)을 먼저 받아 두셨습니까?', '모두 지우기', true);
+        if (!ok) return;
+        resetLocalData();
+        return;
+      }
+    } catch (err) { toast((err && err.message) || '처리하지 못했습니다.', true); }
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-v1366-owner],[data-v1366-go]') : null;
+    if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-v1366-owner')) { openOwnerMenu(); return; }
+    const k = t.dataset.v1366Go;
+    closeSheetByKey('ownerMenu');
+    if (k === 'admin') { setTimeout(openAdminTab, 160); return; }
+    setTimeout(() => {
+      if (k === 'quotes') openQuotes();
+      else if (k === 'company') openCompany();
+      else if (k === 'vendors') openVendors();
+      else if (k === 'finance') openFinance();
+      else if (k === 'io') openIO();
+    }, 160);
+  });
+
   /* ---------------------------------------------------------------- paint all */
   function paintAll() {
+    try { paintOwnerChip(); } catch (e) { /* ignore */ }
     try { paintHome(); } catch (e) { /* ignore */ }
     try { paintLogEq(); } catch (e) { /* ignore */ }
     try { paintEquipSet(); } catch (e) { /* ignore */ }
@@ -44781,6 +45245,71 @@ const FM1364 = (() => {
   function style() {
     if (document.getElementById('v1364style')) return;
     const css = `
+/* ---------- V13.66 대표 목록 · 🔐 관리자(개발자) 모드 ---------- */
+.v1366-owner-chip{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;line-height:1;padding:5px 10px;min-height:0;border-radius:999px;border:1px solid var(--fm-accent-border,#2c7a58);background:var(--fm-accent-tint,#12301f);color:var(--fm-accent-strong,#7fe3ae);white-space:nowrap;flex:0 0 auto}
+.v1366-owner-chip[hidden]{display:none!important}
+.v1366-owner-chip:active{transform:translateY(1px)}
+.v1366-om-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.v1366-om-kpis>div{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;min-width:0}
+.v1366-om-kpis small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.v1366-om-kpis b{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.v1366-om-list{display:flex;flex-direction:column;gap:7px}
+.v1366-om-list button,.v1366-om-admin{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid var(--border);background:var(--card2);color:var(--ink);min-height:0}
+.v1366-om-list .qi,.v1366-om-admin .qi{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;background:var(--input);font-size:16px}
+.v1366-om-list .tx,.v1366-om-admin .tx{min-width:0;flex:1 1 auto}
+.v1366-om-list .tx b,.v1366-om-admin .tx b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1366-om-list .tx small,.v1366-om-admin .tx small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1366-om-list .n{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted)}
+.v1366-om-list .ar,.v1366-om-admin .ar{flex:0 0 auto;color:var(--muted);font-size:16px}
+.v1366-om-admin{margin-top:10px;border-style:dashed}
+.v1366-ahead{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:10px 12px;margin-bottom:10px}
+.v1366-ahead .tx{min-width:0;flex:1 1 auto}
+.v1366-ahead b{display:block;font-size:13.5px}
+.v1366-ahead small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.v1366-lock{background:var(--card2);border:1px solid var(--border);border-radius:15px;padding:16px 14px;text-align:center}
+.v1366-lock .ic{font-size:30px;line-height:1;margin-bottom:6px}
+.v1366-lock b{display:block;font-size:15px;margin-bottom:4px}
+.v1366-lock p{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.v1366-lock .field{text-align:left}
+.v1366-fine{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
+.v1366-msg{font-size:11.5px;font-weight:700;color:var(--muted);margin:6px 0 0;text-align:left}
+.v1366-msg[data-tone="err"]{color:var(--danger,#ff6b6b)}
+.v1366-msg[hidden]{display:none!important}
+.v1366-setpw{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:12px;margin-bottom:12px}
+.v1366-setpw>b{display:block;font-size:13px;margin-bottom:4px}
+.v1366-setpw p{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+.v1366-det{border:1px solid var(--border);background:var(--card2);border-radius:13px;padding:0 12px;margin-bottom:12px}
+.v1366-det>summary{cursor:pointer;padding:11px 0;font-size:12.5px;font-weight:800;list-style:none}
+.v1366-det>summary::-webkit-details-marker{display:none}
+.v1366-detbody{padding:0 0 10px}
+.v1366-h4{font-size:12.5px;font-weight:800;margin:16px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v1366-tag2{font-size:10.5px;font-weight:800;color:var(--muted);background:var(--input);border-radius:999px;padding:2px 8px}
+.v1366-nhead{display:flex;align-items:center;gap:8px}
+.v1366-nrow{display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card2);border-radius:11px;padding:8px 10px;margin-top:6px}
+.v1366-nrow .tx{min-width:0;flex:1 1 auto}
+.v1366-nrow .tx b{display:block;font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1366-nrow .tx small{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1366-nrow button{flex:0 0 auto;min-height:0;padding:5px 7px;border-radius:9px;border:1px solid var(--border);background:var(--card);font-size:13px}
+.v1366-nform{border:1px solid var(--border);background:var(--card2);border-radius:12px;padding:10px;margin-top:8px}
+.v1366-nbtns{display:flex;align-items:center;gap:8px}
+.v1366-chk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:4px 0 8px}
+.v1366-chk input{width:auto;min-width:0;min-height:0}
+.v1366-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v1366-tools button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--ink);text-align:left;min-height:0;min-width:0}
+.v1366-tools button b{font-size:12.5px;font-weight:800}
+.v1366-tools button small{font-size:10.5px;color:var(--muted);line-height:1.35}
+.v1366-diagbox{margin-top:8px;border:1px solid var(--border);background:var(--card2);border-radius:12px;padding:10px}
+.v1366-diagbox .kv{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:3px 0;border-top:1px solid var(--border)}
+.v1366-diagbox .kv:first-child{border-top:0}
+.v1366-diagbox .kv span{color:var(--muted);flex:0 0 auto}
+.v1366-diagbox .kv b{min-width:0;overflow-wrap:anywhere;text-align:right}
+.v1366-danger{margin-top:12px;border:1px solid var(--danger,#ff6b6b);background:rgba(255,107,107,.07);border-radius:12px;padding:10px}
+.v1366-danger>b{display:block;font-size:12.5px;color:var(--danger,#ff6b6b)}
+.v1366-danger p{font-size:11.5px;color:var(--muted);margin:4px 0 8px;line-height:1.5}
+.v1366-rrow{display:flex;gap:6px}
+.v1366-rrow input{flex:1 1 auto}
+.v1366-rrow .btn{flex:0 0 auto}
+@media (max-width:360px){.v1366-tools{grid-template-columns:1fr}.v1366-om-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.v1366-om-kpis b{font-size:12.5px}}
 .v1364-home{margin:14px 0 2px}
 .v1364-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r,16px);padding:12px 12px 13px;margin:0 0 11px;min-width:0}
 .v1364-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
@@ -45101,6 +45630,15 @@ const FM1364 = (() => {
     addUse, applyToLog,
     openQuotes, openFinance, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
     openCompany, openVendors, openVendorForm, openVendorPicker, openContactForm, openContactPicker, openStaffForm, openQuotePrint, openPhotoCopy,
+    /* V13.66 대표 목록 · 관리자(개발자) 모드 */
+    openOwnerMenu, ownerMenuHTML, paintOwnerChip, openAdminTab, paintAdmin,
+    adminState: () => ({ locked: !!adminRec(), unlocked: !!adminUnlocked, at: adminRec() ? adminRec().at : '' }),
+    adminRec: () => { const r = adminRec(); return r ? { salt: r.salt, iter: r.iter, hash: r.hash, at: r.at } : null; },
+    setAdminPw: (pw) => adminSetPw(pw), checkAdminPw: (pw) => adminCheckPw(pw),
+    lockAdmin: () => { adminUnlocked = false; paintAdmin(); },
+    unlockAdmin: (pw) => { if (!adminCheckPw(pw)) return false; adminUnlocked = true; paintAdmin(); return true; },
+    clearAdminPw: () => { try { localStorage.removeItem(ADMIN_KEY); } catch (e) { /* ignore */ } adminUnlocked = false; paintAdmin(); },
+    sha256: (s) => sha256Hex(s), FIN_CATS: { in: F_IN.slice(), out: F_OUT.slice() }, catOptions,
     paintAll, paintHome, refreshAcc,
     KEY: DB_KEY,
   };
@@ -45108,6 +45646,8 @@ const FM1364 = (() => {
   window.FM1364 = api;
   window.__FM1365 = api;
   window.FM1365 = api;
+  window.__FM1366 = api;
+  window.FM1366 = api;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
