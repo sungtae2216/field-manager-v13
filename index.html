@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.70</title>
+<title>운동장 종합관리 V13.71</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -62,6 +62,20 @@
 .v1324-check input{width:20px;height:20px;accent-color:#19a966;margin:0}
 .v1324-angles small{flex-basis:100%;color:var(--muted,#8fa89a)}
 #v1324risk{font-size:12px;color:var(--muted,#9db6a8);line-height:1.6;margin:8px 0}
+/* V13.71: 물고임 요약 — 판정 배지 + 수치 */
+#v1324risk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+#v1324risk small{flex:1 1 100%;font-size:11px;opacity:.8;line-height:1.45}
+.v1371-rb{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;border:1px solid transparent}
+.v1371-rb.good{background:#052e1c;border-color:#177245;color:#8ff0c4}
+.v1371-rb.shallow{background:#0a2436;border-color:#2b6b86;color:#bfe6ff}
+.v1371-rb.mid{background:#102a52;border-color:#2f5f9e;color:#cfe6ff}
+.v1371-rb.deep{background:#141a44;border-color:#4b5fb8;color:#e2e9ff}
+.v1371-rb-txt{font-size:12px;line-height:1.5}
+.v1371-rb-txt b{color:inherit;font-weight:800}
+html[data-fm-theme="light"] .v1371-rb.good{background:#e8f8ef;border-color:#8adcb0;color:#05643a}
+html[data-fm-theme="light"] .v1371-rb.shallow{background:#eaf3ff;border-color:#bfdbff;color:#1b4fc2}
+html[data-fm-theme="light"] .v1371-rb.mid{background:#e3edff;border-color:#9dbcf7;color:#16357a}
+html[data-fm-theme="light"] .v1371-rb.deep{background:#e6e9ff;border-color:#a5aef0;color:#242a6f}
 #app.calc .v1324-modes button[aria-pressed=true]{background:#17915a;border-color:#22b072;color:#fff}
 #app.calc .v1324-modes button[aria-pressed=true]::before{content:'✓ ';font-weight:900}
 #app.calc .v12-water .v12-chip-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -98,7 +112,8 @@ small,.muted{color:var(--muted);font-size:12.5px}
 /* top bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:calc(14px + env(safe-area-inset-top)) 2px 12px;position:sticky;top:0;z-index:30;
-  background:linear-gradient(#000 72%,rgba(0,0,0,.86) 100%)}
+  /* V13.71: 헤더는 100% 불투명 — 아래 카드가 스크롤로 지나가도 글자가 비치거나 겹쳐 보이지 않는다 */
+  background:var(--bg,#000);box-shadow:0 10px 16px -16px rgba(0,0,0,.9)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand svg{width:38px;height:38px;flex:0 0 auto}
 .brand h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -350,7 +365,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 /* 계산기 메뉴: 스크롤해도 항상 보이는 탭 바 (아이폰 네이티브 select 제거) */
 #app.calc .tabbar{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
   position:sticky;top:env(safe-area-inset-top,0px);z-index:28;padding:8px 0 10px;margin:-2px 0 2px;
-  background:linear-gradient(#000 76%,rgba(0,0,0,.92) 100%)}
+  background:#000}
 #app.calc .tabbar::-webkit-scrollbar{display:none}
 #app.calc .tabbar button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:999px;font-size:13.5px;
   font-weight:700;background:#0f1412;border:1px solid var(--border-strong);color:#aebbb4;white-space:nowrap}
@@ -1754,7 +1769,8 @@ body::before {
   margin: 0 0 6px;
 }
 #app.calc .tabbar {
-  top: var(--fm-calc-head, calc(53px + env(safe-area-inset-top, 0px)));
+  /* V13.71: 헤더 높이 측정값이 아직 없을 때도 상단 안전영역만큼 내려 겹치지 않게 한다 */
+  top: var(--fm-calc-head, calc(61px + env(safe-area-inset-top, 0px)));
   z-index: 30;
 }
 
@@ -3254,7 +3270,7 @@ html[data-design="kakao"] #fmDesignHome,html[data-design="darkpro"] #fmDesignHom
 html[data-design="toss"] .home-wrap,html[data-design="naver"] .home-wrap,
 html[data-design="kakao"] .home-wrap,html[data-design="darkpro"] .home-wrap{display:none!important}
 html[data-design="toss"] #screen-home .topbar,html[data-design="naver"] #screen-home .topbar,
-html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:transparent}
+html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:var(--bg)}
 html[data-design="toss"] #screen-home .topbar .brand h1,html[data-design="naver"] #screen-home .topbar .brand h1,
 html[data-design="kakao"] #screen-home .topbar .brand h1,html[data-design="darkpro"] #screen-home .topbar .brand h1{font-size:17px}
 html[data-design="toss"] #screen-home .topbar .brand svg,html[data-design="naver"] #screen-home .topbar .brand svg,
@@ -3286,12 +3302,12 @@ html[data-fm-theme="darkpro"]{
   --blue:#60A5FA;--purple:#C084FC;--red:#F87171;--danger:#F87171;--warn:#FBBF24;--r:20px;--rs:14px}
 
 /* 상단바·배지 등 셸 보정 */
-html[data-fm-theme="light"] .topbar{background:linear-gradient(var(--bg) 72%,transparent 100%)}
+html[data-fm-theme="light"] .topbar{background:var(--bg);box-shadow:0 10px 16px -16px rgba(0,0,0,.18)}
 html[data-fm-theme="light"][data-design="toss"] .topbar,
 html[data-fm-theme="light"][data-design="naver"] .topbar,
 html[data-fm-theme="light"][data-design="kakao"] .topbar{box-shadow:none}
 html[data-fm-theme="light"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="darkpro"] .topbar{background:linear-gradient(#0B1220 72%,rgba(11,18,32,.86) 100%)}
+html[data-fm-theme="darkpro"] .topbar{background:#0B1220}
 html[data-fm-theme="darkpro"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
 
 /* ---------- 공통 카드 ---------- */
@@ -3654,7 +3670,7 @@ html[data-fm-theme="light"] #app.calc #popup small{color:#495a52}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup button.primary,html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .keys button.primary{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:#1f1919}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .readout.active{border:2px solid #a5d3e9}
 html[data-fm-theme="light"] #app.calc #popup-head,html[data-fm-theme="light"] #app.calc #popup .row small{color:#495a52}
-html[data-fm-theme="light"] #app.calc .tabbar{background:linear-gradient(#f5f6f7 76%,rgba(252,253,253,0.92) 100%)}
+html[data-fm-theme="light"] #app.calc .tabbar{background:#f5f6f7}
 html[data-fm-theme="light"] #app.calc .tabbar button{background:#ffffff;color:#54645b}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:var(--fm-accent-ink)}
 html[data-fm-theme="light"] .v131 .v131-src{color:#54645a}
@@ -4624,7 +4640,7 @@ html[data-fm-theme="darkpro"] #app.calc #popup .readout{background:#495465;color
 html[data-fm-theme="darkpro"] #app.calc #popup .metric{background:#495465;color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup .metric b,html[data-fm-theme="darkpro"] #app.calc #popup .metric small{color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup-head,html[data-fm-theme="darkpro"] #app.calc #popup .row small{color:#c7cbd1}
-html[data-fm-theme="darkpro"] #app.calc .tabbar{background:linear-gradient(#0a0d12 76%,rgba(0,0,0,.92) 100%)}
+html[data-fm-theme="darkpro"] #app.calc .tabbar{background:#0a0d12}
 html[data-fm-theme="darkpro"] #app.calc .tabbar button{background:#131820}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:#04121A}
 html[data-fm-theme="darkpro"] .v131 .v131-auto{background:#131820;border:1px solid var(--fm-accent-border)}
@@ -5203,7 +5219,7 @@ html[data-design="kakao"] #fmDesignHome,html[data-design="darkpro"] #fmDesignHom
 html[data-design="toss"] .home-wrap,html[data-design="naver"] .home-wrap,
 html[data-design="kakao"] .home-wrap,html[data-design="darkpro"] .home-wrap{display:none!important}
 html[data-design="toss"] #screen-home .topbar,html[data-design="naver"] #screen-home .topbar,
-html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:transparent}
+html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:var(--bg)}
 html[data-design="toss"] #screen-home .topbar .brand h1,html[data-design="naver"] #screen-home .topbar .brand h1,
 html[data-design="kakao"] #screen-home .topbar .brand h1,html[data-design="darkpro"] #screen-home .topbar .brand h1{font-size:17px}
 html[data-design="toss"] #screen-home .topbar .brand svg,html[data-design="naver"] #screen-home .topbar .brand svg,
@@ -5235,12 +5251,12 @@ html[data-fm-theme="darkpro"]{
   --blue:#60A5FA;--purple:#C084FC;--red:#F87171;--danger:#F87171;--warn:#FBBF24;--r:20px;--rs:14px}
 
 /* 상단바·배지 등 셸 보정 */
-html[data-fm-theme="light"] .topbar{background:linear-gradient(var(--bg) 72%,transparent 100%)}
+html[data-fm-theme="light"] .topbar{background:var(--bg);box-shadow:0 10px 16px -16px rgba(0,0,0,.18)}
 html[data-fm-theme="light"][data-design="toss"] .topbar,
 html[data-fm-theme="light"][data-design="naver"] .topbar,
 html[data-fm-theme="light"][data-design="kakao"] .topbar{box-shadow:none}
 html[data-fm-theme="light"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="darkpro"] .topbar{background:linear-gradient(#0B1220 72%,rgba(11,18,32,.86) 100%)}
+html[data-fm-theme="darkpro"] .topbar{background:#0B1220}
 html[data-fm-theme="darkpro"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
 
 /* ---------- 공통 카드 ---------- */
@@ -5605,7 +5621,7 @@ html[data-fm-theme="light"] #app.calc #popup small{color:#495a52}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup button.primary,html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .keys button.primary{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:#1f1919}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .readout.active{border:2px solid #a5d3e9}
 html[data-fm-theme="light"] #app.calc #popup-head,html[data-fm-theme="light"] #app.calc #popup .row small{color:#495a52}
-html[data-fm-theme="light"] #app.calc .tabbar{background:linear-gradient(#f5f6f7 76%,rgba(252,253,253,0.92) 100%)}
+html[data-fm-theme="light"] #app.calc .tabbar{background:#f5f6f7}
 html[data-fm-theme="light"] #app.calc .tabbar button{background:#ffffff;color:#54645b}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:var(--fm-accent-ink)}
 html[data-fm-theme="light"] .v131 .v131-src{color:#54645a}
@@ -6575,7 +6591,7 @@ html[data-fm-theme="darkpro"] #app.calc #popup .readout{background:#495465;color
 html[data-fm-theme="darkpro"] #app.calc #popup .metric{background:#495465;color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup .metric b,html[data-fm-theme="darkpro"] #app.calc #popup .metric small{color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup-head,html[data-fm-theme="darkpro"] #app.calc #popup .row small{color:#c7cbd1}
-html[data-fm-theme="darkpro"] #app.calc .tabbar{background:linear-gradient(#0a0d12 76%,rgba(0,0,0,.92) 100%)}
+html[data-fm-theme="darkpro"] #app.calc .tabbar{background:#0a0d12}
 html[data-fm-theme="darkpro"] #app.calc .tabbar button{background:#131820}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:#04121A}
 html[data-fm-theme="darkpro"] .v131 .v131-auto{background:#131820;border:1px solid var(--fm-accent-border)}
@@ -7154,7 +7170,7 @@ html[data-design="kakao"] #fmDesignHome,html[data-design="darkpro"] #fmDesignHom
 html[data-design="toss"] .home-wrap,html[data-design="naver"] .home-wrap,
 html[data-design="kakao"] .home-wrap,html[data-design="darkpro"] .home-wrap{display:none!important}
 html[data-design="toss"] #screen-home .topbar,html[data-design="naver"] #screen-home .topbar,
-html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:transparent}
+html[data-design="kakao"] #screen-home .topbar,html[data-design="darkpro"] #screen-home .topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px;background:var(--bg)}
 html[data-design="toss"] #screen-home .topbar .brand h1,html[data-design="naver"] #screen-home .topbar .brand h1,
 html[data-design="kakao"] #screen-home .topbar .brand h1,html[data-design="darkpro"] #screen-home .topbar .brand h1{font-size:17px}
 html[data-design="toss"] #screen-home .topbar .brand svg,html[data-design="naver"] #screen-home .topbar .brand svg,
@@ -7186,12 +7202,12 @@ html[data-fm-theme="darkpro"]{
   --blue:#60A5FA;--purple:#C084FC;--red:#F87171;--danger:#F87171;--warn:#FBBF24;--r:20px;--rs:14px}
 
 /* 상단바·배지 등 셸 보정 */
-html[data-fm-theme="light"] .topbar{background:linear-gradient(var(--bg) 72%,transparent 100%)}
+html[data-fm-theme="light"] .topbar{background:var(--bg);box-shadow:0 10px 16px -16px rgba(0,0,0,.18)}
 html[data-fm-theme="light"][data-design="toss"] .topbar,
 html[data-fm-theme="light"][data-design="naver"] .topbar,
 html[data-fm-theme="light"][data-design="kakao"] .topbar{box-shadow:none}
 html[data-fm-theme="light"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="darkpro"] .topbar{background:linear-gradient(#0B1220 72%,rgba(11,18,32,.86) 100%)}
+html[data-fm-theme="darkpro"] .topbar{background:#0B1220}
 html[data-fm-theme="darkpro"] .badge{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
 
 /* ---------- 공통 카드 ---------- */
@@ -7556,7 +7572,7 @@ html[data-fm-theme="light"] #app.calc #popup small{color:#495a52}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup button.primary,html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .keys button.primary{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:#1f1919}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc #popup .readout.active{border:2px solid #a5d3e9}
 html[data-fm-theme="light"] #app.calc #popup-head,html[data-fm-theme="light"] #app.calc #popup .row small{color:#495a52}
-html[data-fm-theme="light"] #app.calc .tabbar{background:linear-gradient(#f5f6f7 76%,rgba(252,253,253,0.92) 100%)}
+html[data-fm-theme="light"] #app.calc .tabbar{background:#f5f6f7}
 html[data-fm-theme="light"] #app.calc .tabbar button{background:#ffffff;color:#54645b}
 html[data-fm-theme="light"][data-fm-theme="light"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:var(--fm-accent-ink)}
 html[data-fm-theme="light"] .v131 .v131-src{color:#54645a}
@@ -8526,7 +8542,7 @@ html[data-fm-theme="darkpro"] #app.calc #popup .readout{background:#495465;color
 html[data-fm-theme="darkpro"] #app.calc #popup .metric{background:#495465;color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup .metric b,html[data-fm-theme="darkpro"] #app.calc #popup .metric small{color:#c7cbd1}
 html[data-fm-theme="darkpro"] #app.calc #popup-head,html[data-fm-theme="darkpro"] #app.calc #popup .row small{color:#c7cbd1}
-html[data-fm-theme="darkpro"] #app.calc .tabbar{background:linear-gradient(#0a0d12 76%,rgba(0,0,0,.92) 100%)}
+html[data-fm-theme="darkpro"] #app.calc .tabbar{background:#0a0d12}
 html[data-fm-theme="darkpro"] #app.calc .tabbar button{background:#131820}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] #app.calc .tabbar button.on{background:var(--fm-accent-fill);border-color:var(--fm-accent-fill);color:#04121A}
 html[data-fm-theme="darkpro"] .v131 .v131-auto{background:#131820;border:1px solid var(--fm-accent-border)}
@@ -9268,7 +9284,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.70</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.71</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -10545,6 +10561,8 @@ function v133Paint() {
   ctx.font = '10.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
 
   const g = geo();
+  v1326DepthBuf.ready = false;                       /* V13.71: 이번 프레임에서 다시 만든다 */
+  if (g.L !== null && g.W !== null) v1326DepthTol = Math.max(0.05, 0.0015 * (g.L + g.W));
   if (g.L === null || g.W === null) {
     ctx.fillStyle = '#8fa89a';
     ctx.textAlign = 'center';
@@ -11640,6 +11658,8 @@ function v135Paint() {
   ctx.font = '10.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
 
   const g = geo();
+  v1326DepthBuf.ready = false;                       /* V13.71: 이번 프레임에서 다시 만든다 */
+  if (g.L !== null && g.W !== null) v1326DepthTol = Math.max(0.05, 0.0015 * (g.L + g.W));
   if (g.L === null || g.W === null) {
     ctx.fillStyle = '#8fa89a';
     ctx.textAlign = 'center';
@@ -11848,7 +11868,8 @@ function v135Paint() {
           const R = () => cut(B2, Cc, surf[j][i + 1], surf[j + 1][i + 1]);
           const Bo = () => cut(Cc, D, surf[j + 1][i + 1], surf[j + 1][i]);
           const Le = () => cut(D, A, surf[j + 1][i], surf[j][i]);
-          const seg = (p, q) => { ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); };
+          /* V13.71: 곡면 뒤로 가려진 등고선은 긋지 않는다(뒤쪽 선이 앞면 위로 비치지 않게) */
+          const seg = (p, q) => { if (v1326SegHidden(p, q, p.d, q.d)) return; ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); };
           switch (idx) {
             case 1: case 13: seg(Le(), T()); break;
             case 2: case 14: seg(T(), R()); break;
@@ -11895,6 +11916,7 @@ function v135Paint() {
       const rh = v135Surface(p.x, p.y, g, P);
       if (rh === null) continue;
       const q = proj((p.x - 0.5) * L, (p.y - 0.5) * W, Zof(rh));
+      if (v1326Hidden(q.x, q.y, q.d)) continue;      /* V13.71: 뒤쪽 철근은 그리지 않는다 */
       const big = eq(p.x, 0.5) || eq(p.y, 0.5);
       ctx.beginPath();
       ctx.arc(q.x, q.y, big ? 2.6 : 1.9, 0, Math.PI * 2);
@@ -13824,6 +13846,25 @@ function v1326RGB(c) {
   const n=parseInt(hexOf(c).slice(1),16);
   return [(n>>16)&255,(n>>8)&255,n&255];
 }
+/* V13.71: 이번 프레임의 깊이 버퍼(화면 픽셀별 가장 가까운 곡면 깊이)를 남긴다.
+   여기 그려지는 선·점·라벨은 2D로 덧그리기 때문에 깊이 검사가 없어서, 옆에서 낮게 보면
+   뒤쪽(가려진) 격자·등고선·철근·배수로·물길이 앞면 위로 비쳐 '면이 투명한 것처럼' 보였다.
+   v1326Hidden() 이 같은 픽셀의 곡면보다 뒤에 있는 점을 가려진 것으로 판정한다. */
+let v1326DepthBuf = { depth: null, W: 0, H: 0, res: 1, ready: false, tol: 0.25 };
+let v1326DepthTol = 0.25;      /* 모델 크기에 맞춰 v137Paint가 매 프레임 정한다(단위: 월드 깊이) */
+function v1326Hidden(x, y, d) {
+  const S = v1326DepthBuf;
+  if (!S.ready || !Number.isFinite(d) || !S.depth) return false;
+  const px = Math.floor(x * S.res), py = Math.floor(y * S.res);
+  if (px < 0 || py < 0 || px >= S.W || py >= S.H) return false;
+  const z = S.depth[py * S.W + px];
+  if (!Number.isFinite(z)) return false;         /* 곡면이 그려지지 않은 자리 → 가리지 않음 */
+  return d > z + S.tol;
+}
+function v1326SegHidden(p, q, dp, dq) {
+  return v1326Hidden(p.x, p.y, dp) || v1326Hidden(q.x, q.y, dq)
+    || v1326Hidden((p.x + q.x) / 2, (p.y + q.y) / 2, (dp + dq) / 2);
+}
 let v1326RasterCanvas=null;
 function v1326Raster(ctx,quads,w,h,dpr) {
   const res=Math.min(dpr,1100/Math.max(w,h)), W=Math.max(1,Math.round(w*res)), H=Math.max(1,Math.round(h*res));
@@ -13844,6 +13885,8 @@ function v1326Raster(ctx,quads,w,h,dpr) {
   }
   for(const q of quads){if(q.pts.length!==4)continue;const [a,b,c,d]=q.pts,col=q.colors||Array(4).fill(v1326RGB(q.fill));if(q.flip){tri(a,b,d,col[0],col[1],col[3]);tri(b,c,d,col[1],col[2],col[3]);}else{tri(a,b,c,col[0],col[1],col[2]);tri(a,c,d,col[0],col[2],col[3]);}}
   g.putImageData(im,0,0);
+  /* V13.71: 이 프레임 깊이 버퍼를 남긴다(같은 res·같은 픽셀 격자) */
+  v1326DepthBuf = { depth, W, H, res, ready: true, tol: Math.max(0.02, v1326DepthTol) };
   /* V13.70: 기본 입체면도는 100% 불투명 — 알파/합성 상태를 끄고(z-버퍼 결과 그대로) 덮는다. */
   ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(c,0,0,w,h);ctx.restore();
 }
@@ -13864,6 +13907,8 @@ function v137Paint() {
   ctx.textBaseline = 'middle';
 
   const g = geo();
+  v1326DepthBuf.ready = false;                       /* V13.71: 이번 프레임에서 다시 만든다 */
+  if (g.L !== null && g.W !== null) v1326DepthTol = Math.max(0.05, 0.0015 * (g.L + g.W));
   if (g.L === null || g.W === null) {
     ctx.fillStyle = '#8fa89a';
     ctx.textAlign = 'center';
@@ -13939,7 +13984,7 @@ function v137Paint() {
   const ox = cssW / 2 - ((bx0 + bx1) / 2) * sc + C.px * cssW;
   const oy = cssH / 2 - ((by0 + by1) / 2) * sc + C.py * cssH - 12;
   const proj = (X, Y, Z) => { const p = raw(X, Y, Z); return { x: ox + p.x * sc, y: oy + p.y * sc, d: p.d }; };
-  v137LastProj = (X, Y, h) => { const q = proj(Number(X) || 0, Number(Y) || 0, Zof(Number(h) || 0)); return { x: q.x, y: q.y }; };
+  v137LastProj = (X, Y, h) => { const q = proj(Number(X) || 0, Number(Y) || 0, Zof(Number(h) || 0)); return { x: q.x, y: q.y, d: q.d }; };
   v135LastScale = { xy: sc, z: sc * exag, exag, cssW, cssH };
   v135Dbg = { nx, ny, hmin, hmax, spread };
 
@@ -13959,11 +14004,15 @@ function v137Paint() {
   /* 명암(빛 방향) */
   const lightAngle = C.yaw - 0.9;
   const LX = Math.cos(lightAngle) * 0.55, LY = Math.sin(lightAngle) * 0.55, LZ = 0.62;
+  /* V13.71: 상하 각도가 낮을수록(옆에서 볼수록) 경사 명암을 키운다 —
+     실제 곡률(센터 22전/긴쪽 59m ≈ 7°)은 화면에서 거의 평평해 보여 둥근지 판단이 어려웠다.
+     높이·물량·설계값은 그대로 두고 '보이는 명암'만 강조한다(위에서 볼 때는 예전과 같다). */
+  const slopeBoost = 1 + 1.9 * Math.max(0, 1 - Math.abs(sp) / 0.55);
   const shadeAt = (i, j) => {
     if (!R.tg.shade || cad) return 1;
     const i0 = Math.max(0, i - 1), i1 = Math.min(nx, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(ny, j + 1);
-    const gx = (Hm[j][i1] - Hm[j][i0]) * exag / 100 / Math.max(1e-6, (i1 - i0) * L/nx);
-    const gy = (Hm[j1][i] - Hm[j0][i]) * exag / 100 / Math.max(1e-6, (j1 - j0) * W/ny);
+    const gx = (Hm[j][i1] - Hm[j][i0]) * exag / 100 / Math.max(1e-6, (i1 - i0) * L/nx) * slopeBoost;
+    const gy = (Hm[j1][i] - Hm[j0][i]) * exag / 100 / Math.max(1e-6, (j1 - j0) * W/ny) * slopeBoost;
     const nxv = -gx, nyv = -gy;
     const len = Math.hypot(nxv, nyv, 1);
     const dot = Math.max(0, (nxv * LX + nyv * LY + LZ) / len);
@@ -14140,15 +14189,24 @@ function v137Paint() {
       if (rear(q.side)) return;
       const a = proj((q.a[0] - 0.5) * L, (q.a[1] - 0.5) * W, Zof(q.ah));
       const b2 = proj((q.b[0] - 0.5) * L, (q.b[1] - 0.5) * W, Zof(q.bh));
+      if (v1326SegHidden(a, b2, a.d, b2.d)) return;   /* V13.71: 가려진 배수로 선 */
       quads.push({ pts: [a, b2], fill: null, stroke: q.est ? 'rgba(154,160,166,0.55)' : V135_MAT.drain.color, width: q.est ? 2 : 3.4, dash: q.est ? [5, 4] : null, dep: (a.d + b2.d) / 2 });
     });
     dg.pts.forEach((q) => {
       if (rear(q.side)) return;
       const c = proj((q.xy[0] - 0.5) * L, (q.xy[1] - 0.5) * W, Zof(q.h));
+      if (v1326Hidden(c.x, c.y, c.d)) return;         /* V13.71: 가려진 배수로 점 */
       quads.push({ pts: [c], fill: '#c7ccd1', stroke: '#2b3033', dot: 4.2, dep: c.d });
     });
   }
 
+  /* V13.71: 가림 허용오차 = 화면 1픽셀이 담는 깊이 폭(낮은 각도에서는 수 m).
+     이보다 뒤에 있는 점만 '가려짐'으로 본다 — 같은 곡면 위의 점은 끊기지 않는다.
+     (배수로·바닥처럼 곡면보다 훨씬 뒤에 있는 선은 각도와 무관하게 항상 걸러진다) */
+  if (L !== null && W !== null) {
+    const pxDepth = Math.cos(C.pitch || 0) / Math.max(1e-6, sc * Math.max(0.02, Math.abs(sp)));
+    v1326DepthTol = Math.max(0.3, Math.min(18, pxDepth));
+  }
   if(!cad)v1326Raster(ctx,quads,cssW,cssH,dpr);
   quads.sort((p,q)=>q.dep-p.dep);
   for (const q of quads) {
@@ -14183,6 +14241,42 @@ function v137Paint() {
     for(let i=0;i<=nx;i++){if(i%2 && i!==nx)continue;ctx.lineWidth=i%10===0?1.25:.55;if((i===0&&rear('left'))||(i===nx&&rear('right')))continue;ctx.beginPath();for(let j=0;j<=ny;j++){const q=surf[j][i];j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
     ctx.restore();
   }
+  /* V13.71: 옆에서 볼 때(상하 ±17° 안) 곡면의 윤곽(단면)을 밝은 선으로 긋는다.
+     석분 면이 둥근지, 중간이 꺼졌는지가 한 줄 곡선으로 바로 보인다.
+     뒤쪽(가려진) 점은 빼고 그리므로 뒤 실루엣이 앞면 위로 비치지 않는다. */
+  let silPts = 0;
+  if (!cad && Math.abs(sp) < 0.30 && spread > 1e-6 && !R.tg.explode) {
+    const colN = Math.ceil(cssW / 2) + 2;
+    const topY = new Array(colN).fill(Infinity), topX = new Array(colN).fill(NaN);
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      const p = surf[j][i];
+      if (v1326Hidden(p.x, p.y, p.d)) continue;
+      const k = Math.max(0, Math.min(colN - 1, Math.round(p.x / 2)));
+      if (p.y < topY[k]) { topY[k] = p.y; topX[k] = p.x; }
+    }
+    ctx.save();
+    ctx.setLineDash([]);          /* 앞 단계의 점선 상태가 남아 윤곽이 끊겨 보이지 않게 */
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    let pen = false, lastX = -1e9;
+    for (let k = 0; k < colN; k++) {
+      if (!Number.isFinite(topY[k])) continue;      /* 점이 없는 칸은 건너뛰고 이어 긋는다 */
+      if (Math.abs(topX[k] - lastX) > 9) pen = false;   /* 실제로 끊긴 구간만 끊는다 */
+      silPts++;
+      if (pen) ctx.lineTo(topX[k], topY[k] + 1.4); else { ctx.moveTo(topX[k], topY[k] + 1.4); pen = true; }
+      lastX = topX[k];
+    }
+    /* 표면 위쪽 경계선을 따라 흰 선을 굵게 깔아 픽셀 계단을 덮고, 그 위에 얇은 실선을 얹는다 */
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(14,24,18,0.5)';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   /* 등고선 (강화) */
   if (C.tg.contour && spread > 1e-6 && !cad) {
     const dark = v135Lum(topMat.color) > 0.55;
@@ -14202,13 +14296,15 @@ function v137Paint() {
           const cut = (v1, v2, p1, p2) => {
             const dd = v2 - v1;
             const t = Math.abs(dd) < 1e-9 ? 0.5 : v131Clamp((lev - v1) / dd, 0, 1);
-            return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };
+            /* V13.71: 화면 좌표와 함께 깊이도 보간해 가림 판정에 쓴다 */
+            return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t, d: p1.d + (p2.d - p1.d) * t };
           };
           const T = () => cut(A, B2, surf[j][i], surf[j][i + 1]);
           const Rr = () => cut(B2, Cc, surf[j][i + 1], surf[j + 1][i + 1]);
           const Bo = () => cut(Cc, D, surf[j + 1][i + 1], surf[j + 1][i]);
           const Le = () => cut(D, A, surf[j + 1][i], surf[j][i]);
-          const seg = (p, q) => { ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); };
+          /* V13.71: 곡면 뒤로 가려진 등고선은 긋지 않는다(뒤쪽 선이 앞면 위로 비치지 않게) */
+          const seg = (p, q) => { if (v1326SegHidden(p, q, p.d, q.d)) return; ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); };
           switch (idx) {
             case 1: case 13: seg(Le(), T()); break;
             case 2: case 14: seg(T(), Rr()); break;
@@ -14251,9 +14347,14 @@ function v137Paint() {
       ctx.beginPath();
       if (hi - lo < 0.05) {
         const a = pts[0], b = pts[pts.length - 1];
-        if (a && b) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+        if (a && b && !v1326SegHidden(a, b, a.d, b.d)) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
       } else {
-        pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+        /* V13.71: 가려진 꼭짓점에서 선을 끊는다 */
+        let pen = false;
+        pts.forEach((q) => {
+          if (v1326Hidden(q.x, q.y, q.d)) { pen = false; return; }
+          if (pen) ctx.lineTo(q.x, q.y); else { ctx.moveTo(q.x, q.y); pen = true; }
+        });
       }
       ctx.stroke();
     });
@@ -14285,7 +14386,10 @@ function v137Paint() {
     ctx.lineWidth = 1.15;
     ctx.beginPath();
     const ring0 = [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(([X, Y]) => proj(X, Y, Zof(0)));
-    ['bottom','right','top','left'].forEach((side,i)=>{if(rimRear(side))return;ctx.moveTo(ring0[i].x,ring0[i].y);ctx.lineTo(ring0[(i+1)%4].x,ring0[(i+1)%4].y);});
+    ['bottom','right','top','left'].forEach((side,i)=>{if(rimRear(side))return;
+      const A=ring0[i], B=ring0[(i+1)%4];
+      if(v1326SegHidden(A,B,A.d,B.d))return;   /* V13.71 */
+      ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);});
     ctx.stroke();
     ctx.restore();
     /* 기준선 이름은 모델 위가 아니라 캔버스 왼쪽 위에 고정해 곡선·수치를 가리지 않는다. */
@@ -14313,6 +14417,7 @@ function v137Paint() {
       const X = d.axis === 'long' ? (u - 0.5) * L : (cxN - 0.5) * L;
       const Y = d.axis === 'long' ? (cyN - 0.5) * W : (u - 0.5) * W;
       const q = proj(X, Y, Zof(0));
+      if (v1326Hidden(q.x, q.y, q.d)) return;        /* V13.71 */
       ctx.beginPath();
       ctx.moveTo(q.x, q.y - 4.6); ctx.lineTo(q.x + 4.6, q.y); ctx.lineTo(q.x, q.y + 4.6); ctx.lineTo(q.x - 4.6, q.y);
       ctx.closePath();
@@ -14356,7 +14461,10 @@ function v137Paint() {
     ctx.strokeStyle = 'rgba(240,190,60,0.95)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ['bottom','right','top','left'].forEach((side,i)=>{if(rear(side))return;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[(i+1)%4].x,pts[(i+1)%4].y);});
+    ['bottom','right','top','left'].forEach((side,i)=>{if(rear(side))return;
+      const A=pts[i], B=pts[(i+1)%4];
+      if(v1326SegHidden(A,B,A.d,B.d))return;   /* V13.71 */
+      ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);});
     ctx.stroke();
     ctx.restore();
   }
@@ -14376,6 +14484,7 @@ function v137Paint() {
       const p1 = d.axis === 'long'
         ? proj((endT - 0.5) * L, (c - 0.5) * W, Zof(p.h))
         : proj((c - 0.5) * L, (endT - 0.5) * W, Zof(p.h));
+      if (v1326SegHidden(p0, p1, p0.d, p1.d)) return;   /* V13.71 */
       ctx.strokeStyle = 'rgba(125,211,252,0.9)';
       ctx.lineWidth = 1.8;
       ctx.setLineDash([5, 3]);
@@ -14421,6 +14530,7 @@ function v137Paint() {
     flow.arrows.forEach((a) => {
       const p0 = proj(a.X0, a.Y0, Zof(a.h0));
       const p1 = proj(a.X1, a.Y1, Zof(a.h1));
+      if (v1326SegHidden(p0, p1, p0.d, p1.d)) return;   /* V13.71: 가려진 물길 화살표 */
       const vx = p1.x - p0.x, vy = p1.y - p0.y;
       const sl = Math.hypot(vx, vy);
       if (!(sl > 2.5)) return;
@@ -14474,6 +14584,7 @@ function v137Paint() {
       const rh = v1312PaintH(p.x, p.y, g, P);
       if (rh === null) continue;
       const q = proj((p.x - 0.5) * L, (p.y - 0.5) * W, Zof(rh));
+      if (v1326Hidden(q.x, q.y, q.d)) continue;      /* V13.71: 뒤쪽 철근은 그리지 않는다 */
       const big = eq(p.x, 0.5) || eq(p.y, 0.5);
       ctx.beginPath();
       ctx.arc(q.x, q.y, big ? 2.6 : 1.9, 0, Math.PI * 2);
@@ -14491,19 +14602,22 @@ function v137Paint() {
   const cH = v1312PaintH(cxp, cyp, g, P);
   const cTop = proj((cxp - 0.5) * L, (cyp - 0.5) * W, Zof(cH === null ? P.center : cH));
   const cBot = proj((cxp - 0.5) * L, (cyp - 0.5) * W, Zof(0));
-  ctx.strokeStyle = 'rgba(255,150,150,0.75)';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(cBot.x, cBot.y);
-  ctx.lineTo(cTop.x, cTop.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cTop.x, cTop.y, 4.6, 0, Math.PI * 2);
-  ctx.fillStyle = V135_MAT.center.color;
-  ctx.fill();
-  ctx.strokeStyle = '#2a0606';
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
+  const cVis = !v1326Hidden(cTop.x, cTop.y, cTop.d);   /* V13.71: 센터 점이 가려지면 세로선도 안 긋는다 */
+  if (cVis) {
+    ctx.strokeStyle = 'rgba(255,150,150,0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cBot.x, cBot.y);
+    ctx.lineTo(cTop.x, cTop.y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cTop.x, cTop.y, 4.6, 0, Math.PI * 2);
+    ctx.fillStyle = V135_MAT.center.color;
+    ctx.fill();
+    ctx.strokeStyle = '#2a0606';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
 
   /* 라벨 (외곽선 + 반투명 배경 + 겹침 방지) */
   const labels = [];
@@ -14511,6 +14625,10 @@ function v137Paint() {
     text, x: v131Clamp(x, 6, cssW - 6), y: v131Clamp(y, 10, cssH - 8), color: color || '#e9fff3', size: size || 11, bold: !!bold,
   });
   const handles = [];
+  /* V13.71: 물고임 영역(칠·점선 경계·고임 지점)을 라벨보다 먼저 그리고,
+     P번호 칩은 기존 '라벨 겹침 방지'에 맡겨 서로 겹치지 않게 배치한다. */
+  const risk = R.tg.pools || R.water === 'pool' ? v1324RiskCached(grid, L, W) : null;
+  if (risk) v1324DrawRisk(ctx, risk, surf, cssW, cssH, L, W, (x, y, d) => v1326Hidden(x, y, d), addLabel);
   V135_DIRS.forEach((d) => {
     if(rear(d.k))return;
     const p = P.dirs[d.k];
@@ -14542,7 +14660,7 @@ function v137Paint() {
       wx: vx / vlen, wy: vy / vlen, mperpx: distM / vlen, hperpx: Math.min(100 / Math.max(1e-6, sc * exag), Math.max(0.15, spread / 200)),
     });
   });
-  addLabel(`센터 ${v135F(vZ(cH === null ? P.center : cH), 1)}전`, cTop.x, cTop.y - 14, '#ffc9c9', 12, true);
+  if (cVis) addLabel(`센터 ${v135F(vZ(cH === null ? P.center : cH), 1)}전`, cTop.x, cTop.y - 14, '#ffc9c9', 12, true);
 
   /* 최고·최저점 */
   let hi = { h: -Infinity, i: 0, j: 0 }, lo2 = { h: Infinity, i: 0, j: 0 };
@@ -14568,6 +14686,7 @@ function v137Paint() {
       if(rearXY(bp.x,bp.y))return;
       const hh = bp.h === null ? 0 : bp.h;
       const c = proj((bp.x - 0.5) * L, (bp.y - 0.5) * W, Zof(hh));
+      if (v1326Hidden(c.x, c.y, c.d)) return;        /* V13.71: 뒤쪽 배수판 마커·라벨 */
       const isRef = !!refId && bp.id === refId;
       /* 마커: 측정=파랑 사각 · 미측정=회색 · 기준(0전)=노란 사각 + 테두리 */
       ctx.save();
@@ -14620,6 +14739,7 @@ function v137Paint() {
       const hh = fc.edge === 'left' ? v135Surface(0, fc.y, g, P) : fc.edge === 'right' ? v135Surface(1, fc.y, g, P)
         : fc.edge === 'bottom' ? v135Surface(fc.x, 0, g, P) : v135Surface(fc.x, 1, g, P);
       const q = proj(X, Y, Zof(hh === null ? 0 : hh));
+      if (v1326Hidden(q.x, q.y, q.d)) return;        /* V13.71 */
       const isEntry = fc.k === 'entry';
       ctx.beginPath();
       if (isEntry) { ctx.rect(q.x - 6, q.y - 3, 12, 6); } else { ctx.rect(q.x - 4, q.y - 4, 8, 8); }
@@ -14717,6 +14837,7 @@ function v137Paint() {
       const c = d.axis === 'long' ? (g.cx ?? 0.5) : (g.cy ?? 0.5);
       const t = d.a === 0 ? Math.min((P.dirs[d.k].off || 0) / (d.axis === 'long' ? Math.max(1e-9, L) : Math.max(1e-9, W)), 0.48) : 1 - Math.min((P.dirs[d.k].off || 0) / (d.axis === 'long' ? Math.max(1e-9, L) : Math.max(1e-9, W)), 0.48);
       const q = d.axis === 'long' ? proj((t - 0.5) * L, (c - 0.5) * W, Zof(r.h)) : proj((c - 0.5) * L, (t - 0.5) * W, Zof(r.h));
+      if (v1326Hidden(q.x, q.y, q.d)) return;        /* V13.71 */
       const vx = q.x - ctr.x, vy = q.y - ctr.y;
       const ll = Math.max(1e-6, Math.hypot(vx, vy));
       const ux = vx / ll, uy = vy / ll;
@@ -14754,10 +14875,16 @@ function v137Paint() {
     ctx.restore();
   }
 
-  const risk = R.tg.pools || R.water === 'pool' ? v1324RiskCached(grid) : null;
-  if(risk) v1324DrawRisk(ctx,risk,surf,cssW,cssH,L,W);
   const riskBox=document.getElementById('v1324risk');
-  if(riskBox){riskBox.hidden=!risk; riskBox.textContent=risk?('예상 물고임 '+risk.basins.length+'곳'+(risk.basins.length?' · 최대 수심 약 '+F(Math.max(...risk.basins.map(r=>r.depth)),1)+'cm · 예상 면적 '+F(risk.basins.reduce((a,b)=>a+b.nodes.length,0)*L*W/((risk.nx-1)*(risk.ny-1)),1)+'㎡':'')+' · 현재 표시면 기준 모의 분석(현장 실측 아님)'):'';}
+  if(riskBox){
+    riskBox.hidden=!risk;
+    if(risk){
+      const vLabel=risk.count===0?'배수 양호 · 고이는 곳 없음':(risk.verdict==='warn'?'물고임 주의':'부분 고임');
+      riskBox.innerHTML='<span class="v1371-rb '+(risk.count?risk.basins[0].tier:'good')+'">'+(risk.count?'':'✓ ')+esc(vLabel)+'</span>'
+        +'<span class="v1371-rb-txt">물고임 <b>'+risk.count+'곳</b>'+(risk.count?' · 최대 수심 <b>'+F(risk.maxDepth,1)+'cm</b>('+F(risk.maxDepth*10,0)+'mm) · 고임 면적 <b>'+F(risk.totalArea,1)+'㎡</b>':'')+'</span>'
+        +'<small>현재 표시면(성토/골재/석분) 기준 계산 · 배수로 변을 배출구로 가정 · 실제 강우·배수 용량은 별도</small>';
+    }
+  }
   /* 하단 상태 */
   const ratio = Math.abs(exag - 1) < 1e-9 ? '실제비율 ×1' : `높이 과장 ×${v135F(exag, exag < 10 ? 1 : 0)}`;
   v137Last = {
@@ -14772,6 +14899,7 @@ function v137Paint() {
     boards: bpts, refId: v1317RefId(), legend: v1317LegendMode(),
     centerRel: !!R.tg.centerRel, flowDrop: !!R.tg.flowDrop, flowRows,
     labels: placed.length, ratio, layers: drawLayers.length, exploded: !!R.tg.explode,
+    silhouette: silPts, depthReady: !!v1326DepthBuf.ready,
     /* V13.49: 측면 벽(스커트) — 그린 개수와 바탕면 높이(전) */
     walls: wallCount, baseVisH, baseH: hmin - stackBottom - baseVisH,
     labelList: placed.map((l) => ({ text: l.text, x: Math.round(l.x), y: Math.round(l.y), size: l.size })),
@@ -15217,6 +15345,10 @@ window.__FM137 = {
   drag(k, type, val) { const v2 = v137SetDir(k, type, val); v137RefreshLive(); return v2; },
   scope() { return v137Store().scope; },
   heat(u) { return v137Heat(u); },
+  /* V13.71 검증용: 이번 프레임 깊이 버퍼로 '가려짐' 판정(뒤쪽 점이 앞면에 가려지는지) */
+  depthReady() { return { ready: !!v1326DepthBuf.ready, res: v1326DepthBuf.res, W: v1326DepthBuf.W, H: v1326DepthBuf.H, tol: v1326DepthBuf.tol }; },
+  hidden(x, y, d) { return v1326Hidden(x, y, d); },
+  risk() { const g = geo(); const grid = v13151HeightGrid(g, v135Params(g, 'draft'), 80, 80); const r = v1324Risk(grid.Hm, g.L, g.W); return { count: r.count, maxDepth: r.maxDepth, totalArea: r.totalArea, verdict: r.verdict, basins: r.basins.map((b) => ({ depth: b.depth, area: b.area, tier: b.tier, x: b.point % r.nx, y: Math.floor(b.point / r.nx) })) }; },
 };
 
 /* ===================== V13.8 골재 추가 시공 =====================
@@ -20349,7 +20481,7 @@ function v1312LegendHTML(g, P) {
   items.push('<span><i style="background:#4a4038"></i>베스판·바탕면</span>');
   items.push(`<span><i class="dot" style="background:${V135_MAT.center.color}"></i>센터</span>`);
   if (v137Store().tg.water) items.push('<span><i class="v137-arrow"></i>물 흐름</span>');
-  if (v137Store().tg.pools) items.push('<span><i style="background:#38bdf8"></i>예상 물고임 · 점선 경계</span>');
+  if (v137Store().tg.pools) items.push('<span><i style="background:#38bdf8"></i>물고임 · 깊이 등급(연할수록 얕음) · 점선 경계</span>');
   void m;
   return items.join('');
 }
@@ -23318,11 +23450,11 @@ function v1322Drawing(d,mode,opt={}){
     a.push(text(100,518,'성토 완료면 (계산)',19,'font-weight="bold"'),line(100,535,720,535,'#805b38',3),text(45,598,'층 두께는 등록값 · 구역별 골재량은 기존 ⑦/골재 설정 참조 · 그림은 두께 비례 아님',15),text(45,628,'없는 자재층은 미입력으로 표시하고 설계 두께를 임의 생성하지 않습니다.',15));
   }else if(mode==='drainage'){
     const N=40,H=Array.from({length:N+1},(_,j)=>Array.from({length:N+1},(_,i)=>d.height(i/N,j/N)));if(H.flat().some(z=>!Number.isFinite(z)))throw Error('배수 분석에 필요한 설계면이 없습니다.');
-    const risk=v1324Risk(H),sc=Math.min(810/g.L,440/g.W),w=g.L*sc,h=g.W*sc,x0=80,y0=190,X=x=>x0+x*w,Y=y=>y0+(1-y)*h;
+    const risk=v1324Risk(H,g.L,g.W),sc=Math.min(810/g.L,440/g.W),w=g.L*sc,h=g.W*sc,x0=80,y0=190,X=x=>x0+x*w,Y=y=>y0+(1-y)*h;
     a.push(text(42,160,'계산 설계면 기준 · 개방 경계 가정 · 실제 강우/배수 용량은 별도 검토',16),'<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#f5f8f8" stroke="#34515f" stroke-width="2"/>');
     for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){if(i%5||j%5||i===0||i===N||j===0||j===N)continue;const dx=(H[j][i-1]-H[j][i+1])/g.L,dy=(H[j-1][i]-H[j+1][i])/g.W,z=Math.hypot(dx,dy);if(z<1e-8)continue;const x=X(i/N),y=Y(j/N),u=dx/z,v=-dy/z; a.push(line(x,y,x+19*u,y+19*v,'#287f9a',1.5),line(x+19*u,y+19*v,x+12*u+4*v,y+12*v-4*u,'#287f9a',1.5),line(x+19*u,y+19*v,x+12*u-4*v,y+12*v+4*u,'#287f9a',1.5));}
     risk.basins.forEach((p,i)=>{for(const [u,v] of p.edges)a.push(line(X(u[0]/N),Y(u[1]/N),X(v[0]/N),Y(v[1]/N),'#1684ad',2,'stroke-dasharray="4 3"'));const x=X((p.point%risk.nx)/N),y=Y(Math.floor(p.point/risk.nx)/N);a.push(text(x,y,'P'+(i+1),14,'font-weight="bold" paint-order="stroke" stroke="white" stroke-width="3"'));});
-    a.push(text(920,204,'물고임 추정 '+risk.basins.length+'곳',16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.nodes.length*g.L*g.W/N**2,1)+'㎡',12)));
+    a.push(text(920,204,'물고임 추정 '+risk.count+'곳'+(risk.count?' · 최대 '+F(risk.maxDepth,1)+'cm':' (배수 양호)'),16,'font-weight="bold"'));risk.basins.slice(0,14).forEach((p,i)=>a.push(text(920,232+i*25,'P'+(i+1)+' '+F(p.depth,1)+'cm / '+F(p.area,1)+'㎡',12)));
     a.push(text(42,666,'점선: 예상 물고임 경계 · 화살표: 계산상 하향 방향 · 면적 및 깊이는 표본 기반 추정',15));
   }else{throw Error('지원하지 않는 도면입니다.');}
   a.push(line(18,690,1102,690),line(785,690,785,772),text(40,718,'계산 설계 높이: '+fmt(mn)+' ~ '+fmt(mx)+'전 (표본) | '+d.date,15),text(40,745,'시공 협의용 참고도 · 현장 실측·검토 후 사용 · 미적용 편집값 포함 가능',14),text(804,718,'도면번호 '+codes[mode]+'   |   V13.49',15,'font-weight="bold"'),text(804,744,'단위 m / cm · 축척 미지정',14),'</g>');
@@ -23446,41 +23578,128 @@ function v1324FillDesign(g,P,base){
   if(!rods.some(r=>Math.abs(r.delta)>1e-9))return base;
   return (x,y)=>{const h=base(x,y);if(h===null)return null;const near=rods.map(p=>({...p,d:((x-p.x)*(g.L||1))**2+((y-p.y)*(g.W||1))**2})).sort((a,b)=>a.d-b.d).slice(0,6);if(near[0]?.d<1e-10)return h+near[0].delta;let a=0,b=0;for(const p of near){const w=1/Math.max(1e-8,p.d);a+=p.delta*w;b+=w;}const edge=Math.min(x,1-x,y,1-y),nearestEdge=Math.min(...near.map(p=>Math.min(p.x,1-p.x,p.y,1-p.y)).filter(v=>v>0),1);return h+(b?a/b:0)*Math.min(1,edge/Math.max(1e-8,nearestEdge));};
 }
-/* Priority flood: edge is an open outlet; enclosed depressions have a positive spill depth.
-   Valleys are separate from ponding: opposing slopes into a channel may still drain. */
-function v1324Risk(H){
-  const ny=H.length,nx=H[0].length,n=nx*ny,at=k=>H[Math.floor(k/nx)][k%nx];
-  const adj=(k,diagonal=true)=>{const x=k%nx,y=Math.floor(k/nx),a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy||!diagonal&&dx&&dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<nx&&Y>=0&&Y<ny)a.push(Y*nx+X);}return a;};
-  const level=Array(n).fill(Infinity),queue=[],seen=new Uint8Array(n);
-  for(let k=0;k<n;k++){const x=k%nx,y=Math.floor(k/nx);if(x===0||y===0||x===nx-1||y===ny-1){level[k]=at(k);seen[k]=1;queue.push(k);}}
-  while(queue.length){queue.sort((a,b)=>level[b]-level[a]);const k=queue.pop();for(const q of adj(k)){if(seen[q])continue;seen[q]=1;level[q]=Math.max(at(q),level[k]);queue.push(q);}}
-  const pond=new Uint8Array(n);
-  for(let k=0;k<n;k++) if(level[k]-at(k)>=.1)pond[k]=1;
-  const visited=new Uint8Array(n),basins=[];
-  for(let k=0;k<n;k++){if(!pond[k]||visited[k])continue;
-    const nodes=[k];visited[k]=1;
-    for(let i=0;i<nodes.length;i++)for(const q of adj(nodes[i],false))if(pond[q]&&!visited[q]){visited[q]=1;nodes.push(q);}
-    const point=nodes.reduce((a,b)=>level[b]-at(b)>level[a]-at(a)?b:a);
-    const set=new Set(nodes),edges=[];
-    for(const q of nodes){const x=q%nx,y=Math.floor(q/nx);
-      for(const [dx,dy,A,B] of [[0,-1,[x-.5,y-.5],[x+.5,y-.5]],[1,0,[x+.5,y-.5],[x+.5,y+.5]],[0,1,[x+.5,y+.5],[x-.5,y+.5]],[-1,0,[x-.5,y+.5],[x-.5,y-.5]]])if(!set.has((y+dy)*nx+x+dx))edges.push([A,B]);}
-    basins.push({nodes,point,depth:level[point]-at(point),edges});
-  }
-  return {nx,ny,basins,valleys:[]};
+/* V13.71 물고임(저지대) 분석 — 배수로(네 변)를 배출구로 두고, 물이 실제로 빠지지 않고
+   고이는 곳을 최소 우선 큐(priority flood)로 계산한다. level = 그 지점에서 물이 넘칠 때의 수위,
+   level - 지면높이 = 고이는 깊이(전=cm).
+   · 예전에는 큐를 매번 정렬(전체 n=6,400회 정렬)해 느렸고, 임계값이 1mm라 곡면 보간의 미세한
+     요철까지 '물고임'으로 잡혀 평탄한 설계면에서도 9곳이 뜨는 등 결과를 믿기 어려웠다.
+   · 지금은 이진 힙으로 정확히 최소 수위부터 확장하고, 시공 허용오차보다 얕은 고임(3mm 미만)과
+     너무 좁은 고임(1.5㎡ 미만)은 버린다. 8방향으로 이어진 고임을 한 곳으로 묶는다. */
+const V1371_POND_MIN_DEPTH = 0.3;   /* 전(cm) — 3mm. 이보다 얕으면 요철·계산 오차로 본다 */
+const V1371_POND_MIN_AREA = 1.5;    /* ㎡ */
+const V1371_POND_TIER = [[0.3, 'shallow'], [1.0, 'mid'], [3.0, 'deep']];
+function v1371Tier(depth) {
+  let t = V1371_POND_TIER[0][1];
+  V1371_POND_TIER.forEach(([d, k]) => { if (depth >= d) t = k; });
+  return t;
 }
-let v1324RiskLast={grid:null,risk:null};
-function v1324RiskCached(grid){if(v1324RiskLast.grid!==grid)v1324RiskLast={grid,risk:v1324Risk(grid.Hm)};return v1324RiskLast.risk;}
-function v1324DrawRisk(ctx,r,surf,w,h,L,W){
-  ctx.save();ctx.textAlign='center';ctx.font='800 11px system-ui,-apple-system,sans-serif';
-  const project=(x,y)=>{x=Math.max(0,Math.min(r.nx-1,x));y=Math.max(0,Math.min(r.ny-1,y));const i=Math.min(r.nx-2,Math.floor(x)),j=Math.min(r.ny-2,Math.floor(y)),u=x-i,v=y-j;const p=surf[j][i],q=surf[j][i+1],s=surf[j+1][i],t=surf[j+1][i+1];return {x:(1-v)*(p.x+(q.x-p.x)*u)+v*(s.x+(t.x-s.x)*u),y:(1-v)*(p.y+(q.y-p.y)*u)+v*(s.y+(t.y-s.y)*u)};};
-  r.basins.forEach((g,idx)=>{
-    ctx.fillStyle='rgba(22,140,245,.24)';for(const k of g.nodes){const x=k%r.nx,y=Math.floor(k/r.nx);const q=[[x-.5,y-.5],[x+.5,y-.5],[x+.5,y+.5],[x-.5,y+.5]].map(p=>project(...p));ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();}
-    ctx.strokeStyle='#8ceaff';ctx.lineWidth=1.8;ctx.setLineDash([4,3]);ctx.beginPath();
-    // Join edges into continuous loops so dash phase does not reset per cell.
-    const left=g.edges.slice();while(left.length){let [a,b]=left.pop();let p=project(...a);ctx.moveTo(p.x,p.y);p=project(...b);ctx.lineTo(p.x,p.y);while(b[0]!==a[0]||b[1]!==a[1]){const n=left.findIndex(e=>e[0][0]===b[0]&&e[0][1]===b[1]);if(n<0)break;const edge=left.splice(n,1)[0];b=edge[1];p=project(...b);ctx.lineTo(p.x,p.y);}if(b[0]===a[0]&&b[1]===a[1])ctx.closePath();}ctx.stroke();ctx.setLineDash([]);
-    const p=project(g.point%r.nx,Math.floor(g.point/r.nx));ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle='#bdefff';ctx.fill();
-    const area=g.nodes.length*L*W/((r.nx-1)*(r.ny-1));const label='물고임 '+(idx+1)+' · '+F(g.depth,1)+'cm · 약 '+F(area,1)+'㎡';const tw=ctx.measureText(label).width+12;const X=v131Clamp(p.x,tw/2+3,w-tw/2-3),Y=v131Clamp(p.y-16,12,h-42);v137RoundRect(ctx,X-tw/2,Y-9,tw,18,5);ctx.fillStyle='#081e30';ctx.fill();ctx.strokeStyle='#79d9ff';ctx.stroke();ctx.fillStyle='#bdefff';ctx.fillText(label,X,Y);
-  });ctx.restore();
+function v1324Risk(H, L, W) {
+  const ny = H.length, nx = H[0].length, n = nx * ny, at = (k) => H[Math.floor(k / nx)][k % nx];
+  const gL = Number(L) > 0 ? Number(L) : nx - 1, gW = Number(W) > 0 ? Number(W) : ny - 1;
+  const cellArea = (gL * gW) / Math.max(1, (nx - 1) * (ny - 1));
+  const adj = (k, diagonal = true) => { const x = k % nx, y = Math.floor(k / nx), a = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy || !diagonal && dx && dy) continue; const X = x + dx, Y = y + dy; if (X >= 0 && X < nx && Y >= 0 && Y < ny) a.push(Y * nx + X); } return a; };
+  const level = new Float64Array(n).fill(Infinity), seen = new Uint8Array(n);
+  /* 이진 최소 힙 — (수위, 칸) */
+  const hk = new Int32Array(n + 1), hv = new Float64Array(n + 1);
+  let hn = 0;
+  const push = (k, lv) => {
+    let i = ++hn; hk[i] = k; hv[i] = lv;
+    while (i > 1) { const p = i >> 1; if (hv[p] <= hv[i]) break; const tk = hk[p], tv = hv[p]; hk[p] = hk[i]; hv[p] = hv[i]; hk[i] = tk; hv[i] = tv; i = p; }
+  };
+  const pop = () => {
+    const top = hk[1]; hn--;
+    if (hn > 0) {
+      hk[1] = hk[hn + 1]; hv[1] = hv[hn + 1];
+      let i = 1;
+      for (;;) { const l = i << 1, r = l + 1; let m = i;
+        if (l <= hn && hv[l] < hv[m]) m = l;
+        if (r <= hn && hv[r] < hv[m]) m = r;
+        if (m === i) break;
+        const tk = hk[m], tv = hv[m]; hk[m] = hk[i]; hv[m] = hv[i]; hk[i] = tk; hv[i] = tv; i = m; }
+    }
+    return top;
+  };
+  for (let k = 0; k < n; k++) { const x = k % nx, y = Math.floor(k / nx); if (x === 0 || y === 0 || x === nx - 1 || y === ny - 1) { level[k] = at(k); seen[k] = 1; push(k, level[k]); } }
+  while (hn > 0) {
+    const k = pop(), lv = level[k];
+    for (const q of adj(k)) {
+      if (seen[q]) continue;
+      seen[q] = 1;
+      level[q] = Math.max(at(q), lv);
+      push(q, level[q]);
+    }
+  }
+  const pond = new Uint8Array(n);
+  for (let k = 0; k < n; k++) if (level[k] - at(k) >= V1371_POND_MIN_DEPTH) pond[k] = 1;
+  const visited = new Uint8Array(n), basins = [];
+  for (let k = 0; k < n; k++) {
+    if (!pond[k] || visited[k]) continue;
+    const nodes = [k]; visited[k] = 1;
+    for (let i = 0; i < nodes.length; i++) for (const q of adj(nodes[i])) if (pond[q] && !visited[q]) { visited[q] = 1; nodes.push(q); }
+    const area = nodes.length * cellArea;
+    if (area < V1371_POND_MIN_AREA) continue;             /* 너무 좁은 고임은 버린다 */
+    let point = nodes[0], maxD = -Infinity, sum = 0;
+    for (const q of nodes) { const d = level[q] - at(q); sum += d; if (d > maxD) { maxD = d; point = q; } }
+    const set = new Set(nodes), edges = [];
+    for (const q of nodes) {
+      const x = q % nx, y = Math.floor(q / nx);
+      for (const [dx, dy, A, B] of [[0, -1, [x - .5, y - .5], [x + .5, y - .5]], [1, 0, [x + .5, y - .5], [x + .5, y + .5]], [0, 1, [x + .5, y + .5], [x - .5, y + .5]], [-1, 0, [x - .5, y + .5], [x - .5, y - .5]]]) if (!set.has((y + dy) * nx + x + dx)) edges.push([A, B]);
+    }
+    basins.push({ nodes, point, depth: maxD, meanDepth: sum / nodes.length, area, tier: v1371Tier(maxD), spill: level[point], edges });
+  }
+  basins.sort((a, b) => b.depth - a.depth);
+  const total = basins.reduce((a, b) => a + b.area, 0);
+  const maxDepth = basins.length ? basins[0].depth : 0;
+  return { nx, ny, basins, valleys: [], cellArea, totalArea: total, maxDepth, count: basins.length,
+    verdict: !basins.length ? 'good' : (maxDepth >= 1.0 ? 'warn' : 'minor') };
+}
+let v1324RiskLast = { grid: null, L: 0, W: 0, risk: null };
+function v1324RiskCached(grid, L, W) {
+  if (v1324RiskLast.grid !== grid || v1324RiskLast.L !== L || v1324RiskLast.W !== W) v1324RiskLast = { grid, L, W, risk: v1324Risk(grid.Hm, L, W) };
+  return v1324RiskLast.risk;
+}
+/* V13.71: 물고임 표시 — 깊이 등급별 색(얕음/보통/깊음)과 P번호·수심·면적.
+   곡면 뒤로 가려진 칸·라벨은 그리지 않는다(옆에서 봐도 물이 고인 자리가 앞면에만 보이게). */
+const V1371_TIER_STYLE = {
+  shallow: { fill: 'rgba(56,189,248,.28)', line: '#7dd3fc', chip: '#04141f' },
+  mid: { fill: 'rgba(37,99,235,.36)', line: '#38bdf8', chip: '#061a2c' },
+  deep: { fill: 'rgba(29,78,216,.48)', line: '#bfe6ff', chip: '#04122a' },
+};
+function v1324DrawRisk(ctx, r, surf, w, h, L, W, hidden, addLabel) {
+  if (!r || !r.basins) return;
+  const hide = typeof hidden === 'function' ? hidden : () => false;
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = '800 11px system-ui,-apple-system,sans-serif';
+  const project = (x, y) => { x = Math.max(0, Math.min(r.nx - 1, x)); y = Math.max(0, Math.min(r.ny - 1, y)); const i = Math.min(r.nx - 2, Math.floor(x)), j = Math.min(r.ny - 2, Math.floor(y)), u = x - i, v = y - j; const p = surf[j][i], q = surf[j][i + 1], s = surf[j + 1][i], t = surf[j + 1][i + 1]; return { x: (1 - v) * (p.x + (q.x - p.x) * u) + v * (s.x + (t.x - s.x) * u), y: (1 - v) * (p.y + (q.y - p.y) * u) + v * (s.y + (t.y - s.y) * u), d: (1 - v) * (p.d + (q.d - p.d) * u) + v * (s.d + (t.d - s.d) * u) }; };
+  r.basins.forEach((g, idx) => {
+    const st = V1371_TIER_STYLE[g.tier] || V1371_TIER_STYLE.mid;
+    ctx.fillStyle = st.fill;
+    for (const k of g.nodes) {
+      const x = k % r.nx, y = Math.floor(k / r.nx);
+      const c0 = project(x, y), c1 = project(x + .5, y + .5);
+      if (hide(c0.x, c0.y, c0.d) && hide(c1.x, c1.y, c1.d)) continue;   /* 완전히 가려진 칸 */
+      const q = [[x - .5, y - .5], [x + .5, y - .5], [x + .5, y + .5], [x - .5, y + .5]].map(p => project(...p));
+      ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = st.line; ctx.lineWidth = g.tier === 'deep' ? 2.2 : 1.7; ctx.setLineDash([4, 3]); ctx.beginPath();
+    const left = g.edges.slice();
+    while (left.length) { let [a, b] = left.pop(); let p = project(...a); ctx.moveTo(p.x, p.y); p = project(...b); ctx.lineTo(p.x, p.y); while (b[0] !== a[0] || b[1] !== a[1]) { const nn = left.findIndex(e => e[0][0] === b[0] && e[0][1] === b[1]); if (nn < 0) break; const edge = left.splice(nn, 1)[0]; b = edge[1]; p = project(...b); ctx.lineTo(p.x, p.y); } if (b[0] === a[0] && b[1] === a[1]) ctx.closePath(); }
+    ctx.stroke(); ctx.setLineDash([]);
+    const p = project(g.point % r.nx, Math.floor(g.point / r.nx));
+    if (hide(p.x, p.y, p.d)) return;                     /* 가려진 곳의 점·라벨은 생략 */
+    ctx.beginPath(); ctx.arc(p.x, p.y, 3.4, 0, Math.PI * 2); ctx.fillStyle = '#eaf9ff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2); ctx.strokeStyle = st.line; ctx.lineWidth = 1.1; ctx.stroke();
+    const label = 'P' + (idx + 1) + ' · ' + F(g.depth, 1) + 'cm · ' + F(g.area, 1) + '㎡';
+    if (typeof addLabel === 'function') {          /* V13.71: 라벨 겹침 방지에 함께 배치 */
+      addLabel(label, p.x, p.y - 16, g.tier === 'deep' ? '#e6f2ff' : (g.tier === 'mid' ? '#cfe6ff' : '#bfe6ff'), 10.5, true);
+      return;
+    }
+    const tw = ctx.measureText(label).width + 12;
+    const X = v131Clamp(p.x, tw / 2 + 3, w - tw / 2 - 3), Y = v131Clamp(p.y - 16, 12, h - 42);
+    v137RoundRect(ctx, X - tw / 2, Y - 9, tw, 18, 5);
+    ctx.fillStyle = st.chip; ctx.fill(); ctx.strokeStyle = st.line; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#e6f7ff'; ctx.fillText(label, X, Y);
+  });
+  ctx.restore();
 }
 
 /* ===================== V13.28 석분·골재 물량 계산 근본 수정 =====================
@@ -27454,7 +27673,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.70',
+  version: '13.71',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27462,7 +27681,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.70',
+  version: '13.71',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27576,7 +27795,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.70',
+  version: '13.71',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -28374,7 +28593,7 @@ if (!v1369Inited) {
 
 /* ---------------------------------------------------------- 검증용 API */
 window.__FM1369 = {
-  version: '13.70',
+  version: '13.71',
   calc: function () { try { return v1369Calc(); } catch (e) { return null; } },
   sel: function () { try { return v1369SelectedRods().map((p) => p.id); } catch (e) { return []; } },
   count: function () { try { return v1369SelectedRods().length; } catch (e) { return 0; } },
@@ -28422,7 +28641,7 @@ window.__FM1369 = {
   geom: function () { try { const G = v1369Geom(); if (!G) return null; return { L: G.L, W: G.W, nx: G.nx, ny: G.ny, dx: G.dx, dy: G.dy, area: G.area, cell: G.cell, strip: G.strip }; } catch (e) { return null; } },
   mode: function (m) { v1369.mode = m === 'del' ? 'del' : 'add'; try { v1369PaintVisual(); } catch (e) { /* ignore */ } return v1369.mode; },
 };
-try { if (window.__FM1361A) window.__FM1361A.version = '13.70'; } catch (e) { /* ignore */ }
+try { if (window.__FM1361A) window.__FM1361A.version = '13.71'; } catch (e) { /* ignore */ }
 
 
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
@@ -28442,7 +28661,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.70'; } catch (e) { /*
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.70';
+  const VERSION = '13.71';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -31514,22 +31733,53 @@ function workExclusion(iso) {
   return x && typeof x === 'object' ? x : null;
 }
 
+/* V13.71: 일지 기본값(1.0일)과 같은 수동 기록은 '수동'이 아니라 '일지'로 본다.
+   원인 — V13.8부터 판별 순서가 '수동 기록 → 일지'였기 때문에, 근무일수 시트에서 종일 1.0일로
+   한 번 저장해 둔 날(값을 실제로 바꾸지 않은 날)이 계속 수동으로 잡혔다. 일지가 있는 날인데도
+   정산이 '일지 2일 · 수동 9일'로 어긋난 이유다. 이제는 일지가 있고 값이 일지 기본값 그대로면
+   일지 연동으로 세고(메모·연결 현장은 그대로 유지), 0.5일·직접 입력·휴무처럼 사용자가 실제로
+   값을 바꾼 날만 수동으로 센다. 근무일수 합계 자체는 예전과 똑같다(분류만 바로잡는다). */
+const WORK_LOG_DEFAULT_DAYS = 1;
+function workManualIsLogDefault(rec) {
+  return !!(rec && rec.manual && !rec.off && Math.abs((Number(rec.days) || 0) - WORK_LOG_DEFAULT_DAYS) < 1e-9);
+}
 /* future = 아직 도래하지 않은 날(예정 근무). 달력과 정산에서 실제/예정을 나눈다. */
 function workEntry(iso) {
   const rec = State.workDays[iso];
   const logs = logsOnDate(iso);   /* V13.50: 일지 날짜 비교를 한 곳으로 */
   const future = isFutureDate(iso);
+  const excluded = !!(logs.length && workExclusion(iso));
+  const autoOn = State.workSettings.auto !== false;
   if (rec && rec.manual) {
+    /* V13.71: 일지가 있는 날 + 자동 연동 켜짐 + 값이 일지 기본값 그대로 → 일지 연동 */
+    if (logs.length && !excluded && autoOn && workManualIsLogDefault(rec)) {
+      return { iso, days: WORK_LOG_DEFAULT_DAYS, off: false, future, plan: future, source: 'log', excluded: false, logs,
+        siteId: rec.siteId || logs[0].siteId || '', memo: rec.memo || '', manualSame: true };
+    }
     const off = !!rec.off;
     return { iso, days: off ? 0 : (Number(rec.days) || 0), off, future, plan: future && !off, source: 'manual', excluded: false, logs, siteId: rec.siteId || (logs[0] && logs[0].siteId) || '', memo: rec.memo || '' };
   }
-  if (logs.length && workExclusion(iso)) {
+  if (excluded) {
     return { iso, days: 0, off: false, future, plan: false, source: 'excluded', excluded: true, logs, siteId: '', memo: '' };
   }
-  if (State.workSettings.auto !== false && logs.length) {
-    return { iso, days: 1, off: false, future, plan: future, source: 'log', excluded: false, logs, siteId: logs[0].siteId || '', memo: '' };
+  if (autoOn && logs.length) {
+    return { iso, days: WORK_LOG_DEFAULT_DAYS, off: false, future, plan: future, source: 'log', excluded: false, logs, siteId: logs[0].siteId || '', memo: '' };
   }
   return { iso, days: 0, off: false, future, plan: false, source: 'none', excluded: false, logs, siteId: '', memo: '' };
+}
+/* V13.71: 정산 화면 안내용 — 일지 기본값과 같아서 일지로 계산하는 수동 기록 수 */
+function workLogDefaultManualCount() {
+  const today = kstToday();
+  const y = State.work.y || Number(today.slice(0, 4));
+  const m = State.work.m || Number(today.slice(5, 7));
+  const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let cnt = 0;
+  for (let d = 1; d <= n; d++) {
+    const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+    const e = workEntry(iso);
+    if (e.manualSame) cnt++;
+  }
+  return cnt;
 }
 
 function workMonthStats() {
@@ -31567,6 +31817,7 @@ function workMonthStats() {
     autoActual: round2(autoActual), autoPlanned: round2(autoPlanned),
     manualActual: round2(manualActual), manualPlanned: round2(manualPlanned),
     workDates, actualWorkDates, plannedWorkDates, excludedDates,
+    sameManual: workLogDefaultManualCount(),   /* V13.71: 일지 기본값과 같은 값의 수동 기록 */
   };
 }
 
@@ -31655,6 +31906,7 @@ function renderWorkSummary() {
     <div class="wd-sum-row"><span>총 근무일수</span><b><span id="wdSumDays">${fmtDays(s.days)}</span>일 <small class="muted">(실제 ${fmtDays(s.actualDays)}일 · 예정 ${fmtDays(s.plannedDays)}일)</small></b></div>
     <div class="wd-sum-row"><span>실제 작업일수</span><b><span id="wdSumActualDates">${s.actualWorkDates}</span>일 <small class="muted">(예정 ${s.plannedWorkDates}일)</small></b></div>
     <div class="wd-sum-row"><span>자동 연동 / 수동</span><b>일지 <span id="wdSumAuto">${fmtDays(s.auto)}</span>일 · 수동 <span id="wdSumManual">${fmtDays(s.manual)}</span>일</b></div>
+    ${s.sameManual ? `<p class="muted wd-same-note" id="wdSameNote">일지가 있는 날 중 <b>${s.sameManual}일</b>은 수동 기록 값이 일지 기본값(1.0일)과 같아 <b>일지</b>로 계산했습니다. 반일·직접 입력처럼 값을 바꾼 날만 수동입니다.</p>` : ''}
     <div class="wd-sum-row"><span>일당</span><b>${now.daily ? fmtWon(now.daily) : '<span class="muted">설정에서 입력</span>'}</b></div>
     ${block(now, '현재 정산금액', `오늘까지 실제 ${fmtDays(s.actualDays)}일 기준`, { gross: 'wdGrossNow', ded: 'wdDeductNow', net: 'wdNetNow' })}
     ${block(all, '예상 정산금액', `실제+예정 ${fmtDays(s.days)}일 기준`, { gross: 'wdGrossAll', ded: 'wdDeductAll', net: 'wdNetAll', totalLabel: '예상 실수령액' })}
@@ -31693,10 +31945,12 @@ function openWorkDaySheet(iso) {
   const logNote = dayLogs.length
     ? `작업일지 ${dayLogs.length}건 (${esc(logNames.join(', '))})${eff.source === 'log' ? ' · 자동 연동 1.0일' : ''}`
     : '이 날짜에는 작업일지가 없습니다.';
+  /* V13.71: 값이 일지 기본값 그대로면 '수동 우선'이 아니라 일지 연동으로 계산된다 */
+  const sameAsLog = !!eff.manualSame;
   openSheet({
     title: `${dateLong(iso)} 근무`,
     body: `
-      <div class="note" style="margin-bottom:10px">${logNote}${manual ? '<br><b>수동 설정이 우선 적용 중입니다.</b>' : ''}${plan ? '<br><b>아직 도래하지 않은 날짜 — 예정 근무로 계산합니다.</b>' : ''}</div>
+      <div class="note" style="margin-bottom:10px">${logNote}${sameAsLog ? '<br><b>일지 기본값(1.0일)과 같은 값이라 일지 연동으로 계산합니다.</b>' : manual ? '<br><b>수동 설정이 우선 적용 중입니다.</b>' : ''}${plan ? '<br><b>아직 도래하지 않은 날짜 — 예정 근무로 계산합니다.</b>' : ''}</div>
       ${eff.excluded ? '<div class="note wd-excl-note" id="wdExclNote">자동 연동에서 <b>제외</b>된 날짜입니다. 근무일수에 잡히지 않으며, 작업일지·현장 데이터는 그대로 남아 있습니다.</div>' : ''}
       <div class="wd-seg" id="wdSeg">
         <button type="button" data-wdmode="full" class="${mode === 'full' ? 'on' : ''}">종일 1.0일</button>
@@ -32170,7 +32424,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.70</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.71</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -32211,7 +32465,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.70</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.71</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -35392,6 +35646,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.71', d: '2026-12-17', t: '근무일수 일지 연동 판별 · ⑧ 입체면도 낮은 각도 완전 불투명(뒤쪽 선 가림·곡률 명암) · 물고임 정밀 분석 · 상단 헤더 겹침',
+      li: ['**근무일수 — 일지가 있는 날은 일지로 셉니다** — 일지가 있는데도 `일지 2일 · 수동 9일`로 나오던 문제를 고쳤습니다. 근무일수 시트에서 종일 1.0일로 저장해 둔 기록(값을 실제로 바꾸지 않은 날)이 수동으로 잡히던 판별 순서를 바로잡아, **일지가 있고 값이 1.0일 그대로면 일지 연동**으로 계산합니다. 반일(0.5일)·직접 입력·휴무처럼 값을 바꾼 날만 수동입니다',
+        '**⑧ 입체면도 — 옆에서 낮게 봐도 완전 불투명** — 곡면 위에 덧그리던 등고선·철근·배수로·물길·기준선이 깊이 검사 없이 그려져 뒤쪽 선이 앞면 위로 비치던 문제를 없앴습니다. 이제 곡면 뒤로 가려진 선·점·라벨은 그리지 않아 면이 100% 솔리드로 보이고, 상하 각도가 낮을수록 경사 명암을 키워 둥근 곡률과 요철이 옆에서도 드러납니다',
+        '**⑧ 물고임 — 실제로 고이는 곳만 계산** — 배수로 변을 배출구로 두고 물이 빠지는 수위를 최소 우선 큐로 계산합니다(예전에는 매번 전체 정렬로 느렸고 1mm 임계값 때문에 평탄한 면에서도 9곳이 잡혔습니다). 3mm보다 얕거나 1.5㎡보다 좁은 고임은 버리고, **깊이 등급별 색(얕음/보통/깊음)**, `P1 · 2.1cm · 35㎡` 표시, `물고임 N곳 · 최대 수심 · 고임 면적 · 배수 양호/주의` 요약을 보여 줍니다',
+        '**상단 헤더 겹침 수정** — 홈·계산기의 고정 헤더가 반투명이라 아래 카드가 비쳐 글자가 뭉개지던 문제를 고쳤습니다(헤더·탭 바 100% 불투명). 대표 모드 배지와 제목이 겹치지 않게 정리했습니다'] },
     { v: 'V13.70', d: '2026-12-16', t: '배수로 일직선·둥근 석분 면(근본 설계면) · ⑧ 입체면도 완전 불투명 · 대표 모드 수입·지출 항목 펼쳐보기(지우기·추가·복원)',
       li: ['**배수로 변 일직선 · 둥근 석분 면(근본 설계면 수정)** — 실측 덴바가 없는 배수로 변은 모서리~변 중앙~모서리 전 구간이 **0전(사이드 기준) 일직선**이 되고, 안쪽 석분 면은 4변에서 센터까지 중간 울렁임 없이 매끄러운 둥근 돔으로 내려가도록 설계면 보간을 바로잡았습니다(④·⑧ 입체면도·4면 종단도·전체도면 PDF 모두 같은 설계면). 철근 수동 보정·④ 중간점 보정·배수판 실측값은 그대로 존중합니다',
         '**⑧ 입체면도 완전 불투명** — 옆에서 낮은 각도로 봤을 때 면이 반투명해 뒤쪽 격자·선이 비쳐 보이던 문제(겹치는 면 z-파이팅·알파 합성)를 없애 100% 불투명 솔리드로 그립니다',
@@ -35813,7 +36072,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.70</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.71</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -39811,7 +40070,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.70';
+  const VERSION = '13.71';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -41707,7 +41966,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.70';
+  const VERSION = '13.71';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -42848,7 +43107,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.70';
+  const VERSION = '13.71';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -43275,7 +43534,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.70</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.71</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -43778,7 +44037,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.70';
+  const VERSION = '13.71';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
