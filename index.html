@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.67</title>
+<title>운동장 종합관리 V13.68</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2917,6 +2917,59 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 @media(max-width:360px){
   .v1367-ov-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .v1367-ov-kpis button:nth-child(3){grid-column:1 / -1}
+}
+/* ---------- V13.68 대표 모드 수입·지출·회사 재무제표 분리 (#17785) ---------- */
+.v1368-sheet{display:block;min-width:0}
+.v1368-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.v1368-hd b{font-size:15px;font-weight:850;letter-spacing:-.01em;color:var(--ink)}
+.v1368-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 9px}
+.v1368-sum>div{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;min-width:0}
+.v1368-sum small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.v1368-sum b{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+.v1368-sum b.in{color:var(--green)}
+.v1368-sum b.out{color:var(--danger,var(--red))}
+.v1368-sum em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.v1368-acts{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 9px}
+.v1368-acts .btn{flex:1 1 140px}
+.v1368-sec{margin:12px 0 0;min-width:0}
+.v1368-sec>h4{margin:0 0 5px;font-size:12.5px;font-weight:850;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:var(--ink)}
+.v1368-sec>h4 small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.v1368-tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.v1368-tbl th,.v1368-tbl td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+.v1368-tbl th{font-size:10.5px;color:var(--muted);font-weight:700}
+.v1368-tbl td.r,.v1368-tbl th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v1368-tbl td.nm{font-weight:750;color:var(--ink);line-height:1.25}
+.v1368-tbl tr.sum td{font-weight:850;border-top:1.5px solid var(--border-strong,var(--border));border-bottom:0;color:var(--ink)}
+.v1368-tbl tr.zero td{color:var(--muted)}
+.v1368-tbl td .pct{display:block;font-size:9.5px;color:var(--muted);line-height:1.1;font-variant-numeric:tabular-nums}
+.v1368-bar{display:block;height:6px;border-radius:999px;background:var(--input);overflow:hidden;margin-top:2px}
+.v1368-bar i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.v1368-bar.out i{background:var(--danger,var(--red))}
+.v1368-tbl td.neg,.v1368-tbl td .neg{color:var(--danger,var(--red))}
+.v1368-pnl th{width:84px;font-size:11px;color:var(--muted);font-weight:750;padding:6px 4px;white-space:nowrap}
+.v1368-pnl td.val{font-weight:800;font-size:12.5px;width:104px}
+.v1368-pnl tr.net td.val{font-size:14.5px;font-weight:900}
+.v1368-pnl td.in{color:var(--green)}
+.v1368-pnl td.out,.v1368-pnl td.neg{color:var(--danger,var(--red))}
+.v1368-pnl td.sub{font-size:10px;color:var(--muted);text-align:right;white-space:normal;line-height:1.35}
+.v1368-ph{font-size:12.5px;font-weight:800;margin:12px 0 5px;color:#111}
+.v1368-ptable{width:100%;border-collapse:collapse;font-size:11.5px;margin:0 0 8px}
+.v1368-ptable th,.v1368-ptable td{border:1px solid #aaa;padding:5px 6px;text-align:left}
+.v1368-ptable th{background:#f2f4f3;font-weight:700}
+.v1368-ptable td.r,.v1368-ptable th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v1368-ptable tr.sum td{font-weight:800;background:#fafafa}
+@media(max-width:430px){
+  .v1368-sum b{font-size:13px}
+  .v1368-tbl{font-size:11px}
+  .v1368-tbl th,.v1368-tbl td{padding:4px 3px}
+  .v1368-pnl td.val{width:92px;font-size:11.5px}
+  .v1368-pnl tr.net td.val{font-size:13px}
+  .v1368-pnl th{width:74px;font-size:10.5px}
+}
+@media print{
+  .v1368-ptable{font-size:10.5pt}
+  .v1368-ptable th,.v1368-ptable td{padding:5px 6px}
+  .v1368-ph{font-size:12pt}
 }
 #app.calc .v1362-plsrc{margin:4px 0 0;font-size:10px;font-weight:750;color:var(--muted)}
 #app.calc .v1362-mpresets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 0}
@@ -9115,7 +9168,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.67</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.68</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -27266,7 +27319,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.67',
+  version: '13.68',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27274,7 +27327,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.67',
+  version: '13.68',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27388,7 +27441,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.67',
+  version: '13.68',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -27426,7 +27479,7 @@ window.__FM1367 = {
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.67';
+  const VERSION = '13.68';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -31154,7 +31207,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.67</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.68</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -31195,7 +31248,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.67</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.68</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -34376,6 +34429,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.68', d: '2026-12-16', t: '대표 모드 수입·지출·재무제표 분리 — 📈 수입 관리 · 🧾 지출 관리 · 📊 회사 재무제표 · 요약 카드 연결',
+      li: ['대표 모드의 **💰 회사 재무 관리표** 하나를 **📈 수입 관리 · 🧾 지출 관리 · 📊 회사 재무제표** 세 메뉴로 나눴습니다 — 기존에 저장한 거래 데이터는 그대로 쓰고, 세 화면과 **업체·거래처 대장**이 같은 데이터로 자동 연동됩니다',
+        '**📈 수입 관리** — 수입 거래만 모아 월/전체로 보고, **총 수입·수금 완료·미수금** 요약, **[+ 수입 등록]**은 수입 항목(계약금·선금, 중도금·기성금, 잔금, 추가공사비 등)이 기본 선택되며 CSV로 내보냅니다',
+        '**🧾 지출 관리** — 지출 거래만 모아 월/전체로 보고, **총 지출·지급 완료·미지급금** 요약, **[+ 지출 등록]**은 지출 13종 항목(자재비·장비대·운반비·인건비·외주비·식대·숙박비 등)이 기본 선택되며 CSV로 내보냅니다',
+        '**📊 회사 재무제표** — 월/전체 **손익 요약표**(총 매출 − 총 지출 = 순이익, 수금률·미수금·미지급금), **수입·지출 항목별 집계표(비중 바)**, **현장별·거래처별 손익**, 재무제표 CSV·인쇄 미리보기를 제공합니다',
+        '대표 화면 요약 카드 3칸은 각각 **견적서 관리 / 회사 재무제표 / 수입 관리**로 바로 열립니다'] },
     { v: 'V13.67', d: '2026-12-16', t: '④ 미세조정 미리보기 상단 고정 · [↩ 이전으로] 되돌리기 · 👔 대표 모드 메인 화면 전환 · 직원 계정 대표 모드 차단 · 좌우 스와이프',
       li: ['④ 구배·센터에서 아래 단면도나 미세조정 입력칸까지 스크롤해 내려도 **[④ 미세조정 적용]** 바와 **미적용 미리보기(현재 ○대 → ○대 · ±○대 · ±○.○루베)** 가 화면 상단에 고정되어 늘 보입니다 — 계산기 헤더·탭 바 바로 아래에 붙어 따라옵니다',
         '**짧은쪽 미세조정**·**긴쪽 미세조정** 입력 박스 안에도 같은 미리보기 줄을 넣었습니다 — 숫자를 바꾸면 그 자리에서 바로 갱신됩니다',
@@ -34778,7 +34837,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.67</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.68</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38776,7 +38835,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.67';
+  const VERSION = '13.68';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -40672,7 +40731,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.67';
+  const VERSION = '13.68';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -41187,7 +41246,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.67';
+var V1361_VER = '13.68';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41813,7 +41872,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.67';
+  const VERSION = '13.68';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -42240,7 +42299,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.67</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.68</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -42743,7 +42802,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.67';
+  const VERSION = '13.68';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
@@ -44559,6 +44618,10 @@ const FM1364 = (() => {
   /* ---------------------------------------------------------------- 재무 · 거래 */
   let finMonth = thisMonth();
   let finAll = false;
+  /* V13.68 대표 모드 수입·지출·재무제표 분리 — 각 화면의 기간(월/전체) 상태 */
+  let incMonth = thisMonth(), incAll = false;
+  let expMonth = thisMonth(), expAll = false;
+  let stmtMonth = thisMonth(), stmtAll = false;
   function finRows() {
     const rows = (db.finance || []).slice();
     return (finAll ? rows : rows.filter((r) => monthOf(r.date) === finMonth)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -44623,12 +44686,371 @@ const FM1364 = (() => {
       if (act === 'csv') { exportCSV('finance'); return; }
     });
   }
-  function openFinanceForm(id) {
+  /* ================================================================ V13.68 대표 모드 수입 · 지출 · 회사 재무제표 분리 (#17785)
+     · 기존 db.finance 거래 데이터를 그대로 쓰고, 같은 데이터를 수입 관리·지출 관리·재무제표·업체·거래처 대장이 함께 본다. */
+  function finKindRows(kind, month, all) {
+    const isOut = kind === 'out';
+    const rows = (db.finance || []).filter((r) => (r.kind === 'out') === isOut);
+    return (all ? rows : rows.filter((r) => monthOf(r.date) === month)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+  function finRowHTML(r) {
+    return `<tr data-v1368-row="${r.kind === 'out' ? 'out' : 'in'}" data-id="${es(r.id)}">
+      <td>${es(dateShort(r.date))}</td>
+      <td><span class="v1364-badge ${r.kind === 'out' ? 'out' : 'in'}">${r.kind === 'out' ? '지출' : '수입'}</span><br><small>${es(r.category || '—')}</small></td>
+      <td>${es(r.client || '—')}${r.siteName || r.siteId ? '<br><small>' + es(r.siteName || siteNameOf(r.siteId)) + '</small>' : ''}</td>
+      <td class="r">${won(r.amount)}<br>${r.status === 'due' ? '<span class="v1364-badge wait">' + (r.kind === 'out' ? '미지급' : '미수') + '</span>' : '<span class="v1364-badge ok">완료</span>'}</td>
+      <td class="r"><button class="v1364-editbtn" type="button" data-v1368-fin="edit" data-id="${es(r.id)}" aria-label="거래 수정">✏️</button></td>
+    </tr>`;
+  }
+  function finKindHTML(kind) {
+    const isOut = kind === 'out';
+    const month = isOut ? expMonth : incMonth;
+    const all = isOut ? expAll : incAll;
+    const k = isOut ? 'out' : 'in';
+    const rows = finKindRows(k, month, all);
+    const s = financeSummary(rows);
+    const total = isOut ? s.out : s.inc;
+    const due = isOut ? s.dueOut : s.dueIn;
+    const paid = total - due;
+    const paidN = rows.filter((r) => r.status !== 'due').length;
+    const dueN = rows.filter((r) => r.status === 'due').length;
+    return `<div class="v1368-sheet" data-v1368-sheet="${k}">
+      <div class="v1368-hd"><b>${isOut ? '🧾 지출 관리' : '📈 수입 관리'}</b><span class="v1364-count">${all ? '전체 기간' : es(month)} · ${rows.length}건</span></div>
+      <p class="v1364-note">${isOut ? '지출 거래만 모아 봅니다. 수입은 📈 수입 관리에서 따로 관리합니다.' : '수입 거래만 모아 봅니다. 지출은 🧾 지출 관리에서 따로 관리합니다.'} 항목·거래처·현장은 <b>업체·거래처 대장</b>과 같은 데이터로 자동 집계됩니다.</p>
+      <div class="v1364-filters">
+        <input class="input" type="month" id="${isOut ? 'v1368ExpMonth' : 'v1368IncMonth'}" value="${es(month)}"${all ? ' disabled' : ''} data-v1368-month="${k}" aria-label="${isOut ? '지출' : '수입'} 월 선택">
+        <button class="btn sm${all ? ' on' : ''}" type="button" data-v1368-fin="all" data-kind="${k}">전체</button>
+      </div>
+      <div class="v1368-sum">
+        <div data-v1368-sum="total"><small>${isOut ? '총 지출' : '총 수입'}</small><b class="${isOut ? 'out' : 'in'}" data-amt="${total}">${won(total)}</b><em>${rows.length}건</em></div>
+        <div data-v1368-sum="paid"><small>${isOut ? '지급 완료' : '수금 완료'}</small><b data-amt="${paid}">${won(paid)}</b><em>${paidN}건 완료</em></div>
+        <div data-v1368-sum="due"><small>${isOut ? '미지급금' : '미수금'}</small><b data-amt="${due}">${won(due)}</b><em>${dueN}건 ${isOut ? '미지급' : '미수'}</em></div>
+      </div>
+      <div class="v1364-row2" style="margin:0 0 10px">
+        <button class="btn primary" type="button" data-v1368-fin="new" data-kind="${k}">${isOut ? '+ 지출 등록' : '+ 수입 등록'}</button>
+        <button class="btn" type="button" data-v1368-fin="csv" data-kind="${k}">CSV 내보내기</button>
+      </div>
+      ${rows.length ? `<div class="v1364-tablewrap"><table class="v1364-table v1364-fintable" data-v1368-list="${k}">
+        <thead><tr><th>날짜</th><th>구분·항목</th><th>거래처·현장</th><th class="r">금액</th><th></th></tr></thead>
+        <tbody>${rows.map(finRowHTML).join('')}</tbody>
+      </table></div>` : `<p class="v1364-empty" data-v1368-empty="${k}">이 기간에 등록된 ${isOut ? '지출' : '수입'}이 없습니다.</p>`}
+    </div>`;
+  }
+  function incomeHTML() { return finKindHTML('in'); }
+  function expenseHTML() { return finKindHTML('out'); }
+  function openIncome() {
+    sheet({ title: '📈 수입 관리', key: 'income', wide: true, body: incomeHTML(), actions: [{ label: '닫기', kind: 'ghost' }], onMount: bindFinKind });
+  }
+  function openExpense() {
+    sheet({ title: '🧾 지출 관리', key: 'expense', wide: true, body: expenseHTML(), actions: [{ label: '닫기', kind: 'ghost' }], onMount: bindFinKind });
+  }
+  function bindFinKind(en) {
+    const el = en.el;
+    if (el.dataset.v1368FinBound) return;
+    el.dataset.v1368FinBound = '1';
+    const kOf = (b) => (b && b.dataset && b.dataset.kind === 'out' ? 'out' : 'in');
+    el.addEventListener('change', (e) => {
+      const mk = e.target && e.target.dataset ? e.target.dataset.v1368Month : '';
+      if (mk !== 'in' && mk !== 'out') return;
+      const mv = e.target.value || thisMonth();
+      if (mk === 'out') { expMonth = mv; expAll = false; } else { incMonth = mv; incAll = false; }
+      en.set(mk === 'out' ? expenseHTML() : incomeHTML());
+    });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v1368-fin]');
+      if (!b) return;
+      const act = b.dataset.v1368Fin;
+      const k = kOf(b);
+      if (act === 'all') {
+        if (k === 'out') expAll = !expAll; else incAll = !incAll;
+        en.set(k === 'out' ? expenseHTML() : incomeHTML());
+        return;
+      }
+      if (act === 'new') { openFinanceForm('', { kind: k }); return; }
+      if (act === 'edit') { openFinanceForm(b.dataset.id); return; }
+      if (act === 'csv') { exportFinKindCSV(k); return; }
+    });
+  }
+  function refreshFinSheets() {
+    stack.forEach((x) => {
+      try {
+        if (x.key === 'income') x.set(incomeHTML());
+        else if (x.key === 'expense') x.set(expenseHTML());
+        else if (x.key === 'statement') x.set(statementHTML());
+        else if (x.key === 'finance') x.set(financeHTML());
+      } catch (e) { /* ignore */ }
+    });
+  }
+  function finAggCats(rows, cats) {
+    const m = new Map();
+    rows.forEach((r) => {
+      const c = String(r.category || '').trim() || '기타';
+      const e = m.get(c) || { name: c, amount: 0, count: 0 };
+      e.amount += n0(r.amount); e.count++; m.set(c, e);
+    });
+    const out = (cats || []).map((c) => m.get(c) || { name: c, amount: 0, count: 0 });
+    (cats || []).forEach((c) => m.delete(c));
+    Array.from(m.values()).sort((a, b) => b.amount - a.amount || String(a.name).localeCompare(String(b.name))).forEach((e) => out.push(e));
+    return out;
+  }
+  function finAggGroups(rows, keyFn) {
+    const m = new Map();
+    rows.forEach((r) => {
+      const name = String(keyFn(r) || '').trim() || '미지정';
+      const e = m.get(name) || { name: name, inc: 0, out: 0, count: 0 };
+      if (r.kind === 'out') e.out += n0(r.amount); else e.inc += n0(r.amount);
+      e.count++; m.set(name, e);
+    });
+    return Array.from(m.values()).map((e) => { e.net = e.inc - e.out; return e; })
+      .sort((a, b) => (b.inc + b.out) - (a.inc + a.out) || String(a.name).localeCompare(String(b.name)));
+  }
+  function finPct(amount, total) { return total > 0 ? Math.round((n0(amount) / total) * 1000) / 10 : 0; }
+  function statementData() {
+    const useAll = stmtAll, month = stmtMonth;
+    const rows = (db.finance || []).filter((r) => useAll || monthOf(r.date) === month);
+    const s = financeSummary(rows);
+    const incRows = rows.filter((r) => r.kind !== 'out');
+    const outRows = rows.filter((r) => r.kind === 'out');
+    const paidIn = s.inc - s.dueIn, paidOut = s.out - s.dueOut;
+    const rate = s.inc > 0 ? Math.round((paidIn / s.inc) * 100) : null;
+    const catIn = finAggCats(incRows, F_IN);
+    const catOut = finAggCats(outRows, F_OUT);
+    const bySite = finAggGroups(rows, (r) => String(r.siteName || '').trim() || siteNameOf(r.siteId) || '');
+    const byClient = finAggGroups(rows, (r) => {
+      const c = String(r.client || '').trim();
+      if (c) return c;
+      const v = r.vendorId ? vendorById(r.vendorId) : null;
+      return v ? String(v.name || '').trim() : '';
+    });
+    return { rows: rows, s: s, incRows: incRows, outRows: outRows, paidIn: paidIn, paidOut: paidOut, rate: rate,
+      catIn: catIn, catOut: catOut, bySite: bySite, byClient: byClient, period: useAll ? '전체 기간' : month, all: useAll };
+  }
+  function statementHTML() {
+    const D = statementData();
+    const st = D.s;
+    const period = D.all ? '전체 기간' : stmtMonth;
+    const catPanel = (rows, total, kind, title) => {
+      const isOut = kind === 'out';
+      const tbody = rows.map((c) => {
+        const pct = finPct(c.amount, total);
+        return `<tr data-v1368-cat="${kind}:${es(c.name)}" class="${c.amount ? '' : 'zero'}" data-amt="${c.amount}" data-count="${c.count}">
+          <td class="nm">${es(c.name)}</td>
+          <td class="r">${c.count}건</td>
+          <td class="r">${won(c.amount)}</td>
+          <td class="r"><span class="pct">${pct}%</span><span class="v1368-bar${isOut ? ' out' : ''}"><i style="width:${Math.min(100, pct)}%"></i></span></td>
+        </tr>`;
+      }).join('');
+      return `<div class="v1368-sec">
+        <h4>${title}<small>합계 ${won(total)}</small></h4>
+        <div class="v1364-tablewrap"><table class="v1368-tbl" data-v1368-st="${isOut ? 'cat-out' : 'cat-in'}">
+          <colgroup><col><col style="width:44px"><col style="width:96px"><col style="width:88px"></colgroup>
+          <thead><tr><th>항목</th><th class="r">건수</th><th class="r">금액</th><th class="r">비중</th></tr></thead>
+          <tbody>${tbody}
+            <tr class="sum" data-v1368-cattr="total" data-amt="${total}"><td class="nm">합계</td><td class="r">${rows.reduce((a, c) => a + c.count, 0)}건</td><td class="r">${won(total)}</td><td class="r">${total > 0 ? '100%' : '0%'}</td></tr>
+          </tbody>
+        </table></div>
+      </div>`;
+    };
+    const groupPanel = (groups, kind, title) => {
+      const body = groups.map((g) => `<tr data-v1368-grp="${kind}:${es(g.name)}" data-amt-in="${g.inc}" data-amt-out="${g.out}" data-net="${g.net}">
+          <td class="nm">${es(g.name)}</td>
+          <td class="r">${won(g.inc)}</td>
+          <td class="r">${won(g.out)}</td>
+          <td class="r${g.net < 0 ? ' neg' : ''}"><b>${won(g.net)}</b></td>
+        </tr>`).join('');
+      return `<div class="v1368-sec">
+        <h4>${title}<small>${groups.length}${kind === 'site' ? '곳' : '개'} · 수입 − 지출 = 손익</small></h4>
+        <div class="v1364-tablewrap"><table class="v1368-tbl" data-v1368-st="${kind === 'site' ? 'by-site' : 'by-client'}">
+          <colgroup><col><col style="width:84px"><col style="width:84px"><col style="width:84px"></colgroup>
+          <thead><tr><th>${kind === 'site' ? '현장' : '거래처'}</th><th class="r">수입</th><th class="r">지출</th><th class="r">손익</th></tr></thead>
+          <tbody>${body}</tbody>
+        </table></div>
+      </div>`;
+    };
+    return `<div class="v1368-sheet" data-v1368-sheet="statement">
+      <div class="v1368-hd"><b>📊 회사 재무제표</b><span class="v1364-count">${es(period)} · ${D.rows.length}건</span></div>
+      <p class="v1364-note">수입·지출 거래를 자동으로 집계한 <b>손익 요약·항목별 집계·현장별·거래처별 손익</b>입니다. 같은 데이터가 📈 수입 관리·🧾 지출 관리·📇 업체·거래처 대장에 그대로 연동됩니다.</p>
+      <div class="v1364-filters">
+        <input class="input" type="month" id="v1368StMonth" value="${es(stmtMonth)}"${stmtAll ? ' disabled' : ''} data-v1368-month="st" aria-label="재무제표 월 선택">
+        <button class="btn sm${stmtAll ? ' on' : ''}" type="button" data-v1368-fin="all" data-kind="st">전체</button>
+      </div>
+      <div class="v1368-acts">
+        <button class="btn" type="button" data-v1368-fin="csv">재무제표 CSV</button>
+        <button class="btn" type="button" data-v1368-fin="print">🖨️ 인쇄 미리보기</button>
+      </div>
+      <div class="v1368-sec">
+        <h4>손익 요약<small>${D.all ? '전체 기간' : es(stmtMonth)}</small></h4>
+        <div class="v1364-tablewrap"><table class="v1368-tbl v1368-pnl" data-v1368-st="pnl">
+          <tbody>
+            <tr data-v1368-pnl="inc"><th>총 매출(수입)</th><td class="r val in" data-amt="${st.inc}" data-v1368-val="inc">${won(st.inc)}</td><td class="sub">수입 거래 ${D.incRows.length}건</td></tr>
+            <tr data-v1368-pnl="out"><th>총 지출</th><td class="r val out" data-amt="${st.out}" data-v1368-val="out">${won(st.out)}</td><td class="sub">지출 거래 ${D.outRows.length}건</td></tr>
+            <tr class="net" data-v1368-pnl="net"><th>순이익</th><td class="r val${st.net < 0 ? ' neg' : ''}" data-amt="${st.net}" data-v1368-val="net">${won(st.net)}</td><td class="sub">총 매출 − 총 지출</td></tr>
+            <tr data-v1368-pnl="rate"><th>수금률</th><td class="r val" data-pct="${D.rate === null ? '' : D.rate}" data-v1368-val="rate">${D.rate === null ? '—' : D.rate + '%'}</td><td class="sub">수금 ${won(D.paidIn)} · 미수금 ${won(st.dueIn)}</td></tr>
+            <tr data-v1368-pnl="dueout"><th>미지급금</th><td class="r val" data-amt="${st.dueOut}" data-v1368-val="dueout">${won(st.dueOut)}</td><td class="sub">지급 완료 ${won(D.paidOut)}</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      ${D.rows.length ? `${catPanel(D.catIn, st.inc, 'in', '📈 수입 항목별 집계')}
+      ${catPanel(D.catOut, st.out, 'out', '🧾 지출 항목별 집계')}
+      ${groupPanel(D.bySite, 'site', '🏗️ 현장별 손익')}
+      ${groupPanel(D.byClient, 'client', '🤝 거래처별 손익')}`
+      : `<p class="v1364-empty" data-v1368-empty="statement">이 기간에 등록된 수입·지출이 없습니다. 📈 수입 관리·🧾 지출 관리에서 등록하면 여기에 자동으로 집계됩니다.</p>`}
+    </div>`;
+  }
+  function openStatement() {
+    sheet({ title: '📊 회사 재무제표', key: 'statement', wide: true, body: statementHTML(), actions: [{ label: '닫기', kind: 'ghost' }], onMount: bindStatement });
+  }
+  function bindStatement(en) {
+    const el = en.el;
+    if (el.dataset.v1368StBound) return;
+    el.dataset.v1368StBound = '1';
+    el.addEventListener('change', (e) => {
+      if (!(e.target && e.target.dataset && e.target.dataset.v1368Month === 'st')) return;
+      stmtMonth = e.target.value || thisMonth();
+      stmtAll = false;
+      en.set(statementHTML());
+    });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v1368-fin]');
+      if (!b) return;
+      const act = b.dataset.v1368Fin;
+      if (act === 'all') { stmtAll = !stmtAll; en.set(statementHTML()); return; }
+      if (act === 'csv') { exportStatementCSV(); return; }
+      if (act === 'print') { openStatementPrint(); return; }
+    });
+  }
+  function finCSVText(rows) {
+    const out = [['날짜', '구분', '항목', '거래처', '현장', '금액', '상태', '메모']];
+    rows.forEach((r) => {
+      out.push([r.date, r.kind === 'out' ? '지출' : '수입', r.category || '', r.client || '', r.siteName || siteNameOf(r.siteId) || '',
+        n0(r.amount), r.status === 'due' ? (r.kind === 'out' ? '미지급' : '미수') : '완료', r.memo || '']);
+    });
+    return '\ufeff' + out.map((r) => r.map(csvCell).join(',')).join('\r\n');
+  }
+  function exportFinKindCSV(kind) {
+    const isOut = kind === 'out';
+    const month = isOut ? expMonth : incMonth;
+    const all = isOut ? expAll : incAll;
+    const rows = finKindRows(isOut ? 'out' : 'in', month, all).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    download((isOut ? '지출내역_' : '수입내역_') + todayISO() + '.csv', finCSVText(rows), 'text/csv;charset=utf-8');
+    toast((isOut ? '지출' : '수입') + ' 내역 CSV를 내보냈습니다.');
+    return true;
+  }
+  function exportStatementCSV() {
+    const D = statementData();
+    const co = companyData();
+    const out = [];
+    out.push(['회사 재무제표']);
+    out.push(['회사', co.name || '', '대표자', co.owner || '', '사업자번호', co.bizNo || '']);
+    out.push(['기간', D.all ? '전체 기간' : stmtMonth, '출력일', todayISO()]);
+    out.push([]);
+    out.push(['[손익 요약]']);
+    out.push(['항목', '금액(원)']);
+    out.push(['총 매출(수입)', D.s.inc]);
+    out.push(['총 지출', D.s.out]);
+    out.push(['순이익', D.s.net]);
+    out.push(['수금 완료', D.paidIn]);
+    out.push(['미수금', D.s.dueIn]);
+    out.push(['수금률(%)', D.rate === null ? '' : D.rate]);
+    out.push(['지급 완료', D.paidOut]);
+    out.push(['미지급금', D.s.dueOut]);
+    out.push([]);
+    out.push(['[수입 항목별 집계]']);
+    out.push(['항목', '건수', '금액(원)', '비중(%)']);
+    D.catIn.forEach((c) => out.push([c.name, c.count, c.amount, finPct(c.amount, D.s.inc)]));
+    out.push(['합계', D.incRows.length, D.s.inc, D.s.inc > 0 ? 100 : 0]);
+    out.push([]);
+    out.push(['[지출 항목별 집계]']);
+    out.push(['항목', '건수', '금액(원)', '비중(%)']);
+    D.catOut.forEach((c) => out.push([c.name, c.count, c.amount, finPct(c.amount, D.s.out)]));
+    out.push(['합계', D.outRows.length, D.s.out, D.s.out > 0 ? 100 : 0]);
+    out.push([]);
+    out.push(['[현장별 손익]']);
+    out.push(['현장', '수입(원)', '지출(원)', '손익(원)']);
+    D.bySite.forEach((g) => out.push([g.name, g.inc, g.out, g.net]));
+    out.push([]);
+    out.push(['[거래처별 손익]']);
+    out.push(['거래처', '수입(원)', '지출(원)', '손익(원)']);
+    D.byClient.forEach((g) => out.push([g.name, g.inc, g.out, g.net]));
+    const text = '\ufeff' + out.map((r) => r.map(csvCell).join(',')).join('\r\n');
+    download('회사재무제표_' + (D.all ? '전체' : stmtMonth) + '.csv', text, 'text/csv;charset=utf-8');
+    toast('재무제표 CSV를 내보냈습니다.');
+    return true;
+  }
+  function statementPrintHTML() {
+    const D = statementData();
+    const co = companyData();
+    const period = D.all ? '전체 기간' : stmtMonth;
+    const pnl = D.s;
+    const catRows = (rows, total) => rows.map((c) => `<tr><td>${es(c.name)}</td><td class="r">${c.count}건</td><td class="r">${won(c.amount)}</td><td class="r">${finPct(c.amount, total)}%</td></tr>`).join('')
+      + `<tr class="sum"><td>합계</td><td class="r">${rows.reduce((a, c) => a + c.count, 0)}건</td><td class="r">${won(total)}</td><td class="r">${total > 0 ? 100 : 0}%</td></tr>`;
+    const grpRows = (groups) => groups.map((g) => `<tr><td>${es(g.name)}</td><td class="r">${won(g.inc)}</td><td class="r">${won(g.out)}</td><td class="r">${won(g.net)}</td></tr>`).join('')
+      || `<tr><td colspan="4" style="text-align:center">거래가 없습니다.</td></tr>`;
+    return `<div class="v1364-printpage v1365-std" data-v1368-print>
+      <div class="v1365-doc-top">
+        <table class="v1365-doc-meta"><tbody>
+          <tr><th>회사</th><td>${es(co.name || '—')}</td></tr>
+          <tr><th>대표자</th><td>${es(co.owner || '—')}</td></tr>
+          <tr><th>사업자번호</th><td>${es(co.bizNo || '—')}</td></tr>
+          <tr><th>기간</th><td>${es(period)}</td></tr>
+        </tbody></table>
+        <h1>재 무 제 표</h1>
+      </div>
+      <p class="v1368-ph">1. 손익 요약</p>
+      <table class="v1368-ptable" data-v1368-print-tbl="pnl"><tbody>
+        <tr><th>총 매출(수입)</th><td class="r">${won(pnl.inc)}</td><th>총 지출</th><td class="r">${won(pnl.out)}</td></tr>
+        <tr class="sum"><th>순이익</th><td class="r" colspan="3">${won(pnl.net)}</td></tr>
+        <tr><th>수금률</th><td class="r">${D.rate === null ? '—' : D.rate + '%'}</td><th>미수금</th><td class="r">${won(pnl.dueIn)}</td></tr>
+        <tr><th>수금 완료</th><td class="r">${won(D.paidIn)}</td><th>미지급금</th><td class="r">${won(pnl.dueOut)}</td></tr>
+        <tr><th>지급 완료</th><td class="r" colspan="3">${won(D.paidOut)}</td></tr>
+      </tbody></table>
+      <p class="v1368-ph">2. 수입 항목별 집계</p>
+      <table class="v1368-ptable" data-v1368-print-tbl="cat-in"><thead><tr><th>항목</th><th class="r">건수</th><th class="r">금액</th><th class="r">비중</th></tr></thead>
+        <tbody>${catRows(D.catIn, pnl.inc)}</tbody></table>
+      <p class="v1368-ph">3. 지출 항목별 집계</p>
+      <table class="v1368-ptable" data-v1368-print-tbl="cat-out"><thead><tr><th>항목</th><th class="r">건수</th><th class="r">금액</th><th class="r">비중</th></tr></thead>
+        <tbody>${catRows(D.catOut, pnl.out)}</tbody></table>
+      <p class="v1368-ph">4. 현장별 손익</p>
+      <table class="v1368-ptable" data-v1368-print-tbl="by-site"><thead><tr><th>현장</th><th class="r">수입</th><th class="r">지출</th><th class="r">손익</th></tr></thead>
+        <tbody>${grpRows(D.bySite)}</tbody></table>
+      <p class="v1368-ph">5. 거래처별 손익</p>
+      <table class="v1368-ptable" data-v1368-print-tbl="by-client"><thead><tr><th>거래처</th><th class="r">수입</th><th class="r">지출</th><th class="r">손익</th></tr></thead>
+        <tbody>${grpRows(D.byClient)}</tbody></table>
+      <p class="v1364-pnote">위와 같이 회사 재무제표를 작성합니다. · 출력일 ${todayISO()}</p>
+    </div>`;
+  }
+  function openStatementPrint() {
+    const html = statementPrintHTML();
+    let host = $('#v1364Print');
+    if (!host) { host = document.createElement('div'); host.id = 'v1364Print'; document.body.appendChild(host); }
+    host.innerHTML = html;
+    sheet({
+      title: '🖨️ 회사 재무제표 인쇄 미리보기',
+      key: 'statementPrint',
+      wide: true,
+      body: `<div class="v1364-printpreview">${html}</div>`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        { label: '인쇄', kind: 'primary', onClick: () => {
+          try {
+            document.body.classList.add('v1364-printing');
+            window.print();
+            setTimeout(() => document.body.classList.remove('v1364-printing'), 1200);
+          } catch (e) { toast('이 환경에서는 인쇄 창을 열 수 없습니다. 화면을 캡처해 쓰세요.', true); }
+          return false;
+        } },
+      ],
+    });
+  }
+  function openFinanceForm(id, opts) {
+    const o = opts || {};
     const src = id ? (db.finance || []).find((r) => r.id === id) : null;
-    const d = src ? clone(src) : { kind: 'in', date: todayISO(), category: F_IN[0], client: '', vendorId: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
+    const defKind = o.kind === 'out' ? 'out' : 'in';
+    const d = src ? clone(src) : { kind: defKind, date: todayISO(), category: defKind === 'out' ? F_OUT[0] : F_IN[0], client: '', vendorId: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
+    if (src) d.kind = src.kind === 'out' ? 'out' : 'in';
     const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(d.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
     sheet({
-      title: src ? '💰 거래 수정' : '💰 거래 등록',
+      title: src ? '💰 거래 수정' : (o.kind === 'out' ? '🧾 지출 등록' : o.kind === 'in' ? '📈 수입 등록' : '💰 거래 등록'),
       key: 'finForm',
       body: `<div class="v1364-form on" id="v1364FForm">
         <div class="v1364-taxrow"><span>구분</span><span class="v1364-roles">
@@ -44639,7 +45061,7 @@ const FM1364 = (() => {
           <label class="field"><span>날짜</span><input class="input" id="v1364FDate" type="date" value="${es(d.date)}"></label>
           <label class="field"><span>금액(원)</span><input class="input" id="v1364FAmount" inputmode="numeric" value="${es(d.amount)}" placeholder="예: 3500000"></label>
         </div>
-        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${catOptions(F_IN, d.category)}</select></label>
+        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${catOptions(d.kind === 'out' ? F_OUT : F_IN, d.category)}</select></label>
         <div class="field"><span>거래처</span>
           <div class="v1364-inline">
             <input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기">
@@ -44662,8 +45084,7 @@ const FM1364 = (() => {
           if (!ok) return true;
           db.finance = db.finance.filter((r) => r.id !== src.id);
           saveDB(); paintAll();
-          const f = [...stack].reverse().find((x) => x.key === 'finance');
-          if (f) f.set(financeHTML());
+          refreshFinSheets();
           toast('거래를 삭제했습니다.');
           return false;
         } } : null,
@@ -44688,8 +45109,7 @@ const FM1364 = (() => {
           const i = db.finance.findIndex((r) => r.id === rec.id);
           if (i >= 0) db.finance[i] = rec; else db.finance.push(rec);
           saveDB(); paintAll();
-          const f = [...stack].reverse().find((x) => x.key === 'finance');
-          if (f) f.set(financeHTML());
+          refreshFinSheets();
           toast('거래를 저장했습니다.');
           return false;
         } },
@@ -45124,21 +45544,26 @@ const FM1364 = (() => {
     const confirmed = qs.filter((q) => q.status === 'confirmed').length;
     const fm = financeSummary((db.finance || []).filter((f) => monthOf(f.date) === thisMonth()));
     const all = financeSummary(db.finance || []);
+    const finAll = db.finance || [];
+    const incN = finAll.filter((f) => f.kind !== 'out').length;
+    const outN = finAll.filter((f) => f.kind === 'out').length;
     const rows = [
       ['quotes', '📄', '견적서 관리', '표준 견적서 · 인쇄 · CSV', qs.length + '건'],
       ['company', '🏢', '내 회사 정보', '회사·직인·계좌·장비·직원', (companyData().name || '미등록')],
       ['vendors', '📇', '업체·거래처 대장', '거래처 관리 · 누적 수입/지출', (db.vendors || []).length + '곳'],
-      ['finance', '💰', '회사 재무 관리표', '수입·지출·미수·미지급', (db.finance || []).length + '건'],
+      ['income', '📈', '수입 관리', '수입 거래 · 수금 · 미수금', incN + '건'],
+      ['expense', '🧾', '지출 관리', '지출 거래 · 지급 · 미지급금', outN + '건'],
+      ['statement', '📊', '회사 재무제표', '손익 요약 · 항목별 · 현장·거래처별 손익', wonK(fm.net) + '원'],
     ];
     return `<div class="v1367-ov" data-v1367-owner-view>
       <div class="v1367-ov-head">
-        <div class="tx"><b>👔 대표 모드</b><small>견적·거래처·회사 재무를 한 화면에서 관리합니다</small></div>
+        <div class="tx"><b>👔 대표 모드</b><small>견적·거래처·수입·지출·재무제표를 한 화면에서 관리합니다</small></div>
         <button type="button" class="v1367-ov-home" data-v1367-owner="home">🏠 현장 메인</button>
       </div>
       <div class="v1367-ov-kpis">
         <button type="button" data-v1367-owner-go="quotes"><small>견적서</small><b>${qs.length}건</b><em>확정 ${confirmed}건 · 합계 ${wonK(qt)}원</em></button>
-        <button type="button" data-v1367-owner-go="finance"><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b><em>수입 ${wonK(fm.inc)} / 지출 ${wonK(fm.out)}</em></button>
-        <button type="button" data-v1367-owner-go="finance"><small>미수금</small><b>${wonK(all.dueIn)}원</b><em>미지급 ${wonK(all.dueOut)}원</em></button>
+        <button type="button" data-v1367-owner-go="statement"><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b><em>수입 ${wonK(fm.inc)} / 지출 ${wonK(fm.out)}</em></button>
+        <button type="button" data-v1367-owner-go="income"><small>미수금</small><b>${wonK(all.dueIn)}원</b><em>미지급 ${wonK(all.dueOut)}원</em></button>
       </div>
       <div class="v1367-ov-list">
         ${rows.map((r) => `<button type="button" data-v1367-owner-go="${r[0]}"><span class="qi">${r[1]}</span><span class="tx"><b>${es(r[2])}</b><small>${es(r[3])}</small></span>${r[4] ? `<span class="n">${es(r[4])}</span>` : ''}<span class="ar">›</span></button>`).join('')}
@@ -45466,6 +45891,9 @@ const FM1364 = (() => {
       else if (k === 'company') openCompany();
       else if (k === 'vendors') openVendors();
       else if (k === 'finance') openFinance();
+      else if (k === 'income') openIncome();
+      else if (k === 'expense') openExpense();
+      else if (k === 'statement') openStatement();
     }, 140);
   });
 
@@ -45933,11 +46361,12 @@ const FM1364 = (() => {
     company: () => clone(db.company || {}),
     quoteTotals, financeSummary, exportPayload, importPayload, exportCSV, importVendorCSV, parseQuoteText, korAmount,
     addUse, applyToLog,
-    openQuotes, openFinance, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
+    openQuotes, openFinance, openIncome, openExpense, openStatement, openStatementPrint, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
     openCompany, openVendors, openVendorForm, openVendorPicker, openContactForm, openContactPicker, openStaffForm, openQuotePrint, openPhotoCopy,
     /* V13.66 대표 목록 · 관리자(개발자) 모드 — V13.67 대표 모드 메인 화면 전환 */
     openOwnerMenu, ownerMenuHTML, paintOwnerChip, openAdminTab, paintAdmin,
     ownerView: () => ownerView, setOwnerView, toggleOwnerView, canOwnerMode, staffAccount, ownerViewHTML,
+    incomeHTML, expenseHTML, statementHTML, statementData, exportStatementCSV, exportFinKindCSV,
     adminState: () => ({ locked: !!adminRec(), unlocked: !!adminUnlocked, at: adminRec() ? adminRec().at : '' }),
     adminRec: () => { const r = adminRec(); return r ? { salt: r.salt, iter: r.iter, hash: r.hash, at: r.at } : null; },
     setAdminPw: (pw) => adminSetPw(pw), checkAdminPw: (pw) => adminCheckPw(pw),
@@ -45954,6 +46383,8 @@ const FM1364 = (() => {
   window.FM1365 = api;
   window.__FM1366 = api;
   window.FM1366 = api;
+  window.__FM1368 = api;
+  window.FM1368 = api;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
