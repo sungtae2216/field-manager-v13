@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.63</title>
+<title>운동장 종합관리 V13.64</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9064,7 +9064,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.63</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.64</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small></div>
         </div>
       </div>
@@ -9098,6 +9098,9 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
         </div>
       </div>
     </div>
+
+    <!-- V13.64: 대표 경영·관리(견적·재무·내보내기) + 등록 장비 — 직원 모드에서는 대표 블록이 숨는다 -->
+    <div id="v1364Home" class="v1364-home"></div>
 
     <div class="section" id="saveBanner" hidden style="border-color:#5a2b2b;color:#ffb4b4">
       자동 저장에 실패했습니다. 기존 데이터를 덮어쓰지 않았습니다. 백업·불러오기에서 JSON으로 내보내 주세요.
@@ -9211,6 +9214,8 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
           </div>
           <div id="logDayLink"></div>
           <div id="logStatusBig"></div>
+          <!-- V13.64: 등록 장비 칩 — 누르면 사용정보 · 일지에 적용 -->
+          <div id="v1364LogEq" class="v1364-logeq" hidden></div>
         </div>
         <div id="logList"></div>
         <div id="logSiteLogs"></div>
@@ -27203,7 +27208,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.63',
+  version: '13.64',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27211,7 +27216,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.63',
+  version: '13.64',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27250,7 +27255,7 @@ window.__FM1361A = {
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.63';
+  const VERSION = '13.64';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -30954,7 +30959,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.63</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.64</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -30994,7 +30999,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.63</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.64</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -34167,6 +34172,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.64', d: '2026-12-16', t: '👔 회원가입 · 관리자 승인 · 직원/대표 모드 · 💼 대표 경영(견적·재무·내보내기) · 🚜 장비 등록/사용정보',
+      li: ['**설정(⚙) → 계정관리**에서 **회원가입**(아이디 또는 이메일 · 비밀번호 · 이름 · 직원/대표 선택)과 로그인을 할 수 있습니다',
+        '가입만으로는 바로 쓸 수 없습니다 — **관리자(대표)가 승인**해야 하며, 그전에는 「관리자 승인 대기 중입니다」 잠금 화면이 뜹니다(로그아웃 후 대표 모드에서 승인)',
+        '**회원 승인·역할 관리**에서 [승인]·[거절]·[승인 해제]와 **직원 ↔ 대표 역할 변경**을 언제든 할 수 있습니다',
+        '**대표 모드**에서만 메인에 **[💼 대표 경영·관리]** 가 보입니다 — ① **견적서 관리**(항목·수량·단가·부가세 자동 계산, 인쇄 미리보기, CSV) ② **회사 재무·거래 관리표**(수입/지출·미수/미지급·이번 달 순이익) ③ **내보내기·불러오기**(JSON·CSV)',
+        '현장 기능(계산기 ①~⑧·측량·물량·표면도·작업일지·공지·날씨·내비)은 **직원 모드와 대표 모드가 완전히 같습니다** — 대표 모드에서 달라지는 것은 메인의 경영 메뉴뿐입니다',
+        '**🚜 장비 등록** — 장비명·사용자 이름(기사명)·회사명·전화번호·기본 단가를 한 번 등록하면 계속 남고, 메인·설정·작업일지의 장비 칩을 누르면 **사용정보**(전화 걸기 · 투입 현장·일수·시간 이력)가 열립니다',
+        '작업일지에서 장비를 누르면 **[일지에 적용]** 으로 장비 줄이 바로 들어가고 사용 이력이 자동으로 쌓입니다',
+        '기존 현장·계산·저장 구조와 V13.59 공지함·V13.61~63 물량·표면도·5종 디자인은 그대로입니다'] },
     { v: 'V13.63', d: '2026-12-16', t: '🚛 ② 차량 대수 [적용] 연동 — 반입 체크 · 표면도 · 석분 결과 카드 · 상단 요약바가 한 대수로',
       li: ['**② 물량·차량의 「차량 대수」에 직접 넣은 대수(예: 103대)가 [적용]을 누르면 네 곳에 한꺼번에 적용됩니다** — 반입 차량 대수 체크 · 운동장 표면도 · 석분 결과 카드 · 화면 위 고정 요약바(17루베 103대)',
         '석분 결과 카드도 그 대수 기준으로 바뀝니다 — 103대 × 17루베 = **1,751.00루베**(반입) → 다짐 후 물량과 평균 두께(1,751 ÷ 전체 헤베)까지 한 번에 계산하고, 설계면 기준 값(예: 1,902.24루베 · 112대)은 같은 줄에 참고로 남깁니다',
@@ -34537,7 +34551,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.63</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.64</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38535,7 +38549,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.63';
+  const VERSION = '13.64';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -40431,7 +40445,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.63';
+  const VERSION = '13.64';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -40946,7 +40960,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.63';
+var V1361_VER = '13.64';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41572,7 +41586,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.63';
+  const VERSION = '13.64';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -41999,7 +42013,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.63</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.64</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -42464,6 +42478,1727 @@ const FM1357 = (() => {
   };
   window.FM1357 = api;
   try { init(); } catch (e) { console.warn('[FM1357] init', e); }
+  return api;
+})();
+
+/* ===================== V13.64 회원가입 · 관리자 승인 · 대표 모드 · 장비 등록/사용정보 =====================
+   사용자 요청
+     #17466 "회원가입도 만들어줘 … 직원/대표 모드로 체크 … 가입이후에도 직원/대표 변경가능 …
+             대표는 견적이나 회사 재무 같은거 관리할 수 있는 관리표랑 견적서등 그리고 내보내기 불러오기 …
+             회원가입한다고 바로 되는게 아니라 내가 관리자니까 승인 해주면 바로 등록되어 사용할 수 있게."
+     #17492 "대표라도 직원용이랑 쓰는게 차이없어 대신 메인에 관리/견적 이런거, 그리고 거래등 장비 사용
+             이것도 한번 등록하면 계속 적용되고 장비 사용자 이름 등록 회사명 등록 그리고 전화번호도 볼수 있게
+             그거는 장비 누르면 사용정보로 볼 수 있게"
+
+   원칙
+   · 현장 기능(계산기 ①~⑧·측량·물량·표면도·작업일지·공지·날씨·내비)은 직원/대표가 100% 같다.
+     대표 모드에서 달라지는 것은 메인의 [💼 대표 경영·관리](견적·재무·내보내기) 하나뿐이다.
+   · 회원가입 → status 'pending' → 관리자(대표) 승인 전에는 앱을 쓸 수 없다(승인 대기 잠금 화면).
+   · 계정·견적·재무·장비는 이 기기 localStorage가 원본이고, IndexedDB meta(v1364Data)에 사본을 두어
+     기존 V13.18 클라우드 동기화(sites/logs/meta)로 기기 사이에 함께 간다.
+     Firestore fm_users 사본은 동기화 로그인 상태에서만 조용히 시도한다(실패해도 앱은 그대로).
+   · 기존 현장 JSON·저장 구조·계산 코어(V12.17)는 건드리지 않는다. */
+const FM1364 = (() => {
+  'use strict';
+
+  const VERSION = '13.64';
+  const DB_KEY = 'fm1364_db_v1';
+  const SESS_KEY = 'fm1364_session_v1';
+  const MODE_KEY = 'fm1364_mode_v1';
+  const IDB_META_KEY = 'v1364Data';
+  const DB_NAME = 'field_manager_v13_db';
+
+  const ROLE = { owner: { label: '대표', icon: '👔' }, staff: { label: '직원', icon: '👷' } };
+  const ST = {
+    pending: { label: '승인 대기', tone: 'wait' },
+    approved: { label: '승인됨', tone: 'ok' },
+    rejected: { label: '승인 안 됨', tone: 'no' },
+  };
+  const Q_STATUS = [['draft', '작성중'], ['sent', '발송'], ['confirmed', '확정']];
+  const F_IN = ['기성금', '선금', '잔금', '기타'];
+  const F_OUT = ['자재비', '장비대', '인건비', '운반비', '경비'];
+  const PAGE = { home: false };
+
+  /* ---------------------------------------------------------------- helpers */
+  const $ = (s, r = document) => (r && r.querySelector ? r.querySelector(s) : null);
+  const $$ = (s, r = document) => Array.from((r && r.querySelectorAll ? r.querySelectorAll(s) : []));
+  const es = (v) => String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v) => { if (v === null || v === undefined || String(v).trim() === '') return null; const n = Number(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
+  const n0 = (v) => num(v) || 0;
+  const won = (v) => (num(v) === null ? '—' : Math.round(num(v)).toLocaleString('ko-KR') + '원');
+  const wonK = (v) => { const n = num(v); if (n === null) return '—'; const a = Math.abs(n); if (a >= 100000000) return (n / 100000000).toFixed(a >= 1000000000 ? 0 : 1).replace(/\.0$/, '') + '억'; if (a >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만'; return Math.round(n).toLocaleString('ko-KR'); };
+  const clone = (o) => { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return o; } };
+  const uid = (p) => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  const nowISO = () => new Date().toISOString();
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const todayISO = () => { try { const b = window.FM1357Bridge; if (b && b.kstToday) return b.kstToday(); } catch (e) { /* ignore */ } const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  const monthOf = (iso) => String(iso || '').slice(0, 7);
+  const thisMonth = () => todayISO().slice(0, 7);
+  const stamp = (iso) => { try { const d = new Date(iso); if (!isFinite(d.getTime())) return String(iso || ''); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); } catch (e) { return String(iso || ''); } };
+  const dateShort = (iso) => { const s = String(iso || ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(5, 7) + '/' + s.slice(8, 10) : s; };
+  const toast = (m, bad) => { try { const b = window.FM1357Bridge; if (b && b.toast) return b.toast(m, bad); } catch (e) { /* ignore */ } };
+  const sites = () => { try { const b = window.FM1357Bridge; const st = b && b.state && b.state(); return st ? Array.from(st.sites.values()).filter((s) => s && !s.archived) : []; } catch (e) { return []; } };
+  const siteNameOf = (id) => { try { const b = window.FM1357Bridge; const st = b && b.state && b.state(); const s = st && st.sites.get(String(id)); return s ? String(s.siteName || '') : ''; } catch (e) { return ''; } };
+
+  /* ---------------------------------------------------------------- store */
+  function emptyDB() { return { v: 1, accounts: [], quotes: [], finance: [], equip: [], company: {}, updatedAt: 0 }; }
+  function normalize(d) {
+    const o = d && typeof d === 'object' ? d : {};
+    return {
+      v: 1,
+      accounts: Array.isArray(o.accounts) ? o.accounts.filter((a) => a && a.id) : [],
+      quotes: Array.isArray(o.quotes) ? o.quotes.filter((q) => q && q.id) : [],
+      finance: Array.isArray(o.finance) ? o.finance.filter((f) => f && f.id) : [],
+      equip: Array.isArray(o.equip) ? o.equip.filter((e) => e && e.id) : [],
+      company: o.company && typeof o.company === 'object' ? o.company : {},
+      updatedAt: Number(o.updatedAt) || 0,
+    };
+  }
+  function readDB() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) return normalize(JSON.parse(raw));
+    } catch (e) { /* ignore */ }
+    return emptyDB();
+  }
+  let db = emptyDB();
+  let saveTimer = 0;
+  function saveDB(touch) {
+    if (touch !== false) db.updatedAt = Date.now();
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* ignore */ }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { mirrorIDB(); }, 400);
+  }
+
+  /* IndexedDB meta 사본 — V13.18 클라우드 동기화가 'meta'를 그대로 주고받는다. */
+  function idbOpen() {
+    return new Promise((res, rej) => {
+      let req;
+      try { req = indexedDB.open(DB_NAME, 1); } catch (e) { return rej(e); }
+      req.onupgradeneeded = () => {
+        const d = req.result;
+        if (!d.objectStoreNames.contains('sites')) d.createObjectStore('sites', { keyPath: 'siteId' });
+        if (!d.objectStoreNames.contains('logs')) d.createObjectStore('logs', { keyPath: 'logId' });
+        if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'key' });
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error || new Error('idb'));
+    });
+  }
+  function mirrorIDB() {
+    idbOpen().then((d) => {
+      try {
+        const tx = d.transaction('meta', 'readwrite');
+        tx.objectStore('meta').put({ key: IDB_META_KEY, value: clone(db) });
+        tx.oncomplete = () => { try { d.close(); } catch (e) { /* ignore */ } };
+        tx.onerror = () => { try { d.close(); } catch (e) { /* ignore */ } };
+      } catch (e) { try { d.close(); } catch (e2) { /* ignore */ } }
+    }).catch(() => {});
+  }
+  function pullIDB() {
+    return idbOpen().then((d) => new Promise((res) => {
+      try {
+        const tx = d.transaction('meta', 'readonly');
+        const g = tx.objectStore('meta').get(IDB_META_KEY);
+        g.onsuccess = () => { const r = g.result; try { d.close(); } catch (e) { /* ignore */ } res(r && r.value ? r.value : null); };
+        g.onerror = () => { try { d.close(); } catch (e) { /* ignore */ } res(null); };
+      } catch (e) { try { d.close(); } catch (e2) { /* ignore */ } res(null); }
+    })).catch(() => null);
+  }
+
+  /* ---------------------------------------------------------------- auth */
+  function normalizeLogin(v) { return String(v === null || v === undefined ? '' : v).trim(); }
+  function emailOf(login) { const s = normalizeLogin(login).toLowerCase(); return s.includes('@') ? s : s + '@fieldmanager.local'; }
+  function loginKeyOf(login) { return normalizeLogin(login).toLowerCase(); }
+
+  async function hashPass(pass, salt) {
+    const txt = String(salt || '') + '|' + String(pass || '');
+    try {
+      if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+        return 'sha256:' + Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (e) { /* 아래 대체 해시 */ }
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+    for (let i = 0; i < txt.length; i++) {
+      h1 ^= txt.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 = (Math.imul(h2 ^ txt.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
+    }
+    return 'fnv:' + h1.toString(36) + h2.toString(36);
+  }
+
+  function readSession() {
+    try { const s = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); return s && s.accountId ? s : null; } catch (e) { return null; }
+  }
+  let session = readSession();
+  function setSession(id) {
+    if (!id) {
+      session = null;
+      try { localStorage.removeItem(SESS_KEY); } catch (e) { /* ignore */ }
+    } else {
+      const acc = db.accounts.find((a) => a.id === id);
+      session = { accountId: id, loginId: acc ? acc.loginId : '', at: Date.now() };
+      try { localStorage.setItem(SESS_KEY, JSON.stringify(session)); } catch (e) { /* ignore */ }
+    }
+    paintAll();
+  }
+  function current() {
+    if (!session) return null;
+    return db.accounts.find((a) => a.id === session.accountId) || null;
+  }
+  function readGuestMode() {
+    try { const m = localStorage.getItem(MODE_KEY); if (m === 'staff' || m === 'owner') return m; } catch (e) { /* ignore */ }
+    return 'owner';
+  }
+  let guestMode = readGuestMode();
+  function setGuestMode(m) {
+    guestMode = m === 'staff' ? 'staff' : 'owner';
+    try { localStorage.setItem(MODE_KEY, guestMode); } catch (e) { /* ignore */ }
+    paintAll();
+  }
+  function role() { const a = current(); return a ? a.role : guestMode; }
+  function isOwner() { return role() === 'owner' && !pendingAccount(); }
+  function pendingAccount() { const a = current(); return a && a.status !== 'approved' ? a : null; }
+  function approvedOwners() { return db.accounts.filter((a) => a.status === 'approved' && a.role === 'owner'); }
+  function findAccountByLogin(login) {
+    const k = loginKeyOf(login);
+    return db.accounts.find((a) => loginKeyOf(a.loginId) === k || loginKeyOf(a.email) === k) || null;
+  }
+
+  function validateSignup(login, pass) {
+    const s = normalizeLogin(login);
+    if (!s) return '아이디를 입력하세요.';
+    if (s.includes('@')) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return '이메일 형식이 올바르지 않습니다.';
+    } else if (!/^[A-Za-z0-9._-]{3,20}$/.test(s)) return '아이디는 영문·숫자 3~20자로 입력하세요.';
+    if (!pass || String(pass).length < 6) return '비밀번호는 6자 이상이어야 합니다.';
+    return '';
+  }
+
+  async function signup(login, pass, name, wantRole) {
+    const err = validateSignup(login, pass);
+    if (err) throw new Error(err);
+    if (!String(name || '').trim()) throw new Error('이름을 입력하세요.');
+    if (findAccountByLogin(login)) throw new Error('이미 가입된 아이디입니다. 로그인을 눌러 주세요.');
+    const salt = uid('salt');
+    const acc = {
+      id: uid('acc'), loginId: normalizeLogin(login), email: emailOf(login), name: String(name).trim(),
+      role: wantRole === 'owner' ? 'owner' : 'staff', status: 'pending',
+      salt, passHash: await hashPass(pass, salt),
+      createdAt: nowISO(), updatedAt: nowISO(), approvedAt: '', approvedBy: '', source: 'local',
+    };
+    db.accounts.push(acc);
+    saveDB();
+    setSession(acc.id);
+    mirrorUser(acc);
+    return acc;
+  }
+
+  async function login(login, pass) {
+    const acc = findAccountByLogin(login);
+    if (!acc) throw new Error('가입된 계정이 없습니다. 회원가입을 눌러 주세요.');
+    const h = await hashPass(pass, acc.salt);
+    if (h !== acc.passHash) throw new Error('아이디 또는 비밀번호가 맞지 않습니다.');
+    setSession(acc.id);
+    if (acc.status === 'pending') throw new Error('관리자 승인 대기 중입니다.');
+    if (acc.status === 'rejected') throw new Error('관리자가 승인하지 않은 계정입니다. 관리자에게 문의하세요.');
+    return acc;
+  }
+
+  function logout() { setSession(null); }
+
+  function approve(id) {
+    const acc = db.accounts.find((a) => a.id === id);
+    if (!acc) return false;
+    const me = current();
+    acc.status = 'approved';
+    acc.approvedAt = nowISO();
+    acc.approvedBy = me ? (me.name || me.loginId) : (guestMode === 'owner' ? '대표(로컬)' : '관리자');
+    acc.updatedAt = nowISO();
+    saveDB();
+    mirrorUser(acc);
+    paintAll();
+    return true;
+  }
+  function reject(id) {
+    const acc = db.accounts.find((a) => a.id === id);
+    if (!acc) return false;
+    if (acc.status === 'approved' && acc.role === 'owner' && approvedOwners().length <= 1 && current() && current().id === acc.id) return false;
+    acc.status = acc.status === 'approved' ? 'rejected' : 'rejected';
+    acc.updatedAt = nowISO();
+    saveDB();
+    mirrorUser(acc);
+    paintAll();
+    return true;
+  }
+  function setRole(id, next) {
+    const acc = db.accounts.find((a) => a.id === id);
+    if (!acc) return false;
+    const want = next === 'owner' ? 'owner' : 'staff';
+    if (acc.role === want) return true;
+    if (acc.role === 'owner' && acc.status === 'approved' && approvedOwners().length <= 1) {
+      toast('마지막 대표 계정은 직원으로 바꿀 수 없습니다. 다른 계정을 먼저 대표로 승격하세요.', true);
+      return false;
+    }
+    acc.role = want;
+    acc.updatedAt = nowISO();
+    saveDB();
+    mirrorUser(acc);
+    paintAll();
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- Firestore 사본 (조용히) */
+  function fbCtx() {
+    try {
+      const st = window.__FM1318 && window.__FM1318._state;
+      if (!st || !st.mods || !st.mods.db) return null;
+      const fs = st.mods.fs;
+      if (!fs || !fs.doc || !fs.setDoc) return null;
+      return { db: st.mods.db, fs };
+    } catch (e) { return null; }
+  }
+  function mirrorUser(acc) {
+    try {
+      const c = fbCtx();
+      if (!c || !acc) return;
+      const docId = String(acc.loginId || acc.id).toLowerCase().replace(/[^a-z0-9._@-]/g, '_');
+      const { doc, setDoc } = c.fs;
+      const payload = {
+        loginId: acc.loginId, email: acc.email, name: acc.name, role: acc.role, status: acc.status,
+        approvedAt: acc.approvedAt || '', approvedBy: acc.approvedBy || '', updatedAt: acc.updatedAt || nowISO(),
+      };
+      setDoc(doc(c.db, 'fm_users', docId), payload, { merge: true }).catch(() => {});
+    } catch (e) { /* 규칙·오프라인으로 막히면 이 기기 기록만 쓴다 */ }
+  }
+  function pullUsers() {
+    try {
+      const c = fbCtx();
+      if (!c || !c.fs.getDocs || !c.fs.collection) return;
+      c.fs.getDocs(c.fs.collection(c.db, 'fm_users')).then((snap) => {
+        let changed = false;
+        snap.forEach((d) => {
+          const r = d.data() || {};
+          if (!r.loginId) return;
+          const mine = db.accounts.find((a) => loginKeyOf(a.loginId) === loginKeyOf(r.loginId));
+          if (!mine) return;
+          if (Date.parse(r.updatedAt || 0) > Date.parse(mine.updatedAt || 0)) {
+            mine.role = r.role === 'owner' ? 'owner' : mine.role;
+            mine.status = ['pending', 'approved', 'rejected'].includes(r.status) ? r.status : mine.status;
+            mine.updatedAt = r.updatedAt; changed = true;
+          }
+        });
+        if (changed) { saveDB(false); paintAll(); }
+      }).catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- sheet */
+  const stack = [];
+  function sheet(o) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sheet-wrap v1364-sw';
+    const acts = (o.actions || []).map((a, i) => `<button class="btn ${a.kind || ''}" type="button" data-v1364-act="${i}">${es(a.label)}</button>`).join('');
+    wrap.innerHTML = `<div class="sheet v1364-sheet${o.wide ? ' v1364-wide' : ''}" role="dialog" aria-modal="true" aria-label="${es(o.title)}">
+      <div class="sheet-head"><h3>${es(o.title)}</h3><button class="sheet-x" type="button" aria-label="닫기">✕</button></div>
+      <div class="sheet-body">${o.body || ''}</div>
+      ${acts ? `<div class="sheet-actions">${acts}</div>` : ''}
+    </div>`;
+    document.body.appendChild(wrap);
+    const el = wrap.querySelector('.sheet');
+    const body = wrap.querySelector('.sheet-body');
+    const entry = { key: o.key || '', wrap, el, body, close, set };
+    function close(v) {
+      const i = stack.indexOf(entry);
+      if (i >= 0) stack.splice(i, 1);
+      try { wrap.remove(); } catch (e) { /* ignore */ }
+      if (o.onClose) { try { o.onClose(v); } catch (e) { /* ignore */ } }
+    }
+    function set(html) {
+      body.innerHTML = html || '';
+      if (o.onMount) { try { o.onMount(entry); } catch (e) { console.warn('[FM1364] mount', e); } }
+    }
+    stack.push(entry);
+    wrap.querySelector('.sheet-x').addEventListener('click', () => close());
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+    (o.actions || []).forEach((a, i) => {
+      const b = wrap.querySelector(`[data-v1364-act="${i}"]`);
+      if (!b) return;
+      b.addEventListener('click', async () => {
+        try {
+          if (a.onClick) { const keep = await a.onClick(entry); if (keep) return; }
+        } catch (e) { toast(e && e.message ? e.message : '처리하지 못했습니다.', true); return; }
+        close(a.value);
+      });
+    });
+    if (o.onMount) { try { o.onMount(entry); } catch (e) { console.warn('[FM1364] mount', e); } }
+    return entry;
+  }
+  function closeAllSheets() { while (stack.length) stack[stack.length - 1].close(); }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !stack.length) return;
+    e.preventDefault();
+    stack[stack.length - 1].close();
+  });
+
+  function ask(title, message, okLabel, danger) {
+    return new Promise((resolve) => {
+      sheet({
+        title,
+        body: `<div class="note">${es(message).replace(/\n/g, '<br>')}</div>`,
+        actions: [
+          { label: '취소', kind: 'ghost', value: false },
+          { label: okLabel || '확인', kind: danger ? 'danger' : 'primary', value: true },
+        ],
+        onClose: (v) => resolve(v === true),
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 견적 · 재무 계산 */
+  function quoteTotals(q) {
+    const items = (q.items || []).map((it) => ({ name: it.name || '', spec: it.spec || '', qty: it.qty || '', unit: it.unit || '', price: it.price || '', amount: n0(it.qty) * n0(it.price) }));
+    const supply = Math.round(items.reduce((s, it) => s + it.amount, 0));
+    const vatIncluded = q.vat === 'include';
+    const tax = vatIncluded ? Math.round(supply - supply / 1.1) : Math.round(supply * 0.1);
+    const total = vatIncluded ? supply : supply + tax;
+    return { items, supply, tax, total, vatIncluded };
+  }
+  function financeSummary(rows) {
+    let inc = 0, out = 0, dueIn = 0, dueOut = 0;
+    rows.forEach((r) => {
+      const a = n0(r.amount);
+      if (r.kind === 'out') { out += a; if (r.status === 'due') dueOut += a; }
+      else { inc += a; if (r.status === 'due') dueIn += a; }
+    });
+    return { inc, out, net: inc - out, dueIn, dueOut, count: rows.length };
+  }
+
+  /* ---------------------------------------------------------------- home */
+  function bossHTML() {
+    const qs = db.quotes || [];
+    const qt = qs.reduce((s, q) => s + quoteTotals(q).total, 0);
+    const confirmed = qs.filter((q) => q.status === 'confirmed').length;
+    const fm = financeSummary((db.finance || []).filter((f) => monthOf(f.date) === thisMonth()));
+    const all = financeSummary(db.finance || []);
+    return `<section class="v1364-card v1364-boss" data-v1364-boss>
+      <div class="v1364-h"><b>💼 대표 경영·관리</b><span class="v1364-tag">대표 모드</span><span class="v1364-hint">직원 모드에서는 이 메뉴가 보이지 않습니다</span></div>
+      <div class="v1364-kpis">
+        <button class="v1364-kpi" type="button" data-v1364-go="quotes"><small>견적서</small><b>${qs.length}건</b><em>확정 ${confirmed}건 · 합계 ${wonK(qt)}원</em></button>
+        <button class="v1364-kpi" type="button" data-v1364-go="finance"><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b><em>수입 ${wonK(fm.inc)} / 지출 ${wonK(fm.out)}</em></button>
+        <button class="v1364-kpi" type="button" data-v1364-go="finance"><small>미수금</small><b>${wonK(all.dueIn)}원</b><em>미지급 ${wonK(all.dueOut)}원</em></button>
+      </div>
+      <div class="v1364-menu">
+        <button type="button" data-v1364-go="quotes"><span class="qi">📄</span><b>견적서 관리</b><small>작성·계산·인쇄·CSV</small></button>
+        <button type="button" data-v1364-go="finance"><span class="qi">💰</span><b>회사 재무·거래</b><small>수입·지출·미수금</small></button>
+        <button type="button" data-v1364-go="io"><span class="qi">🔄</span><b>내보내기·불러오기</b><small>JSON·CSV 백업</small></button>
+      </div>
+    </section>`;
+  }
+  function equipStripHTML() {
+    const list = db.equip || [];
+    const chips = list.map((e) => `<button class="v1364-chip" type="button" data-v1364-eq="info" data-id="${es(e.id)}">
+        <b>${es(e.name)}</b>
+        <small>${es([e.driver, e.company].filter(Boolean).join(' · ') || '사용자 미등록')}</small>
+        ${e.phone ? `<em>${es(e.phone)}</em>` : ''}
+      </button>`).join('');
+    return `<section class="v1364-card v1364-eqcard" data-v1364-eqcard>
+      <div class="v1364-h"><b>🚜 등록 장비</b><span class="v1364-count">${list.length}대</span><button class="v1364-mini" type="button" data-v1364-eq="new">+ 장비 등록</button></div>
+      ${list.length ? `<div class="v1364-chips">${chips}</div>` : '<p class="v1364-empty">등록된 장비가 없습니다. [+ 장비 등록]으로 장비명·사용자 이름·회사명·전화번호를 한 번 등록하면 계속 쓰입니다.</p>'}
+    </section>`;
+  }
+  function paintHome() {
+    const host = $('#v1364Home');
+    if (!host) return;
+    try {
+      host.innerHTML = (isOwner() ? bossHTML() : '') + equipStripHTML();
+      host.hidden = false;
+    } catch (e) { console.warn('[FM1364] home', e); }
+  }
+  function paintLogEq() {
+    const host = $('#v1364LogEq');
+    if (!host) return;
+    const list = db.equip || [];
+    if (!list.length) { host.innerHTML = ''; host.hidden = true; return; }
+    host.hidden = false;
+    host.innerHTML = `<div class="v1364-logeq-h"><b>🚜 등록 장비</b><small>장비를 누르면 사용정보 · 작업일지에 적용</small><button class="v1364-mini" type="button" data-v1364-eq="new">+ 등록</button></div>
+      <div class="v1364-chips">${list.map((e) => `<button class="v1364-chip" type="button" data-v1364-eq="info" data-from="log" data-id="${es(e.id)}"><b>${es(e.name)}</b><small>${es([e.driver, e.company].filter(Boolean).join(' · ') || '사용자 미등록')}</small></button>`).join('')}</div>`;
+  }
+
+  /* ---------------------------------------------------------------- 승인 대기 잠금 */
+  function paintGate() {
+    const acc = pendingAccount();
+    let gate = $('#v1364Gate');
+    if (!acc) { if (gate) gate.remove(); document.documentElement.classList.remove('v1364-locked'); return; }
+    if (!gate) {
+      gate = document.createElement('div');
+      gate.id = 'v1364Gate';
+      gate.className = 'v1364-gate';
+      document.body.appendChild(gate);
+    }
+    document.documentElement.classList.add('v1364-locked');
+    const pending = acc.status === 'pending';
+    gate.innerHTML = `<div class="v1364-gatebox">
+      <div class="v1364-gateicon">${pending ? '⏳' : '🚫'}</div>
+      <h2>${pending ? '관리자 승인 대기 중입니다' : '가입이 승인되지 않았습니다'}</h2>
+      <p>${pending
+        ? '가입 신청이 접수되었습니다. 관리자(대표)가 승인하면 바로 사용할 수 있습니다.'
+        : '관리자가 이 계정의 사용을 승인하지 않았습니다. 관리자에게 문의하세요.'}</p>
+      <div class="v1364-gateinfo">
+        <div class="kv"><span>아이디</span><b>${es(acc.loginId)}</b></div>
+        <div class="kv"><span>이름</span><b>${es(acc.name || '—')}</b></div>
+        <div class="kv"><span>신청 역할</span><b>${ROLE[acc.role] ? ROLE[acc.role].icon + ' ' + ROLE[acc.role].label : '—'}</b></div>
+        <div class="kv"><span>신청 시각</span><b>${es(stamp(acc.createdAt))}</b></div>
+        <div class="kv"><span>상태</span><b>${ST[acc.status] ? ST[acc.status].label : acc.status}</b></div>
+      </div>
+      <p class="v1364-gatenote">승인은 이 기기의 <b>대표 모드</b>(로그아웃 상태)에서 <b>설정(⚙) → 계정관리 → 회원 승인·역할 관리</b>에서 할 수 있습니다.</p>
+      <button class="btn block primary" type="button" data-v1364-gate="out">로그아웃 (관리자로 승인하기)</button>
+      <button class="btn block" type="button" data-v1364-gate="retry">승인 상태 다시 확인</button>
+    </div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-v1364-gate]') : null;
+    if (!t) return;
+    e.preventDefault();
+    if (t.dataset.v1364Gate === 'out') { logout(); toast('로그아웃했습니다. 대표 모드에서 승인할 수 있습니다.'); }
+    else { paintAll(); toast(pendingAccount() ? '아직 승인 대기 중입니다.' : '승인되었습니다.'); }
+  });
+
+  /* ---------------------------------------------------------------- 회원 UI */
+  function accRowHTML(a) {
+    const me = current();
+    const isMe = !!(me && me.id === a.id);
+    const st = ST[a.status] || ST.pending;
+    return `<div class="v1364-mrow" data-acc="${es(a.id)}">
+      <div class="v1364-mtop">
+        <b>${es(a.name || a.loginId)}${isMe ? ' <small class="v1364-me">나</small>' : ''}</b>
+        <span class="v1364-badge ${st.tone}">${st.label}</span>
+      </div>
+      <div class="v1364-mmeta">${es(a.loginId)} · ${ROLE[a.role] ? ROLE[a.role].label : '직원'} · 신청 ${es(String(a.createdAt || '').slice(5, 10))}${a.approvedBy ? ' · 승인 ' + es(a.approvedBy) : ''}</div>
+      <div class="v1364-mact">
+        ${a.status === 'approved' ? `<button class="btn sm" type="button" data-v1364-acc="revoke" data-id="${es(a.id)}">승인 해제</button>`
+          : `<button class="btn sm primary" type="button" data-v1364-acc="approve" data-id="${es(a.id)}">승인</button>`}
+        ${a.status !== 'rejected' ? `<button class="btn sm danger" type="button" data-v1364-acc="reject" data-id="${es(a.id)}">거절</button>` : ''}
+        <span class="v1364-roles">
+          <button class="btn sm${a.role === 'staff' ? ' on' : ''}" type="button" data-v1364-acc="role" data-role="staff" data-id="${es(a.id)}">직원</button>
+          <button class="btn sm${a.role === 'owner' ? ' on' : ''}" type="button" data-v1364-acc="role" data-role="owner" data-id="${es(a.id)}">대표</button>
+        </span>
+      </div>
+    </div>`;
+  }
+  function accHTML() {
+    const me = current();
+    const pend = db.accounts.filter((a) => a.status === 'pending').length;
+    const head = `<div class="v1364-sec-h"><b>👤 내 계정</b><span class="v1364-badge ${me ? (me.status === 'approved' ? 'ok' : 'wait') : 'ok'}">${me ? ST[me.status].label : (guestMode === 'owner' ? '게스트 · 대표 모드' : '게스트 · 직원 모드')}</span></div>`;
+    const who = me
+      ? `<div class="v1364-who">
+          <div class="kv"><span>이름</span><b>${es(me.name || '—')}</b></div>
+          <div class="kv"><span>아이디</span><b>${es(me.loginId)}</b></div>
+          <div class="kv"><span>역할</span><b>${ROLE[me.role].icon} ${ROLE[me.role].label}</b></div>
+          <button class="btn block" type="button" data-v1364-acc="out" style="margin-top:8px">로그아웃</button>
+        </div>`
+      : `<p class="v1364-note">로그인하지 않았습니다. 이 기기는 <b>${guestMode === 'owner' ? '대표 모드' : '직원 모드'}</b>로 동작합니다. 회원가입한 계정은 관리자 승인 뒤 사용할 수 있습니다.</p>
+        <div class="v1364-row2">
+          <button class="btn primary" type="button" data-v1364-acc="open-login">로그인</button>
+          <button class="btn" type="button" data-v1364-acc="open-signup">회원가입</button>
+        </div>
+        <button class="btn block" type="button" data-v1364-acc="mode" style="margin-top:8px">${guestMode === 'owner' ? '👷 직원 모드로 전환 (대표 메뉴 숨김)' : '👔 대표 모드로 전환 (대표 메뉴 표시)'}</button>`;
+    const forms = `<div class="v1364-form" id="v1364LoginForm" hidden>
+        <div class="v1364-sec-h"><b>로그인</b></div>
+        <label class="field"><span>아이디 또는 이메일</span><input class="input" id="v1364LoginId" autocomplete="username" placeholder="아이디 또는 name@example.com"></label>
+        <label class="field"><span>비밀번호</span><input class="input" id="v1364LoginPw" type="password" autocomplete="current-password" placeholder="6자 이상"></label>
+        <div class="v1364-row2"><button class="btn primary" type="button" data-v1364-acc="do-login">로그인</button><button class="btn ghost" type="button" data-v1364-acc="open-signup">회원가입</button></div>
+        <p class="v1364-msg" id="v1364LoginMsg" hidden></p>
+      </div>
+      <div class="v1364-form" id="v1364SignupForm" hidden>
+        <div class="v1364-sec-h"><b>회원가입</b><span class="v1364-hint">가입 후 관리자 승인이 필요합니다</span></div>
+        <label class="field"><span>아이디 (영문·숫자 3~20자 또는 이메일)</span><input class="input" id="v1364SuId" autocomplete="username" placeholder="예: kim123 또는 name@example.com"></label>
+        <label class="field"><span>비밀번호 (6자 이상)</span><input class="input" id="v1364SuPw" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
+        <label class="field"><span>이름</span><input class="input" id="v1364SuName" placeholder="예: 김성태"></label>
+        <div class="field"><span>역할</span>
+          <div class="v1364-roles v1364-rolepick">
+            <button class="btn sm on" type="button" data-v1364-role="staff">👷 직원</button>
+            <button class="btn sm" type="button" data-v1364-role="owner">👔 대표</button>
+          </div>
+          <small class="muted v1364-hint">가입 후에도 관리자가 직원 ↔ 대표로 바꿀 수 있습니다.</small>
+        </div>
+        <div class="v1364-row2"><button class="btn primary" type="button" data-v1364-acc="do-signup">가입 신청</button><button class="btn ghost" type="button" data-v1364-acc="open-login">로그인</button></div>
+        <p class="v1364-msg" id="v1364SignupMsg" hidden></p>
+      </div>`;
+    const manage = isOwner() ? `<div class="v1364-sec-h" style="margin-top:16px"><b>🗂️ 회원 승인·역할 관리</b><span class="v1364-badge ${pend ? 'wait' : 'ok'}">${pend ? '대기 ' + pend + '명' : '대기 없음'}</span></div>
+      <p class="v1364-note">가입 신청을 <b>승인</b>해야 그 계정으로 앱을 쓸 수 있습니다. 승인된 회원도 <b>직원 ↔ 대표</b>로 언제든 바꿀 수 있습니다.</p>
+      ${db.accounts.length ? db.accounts.slice().sort((a, b) => (a.status === 'pending' ? -1 : 0) - (b.status === 'pending' ? -1 : 0) || String(b.createdAt).localeCompare(String(a.createdAt))).map(accRowHTML).join('')
+        : '<p class="v1364-empty">가입 신청한 회원이 없습니다.</p>'}` : '';
+    return `<div id="v1364Acc" class="v1364-acc">${head}${who}${forms}${manage}</div>`;
+  }
+
+  function accMsg(id, text, bad) {
+    const el = $('#' + id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+    el.dataset.tone = bad ? 'err' : '';
+  }
+
+  function bindAcc(root) {
+    const host = root && root.querySelector ? root.querySelector('#v1364Acc') : $('#v1364Acc');
+    if (!host || host.dataset.v1364Bound) return;
+    host.dataset.v1364Bound = '1';
+    host.addEventListener('click', async (e) => {
+      const roleBtn = e.target.closest('[data-v1364-role]');
+      if (roleBtn) {
+        e.preventDefault();
+        $$('[data-v1364-role]', host).forEach((b) => b.classList.toggle('on', b === roleBtn));
+        return;
+      }
+      const b = e.target.closest('[data-v1364-acc]');
+      if (!b) return;
+      e.preventDefault();
+      const act = b.dataset.v1364Acc;
+      try {
+        if (act === 'open-login') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (g) g.hidden = true; if (f) { f.hidden = !f.hidden; const i = $('#v1364LoginId', f); if (i) i.focus(); } return; }
+        if (act === 'open-signup') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (f) f.hidden = true; if (g) { g.hidden = !g.hidden; const i = $('#v1364SuId', g); if (i) i.focus(); } return; }
+        if (act === 'mode') { setGuestMode(guestMode === 'owner' ? 'staff' : 'owner'); refreshAcc(); toast(guestMode === 'owner' ? '대표 모드로 전환했습니다.' : '직원 모드로 전환했습니다. 메인의 대표 경영 메뉴가 숨겨집니다.'); return; }
+        if (act === 'out') { logout(); refreshAcc(); toast('로그아웃했습니다.'); return; }
+        if (act === 'do-login') {
+          const id = String(($('#v1364LoginId', host) || {}).value || '');
+          const pw = String(($('#v1364LoginPw', host) || {}).value || '');
+          accMsg('v1364LoginMsg', '로그인 중…');
+          try { await login(id, pw); accMsg('v1364LoginMsg', ''); refreshAcc(); toast(pendingAccount() ? '관리자 승인 대기 중입니다.' : '로그인했습니다.'); }
+          catch (err) {
+            /* 실패는 폼을 그대로 두고 그 자리에서 이유를 보여 준다(화면을 다시 그리면 안내가 사라진다) */
+            accMsg('v1364LoginMsg', err.message || '로그인하지 못했습니다.', true);
+            if (!findAccountByLogin(id)) { /* 계정 없음 */ }
+            paintAll();
+          }
+          return;
+        }
+        if (act === 'do-signup') {
+          const id = String(($('#v1364SuId', host) || {}).value || '');
+          const pw = String(($('#v1364SuPw', host) || {}).value || '');
+          const nm = String(($('#v1364SuName', host) || {}).value || '');
+          const pick = $('[data-v1364-role].on', host);
+          const rolePick = pick ? pick.dataset.v1364Role : 'staff';
+          accMsg('v1364SignupMsg', '가입 신청 중…');
+          try {
+            const acc = await signup(id, pw, nm, rolePick);
+            accMsg('v1364SignupMsg', '');
+            refreshAcc();
+            toast(acc.name + '님 가입 신청이 접수되었습니다. 관리자 승인을 기다립니다.');
+          } catch (err) { accMsg('v1364SignupMsg', err.message || '가입하지 못했습니다.', true); }
+          return;
+        }
+        const id = b.dataset.id;
+        if (act === 'approve') { if (approve(id)) toast('승인했습니다. 이제 그 계정으로 로그인할 수 있습니다.'); else toast('승인하지 못했습니다.', true); refreshAcc(); return; }
+        if (act === 'reject') { if (reject(id)) toast('거절했습니다.'); else toast('마지막 대표 계정은 거절·해제할 수 없습니다.', true); refreshAcc(); return; }
+        if (act === 'revoke') {
+          const ok = await ask('승인 해제', '이 회원의 승인을 해제하면 그 계정으로는 앱을 쓸 수 없습니다.\n계속할까요?', '해제', true);
+          if (!ok) return;
+          if (reject(id)) toast('승인을 해제했습니다.'); else toast('마지막 대표 계정은 해제할 수 없습니다.', true);
+          refreshAcc();
+          return;
+        }
+        if (act === 'role') { const r = b.dataset.role; if (setRole(id, r)) toast('역할을 ' + ROLE[r].label + '로 바꿨습니다.'); refreshAcc(); return; }
+      } catch (err) { toast((err && err.message) || '처리하지 못했습니다.', true); }
+    });
+  }
+  function refreshAcc() {
+    const host = $('#v1364Acc');
+    if (!host) { paintAll(); return; }
+    const open = { login: $('#v1364LoginForm') && !$('#v1364LoginForm').hidden, signup: $('#v1364SignupForm') && !$('#v1364SignupForm').hidden };
+    const parent = host.parentNode;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = accHTML();
+    const next = tmp.firstElementChild;
+    next.dataset.v1364Bound = '';
+    parent.replaceChild(next, host);
+    bindAcc(document);
+    if (open.login) { const f = $('#v1364LoginForm'); if (f) f.hidden = false; }
+    if (open.signup) { const f = $('#v1364SignupForm'); if (f) f.hidden = false; }
+    paintAll();
+  }
+
+  /* ---------------------------------------------------------------- 설정 시트에 계정·장비 넣기 */
+  function injectSettings(sheetEl) {
+    try {
+      const accPage = sheetEl.querySelector('[data-fmset-page="account"]');
+      if (accPage && !accPage.querySelector('#v1364Acc')) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = accHTML();
+        accPage.insertBefore(tmp.firstElementChild, accPage.firstChild);
+        bindAcc(sheetEl);
+      }
+      const etc = sheetEl.querySelector('[data-fmset-page="etc"]');
+      if (etc && !etc.querySelector('#v1364EquipSet')) {
+        const box = document.createElement('div');
+        box.id = 'v1364EquipSet';
+        box.className = 'v1364-acc';
+        etc.appendChild(box);
+        paintEquipSet();
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function paintEquipSet() {
+    const box = $('#v1364EquipSet');
+    if (!box) return;
+    const list = db.equip || [];
+    box.innerHTML = `<div class="v1364-sec-h" style="margin-top:16px"><b>🚜 장비 관리</b><span class="v1364-badge ok">${list.length}대</span><button class="v1364-mini" type="button" data-v1364-eq="new">+ 장비 등록</button></div>
+      <p class="v1364-note">한 번 등록하면 계속 남습니다. 장비를 누르면 <b>사용정보</b>(사용자 이름·회사명·전화번호·투입 이력)가 열립니다.</p>
+      ${list.length ? `<div class="v1364-chips">${list.map((e) => `<button class="v1364-chip" type="button" data-v1364-eq="info" data-id="${es(e.id)}"><b>${es(e.name)}</b><small>${es([e.driver, e.company].filter(Boolean).join(' · ') || '사용자 미등록')}</small>${e.phone ? `<em>${es(e.phone)}</em>` : ''}</button>`).join('')}</div>`
+        : '<p class="v1364-empty">등록된 장비가 없습니다.</p>'}`;
+  }
+  /* 설정 시트가 열릴 때마다(새로 만들어진 .sheet) 계정·장비 구역을 넣는다 */
+  const sheetWatch = new MutationObserver((muts) => {
+    for (const m of muts) {
+      for (const n of m.addedNodes) {
+        if (!n || n.nodeType !== 1) continue;
+        if (n.classList && n.classList.contains('sheet-wrap')) {
+          const sh = n.querySelector('.sheet');
+          if (sh) setTimeout(() => injectSettings(sh), 0);
+        }
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------------- 장비 */
+  function equipById(id) { return (db.equip || []).find((e) => e.id === id) || null; }
+  function equipUses(e) {
+    const u = Array.isArray(e.uses) ? e.uses.slice() : [];
+    return u.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  }
+  function openEquipForm(id) {
+    const e = id ? equipById(id) : null;
+    const d = e ? clone(e) : { name: '', driver: '', company: '', phone: '', rate: '', memo: '' };
+    sheet({
+      title: e ? '🚜 장비 수정' : '🚜 장비 등록',
+      key: 'equipForm',
+      body: `<div class="v1364-form on">
+        <label class="field"><span>장비명 *</span><input class="input" id="v1364EqName" value="${es(d.name)}" placeholder="예: 15톤 덤프, 06W 굴삭기, 그레이더"></label>
+        <label class="field"><span>사용자 이름 (기사명)</span><input class="input" id="v1364EqDriver" value="${es(d.driver)}" placeholder="예: 김OO"></label>
+        <label class="field"><span>회사명</span><input class="input" id="v1364EqCompany" value="${es(d.company)}" placeholder="예: 대한중기"></label>
+        <label class="field"><span>전화번호</span><input class="input" id="v1364EqPhone" type="tel" inputmode="tel" value="${es(d.phone)}" placeholder="예: 010-1234-5678"></label>
+        <div class="v1364-row2">
+          <label class="field"><span>기본 단가 (선택)</span><input class="input" id="v1364EqRate" inputmode="numeric" value="${es(d.rate)}" placeholder="예: 800000"></label>
+        </div>
+        <label class="field"><span>메모 (선택)</span><input class="input" id="v1364EqMemo" value="${es(d.memo)}" placeholder="예: 자체 장비 · 운반비 별도"></label>
+        <p class="v1364-msg" id="v1364EqMsg" hidden></p>
+      </div>`,
+      actions: [
+        { label: '취소', kind: 'ghost' },
+        {
+          label: e ? '저장' : '등록', kind: 'primary', onClick: (entry) => {
+            const name = String((entry.el.querySelector('#v1364EqName') || {}).value || '').trim();
+            if (!name) { accMsgLocal(entry.el, 'v1364EqMsg', '장비명을 입력하세요.', true); return true; }
+            const val = (sel) => String((entry.el.querySelector(sel) || {}).value || '').trim();
+            const rec = e || { id: uid('eq'), uses: [], createdAt: nowISO() };
+            rec.name = name;
+            rec.driver = val('#v1364EqDriver');
+            rec.company = val('#v1364EqCompany');
+            rec.phone = val('#v1364EqPhone');
+            rec.rate = val('#v1364EqRate');
+            rec.memo = val('#v1364EqMemo');
+            rec.updatedAt = nowISO();
+            if (!e) db.equip.push(rec);
+            saveDB();
+            paintAll();
+            toast(e ? '장비 정보를 저장했습니다.' : '장비를 등록했습니다. 이제 어디서든 바로 쓸 수 있습니다.');
+            return false;
+          },
+        },
+      ],
+    });
+  }
+  function accMsgLocal(root, id, text, bad) {
+    const el = root.querySelector('#' + id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+    el.dataset.tone = bad ? 'err' : '';
+  }
+
+  function openEquipInfo(id, opts) {
+    const e = equipById(id);
+    if (!e) return;
+    const uses = equipUses(e);
+    const totDays = uses.reduce((s, u) => s + n0(u.days), 0);
+    const totHours = uses.reduce((s, u) => s + n0(u.hours), 0);
+    const tel = String(e.phone || '').replace(/[^0-9+]/g, '');
+    const fromLog = opts && opts.fromLog;
+    sheet({
+      title: '🚜 장비 사용정보',
+      key: 'equipInfo',
+      body: `<div class="v1364-eqhead"><div class="v1364-eqname">${es(e.name)}</div>${e.rate ? `<div class="v1364-eqrate">기본 단가 ${won(e.rate)}</div>` : ''}</div>
+        <div class="kv"><span>사용자 이름</span><b>${es(e.driver || '—')}</b></div>
+        <div class="kv"><span>회사명</span><b>${es(e.company || '—')}</b></div>
+        <div class="kv"><span>전화번호</span><b>${e.phone ? `<a href="tel:${es(tel)}" class="v1364-tel">${es(e.phone)}</a>` : '—'}</b></div>
+        ${e.memo ? `<div class="kv"><span>메모</span><b>${es(e.memo)}</b></div>` : ''}
+        <div class="v1364-sec-h" style="margin-top:12px"><b>투입 · 사용 이력</b><span class="v1364-count">${uses.length}건</span></div>
+        ${uses.length ? `<div class="v1364-tablewrap"><table class="v1364-table"><thead><tr><th>날짜</th><th>현장</th><th>일수</th><th>시간</th></tr></thead><tbody>
+          ${uses.map((u) => `<tr><td>${es(dateShort(u.date))}</td><td>${es(u.siteName || '—')}</td><td>${u.days !== undefined && u.days !== '' ? es(u.days) : '—'}</td><td>${u.hours ? es(u.hours) : '—'}</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="v1364-note">합계 <b>${totDays}</b>일${totHours ? ' · <b>' + totHours + '</b>시간' : ''}</p>`
+          : '<p class="v1364-empty">사용 이력이 없습니다. 작업일지에서 이 장비를 적용하면 자동으로 쌓입니다.</p>'}
+        ${fromLog ? '<p class="v1364-note">[작업일지에 적용]을 누르면 지금 열어 둔 일지에 이 장비가 들어갑니다.</p>' : ''}
+        ${e.phone ? `<a class="btn block v1364-callbtn" href="tel:${es(tel)}">📞 ${es(e.phone)} 전화 걸기</a>` : ''}`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        {
+          label: '기록 추가', onClick: (entry) => { openUseForm(e.id); return false; },
+        },
+        {
+          label: '수정', onClick: (entry) => { openEquipForm(e.id); return false; },
+        },
+        {
+          label: '일지에 적용', kind: 'primary', onClick: async () => {
+            const ok = await applyToLog(e.id);
+            return ok ? false : true;   /* 성공하면 사용정보 시트를 닫고 일지로 */
+          },
+        },
+      ],
+    });
+  }
+
+  function openUseForm(id) {
+    const e = equipById(id);
+    if (!e) return;
+    const list = sites();
+    const sel = sites();
+    sheet({
+      title: '🚜 사용 기록 추가',
+      key: 'useForm',
+      body: `<div class="v1364-form on">
+        <div class="kv"><span>장비</span><b>${es(e.name)}</b></div>
+        <label class="field"><span>날짜</span><input class="input" id="v1364UseDate" type="date" value="${es(todayISO())}"></label>
+        <label class="field"><span>현장</span><select class="input" id="v1364UseSite"><option value="">현장 선택</option>${sel.map((s) => `<option value="${es(s.siteId)}">${es(s.siteName)}</option>`).join('')}</select></label>
+        <div class="v1364-row2">
+          <label class="field"><span>일수</span><input class="input" id="v1364UseDays" inputmode="decimal" value="1"></label>
+          <label class="field"><span>시간</span><input class="input" id="v1364UseHours" inputmode="decimal" placeholder="예: 8"></label>
+        </div>
+        <p class="v1364-msg" id="v1364UseMsg" hidden></p>
+        ${list.length ? '' : '<p class="v1364-note">등록된 현장이 없어 현장은 비워 둘 수 있습니다.</p>'}
+      </div>`,
+      actions: [
+        { label: '취소', kind: 'ghost' },
+        {
+          label: '기록 추가', kind: 'primary', onClick: (entry) => {
+            const date = String((entry.el.querySelector('#v1364UseDate') || {}).value || '');
+            if (!date) { accMsgLocal(entry.el, 'v1364UseMsg', '날짜를 선택하세요.', true); return true; }
+            const siteId = String((entry.el.querySelector('#v1364UseSite') || {}).value || '');
+            addUse(e.id, { date, siteId, siteName: siteNameOf(siteId), days: String((entry.el.querySelector('#v1364UseDays') || {}).value || ''), hours: String((entry.el.querySelector('#v1364UseHours') || {}).value || '') });
+            toast('사용 기록을 추가했습니다.');
+            setTimeout(() => openEquipInfo(e.id), 30);
+            return false;
+          },
+        },
+      ],
+    });
+  }
+
+  function addUse(id, u) {
+    const e = equipById(id);
+    if (!e) return false;
+    const use = { date: String(u.date || todayISO()).slice(0, 10), siteId: String(u.siteId || ''), siteName: String(u.siteName || ''), days: String(u.days || ''), hours: String(u.hours || '') };
+    e.uses = Array.isArray(e.uses) ? e.uses : [];
+    const dup = e.uses.find((x) => String(x.date) === use.date && String(x.siteId || '') === use.siteId);
+    if (dup) { dup.days = use.days || dup.days; dup.hours = use.hours || dup.hours; }
+    else e.uses.push(use);
+    e.updatedAt = nowISO();
+    saveDB();
+    paintAll();
+    return true;
+  }
+
+  function logDraft() {
+    try {
+      const b = window.FM1357Bridge; const st = b && b.state && b.state();
+      const U = st && st.logsUI;
+      return U && U.editor && U.draft ? U.draft : null;
+    } catch (e) { return null; }
+  }
+  function openNewLog() {
+    const link = $('[data-go="logs"]');
+    if (link) link.click();
+    setTimeout(() => {
+      const b = $('#logNew');
+      if (b) b.click();
+    }, 260);
+  }
+  async function openDraftForEquip() {
+    /* 열려 있는 일지가 없으면 작업일지 화면으로 가서 그 날짜 새 일지를 연다(현장이 정해져 있을 때만). */
+    try {
+      const b = window.FM1357Bridge;
+      if (b && b.go) b.go('logs');
+    } catch (e) { /* ignore */ }
+    await new Promise((r) => setTimeout(r, 420));
+    const nb = $('#logNew');
+    if (!nb) return null;
+    nb.click();
+    await new Promise((r) => setTimeout(r, 520));
+    return logDraft();
+  }
+  async function applyToLog(id) {
+    const e = equipById(id);
+    if (!e) return false;
+    let draft = logDraft();
+    if (!draft) draft = await openDraftForEquip();
+    if (!draft) {
+      toast('적용할 작업일지가 없습니다. 작업일지 화면에서 현장을 고르고 [새 일지 작성]을 누른 뒤 다시 적용하세요.', true);
+      return false;
+    }
+    const addBtn = $('#logEditor [data-addrow="equip"]');
+    if (!addBtn) { toast('일지 작성 화면을 찾지 못했습니다.', true); return false; }
+    addBtn.click();
+    await new Promise((r) => setTimeout(r, 90));
+    const rows = $$('#logEditor [data-dyn="equip"][data-key="name"]');
+    const el = rows[rows.length - 1];
+    if (!el) { toast('일지에 장비 줄을 만들지 못했습니다.', true); return false; }
+    el.value = e.name;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    const idx = el.getAttribute('data-idx');
+    const dEl = $(`#logEditor [data-dyn="equip"][data-idx="${idx}"][data-key="days"]`);
+    if (dEl && !dEl.value) { dEl.value = '1'; dEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    addUse(e.id, { date: draft.date, siteId: draft.siteId, siteName: siteNameOf(draft.siteId), days: '1', hours: '' });
+    toast(e.name + '을(를) 일지에 넣었습니다. 사용 이력에도 기록했습니다.');
+    paintAll();
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- 견적서 */
+  function newQuote() {
+    const d = todayISO();
+    const seq = (db.quotes || []).filter((q) => monthOf(q.date) === monthOf(d)).length + 1;
+    return {
+      id: uid('q'), no: 'Q' + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10) + '-' + pad2(seq), date: d,
+      client: '', contact: '', siteId: '', siteName: '', items: [{ name: '', spec: '', qty: '1', unit: '', price: '' }],
+      vat: 'exclude', note: '', status: 'draft', createdAt: nowISO(), updatedAt: nowISO(),
+    };
+  }
+  function findQuote(id) { return (db.quotes || []).find((q) => q.id === id) || null; }
+
+  function quoteRowHTML(q) {
+    const t = quoteTotals(q);
+    const stLabel = (Q_STATUS.find((s) => s[0] === q.status) || Q_STATUS[0])[1];
+    return `<button class="v1364-qrow" type="button" data-v1364-quote="edit" data-id="${es(q.id)}">
+      <span class="v1364-qmain"><b>${es(q.client || '(발주처 없음)')}</b><small>${es(q.no)} · ${es(q.date)} · ${es(q.siteName || siteNameOf(q.siteId) || '현장 미연결')}</small></span>
+      <span class="v1364-qside"><b>${wonK(t.total)}원</b><small>${es(stLabel)}</small></span>
+    </button>`;
+  }
+  function openQuotes() {
+    const qs = (db.quotes || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const sum = qs.reduce((s, q) => s + quoteTotals(q).total, 0);
+    sheet({
+      title: '📄 견적서 관리',
+      key: 'quotes',
+      wide: true,
+      body: `<div class="v1364-sec-h"><b>견적서 ${qs.length}건</b><span class="v1364-count">합계 ${wonK(sum)}원</span><button class="v1364-mini" type="button" data-v1364-quote="company">회사 정보</button></div>
+        <p class="v1364-note">현장을 연결하면 현장명이 자동으로 들어갑니다. 합계·부가세는 항목에서 자동 계산됩니다.</p>
+        <div class="v1364-qlist">${qs.length ? qs.map(quoteRowHTML).join('') : '<p class="v1364-empty">작성한 견적서가 없습니다. [+ 새 견적서]로 만드세요.</p>'}</div>
+        <div class="v1364-row2" style="margin-top:10px">
+          <button class="btn primary" type="button" data-v1364-quote="new">+ 새 견적서</button>
+          <button class="btn" type="button" data-v1364-quote="csv">CSV 내보내기</button>
+        </div>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+    });
+  }
+  function itemRowHTML(it, i) {
+    return `<div class="v1364-irow" data-qi="${i}">
+      <input class="input" data-qf="name" value="${es(it.name || '')}" placeholder="품명">
+      <input class="input" data-qf="spec" value="${es(it.spec || '')}" placeholder="규격">
+      <input class="input" data-qf="qty" inputmode="decimal" value="${es(it.qty || '')}" placeholder="수량">
+      <input class="input" data-qf="unit" value="${es(it.unit || '')}" placeholder="단위">
+      <input class="input" data-qf="price" inputmode="numeric" value="${es(it.price || '')}" placeholder="단가">
+      <span class="v1364-iamt" data-qa="${i}">${n0(it.qty) * n0(it.price) ? Math.round(n0(it.qty) * n0(it.price)).toLocaleString('ko-KR') : '0'}</span>
+      <button class="icon-x" type="button" data-v1364-item="del" data-i="${i}" aria-label="항목 삭제">✕</button>
+    </div>`;
+  }
+  function openQuoteEditor(id) {
+    const q = id ? clone(findQuote(id)) : newQuote();
+    if (!q) { toast('견적서를 찾지 못했습니다.', true); return; }
+    const isNew = !id;
+    const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(q.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
+    const body = `<div class="v1364-form on" id="v1364QForm">
+      <div class="v1364-row2">
+        <label class="field"><span>견적번호</span><input class="input" id="v1364QNo" value="${es(q.no)}"></label>
+        <label class="field"><span>날짜</span><input class="input" id="v1364QDate" type="date" value="${es(q.date)}"></label>
+      </div>
+      <div class="v1364-row2">
+        <label class="field"><span>발주처</span><input class="input" id="v1364QClient" value="${es(q.client)}" placeholder="예: OO건설"></label>
+        <label class="field"><span>담당자 / 연락처</span><input class="input" id="v1364QContact" value="${es(q.contact)}" placeholder="예: 이OO 010-0000-0000"></label>
+      </div>
+      <label class="field"><span>현장</span><select class="input" id="v1364QSite"><option value="">현장 미연결</option>${siteOpts}</select></label>
+      <label class="field"><span>현장명 직접 입력 (선택)</span><input class="input" id="v1364QSiteName" value="${es(q.siteName)}" placeholder="현장 목록에 없으면 직접 입력"></label>
+      <div class="field"><span>항목</span>
+        <div class="v1364-items" id="v1364QItems">${(q.items || []).map(itemRowHTML).join('')}</div>
+        <button class="btn sm" type="button" data-v1364-item="add">+ 항목 추가</button>
+      </div>
+      <div class="v1364-taxrow">
+        <span>부가세</span>
+        <span class="v1364-roles">
+          <button class="btn sm${q.vat !== 'include' ? ' on' : ''}" type="button" data-v1364-vat="exclude">별도</button>
+          <button class="btn sm${q.vat === 'include' ? ' on' : ''}" type="button" data-v1364-vat="include">포함</button>
+        </span>
+      </div>
+      <div class="v1364-totals" id="v1364QTotals"></div>
+      <label class="field"><span>특이사항</span><textarea class="input" id="v1364QNote" placeholder="예: 운반비 별도, 착공 후 30일">${es(q.note)}</textarea></label>
+      <label class="field"><span>상태</span><select class="input" id="v1364QStatus">${Q_STATUS.map(([k, l]) => `<option value="${k}"${q.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="v1364-msg" id="v1364QMsg" hidden></p>
+    </div>`;
+    const entry = sheet({
+      title: (isNew ? '📄 새 견적서' : '📄 견적서 수정') + (q.no ? ' · ' + q.no : ''),
+      key: 'quoteEdit',
+      wide: true,
+      body,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        isNew ? null : { label: '삭제', kind: 'danger', onClick: async () => {
+          const ok = await ask('견적서 삭제', '이 견적서를 삭제할까요? 되돌릴 수 없습니다.', '삭제', true);
+          if (!ok) return true;
+          db.quotes = db.quotes.filter((x) => x.id !== q.id);
+          saveDB(); paintAll(); toast('견적서를 삭제했습니다.');
+          setTimeout(openQuotes, 40);
+          return false;
+        } },
+        { label: '인쇄 미리보기', onClick: (en) => { syncQuoteFromForm(en.el, q); openQuotePrint(q); return false; } },
+        { label: '저장', kind: 'primary', onClick: (en) => {
+          if (!syncQuoteFromForm(en.el, q)) return true;
+          const i = db.quotes.findIndex((x) => x.id === q.id);
+          q.updatedAt = nowISO();
+          if (i >= 0) db.quotes[i] = clone(q); else db.quotes.push(clone(q));
+          saveDB(); paintAll();
+          toast('견적서를 저장했습니다.');
+          setTimeout(openQuotes, 40);
+          return false;
+        } },
+      ].filter(Boolean),
+      onMount: (en) => bindQuoteForm(en.el, q),
+    });
+    return entry;
+  }
+  function syncQuoteFromForm(root, q) {
+    const v = (s) => String((root.querySelector(s) || {}).value || '');
+    q.no = v('#v1364QNo').trim();
+    q.date = v('#v1364QDate') || todayISO();
+    q.client = v('#v1364QClient').trim();
+    q.contact = v('#v1364QContact').trim();
+    q.siteId = v('#v1364QSite');
+    q.siteName = v('#v1364QSiteName').trim() || siteNameOf(q.siteId);
+    q.note = v('#v1364QNote');
+    q.status = v('#v1364QStatus') || 'draft';
+    const rows = $$('#v1364QItems .v1364-irow', root);
+    q.items = rows.map((r) => ({
+      name: String((r.querySelector('[data-qf="name"]') || {}).value || '').trim(),
+      spec: String((r.querySelector('[data-qf="spec"]') || {}).value || '').trim(),
+      qty: String((r.querySelector('[data-qf="qty"]') || {}).value || '').trim(),
+      unit: String((r.querySelector('[data-qf="unit"]') || {}).value || '').trim(),
+      price: String((r.querySelector('[data-qf="price"]') || {}).value || '').trim(),
+    }));
+    const named = q.items.filter((it) => it.name || n0(it.qty) || n0(it.price));
+    if (!named.length) { accMsgLocal(root, 'v1364QMsg', '품명이나 수량·단가가 있는 항목을 하나 이상 넣으세요.', true); return false; }
+    q.items = named;
+    return true;
+  }
+  function paintQuoteTotals(root, q) {
+    const box = root.querySelector('#v1364QTotals');
+    if (!box) return;
+    const items = $$('#v1364QItems .v1364-irow', root).map((r) => ({
+      qty: (r.querySelector('[data-qf="qty"]') || {}).value || '',
+      price: (r.querySelector('[data-qf="price"]') || {}).value || '',
+    }));
+    items.forEach((it, i) => {
+      const amt = n0(it.qty) * n0(it.price);
+      const cell = root.querySelector(`[data-qa="${i}"]`);
+      if (cell) cell.textContent = Math.round(amt).toLocaleString('ko-KR');
+    });
+    const t = quoteTotals({ items, vat: q.vat });
+    box.innerHTML = `<div class="kv"><span>공급가액</span><b>${won(t.supply)}</b></div>
+      <div class="kv"><span>부가세 ${t.vatIncluded ? '(포함)' : '(10%)'}</span><b>${won(t.tax)}</b></div>
+      <div class="kv v1364-total"><span>합계</span><b>${won(t.total)}</b></div>`;
+  }
+  function bindQuoteForm(root, q) {
+    paintQuoteTotals(root, q);
+    const itemsBox = root.querySelector('#v1364QItems');
+    if (!itemsBox) return;
+    const reindex = () => {
+      $$('#v1364QItems .v1364-irow', root).forEach((r, i) => {
+        r.dataset.qi = i;
+        const del = r.querySelector('[data-v1364-item="del"]');
+        if (del) del.dataset.i = i;
+      });
+    };
+    root.addEventListener('input', (e) => {
+      if (e.target.closest('#v1364QItems')) paintQuoteTotals(root, q);
+    });
+    root.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-v1364-item="add"]');
+      if (add) {
+        const idx = $$('#v1364QItems .v1364-irow', root).length;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = itemRowHTML({ name: '', spec: '', qty: '1', unit: '', price: '' }, idx);
+        itemsBox.appendChild(tmp.firstElementChild);
+        paintQuoteTotals(root, q);
+        return;
+      }
+      const del = e.target.closest('[data-v1364-item="del"]');
+      if (del) {
+        const row = del.closest('.v1364-irow');
+        if (row) row.remove();
+        reindex();
+        paintQuoteTotals(root, q);
+        return;
+      }
+      const vat = e.target.closest('[data-v1364-vat]');
+      if (vat) {
+        q.vat = vat.dataset.v1364Vat === 'include' ? 'include' : 'exclude';
+        $$('[data-v1364-vat]', root).forEach((b) => b.classList.toggle('on', b === vat));
+        paintQuoteTotals(root, q);
+      }
+    });
+  }
+  function openQuotePrint(q) {
+    const t = quoteTotals(q);
+    const co = db.company || {};
+    const siteName = q.siteName || siteNameOf(q.siteId) || '';
+    const html = `<div class="v1364-printpage">
+      <h1>${es(co.name || '견 적 서')}</h1>
+      ${co.name ? '<p class="v1364-pco">견적서</p>' : ''}
+      <table class="v1364-ptop"><tbody>
+        <tr><th>견적번호</th><td>${es(q.no)}</td><th>날짜</th><td>${es(q.date)}</td></tr>
+        <tr><th>발주처</th><td>${es(q.client || '—')}</td><th>담당자</th><td>${es(q.contact || '—')}</td></tr>
+        <tr><th>현장명</th><td colspan="3">${es(siteName || '—')}</td></tr>
+        ${co.name ? `<tr><th>공급자</th><td colspan="3">${es(co.name)}${co.owner ? ' · 대표 ' + es(co.owner) : ''}${co.phone ? ' · ' + es(co.phone) : ''}${co.address ? ' · ' + es(co.address) : ''}</td></tr>` : ''}
+      </tbody></table>
+      <table class="v1364-ptable"><thead><tr><th>품명</th><th>규격</th><th>수량</th><th>단위</th><th>단가</th><th>금액</th></tr></thead><tbody>
+        ${t.items.map((it) => `<tr><td>${es(it.name || '')}</td><td>${es(it.spec || '')}</td><td class="r">${es(it.qty || '')}</td><td>${es(it.unit || '')}</td><td class="r">${it.price ? won(it.price) : ''}</td><td class="r">${won(it.amount)}</td></tr>`).join('')}
+        <tr class="sum"><td colspan="5">공급가액</td><td class="r">${won(t.supply)}</td></tr>
+        <tr><td colspan="5">부가세 ${t.vatIncluded ? '(포함)' : '(10%)'}</td><td class="r">${won(t.tax)}</td></tr>
+        <tr class="sum"><td colspan="5">합계</td><td class="r">${won(t.total)}</td></tr>
+      </tbody></table>
+      ${q.note ? `<p class="v1364-pnote">특이사항: ${es(q.note)}</p>` : ''}
+    </div>`;
+    let host = $('#v1364Print');
+    if (!host) { host = document.createElement('div'); host.id = 'v1364Print'; document.body.appendChild(host); }
+    host.innerHTML = html;
+    sheet({
+      title: '🖨️ 견적서 미리보기',
+      key: 'quotePrint',
+      wide: true,
+      body: `<div class="v1364-printpreview">${html}</div>`,
+      actions: [
+        { label: '닫기', kind: 'ghost' },
+        { label: '인쇄', kind: 'primary', onClick: () => {
+          try {
+            document.body.classList.add('v1364-printing');
+            window.print();
+            setTimeout(() => document.body.classList.remove('v1364-printing'), 1200);
+          } catch (e) { toast('이 환경에서는 인쇄 창을 열 수 없습니다. 화면을 캡처해 쓰세요.', true); }
+          return false;
+        } },
+      ],
+    });
+  }
+  function openCompany() {
+    const co = Object.assign({ name: '', owner: '', phone: '', address: '' }, db.company || {});
+    sheet({
+      title: '🏢 우리 회사 정보 (견적서에 표시)',
+      key: 'company',
+      body: `<div class="v1364-form on">
+        <label class="field"><span>회사명</span><input class="input" id="v1364CoName" value="${es(co.name)}" placeholder="예: OO조경건설"></label>
+        <label class="field"><span>대표자</span><input class="input" id="v1364CoOwner" value="${es(co.owner)}"></label>
+        <label class="field"><span>전화번호</span><input class="input" id="v1364CoPhone" type="tel" value="${es(co.phone)}"></label>
+        <label class="field"><span>주소</span><input class="input" id="v1364CoAddr" value="${es(co.address)}"></label>
+      </div>`,
+      actions: [
+        { label: '취소', kind: 'ghost' },
+        { label: '저장', kind: 'primary', onClick: (en) => {
+          const v = (s) => String((en.el.querySelector(s) || {}).value || '').trim();
+          db.company = { name: v('#v1364CoName'), owner: v('#v1364CoOwner'), phone: v('#v1364CoPhone'), address: v('#v1364CoAddr') };
+          saveDB(); toast('회사 정보를 저장했습니다.');
+          setTimeout(openQuotes, 40);
+          return false;
+        } },
+      ],
+    });
+  }
+
+  /* ---------------------------------------------------------------- 재무 · 거래 */
+  let finMonth = thisMonth();
+  let finAll = false;
+  function finRows() {
+    const rows = (db.finance || []).slice();
+    return (finAll ? rows : rows.filter((r) => monthOf(r.date) === finMonth)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+  function financeHTML() {
+    const rows = finRows();
+    const s = financeSummary(rows);
+    const all = financeSummary(db.finance || []);
+    return `<div class="v1364-sec-h"><b>💰 회사 재무·거래</b><span class="v1364-count">${finAll ? '전체' : finMonth}</span></div>
+      <div class="v1364-filters">
+        <input class="input" type="month" id="v1364FinMonth" value="${es(finMonth)}"${finAll ? ' disabled' : ''}>
+        <button class="btn sm${finAll ? ' on' : ''}" type="button" data-v1364-fin="all">전체</button>
+      </div>
+      <div class="v1364-kpis v1364-fkpis">
+        <div class="v1364-kpi"><small>수입</small><b class="in">${wonK(s.inc)}원</b><em>${rows.filter((r) => r.kind !== 'out').length}건</em></div>
+        <div class="v1364-kpi"><small>지출</small><b class="out">${wonK(s.out)}원</b><em>${rows.filter((r) => r.kind === 'out').length}건</em></div>
+        <div class="v1364-kpi"><small>순이익</small><b>${wonK(s.net)}원</b><em>${finAll ? '전체 기간' : '이 달'}</em></div>
+      </div>
+      <p class="v1364-note">미수금 <b>${won(all.dueIn)}</b> · 미지급 <b>${won(all.dueOut)}</b> (전체 기준)</p>
+      <div class="v1364-row2" style="margin:8px 0 10px">
+        <button class="btn primary" type="button" data-v1364-fin="new">+ 거래 등록</button>
+        <button class="btn" type="button" data-v1364-fin="csv">CSV 내보내기</button>
+      </div>
+      ${rows.length ? `<div class="v1364-tablewrap"><table class="v1364-table v1364-fintable">
+        <thead><tr><th>날짜</th><th>구분·항목</th><th>거래처·현장</th><th class="r">금액</th><th></th></tr></thead>
+        <tbody>${rows.map((r) => `<tr>
+          <td>${es(dateShort(r.date))}</td>
+          <td><span class="v1364-badge ${r.kind === 'out' ? 'out' : 'in'}">${r.kind === 'out' ? '지출' : '수입'}</span><br><small>${es(r.category || '—')}</small></td>
+          <td>${es(r.client || '—')}${r.siteName || r.siteId ? '<br><small>' + es(r.siteName || siteNameOf(r.siteId)) + '</small>' : ''}</td>
+          <td class="r">${won(r.amount)}<br>${r.status === 'due' ? '<span class="v1364-badge wait">' + (r.kind === 'out' ? '미지급' : '미수') + '</span>' : '<span class="v1364-badge ok">완료</span>'}</td>
+          <td class="r"><button class="v1364-editbtn" type="button" data-v1364-fin="edit" data-id="${es(r.id)}" aria-label="거래 수정">✏️</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>` : '<p class="v1364-empty">이 기간에 등록된 거래가 없습니다.</p>'}`;
+  }
+  function openFinance() {
+    sheet({
+      title: '💰 회사 재무 · 거래 관리표',
+      key: 'finance',
+      wide: true,
+      body: financeHTML(),
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: (en) => bindFinance(en),
+    });
+  }
+  function bindFinance(en) {
+    const el = en.el;
+    if (el.dataset.v1364Fin) return;
+    el.dataset.v1364Fin = '1';
+    el.addEventListener('change', (e) => {
+      if (e.target.id !== 'v1364FinMonth') return;
+      finMonth = e.target.value || thisMonth();
+      finAll = false;
+      en.set(financeHTML());
+    });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v1364-fin]');
+      if (!b) return;
+      const act = b.dataset.v1364Fin;
+      if (act === 'all') { finAll = !finAll; en.set(financeHTML()); return; }
+      if (act === 'new') { openFinanceForm(''); return; }
+      if (act === 'edit') { openFinanceForm(b.dataset.id); return; }
+      if (act === 'csv') { exportCSV('finance'); return; }
+    });
+  }
+  function openFinanceForm(id) {
+    const src = id ? (db.finance || []).find((r) => r.id === id) : null;
+    const d = src ? clone(src) : { kind: 'in', date: todayISO(), category: F_IN[0], client: '', siteId: '', siteName: '', amount: '', status: 'done', memo: '' };
+    const siteOpts = sites().map((s) => `<option value="${es(s.siteId)}"${String(s.siteId) === String(d.siteId) ? ' selected' : ''}>${es(s.siteName)}</option>`).join('');
+    sheet({
+      title: src ? '💰 거래 수정' : '💰 거래 등록',
+      key: 'finForm',
+      body: `<div class="v1364-form on" id="v1364FForm">
+        <div class="v1364-taxrow"><span>구분</span><span class="v1364-roles">
+          <button class="btn sm${d.kind !== 'out' ? ' on' : ''}" type="button" data-v1364-fkind="in">수입</button>
+          <button class="btn sm${d.kind === 'out' ? ' on' : ''}" type="button" data-v1364-fkind="out">지출</button>
+        </span></div>
+        <div class="v1364-row2">
+          <label class="field"><span>날짜</span><input class="input" id="v1364FDate" type="date" value="${es(d.date)}"></label>
+          <label class="field"><span>금액(원)</span><input class="input" id="v1364FAmount" inputmode="numeric" value="${es(d.amount)}" placeholder="예: 3500000"></label>
+        </div>
+        <label class="field"><span>항목</span><select class="input" id="v1364FCat">${F_IN.map((c) => `<option value="${es(c)}"${d.category === c ? ' selected' : ''}>${es(c)}</option>`).join('')}</select></label>
+        <label class="field"><span>거래처</span><input class="input" id="v1364FClient" value="${es(d.client)}" placeholder="예: OO건설 · OO중기"></label>
+        <label class="field"><span>현장</span><select class="input" id="v1364FSite"><option value="">현장 미연결</option>${siteOpts}</select></label>
+        <label class="field"><span>현장명 직접 입력 (선택)</span><input class="input" id="v1364FSiteName" value="${es(d.siteName)}"></label>
+        <label class="field"><span>상태</span><select class="input" id="v1364FStatus">
+          <option value="done"${d.status !== 'due' ? ' selected' : ''}>완료</option>
+          <option value="due"${d.status === 'due' ? ' selected' : ''}>미수·미지급</option>
+        </select></label>
+        <label class="field"><span>메모</span><input class="input" id="v1364FMemo" value="${es(d.memo)}"></label>
+        <p class="v1364-msg" id="v1364FMsg" hidden></p>
+      </div>`,
+      actions: [
+        { label: '취소', kind: 'ghost' },
+        src ? { label: '삭제', kind: 'danger', onClick: async (en2) => {
+          const ok = await ask('거래 삭제', '이 거래를 삭제할까요?', '삭제', true);
+          if (!ok) return true;
+          db.finance = db.finance.filter((r) => r.id !== src.id);
+          saveDB(); paintAll();
+          const f = [...stack].reverse().find((x) => x.key === 'finance');
+          if (f) f.set(financeHTML());
+          toast('거래를 삭제했습니다.');
+          return false;
+        } } : null,
+        { label: '저장', kind: 'primary', onClick: (en2) => {
+          const v = (s) => String((en2.el.querySelector(s) || {}).value || '').trim();
+          const amount = num(v('#v1364FAmount'));
+          if (amount === null || amount <= 0) { accMsgLocal(en2.el, 'v1364FMsg', '금액을 입력하세요.', true); return true; }
+          if (!v('#v1364FDate')) { accMsgLocal(en2.el, 'v1364FMsg', '날짜를 선택하세요.', true); return true; }
+          const rec = src ? clone(src) : { id: uid('fin'), createdAt: nowISO() };
+          rec.kind = d.kind;
+          rec.date = v('#v1364FDate');
+          rec.category = v('#v1364FCat');
+          rec.client = v('#v1364FClient');
+          rec.siteId = v('#v1364FSite');
+          rec.siteName = v('#v1364FSiteName') || siteNameOf(rec.siteId);
+          rec.amount = String(amount);
+          rec.status = v('#v1364FStatus') === 'due' ? 'due' : 'done';
+          rec.memo = v('#v1364FMemo');
+          rec.updatedAt = nowISO();
+          const i = db.finance.findIndex((r) => r.id === rec.id);
+          if (i >= 0) db.finance[i] = rec; else db.finance.push(rec);
+          saveDB(); paintAll();
+          const f = [...stack].reverse().find((x) => x.key === 'finance');
+          if (f) f.set(financeHTML());
+          toast('거래를 저장했습니다.');
+          return false;
+        } },
+      ].filter(Boolean),
+      onMount: (en2) => {
+        const el = en2.el;
+        el.addEventListener('click', (e) => {
+          const k = e.target.closest('[data-v1364-fkind]');
+          if (!k) return;
+          d.kind = k.dataset.v1364Fkind === 'out' ? 'out' : 'in';
+          $$('[data-v1364-fkind]', el).forEach((b) => b.classList.toggle('on', b === k));
+          const cat = el.querySelector('#v1364FCat');
+          if (cat) {
+            const list = d.kind === 'out' ? F_OUT : F_IN;
+            cat.innerHTML = list.map((c) => `<option value="${es(c)}">${es(c)}</option>`).join('');
+          }
+        });
+      },
+    });
+  }
+
+  /* ---------------------------------------------------------------- 내보내기 · 불러오기 */
+  function exportPayload() {
+    return {
+      app: 'field-manager-v13', version: VERSION, exportedAt: nowISO(),
+      company: clone(db.company || {}),
+      quotes: clone(db.quotes || []),
+      finance: clone(db.finance || []),
+      equip: clone(db.equip || []),
+    };
+  }
+  function download(name, text, mime) {
+    try {
+      const blob = new Blob([text], { type: mime || 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(url); a.remove(); } catch (e) { /* ignore */ } }, 2000);
+      return true;
+    } catch (e) { toast('파일을 만들지 못했습니다.', true); return false; }
+  }
+  function csvCell(v) {
+    const s = String(v === null || v === undefined ? '' : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function exportCSV(kind) {
+    const stamp = todayISO();
+    if (kind === 'finance') {
+      const rows = [['날짜', '구분', '항목', '거래처', '현장', '금액', '상태', '메모']];
+      (db.finance || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach((r) => {
+        rows.push([r.date, r.kind === 'out' ? '지출' : '수입', r.category || '', r.client || '', r.siteName || siteNameOf(r.siteId) || '', n0(r.amount), r.status === 'due' ? (r.kind === 'out' ? '미지급' : '미수') : '완료', r.memo || '']);
+      });
+      download('회사재무_거래_' + stamp + '.csv', '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+      toast('거래표 CSV를 내보냈습니다.');
+      return true;
+    }
+    const rows = [['견적번호', '날짜', '발주처', '담당자', '현장', '품명', '규격', '수량', '단위', '단가', '금액', '부가세', '합계', '상태']];
+    (db.quotes || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach((q) => {
+      const t = quoteTotals(q);
+      const st = (Q_STATUS.find((s) => s[0] === q.status) || Q_STATUS[0])[1];
+      if (!t.items.length) rows.push([q.no, q.date, q.client || '', q.contact || '', q.siteName || siteNameOf(q.siteId) || '', '', '', '', '', '', '', q.vat === 'include' ? '포함' : '별도', t.total, st]);
+      t.items.forEach((it, i) => {
+        rows.push([q.no, q.date, q.client || '', q.contact || '', q.siteName || siteNameOf(q.siteId) || '', it.name, it.spec, it.qty, it.unit, n0(it.price), it.amount,
+          q.vat === 'include' ? '포함' : '별도', i === 0 ? t.total : '', i === 0 ? st : '']);
+      });
+    });
+    download('견적서_' + stamp + '.csv', '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('견적서 CSV를 내보냈습니다.');
+    return true;
+  }
+  function mergeById(list, incoming) {
+    let added = 0, updated = 0;
+    incoming.forEach((it) => {
+      if (!it || !it.id) return;
+      const i = list.findIndex((x) => x.id === it.id);
+      if (i < 0) { list.push(it); added++; }
+      else if (Date.parse(it.updatedAt || 0) >= Date.parse(list[i].updatedAt || 0)) { list[i] = it; updated++; }
+    });
+    return { added, updated };
+  }
+  function importPayload(obj) {
+    const data = obj && obj.data ? obj.data : obj;
+    if (!data || typeof data !== 'object') throw new Error('JSON 형식이 아닙니다.');
+    if (!Array.isArray(data.quotes) && !Array.isArray(data.finance) && !Array.isArray(data.equip)) throw new Error('견적·재무·장비 자료가 없습니다.');
+    const rq = mergeById(db.quotes, Array.isArray(data.quotes) ? data.quotes : []);
+    const rf = mergeById(db.finance, Array.isArray(data.finance) ? data.finance : []);
+    const re = mergeById(db.equip, Array.isArray(data.equip) ? data.equip : []);
+    if (data.company && typeof data.company === 'object') db.company = Object.assign({}, db.company, data.company);
+    saveDB(); paintAll();
+    return {
+      quotes: rq, finance: rf, equip: re,
+      text: `견적 ${rq.added + rq.updated}건 · 거래 ${rf.added + rf.updated}건 · 장비 ${re.added + re.updated}대를 불러왔습니다.`,
+    };
+  }
+  function openIO() {
+    sheet({
+      title: '🔄 내보내기 · 불러오기',
+      key: 'io',
+      wide: true,
+      body: `<div class="v1364-sec-h"><b>대표 경영 데이터</b><span class="v1364-count">견적 ${(db.quotes || []).length} · 거래 ${(db.finance || []).length} · 장비 ${(db.equip || []).length}</span></div>
+        <p class="v1364-note">견적서·회사 재무 거래·장비 마스터를 파일로 내보내고, 다른 기기나 백업에서 그대로 불러옵니다. 계정(아이디·비밀번호)은 안전을 위해 내보내지 않습니다.</p>
+        <div class="v1364-row2">
+          <button class="btn primary" type="button" data-v1364-io="json">JSON 내보내기</button>
+          <button class="btn" type="button" data-v1364-io="fin-csv">거래표 CSV</button>
+        </div>
+        <div class="v1364-row2" style="margin-top:8px">
+          <button class="btn" type="button" data-v1364-io="quote-csv">견적서 CSV</button>
+          <button class="btn" type="button" data-v1364-io="pick">JSON 불러오기</button>
+        </div>
+        <input type="file" id="v1364ImportFile" accept=".json,application/json" hidden>
+        <p class="v1364-msg" id="v1364IOMsg" hidden></p>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+      onMount: (en) => {
+        const el = en.el;
+        el.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-v1364-io]');
+          if (!b) return;
+          const act = b.dataset.v1364Io;
+          if (act === 'json') {
+            download('운동장_대표경영_' + todayISO() + '.json', JSON.stringify(exportPayload(), null, 2));
+            toast('대표 경영 데이터 JSON을 내보냈습니다.');
+          } else if (act === 'fin-csv') exportCSV('finance');
+          else if (act === 'quote-csv') exportCSV('quotes');
+          else if (act === 'pick') { const f = el.querySelector('#v1364ImportFile'); if (f) f.click(); }
+        });
+        el.addEventListener('change', (e) => {
+          if (e.target.id !== 'v1364ImportFile') return;
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const fr = new FileReader();
+          fr.onload = () => {
+            try {
+              const obj = JSON.parse(String(fr.result || '{}'));
+              const r = importPayload(obj);
+              accMsgLocal(el, 'v1364IOMsg', r.text);
+              toast(r.text);
+            } catch (err) { accMsgLocal(el, 'v1364IOMsg', err.message || '불러오지 못했습니다.', true); }
+          };
+          fr.onerror = () => accMsgLocal(el, 'v1364IOMsg', '파일을 읽지 못했습니다.', true);
+          fr.readAsText(file);
+        });
+      },
+    });
+  }
+
+  /* ---------------------------------------------------------------- 장비 목록 시트 */
+  function openEquipList() {
+    const list = db.equip || [];
+    sheet({
+      title: '🚜 장비 관리',
+      key: 'equips',
+      wide: true,
+      body: `<p class="v1364-note">한 번 등록하면 계속 남습니다. 장비를 누르면 <b>사용정보</b>(사용자 이름·회사명·전화번호·투입 이력)가 열립니다.</p>
+        <div class="v1364-chips">${list.length ? list.map((e) => `<button class="v1364-chip" type="button" data-v1364-eq="info" data-id="${es(e.id)}"><b>${es(e.name)}</b><small>${es([e.driver, e.company].filter(Boolean).join(' · ') || '사용자 미등록')}</small>${e.phone ? `<em>${es(e.phone)}</em>` : ''}</button>`).join('') : '<p class="v1364-empty">등록된 장비가 없습니다.</p>'}</div>
+        <button class="btn block primary" type="button" data-v1364-eq="new" style="margin-top:10px">+ 장비 등록</button>`,
+      actions: [{ label: '닫기', kind: 'ghost' }],
+    });
+  }
+
+  /* ---------------------------------------------------------------- 전역 클릭 */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const go = t.closest('[data-v1364-go]');
+    if (go) {
+      e.preventDefault();
+      const k = go.dataset.v1364Go;
+      if (k === 'quotes') openQuotes();
+      else if (k === 'finance') openFinance();
+      else if (k === 'io') openIO();
+      return;
+    }
+    const eq = t.closest('[data-v1364-eq]');
+    if (eq) {
+      e.preventDefault();
+      const k = eq.dataset.v1364Eq;
+      if (k === 'new') { openEquipForm(''); return; }
+      if (k === 'info') { openEquipInfo(eq.dataset.id, { fromLog: eq.dataset.from === 'log' || !!logDraft() }); return; }
+      return;
+    }
+    const q = t.closest('[data-v1364-quote]');
+    if (q) {
+      e.preventDefault();
+      const k = q.dataset.v1364Quote;
+      if (k === 'new' || k === 'edit') { openQuoteEditor(k === 'edit' ? q.dataset.id : ''); return; }
+      if (k === 'csv') { exportCSV('quotes'); return; }
+      if (k === 'company') { openCompany(); return; }
+    }
+  });
+
+  /* ---------------------------------------------------------------- paint all */
+  function paintAll() {
+    try { paintHome(); } catch (e) { /* ignore */ }
+    try { paintLogEq(); } catch (e) { /* ignore */ }
+    try { paintEquipSet(); } catch (e) { /* ignore */ }
+    try { paintGate(); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------- CSS */
+  function style() {
+    if (document.getElementById('v1364style')) return;
+    const css = `
+.v1364-home{margin:14px 0 2px}
+.v1364-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r,16px);padding:12px 12px 13px;margin:0 0 11px;min-width:0}
+.v1364-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.v1364-h b{font-size:14px}
+.v1364-tag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(25,169,102,.16);color:var(--green);border:1px solid rgba(25,169,102,.32)}
+.v1364-count,.v1364-hint{font-size:11px;color:var(--muted);font-weight:600}
+.v1364-mini{margin-left:auto;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:9px;border:1px solid var(--border);background:var(--card2);color:var(--ink);min-height:0}
+.v1364-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.v1364-kpi{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;text-align:left;min-width:0;color:var(--ink)}
+.v1364-kpi small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.v1364-kpi b{display:block;font-size:14.5px;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.v1364-kpi b.in{color:var(--green)}
+.v1364-kpi b.out{color:var(--danger,var(--red))}
+.v1364-kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:3px}
+.v1364-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.v1364-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--border);min-width:0;text-align:left;color:var(--ink)}
+.v1364-menu .qi{font-size:16px;line-height:1.1}
+.v1364-menu b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v1364-menu small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v1364-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v1364-chips::-webkit-scrollbar{display:none}
+.v1364-chip{flex:0 0 auto;max-width:62vw;display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:8px 11px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--ink);text-align:left;min-width:0}
+.v1364-chip b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v1364-chip small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v1364-chip em{font-style:normal;font-size:10.5px;color:var(--green);font-weight:700}
+.v1364-empty{font-size:12px;color:var(--muted);margin:6px 0 2px;line-height:1.5}
+.v1364-logeq{margin:8px 0 4px;padding:9px 10px;border:1px dashed var(--border);border-radius:12px;background:var(--soft)}
+.v1364-logeq-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.v1364-logeq-h b{font-size:12.5px}
+.v1364-logeq-h small{font-size:10.5px;color:var(--muted)}
+.v1364-acc{margin:0 0 6px}
+.v1364-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 7px}
+.v1364-sec-h b{font-size:13.5px}
+.v1364-badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--soft);color:var(--muted);white-space:nowrap}
+.v1364-badge.ok{color:var(--green);border-color:rgba(25,169,102,.4);background:rgba(25,169,102,.14)}
+.v1364-badge.wait{color:var(--warn,#d6a538);border-color:rgba(214,165,56,.45);background:rgba(214,165,56,.14)}
+.v1364-badge.no{color:var(--danger,var(--red));border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.12)}
+.v1364-badge.in{color:var(--green);border-color:rgba(25,169,102,.4);background:rgba(25,169,102,.14)}
+.v1364-badge.out{color:var(--danger,var(--red));border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.12)}
+.v1364-note{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 8px}
+.v1364-note b{color:var(--ink)}
+.v1364-form{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;background:var(--card2)}
+.v1364-form .field{margin:0 0 8px}
+.v1364-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.v1364-msg{font-size:12px;margin:6px 0 0;color:var(--green)}
+.v1364-msg[data-tone="err"]{color:var(--danger,var(--red))}
+.v1364-me{font-size:9.5px;font-weight:800;color:var(--green);border:1px solid rgba(25,169,102,.4);border-radius:999px;padding:1px 5px}
+.v1364-mrow{border:1px solid var(--border);border-radius:12px;padding:9px 10px;margin:0 0 7px;background:var(--card2)}
+.v1364-mtop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.v1364-mtop b{font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.v1364-mmeta{font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.v1364-mact{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.v1364-mact .btn{min-height:32px;font-size:12px}
+.v1364-roles{display:inline-flex;gap:4px}
+.v1364-roles .btn{min-height:32px;font-size:12px;padding:5px 10px}
+.v1364-roles .btn.on{background:rgba(25,169,102,.18);border-color:rgba(25,169,102,.45);color:var(--green);font-weight:800}
+.v1364-rolepick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.v1364-rolepick .btn{min-height:38px}
+.v1364-eqhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.v1364-eqname{font-size:19px;font-weight:800}
+.v1364-eqrate{font-size:12px;color:var(--muted)}
+.v1364-tel{color:var(--green);font-weight:800;text-decoration:underline}
+.v1364-callbtn{margin-top:10px;text-align:center;text-decoration:none;display:block}
+.v1364-tablewrap{overflow-x:auto;margin:6px 0;min-width:0}
+.v1364-table{width:100%;border-collapse:collapse;font-size:12px}
+.v1364-table th,.v1364-table td{padding:6px 5px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.v1364-table th{font-size:11px;color:var(--muted);font-weight:700}
+.v1364-table td.r,.v1364-table th.r{text-align:right;font-variant-numeric:tabular-nums}
+.v1364-table td small{font-size:10.5px;color:var(--muted)}
+.v1364-filters{display:flex;gap:7px;align-items:center;margin:0 0 9px}
+.v1364-filters .input{max-width:170px}
+.v1364-filters .btn.on{background:rgba(25,169,102,.18);border-color:rgba(25,169,102,.45);color:var(--green);font-weight:800}
+.v1364-editbtn{border:1px solid var(--border);background:var(--card2);border-radius:8px;min-height:30px;width:32px;font-size:13px;line-height:1;padding:0;color:var(--ink)}
+.v1364-qlist{display:flex;flex-direction:column;gap:6px}
+.v1364-qrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--border);background:var(--card2);border-radius:12px;padding:9px 10px;text-align:left;color:var(--ink);min-width:0}
+.v1364-qmain{min-width:0;display:flex;flex-direction:column;gap:2px}
+.v1364-qmain b{font-size:13px;overflow-wrap:anywhere}
+.v1364-qmain small{font-size:10.5px;color:var(--muted);overflow-wrap:anywhere}
+.v1364-qside{text-align:right;flex:0 0 auto}
+.v1364-qside b{font-size:13px;font-variant-numeric:tabular-nums}
+.v1364-qside small{font-size:10.5px;color:var(--muted)}
+.v1364-items{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding-bottom:2px}
+.v1364-irow{display:grid;grid-template-columns:minmax(84px,1.4fr) minmax(64px,1fr) 54px 48px minmax(72px,1fr) 82px 30px;gap:4px;align-items:center;min-width:0}
+.v1364-irow .input{min-height:36px;font-size:13px;padding:5px 6px}
+.v1364-iamt{font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
+.v1364-irow .icon-x{min-height:30px;width:30px;border-radius:8px}
+.v1364-taxrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:12.5px;font-weight:700}
+.v1364-totals{border:1px solid var(--border);border-radius:10px;padding:6px 9px;margin:6px 0 8px;background:var(--soft)}
+.v1364-totals .kv{font-size:12.5px;padding:4px 0}
+.v1364-totals .v1364-total b{font-size:15px;color:var(--green)}
+.v1364-gate{position:fixed;inset:0;z-index:900;background:rgba(4,8,6,.97);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.v1364-gatebox{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 20px 60px #000c}
+.v1364-gateicon{font-size:34px;text-align:center;margin:2px 0 6px}
+.v1364-gatebox h2{font-size:18px;text-align:center;margin:0 0 6px}
+.v1364-gatebox>p{font-size:12.5px;color:var(--muted);line-height:1.5;text-align:center;margin:0 0 10px}
+.v1364-gateinfo{border:1px solid var(--border);border-radius:12px;padding:4px 10px;margin:0 0 10px;background:var(--soft)}
+.v1364-gateinfo .kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)}
+.v1364-gateinfo .kv:last-child{border-bottom:0}
+.v1364-gateinfo .kv span{color:var(--muted)}
+.v1364-gatenote{font-size:11.5px !important}
+.v1364-gate .btn{margin-top:8px}
+.v1364-printpreview{background:#fff;color:#111;border-radius:10px;padding:14px;overflow-x:auto}
+.v1364-printpage{min-width:0;font-size:12px;color:#111}
+.v1364-printpage h1{font-size:22px;letter-spacing:.18em;text-align:center;margin:2px 0 4px;color:#111}
+.v1364-pco{text-align:center;font-size:12px;letter-spacing:.3em;color:#444;margin:0 0 10px}
+.v1364-printpreview .v1364-ptop,.v1364-printpreview .v1364-ptable{width:100%;border-collapse:collapse;font-size:11.5px;margin:0 0 10px}
+.v1364-ptop th,.v1364-ptop td{border:1px solid #bbb;padding:6px;text-align:left}
+.v1364-ptop th{background:#f2f4f3;font-weight:700;white-space:nowrap;width:74px}
+.v1364-ptable th,.v1364-ptable td{border:1px solid #bbb;padding:6px;text-align:left}
+.v1364-ptable th{background:#f2f4f3}
+.v1364-ptable td.r,.v1364-ptable th.r{text-align:right;font-variant-numeric:tabular-nums}
+.v1364-ptable tr.sum td{font-weight:800;background:#fafafa}
+.v1364-pnote{font-size:11.5px;color:#333;margin:6px 0 0}
+#v1364Print{display:none}
+@media(max-width:430px){
+  .v1364-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .v1364-kpis .v1364-kpi:nth-child(3){grid-column:1 / -1}
+  .v1364-menu{grid-template-columns:minmax(0,1fr)}
+  .v1364-menu button{flex-direction:row;align-items:center;gap:8px}
+  .v1364-menu small{margin-left:auto}
+  .v1364-row2{grid-template-columns:minmax(0,1fr)}
+  /* 견적 항목: 품명·규격 / 수량·단위·단가·금액 두 줄로 나눠 390px에서도 잘리지 않게 */
+  .v1364-irow{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .v1364-irow [data-qf="name"]{grid-column:span 4}
+  .v1364-irow [data-qf="spec"]{grid-column:span 2}
+  .v1364-irow [data-qf="qty"]{grid-column:span 1}
+  .v1364-irow [data-qf="unit"]{grid-column:span 1}
+  .v1364-irow [data-qf="price"]{grid-column:span 2}
+  .v1364-iamt{grid-column:span 1;text-align:right;font-size:10px}
+  .v1364-irow .icon-x{grid-column:span 1}
+  .v1364-fintable th,.v1364-fintable td{font-size:11px;padding:5px 3px}
+}
+@media(max-width:360px){ .v1364-iamt{font-size:9.5px} }
+.sheet.v1364-wide{max-width:720px}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body.v1364-printing{background:#fff !important}
+  body.v1364-printing > *:not(#v1364Print){display:none !important}
+  body.v1364-printing #v1364Print{display:block !important;position:static;width:100%;background:#fff;color:#000}
+  body.v1364-printing #v1364Print .v1364-printpage{font-size:12pt}
+}
+`;
+    const s = document.createElement('style');
+    s.id = 'v1364style';
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
+  /* ---------------------------------------------------------------- boot */
+  function decorateHome() {
+    /* 디자인 홈(토스·네이버·카카오·다크프로)이 다시 그려져도 대표·장비 블록은 그대로 남는다.
+       #v1364Home 은 .home-wrap 바깥(#screen-home 직속)이라 FM1357.paint()가 지우지 않는다. */
+    const home = $('#screen-home');
+    if (!home) return;
+    let host = $('#v1364Home');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v1364Home';
+      host.className = 'v1364-home';
+      const banner = $('#saveBanner');
+      if (banner && banner.parentNode === home) home.insertBefore(host, banner);
+      else home.appendChild(host);
+    }
+    paintHome();
+  }
+  function decorateLogScreen() {
+    const box = $('#logStatusBig');
+    if (!box) return;
+    let host = $('#v1364LogEq');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v1364LogEq';
+      host.className = 'v1364-logeq';
+      if (box.parentNode) box.parentNode.insertBefore(host, box.nextSibling);
+    }
+    paintLogEq();
+  }
+
+  let booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    try { style(); } catch (e) { /* ignore */ }
+    db = readDB();
+    /* IndexedDB 사본이 더 최신이면 그쪽을 쓴다(다른 기기에서 클라우드 동기화로 들어온 경우) */
+    pullIDB().then((v) => {
+      if (!v) return;
+      const remote = normalize(v);
+      if (Number(remote.updatedAt) > Number(db.updatedAt)) {
+        db = remote;
+        try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* ignore */ }
+        paintAll();
+      }
+    });
+    try { sheetWatch.observe(document.body, { childList: true }); } catch (e) { /* ignore */ }
+    decorateHome();
+    decorateLogScreen();
+    paintGate();
+    /* 홈·일지 화면이 다시 그려질 때 우리 블록을 다시 붙인다 */
+    try {
+      const mo = new MutationObserver(() => {
+        if (PAGE.home) return;
+        PAGE.home = true;
+        requestAnimationFrame(() => {
+          PAGE.home = false;
+          if ($('#screen-home') && !$('#v1364Home')) decorateHome();
+          if ($('#logStatusBig') && !$('#v1364LogEq')) decorateLogScreen();
+        });
+      });
+      const home = $('#screen-home');
+      const logs = $('#screen-logs');
+      if (home) mo.observe(home, { childList: true, subtree: false });
+      if (logs) mo.observe(logs, { childList: true, subtree: false });
+    } catch (e) { /* ignore */ }
+    /* 디자인 홈이 다시 그려지면 우리 블록도 최신 값을 다시 그린다 */
+    try {
+      document.addEventListener('fm-design-change', () => setTimeout(paintAll, 30));
+    } catch (e) { /* ignore */ }
+    /* 동기화가 켜져 있으면 fm_users 사본을 한 번 확인한다 */
+    setTimeout(pullUsers, 4000);
+    setTimeout(paintAll, 1200);
+  }
+
+  const api = {
+    version: VERSION,
+    db: () => clone(db),
+    accounts: () => (db.accounts || []).map((a) => ({ id: a.id, loginId: a.loginId, email: a.email, name: a.name, role: a.role, status: a.status, approvedBy: a.approvedBy })),
+    session: () => (session ? { accountId: session.accountId, loginId: session.loginId } : null),
+    current: () => { const a = current(); return a ? { id: a.id, loginId: a.loginId, name: a.name, role: a.role, status: a.status } : null; },
+    role, isOwner, pending: () => !!pendingAccount(), guestMode: () => guestMode,
+    signup, login, logout, approve, reject, setRole, setGuestMode,
+    quotes: () => clone(db.quotes || []),
+    finance: () => clone(db.finance || []),
+    equipment: () => clone(db.equip || []),
+    quoteTotals, financeSummary, exportPayload, importPayload, exportCSV,
+    addUse, applyToLog,
+    openQuotes, openFinance, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
+    paintAll, paintHome, refreshAcc,
+    KEY: DB_KEY,
+  };
+  window.__FM1364 = api;
+  window.FM1364 = api;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(boot, 300);
+
   return api;
 })();
 
