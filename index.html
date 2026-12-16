@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.66</title>
+<title>운동장 종합관리 V13.67</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2867,6 +2867,57 @@ html[data-fm-embed="1"] .popup{max-width:340px}
 #app.calc .v1362-prev{margin:8px 0 0;padding:7px 9px;border:1px dashed var(--border);border-radius:10px;background:var(--soft);font-size:11.5px;font-weight:750;line-height:1.45;color:var(--ink)}
 #app.calc .v1362-prev b{color:var(--ink);font-weight:900}
 #app.calc .v1362-prev small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:var(--muted)}
+/* ---------- V13.67 ④ 상단고정 미리보기 · [↩ 이전으로] · 미세조정 박스 안 미리보기 ---------- */
+#app.calc .v1361-apply{margin:0 0 6px;padding:7px 9px}
+#app.calc .v1361-apply.v1367-s{position:sticky;top:var(--v1367-top,0px);z-index:27;box-shadow:0 10px 16px -14px rgba(0,0,0,.85)}
+#app.calc .v1361-apply .v1361-ah b{font-size:13px}
+#app.calc .v1361-apply .v1362-prev{margin:5px 0 0;padding:5px 8px;font-size:11px;line-height:1.4}
+#app.calc .v1361-apply .v1362-prev small{margin-top:1px;font-size:9px}
+#app.calc .v1361-apply .v1361-ab{margin:6px 0 0}
+#app.calc .v1361-apply .v1361-ab button{min-height:42px;padding:3px 8px;font-size:12px}
+#app.calc .v1361-apply .v1361-ab .v1361-all{font-size:14px}
+#app.calc .v1361-ab button[data-v1361a-act="revert"]{flex:0 0 auto;padding:3px 9px;border-color:var(--border-strong,var(--border));color:var(--ink)}
+#app.calc .v1361-ab button[data-v1361a-act="revert"].on{border-color:var(--warn,#d6a538);box-shadow:inset 0 0 0 1px var(--warn,#d6a538);background:color-mix(in srgb,var(--warn,#d6a538) 14%,var(--paper));font-weight:900}
+#app.calc .v1361-ab button[data-v1361a-act="revert"]:disabled{color:var(--muted);background:var(--paper);border-color:var(--border);box-shadow:none}
+#app.calc .v1367-as{margin:-2px 2px 9px;font-size:10px}
+#app.calc .v1362-prev.v1367-lp{margin:8px 0 0;padding:6px 8px;font-size:11px;border-style:solid;border-color:var(--border)}
+#app.calc .v1362-prev.v1367-lp.v1367-on{border-color:var(--warn,#d6a538)}
+@media(min-width:1024px){
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > [data-v1361a]{column-span:all}
+  html:not([data-fm-layout="mobile"]):not([data-fm-embed="1"]) #screen-calc #main > .v1367-as{column-span:all}
+}
+/* ---------- V13.67 대표 모드 메인 화면 (#17743) — 현장 메인 ↔ 대표 화면 전환 ---------- */
+#screen-home.v1367-owner > .home-wrap,
+#screen-home.v1367-owner > #fmDesignHome,
+#screen-home.v1367-owner > #v1364Home,
+#screen-home.v1367-owner > #v1346BarHome,
+#screen-home.v1367-owner > #saveBanner{display:none !important}
+#screen-home:not(.v1367-owner) > #v1367OwnerView{display:none !important}
+#v1366OwnerBtn.on{background:var(--green);border-color:var(--green);color:var(--green-ink,#052014)}
+.v1367-ov{display:block;margin:2px 0 12px}
+.v1367-ov-head{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.v1367-ov-head .tx{flex:1 1 auto;min-width:0}
+.v1367-ov-head b{display:block;font-size:18px;font-weight:850;letter-spacing:-.02em;color:var(--ink)}
+.v1367-ov-head small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.v1367-ov-home{flex:0 0 auto;min-height:38px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+.v1367-ov-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.v1367-ov-kpis button{display:block;width:100%;text-align:left;min-width:0;min-height:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px}
+.v1367-ov-kpis small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.v1367-ov-kpis b{display:block;font-size:15px;margin-top:3px;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.v1367-ov-kpis em{display:block;font-style:normal;margin-top:2px;font-size:10px;font-weight:700;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.v1367-ov-list{display:flex;flex-direction:column;gap:8px}
+.v1367-ov-list button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--ink);min-height:0}
+.v1367-ov-list .qi{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;background:var(--input);font-size:17px}
+.v1367-ov-list .tx{min-width:0;flex:1 1 auto}
+.v1367-ov-list .tx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1367-ov-list .tx small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v1367-ov-list .n{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--muted)}
+.v1367-ov-list .ar{flex:0 0 auto;color:var(--muted);font-size:17px}
+.v1367-ov-tip{margin:10px 2px 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+@media(max-width:360px){
+  .v1367-ov-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .v1367-ov-kpis button:nth-child(3){grid-column:1 / -1}
+}
 #app.calc .v1362-plsrc{margin:4px 0 0;font-size:10px;font-weight:750;color:var(--muted)}
 #app.calc .v1362-mpresets{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 0}
 #app.calc .v1362-mpresets>span{font-size:10.5px;font-weight:750;color:var(--muted)}
@@ -9064,8 +9115,8 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.66</span></h1>
-          <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="menu" aria-label="대표 목록 열기" hidden>👔 대표 목록</button></div>
+          <h1>운동장 종합관리<span class="badge">V13.67</span></h1>
+          <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
       <button class="icon-btn v1346-bell" type="button" data-v1346-bell data-v1346-open="box" aria-label="공지함"><span class="v1346-bellic" aria-hidden="true">🔔</span><span class="v1346-badge" hidden>0</span></button>
@@ -27099,17 +27150,20 @@ function v1361BarHTML() {
   const s = v1356AxisDirty('short');
   const l = v1356AxisDirty('long');
   let prev = '';
-  try { prev = v1362PrevText(v1362DustPreview()); } catch (e) { prev = ''; }
-  return `<div class="v1361-apply${d ? ' on' : ''}" data-v1361a>
+  try { prev = v1367PrevHTML('bar'); } catch (e) { prev = v1362PrevText(v1362DustPreview()) + '<small>② 석분 기준 예시 · [전체 적용] 전에는 저장·반영되지 않습니다</small>'; }
+  /* V13.67: 이 바는 계산기 헤더·① 적용 바·탭 바 아래에 sticky 고정된다(.v1367-s).
+     설명 문단은 고정 바 밖(.v1367-as)으로 빼서 고정된 바가 화면을 덜 가리게 했다. */
+  return `<div class="v1361-apply v1367-s${d ? ' on' : ''}" data-v1361a>
     <div class="v1361-ah"><b>④ 미세조정 적용</b><span class="st" data-v1361a-st${d ? '' : ' hidden'}>● 미적용 변경사항</span></div>
-    <p class="v1361-as">짧은쪽과 긴쪽은 <b>따로</b> 조정됩니다(한쪽 숫자를 넣어도 다른 쪽은 그대로). 숫자를 바꾸면 <b>미리보기</b>만 되고, <b>[전체 적용]</b>을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 저장됩니다. 적용하지 않고 나가면 마지막에 적용한 값으로 돌아갑니다.</p>
+    <p class="v1362-prev" data-v1362-prev>${prev}</p>
     <div class="v1361-ab">
       <button type="button" class="v1361-all" data-v1361a-act="all">전체 적용</button>
       <button type="button" class="${s ? 'on' : ''}" data-v1361a-act="short">짧은쪽</button>
       <button type="button" class="${l ? 'on' : ''}" data-v1361a-act="long">긴쪽</button>
+      <button type="button" class="v1367-rev${d ? ' on' : ''}" data-v1361a-act="revert"${d ? '' : ' disabled'}>↩ 이전으로</button>
     </div>
-    <p class="v1362-prev" data-v1362-prev>${prev}<small>② 석분 기준 예시 · [전체 적용] 전에는 저장·반영되지 않습니다</small></p>
-  </div>`;
+  </div>
+  <p class="v1361-as v1367-as">짧은쪽과 긴쪽은 <b>따로</b> 조정됩니다(한쪽 숫자를 넣어도 다른 쪽은 그대로). 숫자를 바꾸면 <b>미리보기</b>만 되고, <b>[전체 적용]</b>을 눌러야 ② 물량·⑥ 덴바·⑧ 입체면도에 저장됩니다. 적용하지 않고 나가면 마지막에 적용한 값으로 돌아갑니다. 마음에 안 들면 <b>[↩ 이전으로]</b>를 누르면 마지막 저장값으로 되돌아갑니다.</p>`;
 }
 function v1361PaintBar() {
   const el = document.querySelector('[data-v1361a]');
@@ -27122,6 +27176,9 @@ function v1361PaintBar() {
   if (bs) bs.classList.toggle('on', v1356AxisDirty('short'));
   const bl = el.querySelector('[data-v1361a-act="long"]');
   if (bl) bl.classList.toggle('on', v1356AxisDirty('long'));
+  /* V13.67: [↩ 이전으로] — 미적용 변경이 있을 때만 켜고 강조한다 */
+  const rv = el.querySelector('[data-v1361a-act="revert"]');
+  if (rv) { rv.disabled = !d; rv.classList.toggle('on', d); }
 }
 /* 값이 바뀔 때마다 배지도 함께 갱신한다 */
 const v1361BadgePrev = v1356Badge;
@@ -27144,6 +27201,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   const act = b.getAttribute('data-v1361a-act');
   if (act === 'all') { v1361ApplyAll(); return; }
+  if (act === 'revert') { try { v1367Revert(); } catch (err) { /* ignore */ } return; }
   if (act === 'short' || act === 'long') { try { v1356Apply(act); } catch (err) { /* ignore */ } try { v1361PaintBar(); } catch (err) { /* ignore */ } }
 });
 
@@ -27208,7 +27266,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.66',
+  version: '13.67',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27216,7 +27274,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.66',
+  version: '13.67',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27238,6 +27296,119 @@ window.__FM1361A = {
   },
 };
 
+/* ===================== V13.67 ④ 상단고정 미리보기 · [↩ 이전으로] =====================
+   사용자 요청 (#17721 · 2026-12-16): "안보여 구리고 미세조정 했는데 마음에 안들면 이전누르면 이전에 조정된거로 돌려주게꿈"
+   ① ④ 구배·센터의 [④ 미세조정 적용] 바(.v1367-s)를 계산기 헤더·① 적용 바·탭 바 아래에 sticky 로 고정한다.
+      스크롤을 단면도·미세조정 입력칸까지 내려도 미적용 미리보기 숫자와 [전체 적용]·[↩ 이전으로]가 늘 보인다.
+      설명 문단은 고정 바 밖(.v1367-as)으로 빼서 고정된 바가 화면을 너무 많이 가리지 않게 했다.
+   ② 짧은쪽·긴쪽 미세조정 박스 안에도 같은 미리보기 줄(.v1367-lp)을 둔다 — 입력값을 바꾸면 함께 갱신된다.
+   ③ [↩ 이전으로] — 미적용 변경이 있을 때만 켜지고, 누르면 v1356Base(마지막 적용·저장값)로
+      입력값·드래그 핸들·단면도·미리보기를 즉시 되돌리고 "마지막 저장값으로 되돌렸습니다." 토스트를 띄운다.
+   기존 [전체 적용]·[짧은쪽]·[긴쪽], 탭 이탈 시 복원, ②⑥⑧ 연동은 그대로. */
+
+function v1367PrevSub(kind, axis) {
+  if (kind === 'local') return (axis === 'long' ? '긴쪽' : '짧은쪽') + ' 미세조정 미리보기 · [전체 적용] 전에는 저장·반영되지 않습니다';
+  return '② 석분 기준 예시 · [전체 적용] 전에는 저장·반영되지 않습니다';
+}
+function v1367PrevHTML(kind, axis) {
+  let p = null;
+  try { p = v1362DustPreview(); } catch (e) { p = null; }
+  return v1362PrevText(p) + '<small>' + v1367PrevSub(kind, axis) + '</small>';
+}
+/* 상단 고정 바 + 짧은쪽·긴쪽 박스 안 미리보기를 한 번에 갱신 */
+function v1367PaintPrev() {
+  const nodes = document.querySelectorAll('[data-v1362-prev]');
+  if (!nodes.length) return;
+  let p = null;
+  try { p = v1362DustPreview(); } catch (e) { p = null; }
+  const main = v1362PrevText(p);
+  const dirty = !!(p && p.dirty);
+  nodes.forEach((el) => {
+    const loc = el.hasAttribute('data-v1367-local');
+    const ax = loc ? el.getAttribute('data-v1367-local') : '';
+    el.innerHTML = main + '<small>' + v1367PrevSub(loc ? 'local' : 'bar', ax) + '</small>';
+    if (loc) el.classList.toggle('v1367-on', dirty);
+  });
+}
+v1362PaintPrev = v1367PaintPrev;
+
+/* 미세조정 박스 안에도 미리보기 줄을 붙인다(적용 버튼 바로 위) */
+const v1367BoxHTMLPrev = v1356BoxHTML;
+v1356BoxHTML = function (axis) {
+  const h = v1367BoxHTMLPrev.apply(this, arguments);
+  let prev = '';
+  try {
+    prev = '<p class="v1362-prev v1367-lp" data-v1362-prev="local" data-v1367-local="' + axis + '">' + v1367PrevHTML('local', axis) + '</p>';
+  } catch (e) { prev = ''; }
+  if (!prev) return h;
+  const i = h.indexOf('<div class="v1356-btns">');
+  return i < 0 ? h + prev : h.slice(0, i) + prev + h.slice(i);
+};
+
+/* [↩ 이전으로] — 마지막 저장값(v1356Base)으로 즉시 되돌린다 */
+function v1367Revert() {
+  if (!v1356Base) return false;
+  if (!v1356Dirty()) return false;
+  try { const a = document.activeElement; if (a && a.blur) a.blur(); } catch (e) { /* ignore */ }
+  try { v1356Write(v1356Base); } catch (e) { /* ignore */ }
+  try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  try { v1353Repaint(); } catch (e) { /* ignore */ }
+  try { v131Tick(); } catch (e) { /* ignore */ }
+  try { v1355RenderInputs(); } catch (e) { /* ignore */ }
+  try { v1355SyncInputs(); } catch (e) { /* ignore */ }
+  try { v1356Badge(); } catch (e) { /* ignore */ }
+  try { v1361PaintBar(); } catch (e) { /* ignore */ }
+  try { v1367PaintPrev(); } catch (e) { /* ignore */ }
+  try { v1361Toast('마지막 저장값으로 되돌렸습니다.'); } catch (e) { /* ignore */ }
+  return true;
+}
+
+/* ④ 상단 고정 바의 top = 계산기 헤더 + ① 적용 바 + 탭 바 높이의 합 */
+function v1367Measure() {
+  try {
+    const head = document.querySelector('#screen-calc .calc-head');
+    const bar = document.querySelector('#v1351Bar');
+    const tb = document.querySelector('#tabbar');
+    const hh = head ? Math.round(head.getBoundingClientRect().height) || 0 : 0;
+    const bh = bar && !bar.hidden ? Math.round(bar.getBoundingClientRect().height) || 0 : 0;
+    const th = tb && !tb.hidden ? Math.round(tb.getBoundingClientRect().height) || 0 : 0;
+    if (hh === 0 && th === 0) return;   /* 계산기 화면이 숨겨져 있을 때는 그대로 둔다 */
+    document.documentElement.style.setProperty('--v1367-top', (hh + bh + th) + 'px');
+  } catch (e) { /* ignore */ }
+}
+const v1367RenderPrev = render;
+render = function () {
+  const r = v1367RenderPrev.apply(this, arguments);
+  try { v1367Measure(); } catch (e) { /* ignore */ }
+  return r;
+};
+window.addEventListener('resize', () => { try { v1367Measure(); } catch (e) { /* ignore */ } });
+setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 0);
+setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
+
+/* 검증용 API */
+window.__FM1367 = {
+  version: '13.67',
+  revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
+  previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
+  localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
+  localCount: () => document.querySelectorAll('[data-v1367-local]').length,
+  top: () => {
+    const el = document.querySelector('[data-v1361a]');
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const cssTop = parseFloat(cs.top) || 0;
+    return { pos: cs.position, cssTop: Math.round(cssTop), y: Math.round(r.top), h: Math.round(r.height), stuck: r.top <= cssTop + 1 };
+  },
+  revertBtn: () => {
+    const b = document.querySelector('[data-v1361a-act="revert"]');
+    if (!b) return null;
+    return { text: b.innerText.replace(/\s+/g, ' ').trim(), disabled: b.disabled, on: b.classList.contains('on') };
+  },
+  measure: () => { try { v1367Measure(); return true; } catch (e) { return false; } },
+};
+
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
    사용자 요청(2026-12-16 13:55 · #17373 · #17389 · #17399)
      "왜 이거는 석분댓 넣으명 적용이 안돠는거야?"
@@ -27255,7 +27426,7 @@ window.__FM1361A = {
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.66';
+  const VERSION = '13.67';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -30983,7 +31154,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.66</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.67</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -31024,7 +31195,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.66</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.67</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -34205,6 +34376,15 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.67', d: '2026-12-16', t: '④ 미세조정 미리보기 상단 고정 · [↩ 이전으로] 되돌리기 · 👔 대표 모드 메인 화면 전환 · 직원 계정 대표 모드 차단 · 좌우 스와이프',
+      li: ['④ 구배·센터에서 아래 단면도나 미세조정 입력칸까지 스크롤해 내려도 **[④ 미세조정 적용]** 바와 **미적용 미리보기(현재 ○대 → ○대 · ±○대 · ±○.○루베)** 가 화면 상단에 고정되어 늘 보입니다 — 계산기 헤더·탭 바 바로 아래에 붙어 따라옵니다',
+        '**짧은쪽 미세조정**·**긴쪽 미세조정** 입력 박스 안에도 같은 미리보기 줄을 넣었습니다 — 숫자를 바꾸면 그 자리에서 바로 갱신됩니다',
+        '**[↩ 이전으로]** 버튼을 넣었습니다 — 미세조정 중 마음에 안 들면 누르면 마지막에 적용·저장한 값(내 덴바값)으로 입력값·드래그 점·단면도·미리보기가 즉시 되돌아가고 「마지막 저장값으로 되돌렸습니다.」 안내가 뜹니다(미적용 변경이 있을 때만 켜집니다)',
+        '메인 상단 **[👔 대표 모드]** 버튼 — 이제 팝업이 아니라 **메인 화면 본문 자체가 대표 화면**(요약 카드 + 견적서 관리·내 회사 정보·업체·거래처 대장·회사 재무 관리표)으로 전환됩니다. 다시 누르거나 **🏠 현장 메인**을 누르면 돌아옵니다. 일반 현장 메인에 중복으로 있던 클래식 대표 카드는 뺐습니다',
+        '대표 화면에는 **관리자(개발자) 모드**와 **내보내기·불러오기**를 넣지 않았습니다 — 두 기능은 **설정(⚙)**에만 있습니다',
+        '**현장 메인에서 오른쪽 → 왼쪽으로 밀면** 대표 화면이 열리고, **대표 화면에서 왼쪽 → 오른쪽으로 밀면** 현장 메인으로 돌아옵니다(표·가로 스크롤·입력칸 위에서는 동작하지 않음)',
+        '**직원 계정(role=staff)은 대표 모드를 절대 볼 수 없습니다** — 상단 버튼·스와이프·설정의 모드 전환·관리자 탭이 모두 숨겨지고 차단됩니다(대표 계정과 게스트는 지금처럼 직원/대표 전환 가능)',
+        'V13.66 재무 항목·관리자 모드, [전체 적용]·[짧은쪽]·[긴쪽] 적용과 ② 물량·⑥ 덴바·⑧ 입체면도 연동은 그대로입니다'] },
     { v: 'V13.66', d: '2026-12-16', t: '👔 대표 목록 상단 배치 · 💰 회사 재무 항목 18종 · 🔐 관리자(개발자) 모드 비밀번호 잠금',
       li: ['메인 상단 「운동장 종합관리」 옆에 **[👔 대표 목록]** 버튼을 넣었습니다 — 기본·토스·네이버·카카오·다크 5종 디자인 어디서나 같은 자리에 보이고, 누르면 **견적서 · 내 회사 정보 · 업체·거래처 대장 · 회사 재무 관리표 · 내보내기·불러오기**가 한 화면에 정리되어 바로 들어갑니다(직원 모드에서는 버튼이 숨습니다)',
         '**회사 재무·거래 항목**을 실제 회사 장부로 넓혔습니다 — 지출 13종(자재비·장비대·운반비·인건비·외주비·식대·숙박비·유류비/차량유지비·소모품/비품·임차료/관리비·보험/세금·접대비/영업비·기타 경비/수수료), 수입 5종(계약금/선금·중도금/기성금·잔금·추가공사비·기타 수입). 예전에 저장한 거래의 항목 이름은 그대로 남습니다',
@@ -34598,7 +34778,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.66</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.67</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -38596,7 +38776,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.66';
+  const VERSION = '13.67';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -40492,7 +40672,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.66';
+  const VERSION = '13.67';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -41007,7 +41187,7 @@ const v1360 = (() => {
       적용하지 않고 나가면 마지막에 적용한 값으로 돌아간다(V13.56 규칙 그대로).
 
    ※ ② 의 석분·골재 계산(952.18루베 등)·골재 설정·①③④⑤⑥⑦⑧·V13.59 공지함·5종 디자인은 그대로 둔다. */
-var V1361_VER = '13.66';
+var V1361_VER = '13.67';
 var v1361Map = (() => {
   'use strict';
   const VERSION = V1361_VER;
@@ -41633,7 +41813,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.66';
+  const VERSION = '13.67';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -42060,7 +42240,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.66</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.67</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -42563,7 +42743,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.66';
+  const VERSION = '13.67';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
@@ -42726,6 +42906,9 @@ const FM1364 = (() => {
   }
   let guestMode = readGuestMode();
   function setGuestMode(m) {
+    /* V13.67: 직원 계정으로 로그인한 동안에는 대표 모드로 바꿀 수 없다 */
+    const acc = current();
+    if (m === 'owner' && acc && acc.role === 'staff') { toast('직원 계정은 대표 모드로 전환할 수 없습니다.', true); return; }
     guestMode = m === 'staff' ? 'staff' : 'owner';
     try { localStorage.setItem(MODE_KEY, guestMode); } catch (e) { /* ignore */ }
     paintAll();
@@ -43378,7 +43561,8 @@ const FM1364 = (() => {
     const host = $('#v1364Home');
     if (!host) return;
     try {
-      host.innerHTML = (isOwner() ? bossHTML() : '') + equipStripHTML();
+      /* V13.67: 일반 현장 메인에서는 대표 카드를 빼고 대표 화면은 [👔 대표 모드] 전환 때만 본문에 연다 */
+      host.innerHTML = equipStripHTML();
       host.hidden = false;
     } catch (e) { console.warn('[FM1364] home', e); }
   }
@@ -43529,7 +43713,7 @@ const FM1364 = (() => {
       try {
         if (act === 'open-login') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (g) g.hidden = true; if (f) { f.hidden = !f.hidden; const i = $('#v1364LoginId', f); if (i) i.focus(); } return; }
         if (act === 'open-signup') { const f = $('#v1364LoginForm', host); const g = $('#v1364SignupForm', host); if (f) f.hidden = true; if (g) { g.hidden = !g.hidden; const i = $('#v1364SuId', g); if (i) i.focus(); } return; }
-        if (act === 'mode') { setGuestMode(guestMode === 'owner' ? 'staff' : 'owner'); refreshAcc(); toast(guestMode === 'owner' ? '대표 모드로 전환했습니다.' : '직원 모드로 전환했습니다. 메인의 대표 경영 메뉴가 숨겨집니다.'); return; }
+        if (act === 'mode') { if (staffAccount()) { toast('직원 계정은 대표 모드로 전환할 수 없습니다.', true); return; } setGuestMode(guestMode === 'owner' ? 'staff' : 'owner'); refreshAcc(); toast(guestMode === 'owner' ? '대표 모드로 전환했습니다.' : '직원 모드로 전환했습니다. 대표 화면이 숨겨집니다.'); return; }
         if (act === 'admin') { openAdminTab(); return; }
         if (act === 'out') { logout(); refreshAcc(); toast('로그아웃했습니다.'); return; }
         if (act === 'do-login') {
@@ -44927,14 +45111,17 @@ const FM1364 = (() => {
     el.dataset.tone = bad ? 'err' : '';
   }
 
-  /* ---- 메인 상단 [👔 대표 목록] ---- */
-  function paintOwnerChip() {
-    const b = $('#v1366OwnerBtn');
-    if (!b) return;
-    b.hidden = !isOwner();
-  }
-  function ownerMenuHTML() {
+  /* ---- V13.67 메인 상단 [👔 대표 모드] — 팝업이 아니라 메인 화면 본문 자체를 대표 화면으로 전환 ----------
+     · 직원 계정(role === 'staff')은 대표 화면을 절대 볼 수 없다(버튼 숨김·스와이프 차단·setGuestMode 거부).
+     · 대표 화면에는 견적서 관리·내 회사 정보·업체·거래처 대장·회사 재무 관리표만 둔다.
+       관리자(개발자) 모드와 내보내기·불러오기는 설정(⚙)에만 있다. */
+  let ownerView = false;          /* true = 메인 화면(#screen-home) 본문이 대표 화면 */
+  function staffAccount() { const a = current(); return !!(a && a.role === 'staff'); }
+  function canOwnerMode() { return isOwner() && !staffAccount(); }
+  function ownerViewHTML() {
     const qs = db.quotes || [];
+    const qt = qs.reduce((s, q) => s + quoteTotals(q).total, 0);
+    const confirmed = qs.filter((q) => q.status === 'confirmed').length;
     const fm = financeSummary((db.finance || []).filter((f) => monthOf(f.date) === thisMonth()));
     const all = financeSummary(db.finance || []);
     const rows = [
@@ -44942,24 +45129,74 @@ const FM1364 = (() => {
       ['company', '🏢', '내 회사 정보', '회사·직인·계좌·장비·직원', (companyData().name || '미등록')],
       ['vendors', '📇', '업체·거래처 대장', '거래처 관리 · 누적 수입/지출', (db.vendors || []).length + '곳'],
       ['finance', '💰', '회사 재무 관리표', '수입·지출·미수·미지급', (db.finance || []).length + '건'],
-      ['io', '🔄', '내보내기·불러오기', 'JSON·CSV 백업·복원', ''],
     ];
-    return `<div class="v1366-om">
-      <div class="v1366-om-kpis">
-        <div><small>견적</small><b>${qs.length}건</b></div>
-        <div><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b></div>
-        <div><small>미수금</small><b>${wonK(all.dueIn)}원</b></div>
+    return `<div class="v1367-ov" data-v1367-owner-view>
+      <div class="v1367-ov-head">
+        <div class="tx"><b>👔 대표 모드</b><small>견적·거래처·회사 재무를 한 화면에서 관리합니다</small></div>
+        <button type="button" class="v1367-ov-home" data-v1367-owner="home">🏠 현장 메인</button>
       </div>
-      <div class="v1366-om-list">
-        ${rows.map((r) => `<button type="button" data-v1366-go="${r[0]}"><span class="qi">${r[1]}</span><span class="tx"><b>${es(r[2])}</b><small>${es(r[3])}</small></span>${r[4] ? `<span class="n">${es(r[4])}</span>` : ''}<span class="ar">›</span></button>`).join('')}
+      <div class="v1367-ov-kpis">
+        <button type="button" data-v1367-owner-go="quotes"><small>견적서</small><b>${qs.length}건</b><em>확정 ${confirmed}건 · 합계 ${wonK(qt)}원</em></button>
+        <button type="button" data-v1367-owner-go="finance"><small>이번 달 순이익</small><b>${wonK(fm.net)}원</b><em>수입 ${wonK(fm.inc)} / 지출 ${wonK(fm.out)}</em></button>
+        <button type="button" data-v1367-owner-go="finance"><small>미수금</small><b>${wonK(all.dueIn)}원</b><em>미지급 ${wonK(all.dueOut)}원</em></button>
       </div>
-      <button class="v1366-om-admin" type="button" data-v1366-go="admin"><span class="qi">🔐</span><span class="tx"><b>관리자(개발자) 모드</b><small>회원 승인 · 공지 · 백업/초기화 (비밀번호)</small></span><span class="ar">›</span></button>
-      <p class="v1366-fine">직원 모드에서는 이 버튼과 대표 메뉴가 숨습니다. 설정(⚙) → 계정관리에서 대표/직원 모드를 바꿀 수 있습니다.</p>
+      <div class="v1367-ov-list">
+        ${rows.map((r) => `<button type="button" data-v1367-owner-go="${r[0]}"><span class="qi">${r[1]}</span><span class="tx"><b>${es(r[2])}</b><small>${es(r[3])}</small></span>${r[4] ? `<span class="n">${es(r[4])}</span>` : ''}<span class="ar">›</span></button>`).join('')}
+      </div>
+      <p class="v1367-ov-tip">왼쪽 → 오른쪽으로 밀면 현장 메인으로 돌아갑니다. 현장 메인에서 오른쪽 → 왼쪽으로 밀면 이 화면이 열립니다.</p>
     </div>`;
   }
+  function ownerViewHost() {
+    const home = $('#screen-home');
+    if (!home) return null;
+    let host = $('#v1367OwnerView');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'v1367OwnerView';
+      host.className = 'v1367-ovhost';
+      const banner = $('#saveBanner');
+      if (banner && banner.parentNode === home) home.insertBefore(host, banner);
+      else home.appendChild(host);
+    }
+    return host;
+  }
+  function applyOwnerView() {
+    if (ownerView && !canOwnerMode()) ownerView = false;   /* 직원 계정·직원 모드에서는 대표 화면을 절대 보여 주지 않는다 */
+    const on = !!(ownerView && canOwnerMode());
+    const home = $('#screen-home');
+    if (home) home.classList.toggle('v1367-owner', on);
+    const host = ownerViewHost();
+    if (host) {
+      host.hidden = !on;
+      host.innerHTML = on ? ownerViewHTML() : '';
+    }
+    paintOwnerChip();
+  }
+  function setOwnerView(on) {
+    if (on && !canOwnerMode()) { toast('대표 모드에서만 볼 수 있습니다.', true); return false; }
+    ownerView = !!on;
+    applyOwnerView();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    return true;
+  }
+  function toggleOwnerView() {
+    if (!canOwnerMode()) { toast('대표 모드에서만 볼 수 있습니다.', true); return false; }
+    return setOwnerView(!ownerView);
+  }
+  function paintOwnerChip() {
+    const b = $('#v1366OwnerBtn');
+    if (!b) return;
+    const ok = canOwnerMode();
+    b.hidden = !ok;
+    if (!ok) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); return; }
+    b.textContent = ownerView ? '✓ 👔 대표 모드' : '👔 대표 모드';
+    b.classList.toggle('on', ownerView);
+    b.setAttribute('aria-pressed', ownerView ? 'true' : 'false');
+  }
+  function ownerMenuHTML() { return ownerViewHTML(); }
   function openOwnerMenu() {
-    if (!isOwner()) { toast('대표 모드에서만 열 수 있습니다.', true); return; }
-    sheet({ title: '👔 대표 목록', key: 'ownerMenu', body: ownerMenuHTML(), actions: [{ label: '닫기', kind: 'ghost' }] });
+    if (!canOwnerMode()) { toast('대표 모드에서만 볼 수 있습니다.', true); return; }
+    setOwnerView(true);          /* V13.67: 팝업(시트)이 아니라 메인 화면 본문 전환 */
   }
   function openAdminTab() {
     closeAllSheets();
@@ -45215,26 +45452,29 @@ const FM1364 = (() => {
     } catch (err) { toast((err && err.message) || '처리하지 못했습니다.', true); }
   }
   document.addEventListener('click', (e) => {
-    const t = e.target && e.target.closest ? e.target.closest('[data-v1366-owner],[data-v1366-go]') : null;
+    const t = e.target && e.target.closest ? e.target.closest('[data-v1366-owner],[data-v1367-owner],[data-v1366-go],[data-v1367-owner-go]') : null;
     if (!t) return;
     e.preventDefault();
-    if (t.hasAttribute('data-v1366-owner')) { openOwnerMenu(); return; }
-    const k = t.dataset.v1366Go;
-    closeSheetByKey('ownerMenu');
-    if (k === 'admin') { setTimeout(openAdminTab, 160); return; }
+    if (t.hasAttribute('data-v1367-owner')) { setOwnerView(false); return; }     /* 🏠 현장 메인 */
+    if (t.hasAttribute('data-v1366-owner')) { toggleOwnerView(); return; }       /* 상단 [👔 대표 모드] 토글 */
+    const k = t.dataset.v1367OwnerGo || t.dataset.v1366Go || '';
+    /* V13.67: 대표 화면에서는 관리자 모드·내보내기/불러오기를 열지 않는다(설정 ⚙ 에만 있다) */
+    if (k === 'admin' || k === 'io') return;
+    if (!canOwnerMode()) return;
     setTimeout(() => {
       if (k === 'quotes') openQuotes();
       else if (k === 'company') openCompany();
       else if (k === 'vendors') openVendors();
       else if (k === 'finance') openFinance();
-      else if (k === 'io') openIO();
-    }, 160);
+    }, 140);
   });
 
   /* ---------------------------------------------------------------- paint all */
   function paintAll() {
+    try { if (ownerView && !canOwnerMode()) ownerView = false; } catch (e) { /* ignore */ }
     try { paintOwnerChip(); } catch (e) { /* ignore */ }
     try { paintHome(); } catch (e) { /* ignore */ }
+    try { applyOwnerView(); } catch (e) { /* ignore */ }
     try { paintLogEq(); } catch (e) { /* ignore */ }
     try { paintEquipSet(); } catch (e) { /* ignore */ }
     try { paintCompanyExtra(); } catch (e) { /* ignore */ }
@@ -45552,6 +45792,7 @@ const FM1364 = (() => {
       else home.appendChild(host);
     }
     paintHome();
+    try { ownerViewHost(); applyOwnerView(); } catch (e) { /* ignore */ }
   }
   function decorateLogScreen() {
     const box = $('#logStatusBig');
@@ -45566,11 +45807,75 @@ const FM1364 = (() => {
     paintLogEq();
   }
 
+  /* ---- V13.67 메인 ↔ 대표 모드 좌우 스와이프 ----
+     · 현장 메인에서 오른쪽 → 왼쪽(dx<0) : 대표/관리자 권한일 때만 대표 화면으로
+     · 대표 화면에서 왼쪽 → 오른쪽(dx>0) : 현장 메인으로 복귀
+     · 입력칸·표·가로 스크롤 상자·단면도 드래그·카드 스와이프 위에서는 동작하지 않는다 */
+  function v1367ScreenName() {
+    try { const b = window.FM1357Bridge; const stt = b && b.state ? b.state() : null; return stt ? String(stt.screen || 'home') : ''; } catch (e) { return ''; }
+  }
+  function v1367SwipeBlocked(el) {
+    if (!el || !el.closest) return false;
+    if (document.documentElement.classList.contains('v1327-dragging')) return true;
+    if (el.closest('input,textarea,select,canvas,svg,table,[data-drag],[data-point],[contenteditable="true"],.site-card,.day-site,.log-item,.v1346-row,.v1351-card,.v1351-bar,.tabbar,.scroll')) return true;
+    try {
+      let n = el;
+      while (n && n !== document.body) {
+        if (n.nodeType === 1) {
+          const cs = getComputedStyle(n);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 6) return true;
+        }
+        n = n.parentElement;
+      }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function v1367ModalOpen() {
+    try {
+      if (document.querySelector('.sheet-wrap')) return true;
+      const sh = document.getElementById('shade');
+      if (sh && !sh.hidden && sh.offsetParent !== null) return true;
+      const pop = document.getElementById('popup');
+      if (pop && !pop.hidden && pop.offsetParent !== null) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  let v1367Sw = null;
+  function bindOwnerSwipe() {
+    document.addEventListener('touchstart', (e) => {
+      v1367Sw = null;
+      if (!e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0]; if (!t) return;
+      if (document.documentElement.classList.contains('v1364-locked')) return;
+      if (v1367ModalOpen()) return;
+      const home = document.getElementById('screen-home');
+      if (!home || home.hidden) return;
+      if (v1367ScreenName() !== 'home') return;
+      if (v1367SwipeBlocked(e.target)) return;
+      v1367Sw = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const sw0 = v1367Sw; v1367Sw = null;
+      if (!sw0) return;
+      if (document.documentElement.classList.contains('v1364-locked')) return;
+      if (v1367ModalOpen()) return;
+      const home = document.getElementById('screen-home');
+      if (!home || home.hidden) return;
+      if (v1367ScreenName() !== 'home') return;
+      const t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+      const dx = t.clientX - sw0.x, dy = t.clientY - sw0.y;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) { if (!ownerView && canOwnerMode()) setOwnerView(true); }
+      else { if (ownerView) setOwnerView(false); }
+    }, { passive: true });
+  }
+
   let booted = false;
   function boot() {
     if (booted) return;
     booted = true;
     try { style(); } catch (e) { /* ignore */ }
+    try { bindOwnerSwipe(); } catch (e) { /* ignore */ }
     db = readDB();
     /* IndexedDB 사본이 더 최신이면 그쪽을 쓴다(다른 기기에서 클라우드 동기화로 들어온 경우) */
     pullIDB().then((v) => {
@@ -45630,8 +45935,9 @@ const FM1364 = (() => {
     addUse, applyToLog,
     openQuotes, openFinance, openIO, openEquipList, openEquipForm, openEquipInfo, openQuoteEditor,
     openCompany, openVendors, openVendorForm, openVendorPicker, openContactForm, openContactPicker, openStaffForm, openQuotePrint, openPhotoCopy,
-    /* V13.66 대표 목록 · 관리자(개발자) 모드 */
+    /* V13.66 대표 목록 · 관리자(개발자) 모드 — V13.67 대표 모드 메인 화면 전환 */
     openOwnerMenu, ownerMenuHTML, paintOwnerChip, openAdminTab, paintAdmin,
+    ownerView: () => ownerView, setOwnerView, toggleOwnerView, canOwnerMode, staffAccount, ownerViewHTML,
     adminState: () => ({ locked: !!adminRec(), unlocked: !!adminUnlocked, at: adminRec() ? adminRec().at : '' }),
     adminRec: () => { const r = adminRec(); return r ? { salt: r.salt, iter: r.iter, hash: r.hash, at: r.at } : null; },
     setAdminPw: (pw) => adminSetPw(pw), checkAdminPw: (pw) => adminCheckPw(pw),
