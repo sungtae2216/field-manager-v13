@@ -29899,11 +29899,16 @@ function v1374Panel(ctx, px, py, pw, axis, c, g, L, badge) {
   /* 그림 안 설명 박스 — 꺾임 · 트랙터 · 사이드 구배 */
   const gradeWarn = A.grade !== null && A.grade !== undefined && A.grade >= 1.5;
   const bT = '꺾임 ' + v1373Range(A.bendA, A.bendB, 0) + 'm';
-  v1374Pill(ctx, bT, Math.max(pl + 10, X(A.bendA) - 34), chY + 10, { size: 26, color: V1374_K.ink });
-  L.push(bT + ' 둥글게 시작');
   const zT = '트랙터 ' + v1374ZoneText(A, C);
   const zLbl = '트랙터 ' + (zT.indexOf('±') >= 0 ? zT.slice(zT.indexOf('±')).split(' ')[0] + ' 평탄' : zT.replace('트랙터 ', ''));
-  v1374Pill(ctx, zLbl, X(A.c * len), chY + 10, { size: 25, center: true, color: V1374_K.blue });
+  const bW = v1374Tw(ctx, bT, 26, 800) + 28;
+  const zW = v1374Tw(ctx, zLbl, 25, 800) + 28;
+  const zX = X(A.c * len);
+  let bX = Math.min(X(A.bendB) - bW, zX - zW / 2 - 10 - bW);
+  bX = Math.max(pl + 8, Math.min(bX, prX - bW - 8));
+  v1374Pill(ctx, bT, bX, chY + 10, { size: 26, color: V1374_K.ink });
+  L.push(bT + ' 둥글게 시작');
+  v1374Pill(ctx, zLbl, zX, chY + 10, { size: 25, center: true, color: V1374_K.blue });
   L.push(zT);
   const gT = '사이드 구배 ' + v1374FE(A.grade, 2) + '%' + (gradeWarn ? ' ⚠' : '');
   v1374Pill(ctx, gT, pl + 12, chY + chH - 62, { size: 26, color: gradeWarn ? V1374_K.warn : V1374_K.mut, stroke: gradeWarn ? V1374_K.warn : V1374_K.line });
