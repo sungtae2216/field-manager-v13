@@ -29315,6 +29315,7 @@ const v1373SecBase = v1315SecSVG;
 v1315SecSVG = function (axis) {
   const html = v1373SecBase.apply(this, arguments);
   try {
+    if (tab !== 'slope' || (!v1373Prev && !v1373On())) return html;
     const M = v1315SecModel(axis);
     const ov = v1373Overlay(axis, M);
     if (!ov) return html;
