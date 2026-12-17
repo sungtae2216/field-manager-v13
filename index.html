@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.72</title>
+<title>운동장 종합관리 V13.73</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9284,7 +9284,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.72</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.73</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -27673,7 +27673,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.72',
+  version: '13.73',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27681,7 +27681,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.72',
+  version: '13.73',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27795,7 +27795,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.72',
+  version: '13.73',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -28593,7 +28593,7 @@ if (!v1369Inited) {
 
 /* ---------------------------------------------------------- 검증용 API */
 window.__FM1369 = {
-  version: '13.72',
+  version: '13.73',
   calc: function () { try { return v1369Calc(); } catch (e) { return null; } },
   sel: function () { try { return v1369SelectedRods().map((p) => p.id); } catch (e) { return []; } },
   count: function () { try { return v1369SelectedRods().length; } catch (e) { return 0; } },
@@ -28641,7 +28641,7 @@ window.__FM1369 = {
   geom: function () { try { const G = v1369Geom(); if (!G) return null; return { L: G.L, W: G.W, nx: G.nx, ny: G.ny, dx: G.dx, dy: G.dy, area: G.area, cell: G.cell, strip: G.strip }; } catch (e) { return null; } },
   mode: function (m) { v1369.mode = m === 'del' ? 'del' : 'add'; try { v1369PaintVisual(); } catch (e) { /* ignore */ } return v1369.mode; },
 };
-try { if (window.__FM1361A) window.__FM1361A.version = '13.72'; } catch (e) { /* ignore */ }
+try { if (window.__FM1361A) window.__FM1361A.version = '13.73'; } catch (e) { /* ignore */ }
 
 
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
@@ -28661,7 +28661,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.72'; } catch (e) { /*
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.72';
+  const VERSION = '13.73';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -28874,6 +28874,764 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.72'; } catch (e) { /*
   };
   try { decorate(); } catch (e) { /* ignore */ }
 })();
+
+/* ===================== V13.73 ④ 이상적 시공 곡선 추천 =====================
+   사용자 요청 (2026-12-17 02:46~03:13 음성)
+     "지금 만들어 놓은 이 뷰가 가장 이상적인 비율이라서, 운동장 높이를 지정하고 철근 개수가 지정이 되면
+      가장 이상적인 비율에 맞춰 자동으로 만들어 주는 거지. 대신 적용 전에 미리 보기하고 적용하면
+      그게 전체적으로 반영이 되는 거야."
+     "철근 개수에 맞게끔 연동이 돼야 하고, 미리보기 이미지가 작아 보일 수 있으니까 그 밑에 설명을 볼 수 있게,
+      너무 길게 하지 말고 일부만 보이고 펼치면 그 설명이 길게 볼 수 있게."
+   ① ④ 구배·센터 맨 위에 접히는 '📐 이상적 시공 곡선 추천' 카드.
+      긴 폭·짧은 폭·센터 높이·철근 행/열(model().nx/ny)을 그대로 읽어 — 최외곽 철근 높이 = 센터의 2/3(1/3 낙차),
+      철근 ±(짧은쪽 3m·긴쪽 5m 비율) 구간에서 둥글게 꺾이고, 센터 꼭짓점은 뾰족하지 않게 둥근(경사 유지) 곡선.
+   ② [미리보기]는 저장값을 건드리지 않고 ④ 두 단면도 위에 이상적 곡선·철근 위치(m·전)·붉은 꺾임 음영·
+      직선(∧) 비교 점선을 그린다. [적용]은 ④ 값을 곡선에 맞춰 확정 저장하고, 그때부터 H()·v135Surface()가
+      이상적 곡면을 돌려주므로 ② 물량·차량, ⑥ 덴바·평면도, ⑧ 입체면도, 전체도면 PDF가 한 번에 따라온다.
+      [↩ 이전으로]는 적용 직전 상태로 즉시 되돌린다.
+   ③ 단면도 아래에는 1~2줄 요약만 두고 [자세한 설명 펼치기]로 철근별 위치/높이·꺾임 구간·트랙터 작업 구간·
+      직선 대비 +전/루베/대수·사이드 구배 %를 길게 편다.
+   ④ 기존 미세조정(센터·중간점 숫자)은 지우지 않고 '세부 미세조정 열기' 아코디언으로 기본 접힘.
+   기존 계산·저장 구조·5종 디자인은 하나도 바꾸지 않는다 — v.ideal 이 없으면 예전 그대로 동작한다. */
+var V1373_VER = '13.73';
+const V1373_DIRS = ['bottom', 'top', 'left', 'right'];
+const V1373_NAME = { bottom: '하단', top: '상단', left: '왼쪽', right: '오른쪽' };
+var v1373Fold = false;          /* 카드 펼침 */
+var v1373Prev = false;          /* [미리보기] 켜짐 — 저장값은 건드리지 않는다 */
+var v1373Open = {};             /* '자세한 설명' · '세부 미세조정' 열림 상태 */
+var v1373Busy = 0;              /* H·v135Surface 재진입 방지 */
+var v1373Timer = null;          /* 다시 그리기 예약 */
+var v1373Memo = { key: '', c: null };
+
+/* ---------- 상태 ---------- */
+function v1373Num(x) { if (x === null || x === undefined) return null; const s = String(x).trim(); if (!s) return null; const q = Number(s); return Number.isFinite(q) ? q : null; }
+function v1373Flag(x) { return x === '1' || x === 1 || x === true || x === 'yes' || x === 'true' || x === 'on'; }
+function v1373Obj() { let o = v.ideal; if (!o || typeof o !== 'object' || Array.isArray(o)) { o = {}; v.ideal = o; } return o; }
+function v1373On() { const o = v.ideal; return !!(o && typeof o === 'object' && !Array.isArray(o) && v1373Flag(o.on)); }
+function v1373Extra() { const o = v.ideal; return (o && typeof o === 'object' && !Array.isArray(o) && v1373Flag(o.extra)) ? 1 : 0; }
+/* 곡선 꼭짓점 = 설계 센터(g.rise). 여유(+1전)는 미리보기·적용 때만 더한다. */
+function v1373Peak(g) {
+  const q = g || geo();
+  if (q.rise !== null && q.rise !== undefined && Number.isFinite(Number(q.rise))) return Number(q.rise);
+  return v1373Num(v.center);
+}
+function v1373PreviewPeak(g) { const c = v1373Peak(g); return c === null ? null : c + v1373Extra(); }
+
+/* ---------- 철근·방향 기하 ---------- */
+function v1373N(g, axis) { const m = g || geo(); return Math.max(0, Math.round(Number(axis === 'long' ? m.nx : m.ny) || 0)); }
+function v1373R0(len, n) { return n > 0 ? len / (n + 1) : len * 0.25; }
+function v1373Kb(len, r) { return Math.max(0.15, Math.min(len * 0.044, Math.max(0.2, r * 0.45))); }
+function v1373Contacts(g) {
+  const q = g || geo();
+  const o = {};
+  V1373_DIRS.forEach((k) => {
+    let c = null;
+    try { c = v1312SideContact(k, q); } catch (e) { c = null; }
+    o[k] = (c === null || c === undefined || !Number.isFinite(Number(c))) ? 0 : Number(c);
+  });
+  return o;
+}
+
+/* ---------- 이상적 단면 곡선 (배수판 0 → 센터 H) ----------
+   최외곽 철근에서 1/3 낙차(H*2/3), 철근 ±kb에서 둥글게 꺾이고 바깥은 직선,
+   센터로 갈수록 완만해지며 꼭짓점은 기울기 0(둥근 마루)으로 끝난다. */
+function v1373Prof(d, D, r, kb, H) {
+  if (!(D > 0) || !Number.isFinite(H)) return H;
+  if (Math.abs(H) < 1e-9) return H;
+  const rr = Math.min(Math.max(r, 0.05 * D), 0.92 * D);
+  const k = Math.min(Math.max(kb, 0), 0.45 * rr, 0.45 * (D - rr));
+  const s = (2 / 3) / rr;
+  const s2 = (1 / 3) / (D - rr);
+  const herm = (t, y0, y1, m0, m1) => { const t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1; };
+  const x = Math.min(Math.max(d, 0), D);
+  let y;
+  if (k <= 1e-9) {
+    y = x <= rr ? s * x : herm((x - rr) / (D - rr), 2 / 3, 1, s2 * (D - rr), 0);
+  } else {
+    const yA = s * (rr - k);
+    let yB = Math.min((4 / 3) - (k / 2) * (s - s2) - yA, 0.995);
+    if (x <= rr - k) y = s * x;
+    else if (x <= rr + k) y = herm((x - (rr - k)) / (2 * k), yA, yB, s * 2 * k, s2 * 2 * k);
+    else y = herm((x - (rr + k)) / (D - rr - k), yB, 1, s2 * (D - rr - k), 0);
+  }
+  return H * Math.min(1, Math.max(0, y));
+}
+function v1373AxisH(t, c, len, k0, k1, C, n) {
+  if (!(len > 0)) return C;
+  const r0 = v1373R0(len, n);
+  const kb = v1373Kb(len, r0);
+  if (t <= c) { const D = c * len; return k0 + v1373Prof(t * len, D, Math.min(r0, D * 0.9), kb, C - k0); }
+  const D = (1 - c) * len;
+  return k1 + v1373Prof((1 - t) * len, D, Math.min(r0, D * 0.9), kb, C - k1);
+}
+function v1373SurfaceAt(x, y, g, C) {
+  const q = g || geo();
+  if (q.L === null || q.W === null || C === null || !Number.isFinite(C)) return null;
+  const con = v1373Contacts(q);
+  const hx = v1373AxisH(x, q.cx ?? 0.5, q.L, con.left, con.right, C, v1373N(q, 'long'));
+  const hy = v1373AxisH(y, q.cy ?? 0.5, q.W, con.bottom, con.top, C, v1373N(q, 'short'));
+  const ax = Math.abs(2 * x - 1), ay = Math.abs(2 * y - 1);
+  if (ax + ay < 1e-9) return C;
+  const kx = v1370BlendW(ax, ay);
+  return C + (hx - C) * kx + (hy - C) * (1 - kx);
+}
+
+/* ---------- 설계면 갈아끼우기 (적용된 뒤에만) ----------
+   ②물량·④단면·⑥평면·⑧입체면도·전체도면 PDF가 모두 H() 또는 v135Surface()를 지나므로
+   두 함수만 바꾸면 전부 같은 곡면을 쓴다. 중간점 보정·⑥ 덴바 보정은 그대로 위에 얹는다. */
+const v1373HPrev = H;
+const v1373SurfPrev = v135Surface;
+function v1373Mix(h, x, y, g) {
+  if (h === null || h === undefined || !Number.isFinite(h)) return h;
+  let out = h;
+  try { if (v1355Any()) out += v1355Adj(x, y, g); } catch (e) { /* ignore */ }
+  try { out = v1345Apply(out, x, y, g); } catch (e) { /* ignore */ }
+  return out;
+}
+H = function (x, y, g = geo()) {
+  if (!v1373On() || v1373Busy > 0) return v1373HPrev.apply(this, arguments);
+  const q = g || geo();
+  let h = null;
+  v1373Busy++;
+  try { h = v1373SurfaceAt(x, y, q, v1373Peak(q)); } catch (e) { h = null; } finally { v1373Busy--; }
+  if (h === null || h === undefined || !Number.isFinite(h)) return v1373HPrev.apply(this, arguments);
+  return v1373Mix(h, x, y, q);
+};
+v135Surface = function (x, y, g, P) {
+  if (!v1373On() || v1373Busy > 0) return v1373SurfPrev.apply(this, arguments);
+  const q = g || geo();
+  const C = (P && Number.isFinite(Number(P.center))) ? Number(P.center) : v1373Peak(q);
+  let h = null;
+  v1373Busy++;
+  try { h = v1373SurfaceAt(x, y, q, C); } catch (e) { h = null; } finally { v1373Busy--; }
+  if (h === null || h === undefined || !Number.isFinite(h)) return v1373SurfPrev.apply(this, arguments);
+  return v1373Mix(h, x, y, q);
+};
+
+/* ---------- 숫자 ---------- */
+function v1373AxisInfo(g, axis, C) {
+  const q = g || geo();
+  const len = axis === 'long' ? q.L : q.W;
+  const c = axis === 'long' ? (q.cx ?? 0.5) : (q.cy ?? 0.5);
+  const n = v1373N(q, axis);
+  const con = v1373Contacts(q);
+  const k0 = axis === 'short' ? 'bottom' : 'left';
+  const k1 = axis === 'short' ? 'top' : 'right';
+  const r0 = v1373R0(len, n);
+  const kb = v1373Kb(len, r0);
+  const base = con[k0];
+  const span = Math.min(c, 1 - c) * len;
+  const rr = Math.min(r0, span * 0.9);
+  return {
+    axis, len, c, n, r0: rr, kb, base, base1: con[k1], span,
+    rebarH: base + (C - base) * (2 / 3),
+    bendA: Math.max(0, rr - kb), bendB: Math.min(span, rr + kb),
+    grade: rr > 0 ? ((C - base) * (2 / 3)) / rr : null,
+  };
+}
+function v1373Rebars(g, axis, C) {
+  const q = g || geo();
+  const A = v1373AxisInfo(q, axis, C);
+  const out = [];
+  const short = axis === 'short';
+  const fixed = short ? (q.cy ?? 0.5) : (q.cx ?? 0.5);
+  for (let i = 1; i <= A.n; i++) {
+    const d = i * A.len / (A.n + 1);
+    const t = d / A.len;
+    const h = short ? v1373SurfaceAt(fixed, t, q, C) : v1373SurfaceAt(t, fixed, q, C);
+    out.push({ no: i, d, h });
+  }
+  return out;
+}
+function v1373Calc(g0) {
+  const g = g0 || geo();
+  const r = { ok: false, why: '', L: g.L, W: g.W, nx: v1373N(g, 'long'), ny: v1373N(g, 'short'), total: g.C };
+  if (!(g.L > 0) || !(g.W > 0)) { r.why = '규격(긴 폭·짧은 폭)을 먼저 입력하세요.'; return r; }
+  const Cp = v1373PreviewPeak(g);
+  if (Cp === null) { r.why = '센터 높이(전)를 먼저 입력하세요.'; return r; }
+  const key = [g.L, g.W, g.cx, g.cy, Cp, g.nx, g.ny, v1373Extra(), v1373On(),
+    V1373_DIRS.map((k) => v1373Contacts(g)[k]).join(','), JSON.stringify(v.midByDir || {})].join('~');
+  if (v1373Memo.key === key && v1373Memo.c) return v1373Memo.c;
+
+  r.ok = true;
+  r.C = Cp;
+  r.extra = v1373Extra();
+  r.short = v1373AxisInfo(g, 'short', Cp);
+  r.long = v1373AxisInfo(g, 'long', Cp);
+  r.rebar = { short: v1373Rebars(g, 'short', Cp), long: v1373Rebars(g, 'long', Cp) };
+
+  /* 평균·물량 — 32×32 격자. 직선(∧) 기준 = 네 배수판에서 센터로 곧게 오르는 사각뿔. */
+  const N = 32, con = v1373Contacts(g);
+  const cx = g.cx ?? 0.5, cy = g.cy ?? 0.5;
+  let si = 0, sl = 0, cnt = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = (i + 0.5) / N, y = (j + 0.5) / N;
+    const hi = v1373SurfaceAt(x, y, g, Cp);
+    if (hi === null) continue;
+    const dL = (Cp - con.left) * (1 - x / Math.max(1e-6, cx));
+    const dR = (Cp - con.right) * (1 - (1 - x) / Math.max(1e-6, 1 - cx));
+    const dB = (Cp - con.bottom) * (1 - y / Math.max(1e-6, cy));
+    const dT = (Cp - con.top) * (1 - (1 - y) / Math.max(1e-6, 1 - cy));
+    sl += Cp - Math.max(dL, dR, dB, dT);
+    si += hi; cnt++;
+  }
+  r.avgIdeal = cnt ? si / cnt : null;
+  r.avgLine = cnt ? sl / cnt : null;
+  r.dAvg = (r.avgIdeal !== null && r.avgLine !== null) ? r.avgIdeal - r.avgLine : null;
+  const A = (g.L || 0) * (g.W || 0);
+  r.area = A;
+  r.dVol = r.dAvg === null ? null : r.dAvg * A / 100;
+  const load = n('load') > 0 ? n('load') : 17;
+  const loss = (() => { try { return v1347LossPct(); } catch (e) { return 8; } })();
+  r.load = load; r.loss = loss;
+  r.trucks = r.dVol === null ? null : r.dVol / load;
+  r.trucksLoss = r.dVol === null ? null : r.dVol * (1 + loss / 100) / load;
+
+  /* 지금 저장된 설계(적용 전) 평균 — [적용]하면 물량이 얼마나 달라지는지 */
+  let cur = 0, cc = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    let h2 = null;
+    v1373Busy++;
+    try { h2 = v1373HPrev((i + 0.5) / N, (j + 0.5) / N, g); } catch (e) { h2 = null; } finally { v1373Busy--; }
+    if (h2 === null || !Number.isFinite(h2)) continue;
+    cur += h2; cc++;
+  }
+  r.avgNow = cc ? cur / cc : null;
+  r.dVolNow = (r.avgNow === null || r.avgIdeal === null) ? null : (r.avgIdeal - r.avgNow) * A / 100;
+  r.trucksNow = r.dVolNow === null ? null : r.dVolNow / load;
+
+  /* 트랙터 회전 구간 — 경사 0.3%/m 이하인 센터 둘레 (짧은쪽) */
+  const A2 = r.short;
+  const step = Math.max(0.05, A2.span / 300);
+  let lo = null, hi = null;
+  for (let d = 0; d <= A2.span + 1e-9; d += step) {
+    const d0 = Math.max(0, d - step), d1 = Math.min(A2.span, d + step);
+    const y1 = v1373Prof(d1, A2.span, A2.r0, A2.kb, Cp - A2.base);
+    const y0 = v1373Prof(d0, A2.span, A2.r0, A2.kb, Cp - A2.base);
+    const gd = Math.abs(y1 - y0) / Math.max(1e-6, d1 - d0);
+    if (gd <= 0.3) { if (lo === null) lo = d; hi = d; }
+  }
+  r.flatA = lo; r.flatB = hi;
+  r.warn = !!(A2.grade !== null && A2.grade >= 1.5);
+  v1373Memo = { key, c: r };
+  return r;
+}
+
+/* ---------- 글자 ---------- */
+function v1373F(x, d) { return (x === null || x === undefined || !Number.isFinite(Number(x))) ? '—' : F(Number(x), d === undefined ? 1 : d); }
+function v1373Range(a, b, d) { if (a === null || b === null || !Number.isFinite(a) || !Number.isFinite(b)) return '—'; return v1373F(a, d) + '~' + v1373F(b, d); }
+function v1373Sign(x, d) { if (x === null || x === undefined || !Number.isFinite(Number(x))) return '—'; const q = Number(x); return (q >= 0 ? '+' : '−') + F(Math.abs(q), d === undefined ? 1 : d); }
+function v1373HeadLine(c) {
+  if (!c.ok) return c.why;
+  const s = c.short;
+  return `센터 ${v1373F(c.C, 1)}전 → 철근 ${v1373F(s.rebarH, 1)}전 · 꺾임 ${v1373Range(s.bendA, s.bendB, 0)}m · 직선 대비 ${v1373Sign(c.trucksLoss, 1)}대`;
+}
+
+/* ---------- ① 추천 카드 ---------- */
+function v1373MetricsHTML(c) {
+  if (!c.ok) return `<p class="v1373-why">${esc(c.why)}</p>`;
+  const s = c.short, l = c.long;
+  const cell = (t1, v, sub) => `<div class="v1373-m"><small>${esc(t1)}</small><b>${v}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</div>`;
+  return `<div class="v1373-ms">
+    ${cell('센터', v1373F(c.C, 1) + '전', c.extra ? (v1373On() ? '여유 +1 · 적용 대기' : '여유 +1 포함') : '')}
+    ${cell('최외곽 철근', v1373F(s.rebarH, 1) + '전', '짧은쪽 ' + v1373F(s.r0, 1) + 'm')}
+    ${cell('꺾임 구간', v1373Range(s.bendA, s.bendB, 0) + 'm', '긴쪽 ' + v1373Range(l.bendA, l.bendB, 0) + 'm')}
+    ${cell('사이드 구배', v1373F(s.grade, 2) + '%', '직선 대비 ' + v1373Sign(c.trucksLoss, 1) + '대')}
+  </div>`;
+}
+function v1373CardHTML() {
+  const g = geo();
+  const c = v1373Calc(g);
+  const open = v1373Fold ? '1' : '0';
+  const on = v1373On(), ex = v1373Extra() ? '1' : '0', pv = v1373Prev ? '1' : '0';
+  const stTxt = on
+    ? (ex === '1'
+      ? '적용됨 — 다만 트랙터 여유 +1전은 아직 반영 전입니다. [적용]을 누르면 센터가 1전 올라가 저장됩니다.'
+      : '적용됨 — ④·②물량·⑥덴바·⑧입체면도·전체도면 PDF가 이 곡선으로 계산됩니다. [이상적 곡선 끄기]로 예전 설계로 돌릴 수 있습니다.')
+    : (v1373Prev ? '미리보기 중 — 아직 저장되지 않았습니다. [적용]을 눌러야 ②·⑥·⑧·PDF에 반영됩니다.'
+          : '적용 전에는 저장값이 바뀌지 않습니다. [미리보기]로 단면도에서 먼저 확인하세요.');
+  const canUndo = !!(v.ideal && typeof v.ideal === 'object' && v.ideal.prev && typeof v.ideal.prev === 'object');
+  const warn = c.ok && c.warn
+    ? `<p class="v1373-warn">⚠ 사이드 경사가 <b>${v1373F(c.short.grade, 2)}%</b>로 가파릅니다 — <b>사이드 2m 안쪽에서 2~3전 올려 주시는 게 안전합니다.</b></p>` : '';
+  return `<div class="v1373-card" id="v1373card" data-open="${open}">
+    <button type="button" class="v1373-head" data-v1373="fold" aria-expanded="${open === '1'}">
+      <span class="v1373-hi" aria-hidden="true">📐</span>
+      <span class="v1373-ht"><b>이상적 시공 곡선 추천</b><small id="v1373head">${esc(v1373HeadLine(c))}</small></span>
+      <span class="v1373-ar" aria-hidden="true">${open === '1' ? '▾' : '▸'}</span>
+    </button>
+    <div class="v1373-body"${open === '1' ? '' : ' hidden'}>
+      <p class="v1373-lead">현재 현장 <b>긴 ${v1373F(g.L, 1)}m · 짧은 ${v1373F(g.W, 1)}m · 센터 ${v1373F(v1373Peak(g), 1)}전 · 철근 ${c.ok ? (c.nx + '×' + c.ny + '(' + F(g.C, 0) + '개)') : '—'}</b> 기준으로 비율 계산했습니다. 철근 좌표는 ④ 철근 배치와 똑같습니다.</p>
+      ${v1373MetricsHTML(c)}
+      <div class="v1373-sw">
+        <span>트랙터 다짐 여유 <b>+1전</b><i>켜면 곡선 꼭짓점이 1전 높아지고, [적용]할 때 센터 값에 들어갑니다</i></span>
+        <button type="button" class="v1373-toggle${ex === '1' ? ' on' : ''}" data-v1373="extra" role="switch" aria-checked="${ex === '1'}" aria-label="트랙터 다짐 여유 1전"><i></i></button>
+      </div>
+      ${warn}
+      <div class="v1373-btns">
+        <button type="button" class="v1373-b${pv === '1' ? ' on' : ''}" data-v1373="preview"${c.ok ? '' : ' disabled'}>미리보기</button>
+        <button type="button" class="v1373-b main" data-v1373="apply"${c.ok ? '' : ' disabled'}>적용</button>
+        <button type="button" class="v1373-b" data-v1373="undo"${canUndo ? '' : ' disabled'}>↩ 이전으로</button>
+      </div>
+      <p class="v1373-state${on ? ' on' : ''}">${esc(stTxt)}${on ? ' <button type="button" class="v1373-off" data-v1373="off">이상적 곡선 끄기</button>' : ''}</p>
+      <p class="v1373-note">[적용]하면 ④의 <b>사이드·인셋·중간점</b> 값이 이 곡선 기준(배수판 0전)으로 정리되고, ② 물량·차량 · ⑥ 덴바 · ⑧ 입체면도 · 전체도면이 함께 바뀝니다. [↩ 이전으로]로 적용 직전 상태로 되돌릴 수 있습니다.</p>
+      ${v1373DetailHTML(c, 'short', true)}
+    </div>
+  </div>`;
+}
+
+/* ---------- ③ 자세한 설명 ---------- */
+function v1373DetailInner(c, axis) {
+  const s = c[axis];
+  const nm = axis === 'short' ? '짧은쪽' : '긴쪽';
+  const rebars = c.rebar[axis];
+  const rows = rebars.map((q) => `<tr><td>${q.no}</td><td>${v1373F(q.d, 1)}m</td><td><b>${v1373F(q.h, 1)}전</b></td></tr>`).join('');
+  const dirNm = axis === 'short' ? '하단' : '왼쪽';
+  const dirNm2 = axis === 'short' ? '상단' : '오른쪽';
+  const linReb = s.base + (c.C - s.base) * (s.r0 / Math.max(1e-6, s.span));
+  const flat = (c.flatA !== null && c.flatB !== null && axis === 'short')
+    ? (() => {
+      const a = Math.max(0, s.span - c.flatB), b = Math.max(0, s.span - c.flatA);
+      const zone = (a <= 0.2) ? `센터 ±${v1373F(b, 1)}m` : `센터 양옆 ${v1373F(a, 1)}~${v1373F(b, 1)}m`;
+      return `${zone}는 경사가 0.3%/m 이하입니다. 트랙터로 도는 구간이고, 돌린 뒤에도 센터가 납작해지지 않도록 꼭짓점을 둥글게(기울기 0) 잡았습니다.`;
+    })()
+    : '';
+  return `<div class="v1373-dbody">
+      <p><b>철근별 위치·높이 (${nm} 단면 · 철근 ${s.n}개)</b></p>
+      ${rebars.length ? `<div class="scroll"><table class="v1373-t"><thead><tr><th>철근</th><th>${dirNm} 배수판에서</th><th>높이</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="v1373-why">이 축에 놓인 철근이 없습니다(철근 개수·행/열을 확인하세요).</p>'}
+      <p><b>어디서 꺾기 시작하나</b><br>
+        ${dirNm} 배수판 <b>${v1373F(s.bendA, 1)}m</b>에서 둥글게 꺾이기 시작해 <b>${v1373F(s.bendB, 1)}m</b>(최외곽 철근 ${v1373F(s.r0, 1)}m)에서 경사가 바뀝니다. 그 바깥 ${v1373F(0, 0)}~${v1373F(s.bendA, 1)}m는 거의 직선(<b>${v1373F(s.grade, 2)}%</b>)이고, 그 안쪽은 센터까지 완만하게 올라갑니다. ${dirNm2} 쪽도 같은 비율로 대칭입니다.</p>
+      ${flat ? `<p><b>트랙터 작업 구간</b><br>${esc(flat)}</p>` : ''}
+      <p><b>직선(∧) 구배와 비교</b><br>
+        철근 자리(${v1373F(s.r0, 1)}m) — 직선 ${v1373F(linReb, 1)}전 → 이상적 <b>${v1373F(s.rebarH, 1)}전</b> (${v1373Sign(s.rebarH - linReb, 1)}전)<br>
+        전체 평균 — 직선 ${v1373F(c.avgLine, 2)}전 → 이상적 <b>${v1373F(c.avgIdeal, 2)}전</b> (${v1373Sign(c.dAvg, 2)}전)<br>
+        석분 <b>${v1373Sign(c.dVol, 0)}루베</b> · ${v1373F(c.load, 0)}루베 차 기준 <b>${v1373Sign(c.trucks, 1)}대</b> (다짐 여유 ${v1373F(c.loss, 0)}% 포함 ${v1373Sign(c.trucksLoss, 1)}대)</p>
+      <p><b>사이드 구배</b><br>
+        배수판 → 최외곽 철근 평균 <b>${v1373F(s.grade, 2)}%</b> (2m당 ${v1373F(s.grade * 2, 1)}cm). ${s.grade !== null && s.grade >= 1.5 ? '1.5% 이상이라 가파릅니다 — 사이드 2m 안쪽에서 2~3전 올리는 것을 권합니다.' : '배수판 앞 물빠짐은 충분하고 1.5% 미만이라 사이드 보정은 필요 없습니다.'}</p>
+      ${c.avgNow !== null ? `<p><b>지금 저장된 설계와 비교</b><br>현재 평균 ${v1373F(c.avgNow, 2)}전 → 이상적 ${v1373F(c.avgIdeal, 2)}전 · 석분 <b>${v1373Sign(c.dVolNow, 0)}루베</b> (${v1373Sign(c.trucksNow, 1)}대) — [적용]하면 이만큼 달라집니다.</p>` : ''}
+    </div>`;
+}
+function v1373DetailHTML(c, axis, inCard) {
+  if (!c.ok) return '';
+  const key = 'd' + axis + (inCard ? 'c' : '');
+  const open = !!v1373Open[key];
+  return `<div class="v1373-det" data-v1373det="${key}">
+    <button type="button" class="v1373-more${open ? ' on' : ''}" data-v1373="more" data-key="${key}">${open ? '자세한 설명 접기 ▴' : '자세한 설명 펼치기 ▾'}</button>
+    ${open ? v1373DetailInner(c, axis) : ''}
+  </div>`;
+}
+function v1373SumHTML(axis) {
+  const c = v1373Calc(geo());
+  const key = 'd' + axis;
+  const open = !!v1373Open[key];
+  const head = c.ok
+    ? (axis === 'short'
+      ? `센터 ${v1373F(c.C, 1)}전 → 철근 ${v1373F(c.short.rebarH, 1)}전 · 꺾임 ${v1373Range(c.short.bendA, c.short.bendB, 0)}m · 직선 대비 ${v1373Sign(c.trucksLoss, 1)}대`
+      : `철근 ${v1373F(c.long.rebarH, 1)}전 · 꺾임 ${v1373Range(c.long.bendA, c.long.bendB, 0)}m · 사이드 ${v1373F(c.long.grade, 2)}%`)
+    : c.why;
+  const tag = v1373On() ? '<i class="v1373-tag on">적용됨</i>' : (v1373Prev ? '<i class="v1373-tag pv">미리보기</i>' : '<i class="v1373-tag">추천</i>');
+  return `<div class="v1373-sum" data-v1373sum="${axis}">
+    <div class="v1373-s1">📐 ${tag}<b>${esc(head)}</b></div>
+    <button type="button" class="v1373-more${open ? ' on' : ''}" data-v1373="more" data-key="${key}">${open ? '자세한 설명 접기 ▴' : '자세한 설명 펼치기 ▾'}</button>
+    ${open && c.ok ? v1373DetailInner(c, axis) : ''}
+  </div>`;
+}
+
+/* ---------- ② 단면도 위 미리보기 그림 ---------- */
+function v1373SecXf(M) {
+  if (!M || !M.ends || !M.ends.length) return null;
+  const w = 266, x0 = 24, y0 = 30, h = 86;
+  const [E0, E1] = M.ends;
+  const vals = M.pts.filter((x) => x !== null)
+    .concat([0, M.center, E0.contact, E1.contact, E0.insetH, E1.insetH, E0.board, E1.board].filter(v1315Fin));
+  if (!vals.length) return null;
+  const mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  const pad = Math.max(2.5, (mx - mn) * 0.16);
+  const lo = mn - pad, hi = mx + pad;
+  const vScale = h * 0.60;
+  const vMid = (lo + hi) / 2;
+  const Y = (val) => (y0 + h / 2) - ((val - vMid) / (hi - lo)) * vScale;
+  const trueBand = M.inset > 0 ? (M.inset / M.len) * w : 0;
+  const band = M.inset > 0 ? Math.max(trueBand, 30) : 0;
+  const Xd = (d) => {
+    if (M.inset <= 0) return x0 + (d / M.len) * w;
+    if (d <= M.inset) return x0 + (d / M.inset) * band;
+    return x0 + band + ((d - M.inset) / (M.len - M.inset)) * (w - band);
+  };
+  return { w, x0, y0, h, Y, Xd, len: M.len };
+}
+function v1373Overlay(axis, M) {
+  try {
+    if (tab !== 'slope' || (!v1373Prev && !v1373On())) return '';
+    const g = geo();
+    const C = v1373PreviewPeak(g);
+    if (C === null) return '';
+    const xf = v1373SecXf(M);
+    if (!xf) return '';
+    const { x0, y0, w, h, Y, Xd, len } = xf;
+    const short = axis === 'short';
+    const k0 = short ? 'bottom' : 'left', k1 = short ? 'top' : 'right';
+    const con = v1373Contacts(g);
+    const n = v1373N(g, axis);
+    const r0 = Math.min(v1373R0(len, n), (len / 2) * 0.9);
+    const kb = v1373Kb(len, r0);
+    const fixed = short ? (g.cy ?? 0.5) : (g.cx ?? 0.5);
+    const cM = fixed * len;
+    const at = (d) => short ? v1373SurfaceAt(fixed, d / len, g, C) : v1373SurfaceAt(d / len, fixed, g, C);
+    let out = '';
+    /* 붉은 꺾임 구간 음영 */
+    [[r0 - kb, r0 + kb], [len - r0 - kb, len - r0 + kb]].forEach(([a, b]) => {
+      const x1 = Xd(Math.max(0, Math.min(len, a))), x2 = Xd(Math.max(0, Math.min(len, b)));
+      if (x2 - x1 > 0.5) out += `<rect x="${x1.toFixed(1)}" y="${y0}" width="${(x2 - x1).toFixed(1)}" height="${h}" class="v1373-band"/>`;
+    });
+    /* 직선(∧) 비교 점선 */
+    out += `<path d="M${Xd(0).toFixed(1)} ${Y(con[k0]).toFixed(1)}L${Xd(cM).toFixed(1)} ${Y(C).toFixed(1)}L${Xd(len).toFixed(1)} ${Y(con[k1]).toFixed(1)}" class="v1373-lin"/>`;
+    /* 이상적 곡선 */
+    if (v1373Prev || !v1373On()) {
+      let p = '';
+      for (let i = 0; i <= 80; i++) {
+        const d = len * i / 80;
+        const hh = at(d);
+        if (hh === null) continue;
+        p += `${p ? 'L' : 'M'}${Xd(d).toFixed(1)} ${Y(hh).toFixed(1)}`;
+      }
+      if (p) out += `<path d="${p}" class="v1373-curve"/>`;
+    }
+    /* 철근 위치·높이 */
+    for (let i = 1; i <= n; i++) {
+      const d = i * len / (n + 1);
+      if (d >= len - 0.01) continue;
+      const hh = at(d);
+      if (hh === null) continue;
+      const x = Xd(d);
+      out += `<line x1="${x.toFixed(1)}" y1="${Y(0).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(hh).toFixed(1)}" class="v1373-rebline"/>`
+        + `<circle cx="${x.toFixed(1)}" cy="${Y(hh).toFixed(1)}" r="2.2" class="v1373-rebdot"/>`
+        + `<text x="${x.toFixed(1)}" y="${(Y(hh) - 3.4).toFixed(1)}" text-anchor="middle" class="v1373-reblab">${F(hh, 1)}</text>`;
+    }
+    out += `<text x="${x0}" y="${(y0 - 6).toFixed(1)}" class="v1373-ovlab">📐 이상적 곡선 · 철근 ${n}개 · 직선 비교(점선) · 꺾임(음영)</text>`;
+    return `<g class="v1373-ov" pointer-events="none">${out}</g>`;
+  } catch (e) { return ''; }
+}
+const v1373SecBase = v1315SecSVG;
+v1315SecSVG = function (axis) {
+  const html = v1373SecBase.apply(this, arguments);
+  try {
+    const M = v1315SecModel(axis);
+    const ov = v1373Overlay(axis, M);
+    if (!ov) return html;
+    const i = html.lastIndexOf('</svg>');
+    if (i >= 0 && html.indexOf('v1373-ov') < 0) return html.slice(0, i) + ov + html.slice(i);
+    return html + ov;
+  } catch (e) { return html; }
+};
+
+/* ---------- ④ 화면에 카드·요약·접힘 붙이기 ---------- */
+function v1373TuneOpen(key) { return !!v1373Open[key]; }
+function v1373TuneHTML(key, title, sub, inner) {
+  const open = v1373TuneOpen(key);
+  return `<div class="v1373-tune">
+    <button type="button" class="v1373-tuneh" data-v1373="tune" data-key="${key}"><span>${open ? '▾' : '▸'}</span> ${esc(title)} <small>${esc(sub)}</small></button>
+    <div class="v1373-tuneb"${open ? '' : ' hidden'}>${inner}</div></div>`;
+}
+const v1373PanelBase = v1315PanelSlope;
+v1315PanelSlope = function () {
+  let html = v1373PanelBase.apply(this, arguments);
+  try {
+    const m = '<div class="row"><h3>철근 선택';
+    if (html.indexOf(m) >= 0) html = html.replace(m, v1373CardHTML() + m);
+    else html = html.replace('<div class="panel v131" id="v131slope"', '<div class="panel v131" id="v131slope"');
+    const i1 = html.indexOf('<div class="v131-ins">');
+    const i2 = i1 >= 0 ? html.indexOf('<p class="v131-src">', i1) : -1;
+    if (i1 >= 0 && i2 > i1) {
+      const blk = html.slice(i1, i2);
+      html = html.slice(0, i1) + v1373TuneHTML('nums', '세부 미세조정 열기', '센터·사이드·인셋 숫자 입력', blk) + html.slice(i2);
+    }
+  } catch (e) { /* ignore */ }
+  setTimeout(v1373Paint, 0);
+  return html;
+};
+v131PanelSlope = v1315PanelSlope;
+
+const v1373BlockBase = v1315SecBlockHTML;
+v1315SecBlockHTML = function (axis) {
+  let html = v1373BlockBase.apply(this, arguments);
+  try {
+    const host = arguments[1];
+    const a = '<div id="' + host + '" class="v1313-cards">';
+    if (html.indexOf(a) >= 0) html = html.replace(a, v1373SumHTML(axis) + a);
+  } catch (e) { /* ignore */ }
+  return html;
+};
+
+/* 기존 미세조정 상자는 지우지 않고 '세부 미세조정 열기'로 접는다 */
+const v1373BoxBase = v1356BoxHTML;
+v1356BoxHTML = function (axis) {
+  const inner = v1373BoxBase.apply(this, arguments);
+  if (!inner) return inner;
+  const name = axis === 'short' ? '짧은쪽' : '긴쪽';
+  return v1373TuneHTML('tune' + axis, '세부 미세조정 열기', name + ' 센터·중간점 숫자', inner);
+};
+
+/* ---------- 다시 그리기 ---------- */
+function v1373Paint() {
+  if (tab !== 'slope') return;
+  try {
+    const card = document.getElementById('v1373card');
+    if (card) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = v1373CardHTML();
+      const nxt = tmp.firstElementChild;
+      if (nxt) card.replaceWith(nxt);
+    }
+    ['short', 'long'].forEach((ax) => {
+      const el = document.querySelector('[data-v1373sum="' + ax + '"]');
+      if (!el) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = v1373SumHTML(ax);
+      const nxt = tmp.firstElementChild;
+      if (nxt) el.replaceWith(nxt);
+    });
+  } catch (e) { /* ignore */ }
+}
+function v1373PaintSoon() {
+  if (v1373Timer) return;
+  v1373Timer = setTimeout(() => { v1373Timer = null; v1373Paint(); }, 70);
+}
+const v1373TickBase = v131Tick;
+v131Tick = function () { const r = v1373TickBase.apply(this, arguments); v1373PaintSoon(); return r; };
+const v1373RepaintBase = v1353Repaint;
+v1353Repaint = function () { const r = v1373RepaintBase.apply(this, arguments); v1373PaintSoon(); return r; };
+
+/* ---------- 적용 · 되돌리기 ---------- */
+function v1373Snapshot() {
+  return {
+    center: v.center, side: v.side, inset: v.inset, offset: v.offset, si: si, slopeSym: v.slopeSym,
+    sideByDir: JSON.parse(JSON.stringify(v.sideByDir || {})),
+    insetByDir: JSON.parse(JSON.stringify(v.insetByDir || {})),
+    midByDir: JSON.parse(JSON.stringify(v.midByDir || {})),
+    ideal: { on: v1373On() ? '1' : '0', extra: v1373Extra() ? '1' : '0' },
+  };
+}
+function v1373RefreshAll() {
+  let sy = 0;
+  try { sy = window.scrollY || window.pageYOffset || 0; } catch (e) { sy = 0; }
+  try { v1355Invalidate(); } catch (e) { /* ignore */ }
+  try { v1356CaptureBase(); } catch (e) { /* ignore */ }
+  try { v1353RefreshAll(); } catch (e) { try { persist(); } catch (e2) { /* ignore */ } }
+  try { v1373Memo = { key: '', c: null }; } catch (e) { /* ignore */ }
+  try { if (typeof v1367Measure === 'function') v1367Measure(); } catch (e) { /* ignore */ }
+  try { if (window.__FM1351 && typeof __FM1351.paint === 'function') __FM1351.paint(); } catch (e) { /* ignore */ }
+  v1373Paint();
+  try { if (sy) window.scrollTo(0, sy); } catch (e) { /* ignore */ }
+}
+function v1373Apply() {
+  const g = geo();
+  const c = v1373Calc(g);
+  if (!c.ok) { try { toast(c.why, true); } catch (e) { /* ignore */ } return false; }
+  const o = v1373Obj();
+  if (!o.prev || typeof o.prev !== 'object') o.prev = v1373Snapshot();
+  o.on = '1'; o.extra = '0'; o.at = new Date().toISOString();
+  v.center = String(Math.round(c.C * 10) / 10);
+  si = 'height';
+  v.side = '0'; v.offset = '0'; v.inset = '0'; v.slopeSym = 'yes';
+  v.sideByDir = {}; v.insetByDir = {}; v.midByDir = {};
+  v1373Prev = false;
+  v1373Fold = true;
+  v1373RefreshAll();
+  try { toast('이상적 곡선을 적용했습니다 — ④·②물량·⑥덴바·⑧입체면도·전체도면에 반영'); } catch (e) { /* ignore */ }
+  return true;
+}
+function v1373Undo() {
+  const o = v.ideal;
+  const p = (o && typeof o === 'object' && o.prev && typeof o.prev === 'object') ? o.prev : null;
+  if (!p) { try { toast('되돌릴 적용 기록이 없습니다.', true); } catch (e) { /* ignore */ } return false; }
+  ['center', 'side', 'inset', 'offset'].forEach((k) => { if (p[k] === undefined) delete v[k]; else v[k] = p[k]; });
+  si = p.si || 'height';
+  v.slopeSym = p.slopeSym || 'yes';
+  v.sideByDir = JSON.parse(JSON.stringify(p.sideByDir || {}));
+  v.insetByDir = JSON.parse(JSON.stringify(p.insetByDir || {}));
+  v.midByDir = JSON.parse(JSON.stringify(p.midByDir || {}));
+  const oo = v1373Obj();
+  const pi = (p.ideal && typeof p.ideal === 'object') ? p.ideal : {};
+  oo.on = v1373Flag(pi.on) ? '1' : '0';
+  oo.extra = v1373Flag(pi.extra) ? '1' : '0';
+  delete oo.prev;
+  v1373RefreshAll();
+  try { toast('적용 직전 상태로 되돌렸습니다.'); } catch (e) { /* ignore */ }
+  return true;
+}
+function v1373Off() {
+  const o = v1373Obj();
+  o.on = '0'; o.extra = '0';
+  v1373Prev = false;
+  v1373RefreshAll();
+  try { toast('이상적 곡선을 껐습니다 — 저장된 ④ 값 그대로 계산합니다.'); } catch (e) { /* ignore */ }
+  return true;
+}
+
+/* ---------- 버튼 ---------- */
+document.addEventListener('click', function (e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-v1373]') : null;
+  if (!b) return;
+  const act = b.dataset.v1373;
+  if (act === 'fold') {
+    v1373Fold = !v1373Fold;
+    e.preventDefault();
+    try { v1373Paint(); } catch (err) { /* ignore */ }
+    return;
+  }
+  if (act === 'extra') {
+    e.preventDefault();
+    const o = v1373Obj();
+    o.extra = v1373Extra() ? '0' : '1';
+    v1373Memo = { key: '', c: null };
+    try { v1355Invalidate(); } catch (err) { /* ignore */ }
+    try { persist(); } catch (err) { /* ignore */ }
+    try { v1353Repaint(); } catch (err) { /* ignore */ }
+    v1373Paint();
+    return;
+  }
+  if (act === 'preview') {
+    e.preventDefault();
+    v1373Prev = !v1373Prev;
+    if (v1373Prev) v1373Fold = true;
+    try { v1353Repaint(); } catch (err) { /* ignore */ }
+    v1373Paint();
+    if (v1373Prev) { try { toast('미리보기 — 단면도 위 초록 곡선과 붉은 꺾임 구간을 확인하세요. 아직 저장되지 않았습니다.'); } catch (err) { /* ignore */ } }
+    return;
+  }
+  if (act === 'apply') { e.preventDefault(); v1373Apply(); return; }
+  if (act === 'undo') { e.preventDefault(); v1373Undo(); return; }
+  if (act === 'off') { e.preventDefault(); v1373Off(); return; }
+  if (act === 'more') {
+    e.preventDefault();
+    const key = b.dataset.key || ('d' + (b.dataset.axis || 'short'));
+    v1373Open[key] = !v1373Open[key];
+    v1373Paint();
+    return;
+  }
+  if (act === 'tune') {
+    e.preventDefault();
+    const key = b.dataset.key || 'nums';
+    v1373Open[key] = !v1373Open[key];
+    const wrap = b.parentElement;
+    const body = wrap ? wrap.querySelector('.v1373-tuneb') : null;
+    if (body) body.hidden = !v1373Open[key];
+    const ar = b.querySelector('span');
+    if (ar) ar.textContent = v1373Open[key] ? '▾' : '▸';
+    return;
+  }
+}, true);
+
+/* ---------- 스타일 ---------- */
+(function v1373Style() {
+  try {
+    if (document.getElementById('v1373css')) return;
+    const s = document.createElement('style');
+    s.id = 'v1373css';
+    s.textContent = `
+.v1373-card{border:1px solid var(--border,#2a6045);border-radius:15px;background:var(--card2,#141b17);margin:2px 0 11px;overflow:hidden}
+.v1373-head{display:flex;align-items:center;gap:9px;width:100%;min-height:54px;padding:10px 11px;background:transparent;border:0;text-align:left;color:inherit;cursor:pointer}
+.v1373-hi{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:rgba(25,169,102,.16);border:1px solid rgba(25,169,102,.38)}
+.v1373-ht{flex:1 1 auto;min-width:0;display:block}
+.v1373-ht b{display:block;font-size:13.5px;font-weight:800;line-height:1.25;color:var(--ink,#eafff3)}
+.v1373-ht small{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:var(--muted,#8fa197);font-weight:650}
+.v1373-ar{flex:0 0 auto;font-size:12px;color:var(--muted,#8fa197)}
+.v1373-body{padding:0 11px 11px;border-top:1px solid var(--border,#2a6045)}
+.v1373-lead{margin:9px 0 7px;font-size:11.5px;line-height:1.5;color:var(--muted,#8fa197)}
+.v1373-lead b{color:var(--ink,#eafff3)}
+.v1373-why{margin:8px 0;font-size:12px;color:var(--warn,#f0b429);font-weight:700}
+.v1373-ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.v1373-m{background:var(--input,#1a221e);border:1px solid var(--border,#2a6045);border-radius:11px;padding:7px 8px;min-width:0}
+.v1373-m small{display:block;font-size:10px;color:var(--muted,#8fa197);font-weight:700}
+.v1373-m b{display:block;font-size:15px;font-weight:850;color:var(--ink,#eafff3);font-variant-numeric:tabular-nums;line-height:1.2}
+.v1373-m i{display:block;font-size:9.5px;font-style:normal;color:var(--muted,#8fa197);margin-top:1px}
+.v1373-sw{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 9px;border:1px solid var(--border,#2a6045);border-radius:11px;background:var(--input,#1a221e);margin:0 0 8px}
+.v1373-sw>span{flex:1 1 auto;font-size:11.5px;font-weight:750;color:var(--ink,#eafff3);min-width:0;line-height:1.35}
+.v1373-sw b{color:var(--green,#19a966)}
+.v1373-sw i{display:block;font-style:normal;font-size:9.5px;color:var(--muted,#8fa197);font-weight:600;margin-top:1px}
+.v1373-toggle{flex:0 0 auto;width:46px;height:26px;border-radius:999px;border:1px solid var(--border,#2a6045);background:var(--card2,#141b17);padding:0;position:relative;min-height:0}
+.v1373-toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted,#95a39b);transition:left .15s}
+.v1373-toggle.on{background:rgba(25,169,102,.25);border-color:var(--green,#19a966)}
+.v1373-toggle.on i{left:22px;background:var(--green,#19a966)}
+.v1373-warn{margin:0 0 8px;padding:8px 9px;border-radius:11px;border:1px solid var(--warn,#f0b429);background:rgba(240,180,41,.12);font-size:11.5px;line-height:1.45;color:var(--ink,#eafff3);font-weight:650}
+.v1373-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.v1373-b{min-height:40px;border-radius:11px;border:1px solid var(--border-strong,#33413a);background:var(--card2,#141b17);color:var(--ink,#eafff3);font-size:12.5px;font-weight:800;padding:0 4px}
+.v1373-b.main{background:var(--green,#19a966);border-color:var(--green,#19a966);color:#04160d}
+.v1373-b.on{border-color:var(--green,#19a966);background:rgba(25,169,102,.18);color:var(--ink,#eafff3)}
+.v1373-b:disabled{opacity:.45}
+.v1373-state{margin:0 0 6px;font-size:10.5px;line-height:1.45;color:var(--muted,#8fa197)}
+.v1373-state.on{color:var(--green,#19a966);font-weight:750}
+.v1373-note{margin:0 0 2px;font-size:10px;line-height:1.45;color:var(--muted,#8fa197)}
+.v1373-note b{color:var(--ink,#eafff3);font-weight:750}
+.v1373-off{display:inline;width:auto;min-height:0;height:auto;padding:0 1px;border:0;border-radius:0;background:transparent;color:var(--red,#ff6b6b);font-size:10.5px;font-weight:800;text-decoration:underline;vertical-align:baseline}
+.v1373-det{margin:2px 0 0}
+.v1373-more{display:block;width:100%;min-height:32px;padding:6px 0;border:0;background:transparent;color:var(--green,#19a966);font-size:11px;font-weight:800;text-align:left;text-decoration:underline}
+.v1373-more.on{color:var(--muted,#8fa197)}
+.v1373-dbody{border:1px solid var(--border,#2a6045);border-radius:11px;background:var(--input,#1a221e);padding:8px 9px;margin:0 0 6px}
+.v1373-dbody p{margin:0 0 7px;font-size:11px;line-height:1.55;color:var(--ink,#eafff3)}
+.v1373-dbody p:last-child{margin-bottom:0}
+.v1373-dbody b{color:var(--green,#19a966);font-weight:800}
+.v1373-t{width:100%}
+.v1373-t th,.v1373-t td{font-size:10.5px;padding:3px 4px}
+.v1373-sum{margin:4px 0 0;padding:7px 9px;border-radius:11px;border:1px solid var(--border,#2a6045);background:var(--input,#1a221e)}
+.v1373-s1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;line-height:1.4;color:var(--muted,#8fa197)}
+.v1373-s1 b{color:var(--ink,#eafff3);font-weight:750;font-size:11px}
+.v1373-tag{flex:0 0 auto;font-style:normal;font-size:9px;font-weight:900;padding:1px 6px;border-radius:999px;background:var(--card2,#141b17);color:var(--muted,#8fa197);border:1px solid var(--border,#2a6045)}
+.v1373-tag.pv{color:var(--warn,#f0b429);border-color:var(--warn,#f0b429)}
+.v1373-tag.on{color:#04160d;background:var(--green,#19a966);border-color:var(--green,#19a966)}
+.v1373-sum .v1373-dbody{margin-top:6px;background:transparent;border:0;padding:0}
+.v1373-sum .v1373-more{min-height:26px;padding:4px 0 0;font-size:10.5px}
+.v1373-tune{margin:6px 0 0}
+.v1373-tuneh{display:block;width:100%;min-height:34px;padding:6px 9px;border:1px dashed var(--border-strong,#33413a);border-radius:10px;background:transparent;color:var(--muted,#8fa197);font-size:11px;font-weight:750;text-align:left}
+.v1373-tuneh small{font-size:9.5px;color:var(--muted,#8fa197);font-weight:600}
+.v1373-tuneb{padding:6px 0 0}
+.v1373-ov .v1373-band{fill:rgba(220,38,38,.16)}
+.v1373-ov .v1373-lin{fill:none;stroke:#9aa8a0;stroke-width:1.1;stroke-dasharray:3 2.6;opacity:.85}
+.v1373-ov .v1373-curve{fill:none;stroke:#19a966;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.v1373-ov .v1373-rebline{stroke:#f0b46a;stroke-width:.7;stroke-dasharray:2 1.6;opacity:.85}
+.v1373-ov .v1373-rebdot{fill:#f0b46a;stroke:#0b100d;stroke-width:.7}
+.v1373-ov .v1373-reblab{fill:#f7c98a;font-size:5.6px;font-weight:800}
+.v1373-ov .v1373-ovlab{fill:#8fe7b8;font-size:5.8px;font-weight:750}
+`;
+    document.head.appendChild(s);
+  } catch (e) { /* ignore */ }
+})();
+
+/* ---------- 검증용 API ---------- */
+window.__FM1373 = {
+  version: V1373_VER,
+  state() { return { on: v1373On(), extra: v1373Extra(), preview: v1373Prev, fold: v1373Fold, undo: !!(v.ideal && v.ideal.prev) }; },
+  calc(g) {
+    const c = v1373Calc(g);
+    return {
+      ok: c.ok, why: c.why, C: c.C, nx: c.nx, ny: c.ny, extra: c.extra,
+      rebarH: c.ok ? c.short.rebarH : null, bendA: c.ok ? c.short.bendA : null, bendB: c.ok ? c.short.bendB : null,
+      grade: c.ok ? c.short.grade : null, dAvg: c.dAvg, dVol: c.dVol, trucks: c.trucks, trucksLoss: c.trucksLoss,
+      avgIdeal: c.avgIdeal, avgLine: c.avgLine, avgNow: c.avgNow, dVolNow: c.dVolNow, trucksNow: c.trucksNow,
+      warn: c.warn, flatA: c.flatA, flatB: c.flatB,
+      rebarShort: c.ok ? c.rebar.short.map((q) => ({ d: q.d, h: q.h })) : [],
+      rebarLong: c.ok ? c.rebar.long.map((q) => ({ d: q.d, h: q.h })) : [],
+      long: c.ok ? { rebarH: c.long.rebarH, bendA: c.long.bendA, bendB: c.long.bendB, grade: c.long.grade, r0: c.long.r0 } : null,
+      shortR0: c.ok ? c.short.r0 : null,
+    };
+  },
+  head() { return v1373HeadLine(v1373Calc(geo())); },
+  setPreview(on) { v1373Prev = !!on; try { v1353Repaint(); } catch (e) { /* ignore */ } v1373Paint(); return v1373Prev; },
+  setFold(on) { v1373Fold = !!on; v1373Paint(); return v1373Fold; },
+  setExtra(on) { const o = v1373Obj(); o.extra = on ? '1' : '0'; v1373Memo = { key: '', c: null }; try { v1353Repaint(); } catch (e) { /* ignore */ } v1373Paint(); return v1373Extra(); },
+  apply: () => v1373Apply(),
+  undo: () => v1373Undo(),
+  off: () => v1373Off(),
+  surface(x, y, C) { return v1373SurfaceAt(x, y, geo(), C === undefined ? v1373PreviewPeak(geo()) : C); },
+  H(x, y) { return H(x, y, geo()); },
+  Hprev(x, y) { return v1373HPrev(x, y, geo()); },
+  /* 전체도면 PDF(v1322Data → height)와 같은 입구 — 적용 곡선이 PDF까지 가는지 확인용 */
+  pdfHeight(x, y) { try { const g = geo(); return v135Surface(x, y, g, v135Params(g, 'draft')); } catch (e) { return null; } },
+  profile(d, D, r, kb, Hh) { return v1373Prof(d, D, r, kb, Hh); },
+  overlay(axis) { try { return !!document.querySelector('#v1373card') && !!document.querySelector('[data-sec="' + axis + '"] .v1373-ov'); } catch (e) { return false; } },
+  cardText() { const e = document.getElementById('v1373card'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
+  sumText(axis) { const e = document.querySelector('[data-v1373sum="' + axis + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
+};
 
 window.addEventListener('pagehide',()=>persist());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
 
@@ -32486,7 +33244,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.72</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.73</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -32527,7 +33285,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.72</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.73</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -35708,6 +36466,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.73', d: '2026-12-17', t: '④ 이상적 시공 곡선 추천(철근 개수 연동) · 미리보기·적용·이전으로 · 단면도 아래 요약+펼침 설명 · 세부 미세조정 접기',
+      li: ['**📐 이상적 시공 곡선 추천 카드** — ④ 구배·센터 맨 위에 접히는 카드를 넣었습니다. 지금 현장의 긴 폭·짧은 폭·센터 높이와 **철근 행/열 개수**(3×3=9개, 7×5=35개 …)를 그대로 읽어, 최외곽 철근이 센터의 2/3(1/3 낙차)가 되고 철근 앞뒤(짧은쪽 ±3m·긴쪽 ±5m 비율)에서 둥글게 꺾여 배수판 0전으로 내려가는 곡선을 자동으로 계산합니다. 센터 꼭짓점은 뾰족하지 않게(기울기 0) 둥글리되 경사는 살아 있어 트랙터로 돌린 뒤에도 볼록합니다',
+        '**미리보기 · 적용 · ↩ 이전으로** — `[미리보기]`를 누르면 저장값은 그대로 두고 짧은쪽·긴쪽 단면도 위에 **이상적 곡선·철근 위치(m·전)·붉은 꺾임 구간·직선(∧) 비교 점선**을 그립니다. `[적용]`을 누르면 ④ 값이 곡선에 맞춰 저장되고 **② 물량·차량(추가 석분)·⑥ 덴바·평면도·⑧ 입체면도·전체도면 PDF**가 한 번에 이 곡선으로 바뀝니다. `[↩ 이전으로]`로 적용 직전 상태로 즉시 되돌립니다',
+        '**단면도 아래 1~2줄 요약 + 펼침 설명** — 단면도가 작아 보이므로 바로 아래에 `센터 22전 → 철근 14.7전 · 꺾임 14~20m · 직선 대비 +12.9대`처럼 핵심만 보여 주고, `[자세한 설명 펼치기]`를 누르면 **철근별 위치·높이, 어디서 꺾기 시작하는지, 트랙터 작업 구간, 직선 대비 +전·+루베·+대수, 사이드 구배 %**가 길게 펴집니다',
+        '**트랙터 다짐 여유 +1전 토글** — 켜면 곡선 꼭짓점이 1전 높아지고 [적용]할 때 센터 값에 들어갑니다. 짧은 폭 대비 센터가 높아 **사이드 경사가 1.5% 이상**이면 "사이드 2m 안쪽에서 2~3전 올려 주시는 게 안전합니다" 경고가 뜹니다(평소엔 배수판 0전 기준)',
+        '**④ 화면 정리** — 기존 중간점·센터 미세조정 숫자 입력과 짧은쪽·긴쪽 미세조정 상자는 지우지 않고 `세부 미세조정 열기` 아코디언으로 기본 접어 두었습니다']},
     { v: 'V13.72', d: '2026-12-17', t: '현장 리스트를 누르면 현장 정보(토스·네이버·카카오·다크프로 포함) · 현장 정보 상단 담당자 전화 바로 걸기 · 담당자 저장 누락 수정',
       li: ['**현장 리스트 → 현장 정보** — 토스·네이버·카카오·다크프로 디자인에서 현장을 누르면 계산기로 넘어가던 동작을 고쳤습니다. 이제 어느 디자인에서든 현장 이름(카드)을 누르면 **현장 정보**가 열립니다. 계산기는 현장 줄의 🧮 버튼(기존 기본 화면은 `[계산기]` 버튼·①~⑧ 타일)으로 엽니다',
         '**현장 정보 맨 위 담당자 전화 걸기** — 현장 정보 위쪽에 `👤 직급 이름 · 📞 전화 걸기` 배지가 생겼습니다. 누르면 바로 전화 앱이 열립니다(`tel:`). 전화번호가 없으면 등록 안내가 보이고, 전화번호 칸 옆 `📞 전화` 버튼으로도 바로 걸 수 있습니다',
@@ -36139,7 +36903,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.72</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.73</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -40140,7 +40904,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.72';
+  const VERSION = '13.73';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -42036,7 +42800,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.72';
+  const VERSION = '13.73';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -43177,7 +43941,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.72';
+  const VERSION = '13.73';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -43606,7 +44370,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.72</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.73</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -44131,7 +44895,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.72';
+  const VERSION = '13.73';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
