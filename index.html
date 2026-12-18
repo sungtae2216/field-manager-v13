@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.74</title>
+<title>운동장 종합관리 V13.75</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2358,6 +2358,26 @@ body::before {
 .v1318 .kv:last-of-type{border-bottom:0}
 .v1318 .kv b{font-weight:650;text-align:right;overflow-wrap:anywhere}
 @media(max-width:360px){.v1318-row{grid-template-columns:1fr}}
+
+/* ===== V13.75 🔗 6자리 연결 코드 ===== */
+.v1375{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
+.v1375-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v1375-head b{font-size:14px}
+.v1375-pill{display:inline-block;font-size:11.5px;font-weight:750;padding:2px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);background:var(--paper);white-space:nowrap}
+.v1375-pill[data-on="1"]{color:#c9ffdf;background:#0f2d20;border-color:#1e5138}
+.v1375-lead{margin:0;font-size:12.5px;line-height:1.55}
+.v1375-inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.v1375-input{font-size:20px!important;font-weight:800;letter-spacing:.1em;text-align:center;font-variant-numeric:tabular-nums;min-height:46px}
+.v1375-inrow .btn{min-height:46px;padding:8px 14px;font-weight:750;white-space:nowrap}
+.v1375-make{margin-top:8px;min-height:44px}
+.v1375-codebox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:10px;background:var(--paper);border:1px dashed var(--border)}
+.v1375-codebox small{font-size:11px;color:var(--muted)}
+.v1375-codebox b{font-size:34px;font-weight:850;letter-spacing:.18em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.v1375-blocked{margin:0;font-size:12px;line-height:1.5;color:#ffe6a8;background:#2a2110;border:1px solid #5b4413;border-radius:10px;padding:8px 10px}
+.v1375 .kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:12.5px}
+.v1375 .kv b{font-weight:650}
+html[data-fm-theme="light"] .v1375-pill[data-on="1"]{color:var(--fm-accent-strong);background:var(--fm-accent-tint);border-color:var(--fm-accent-border)}
+@media(max-width:360px){.v1375-inrow{grid-template-columns:1fr}}
 
 /* ===== V13.27 UI 자유 배치 (롱프레스 드래그) ===== */
 .v1327-grab{-webkit-touch-callout:none}
@@ -9284,7 +9304,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.74</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.75</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -27673,7 +27693,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.74',
+  version: '13.75',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27681,7 +27701,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.74',
+  version: '13.75',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27795,7 +27815,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.74',
+  version: '13.75',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -28593,7 +28613,7 @@ if (!v1369Inited) {
 
 /* ---------------------------------------------------------- 검증용 API */
 window.__FM1369 = {
-  version: '13.74',
+  version: '13.75',
   calc: function () { try { return v1369Calc(); } catch (e) { return null; } },
   sel: function () { try { return v1369SelectedRods().map((p) => p.id); } catch (e) { return []; } },
   count: function () { try { return v1369SelectedRods().length; } catch (e) { return 0; } },
@@ -28641,7 +28661,7 @@ window.__FM1369 = {
   geom: function () { try { const G = v1369Geom(); if (!G) return null; return { L: G.L, W: G.W, nx: G.nx, ny: G.ny, dx: G.dx, dy: G.dy, area: G.area, cell: G.cell, strip: G.strip }; } catch (e) { return null; } },
   mode: function (m) { v1369.mode = m === 'del' ? 'del' : 'add'; try { v1369PaintVisual(); } catch (e) { /* ignore */ } return v1369.mode; },
 };
-try { if (window.__FM1361A) window.__FM1361A.version = '13.74'; } catch (e) { /* ignore */ }
+try { if (window.__FM1361A) window.__FM1361A.version = '13.75'; } catch (e) { /* ignore */ }
 
 
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
@@ -28661,7 +28681,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.74'; } catch (e) { /*
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.74';
+  const VERSION = '13.75';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -28893,7 +28913,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.74'; } catch (e) { /*
       직선 대비 +전/루베/대수·사이드 구배 %를 길게 편다.
    ④ 기존 미세조정(센터·중간점 숫자)은 지우지 않고 '세부 미세조정 열기' 아코디언으로 기본 접힘.
    기존 계산·저장 구조·5종 디자인은 하나도 바꾸지 않는다 — v.ideal 이 없으면 예전 그대로 동작한다. */
-var V1373_VER = '13.74';
+var V1373_VER = '13.75';
 const V1373_DIRS = ['bottom', 'top', 'left', 'right'];
 const V1373_NAME = { bottom: '하단', top: '상단', left: '왼쪽', right: '오른쪽' };
 var v1373Fold = false;          /* 카드 펼침 */
@@ -29650,7 +29670,7 @@ window.__FM1373 = {
    ④ 가로·세로·센터·철근 개수·[트랙터 다짐 여유 +1전]을 바꾸면 카드 안 이미지가 즉시 다시 그려진다.
       [적용]을 누르기 전에는 저장값이 절대 바뀌지 않는다(그리기만 한다).
    기존 계산 코어·저장 구조·5종 디자인은 건드리지 않는다. */
-var V1374_VER = '13.74';
+var V1374_VER = '13.75';
 var V1374_W = 1080;
 const V1374_FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
 const V1374_K = {
@@ -29975,7 +29995,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.74 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.75 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30008,7 +30028,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.74 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.75 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -33822,7 +33842,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.74</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.75</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -33863,7 +33883,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.74</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.75</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -37044,6 +37064,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.75', d: '2026-12-18', t: '🔗 6자리 연결 코드로 실시간 동기화 — Google 로그인이 막히는 아이폰에서도 PC와 바로 연결 · 코드 만들기·코드 입력·연결 끊기 · 피클 미니앱 차단 안내',
+      li: ['**🔗 6자리 코드로 연결** — 설정 > 계정관리(또는 홈의 ☁️ 동기화 배지) 맨 위에 `🔗 6자리 코드로 연결` 칸이 생겼습니다. PC에서 `[＋ 이 PC의 자료로 새 6자리 코드 만들기]`를 누르면 새 6자리 숫자가 만들어지고, 이 PC의 현장·작업일지·설정(근무일수·대표 모드 포함)이 그 코드로 올라가 계속 실시간 양방향 동기화됩니다',
+        '**휴대폰에는 숫자만** — 아이폰 사파리·홈 화면 앱에서 6자리 숫자를 입력하고 `[연결하기]`를 누르면 Google 로그인 없이 바로 PC와 같은 자료를 받아 실시간으로 맞춥니다. 한 번 연결하면 앱을 껐다 켜도 자동으로 연결돼 있습니다',
+        '**상태 표시 · 연결 끊기** — 연결 중에는 `🔗 코드 482913 연결됨`, 홈 배지 `🔗 코드 482913 · 동기화 완료`로 보이고 `[연결 끊기]`로 해제할 수 있습니다(이 기기의 자료는 그대로 남음). 기존 Google·이메일 로그인은 그대로 쓸 수 있습니다',
+        '**피클 미니앱 안내** — 피클 미니앱 안처럼 인터넷이 막힌 곳에서는 \'피클 미니앱 안에서는 인터넷 동기화가 차단돼요. 사파리(홈 화면 앱)에서 열어 연결 코드를 입력하세요\'라고 안내합니다']},
     { v: 'V13.74', d: '2026-12-17', t: '④ 카드 안 즉시 도면 이미지(짧은 면 → 긴 쪽 · 설명 포함 · 고해상도 PNG) · 📷 도면 사진 저장 · [미리보기] 버튼 없이 바로 보기',
       li: ['**카드를 펼치면 바로 도면** — `[미리보기]` 버튼을 없앴습니다. ④ 맨 위 `📐 이상적 시공 곡선 추천` 카드를 펼치면 그 자리에서 **짧은 면(위) → 긴 쪽(아래)** 순서의 도면이 한 장의 고해상도 PNG(1080px 폭)로 바로 보입니다',
         '**그림 안에 설명이 들어갑니다** — 현장명·긴/짧은 폭·철근 개수(3×3, 7×5 …)·센터 높이(다짐 여유 +1전 포함)·배수판 0전, 초록 이상적 곡선과 회색 점선 직선 구배 비교, 주황 철근 점과 높이(전)·거리(m), 붉은 꺾임 구간 음영, 그리고 `꺾임 14~20m` · `트랙터 센터 ±3.3m 평탄·볼록 유지` · `사이드 구배 0.86%` · `직선 구배 대비 철근 +3.8전 · 석분 +213루베 · +12.6대` 가 그림 안에 박스로 적힙니다. 사이드 경사가 1.5% 이상이면 그림 안에 경고가 함께 그려집니다',
@@ -37487,7 +37512,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.74</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.75</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -37723,7 +37748,7 @@ try {
   }
 } catch (err) { console.warn('[FM1316] dest hook', err); }
 
-/* ================= V13.18 ☁️ 클라우드 동기화 (Firebase Auth · Firestore) =================
+/* ================= V13.18 ☁️ 클라우드 동기화 (Firebase Auth · Firestore) · V13.75 🔗 6자리 연결 코드 =================
    원본은 이 기기의 IndexedDB. Firestore는 기기 사이를 잇는 사본이다.
    SDK는 동기화를 켤 때만 불러오고, 오프라인·미니앱·SDK 차단에서도 앱은 로컬로 그대로 동작한다. */
 const v1318 = (() => {
@@ -37734,6 +37759,9 @@ const v1318 = (() => {
   const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
   const COLLS = ['sites', 'logs', 'meta'];
   const LS_USER = 'fm_v13_sync_user';
+  const LS_ROOM = 'fm_v13_sync_room';      /* V13.75: 6자리 연결 코드 방 정보 */
+  const LS_SCOPE = 'fm_v13_sync_scope';    /* V13.75: 마지막으로 동기화한 Firebase uid (계정 전환 감지) */
+  const ROOM_DOMAIN = 'field-manager-sync.app';
   const SKIP_META = new Set([
     'activeSiteId', 'schemaVersion', 'migration_v1217',
     'syncTombstones', 'syncMetaTs', 'syncBackup',
@@ -37742,6 +37770,7 @@ const v1318 = (() => {
   const S = {
     user: null, mods: null, loading: null, sdkFailed: false,
     status: 'local', msg: '', err: '', at: null, online: true,
+    scopeUid: '', room: '', msgErr: false,   /* V13.75 */
     applying: false, merging: false, deferred: 0,
     merges: 0, pushes: 0, applies: 0,
     tombstones: { sites: {}, logs: {} }, metaTs: {},
@@ -37821,6 +37850,71 @@ const v1318 = (() => {
     return (e && (e.message || e.code)) || '알 수 없는 오류';
   }
 
+
+  /* ------------------------------------------------------------ V13.75 🔗 6자리 연결 코드
+     배경: 아이폰 사파리·홈 화면 앱에서는 Google 로그인 창이 막히고, PC의 Google 계정 비밀번호도 없어
+     이메일 로그인이 안 된다. 그래서 PC가 만든 6자리 숫자 하나로 두 기기가 같은 방에 붙게 한다.
+     구조(실제 Firebase field-manager-sync 테스트 결과):
+       · 익명 로그인(signInAnonymously)은 콘솔에서 꺼져 있음(ADMIN_ONLY_OPERATION).
+       · 공유 컬렉션(fm_sync_rooms 등)은 보안 규칙상 비로그인·타 uid 모두 PERMISSION_DENIED.
+       · 기존 규칙은 'users/{uid}/... 는 본인(uid == auth.uid)만' 이라 그대로 쓸 수 있다.
+     → 6자리 코드로 만든 '코드 전용 Firebase 계정'을 방으로 쓴다.
+        코드 482913 → 이메일 fm-room-482913@field-manager-sync.app · 비밀번호 FM#Room#482913#Sync13
+        (코드를 아는 기기만 로그인할 수 있고, Firestore 규칙은 한 글자도 바꾸지 않는다.
+         Google·이메일 로그인은 그대로 남아 있으며, 연결을 끊으면 다시 쓸 수 있다.) */
+  function normalizeCode(v) {
+    return String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 6);
+  }
+  function roomEmailOf(code) { return 'fm-room-' + code + '@' + ROOM_DOMAIN; }
+  function roomPassOf(code) { return 'FM#Room#' + code + '#Sync13'; }
+  function roomCodeOfUser(u) {
+    const m = /^fm-room-(\d{6})@field-manager-sync\.app$/i.exec(String((u && u.email) || ''));
+    return m ? m[1] : '';
+  }
+  function roomCodeNow() {
+    return roomCodeOfUser(S.user) || ((S.user && S.room) ? S.room : '');
+  }
+  function genRoomCode() {
+    try {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return String(100000 + (a[0] % 900000));   /* 100000~999999 (첫 자리 0 없음) */
+    } catch (e) { return String(100000 + Math.floor(Math.random() * 900000)); }
+  }
+  function inMiniApp() {
+    try {
+      if (location.protocol === 'pickle:') return true;
+      if (/pickle/i.test(navigator.userAgent || '')) return true;
+      if (/^pickle/i.test(document.referrer || '')) return true;
+      if (window.ReactNativeWebView) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+  async function waitSynced(uid, ms) {
+    const t0 = nowMs();
+    while (nowMs() - t0 < ms) {
+      if (S.user && S.user.uid === uid && S.status === 'synced') return true;
+      await sleep(150);
+    }
+    return false;
+  }
+  function savedScope() { try { return localStorage.getItem(LS_SCOPE) || ''; } catch (e) { return ''; } }
+  function rememberScope(uid) {
+    if (!uid) return;
+    S.scopeUid = String(uid);
+    try { localStorage.setItem(LS_SCOPE, String(uid)); } catch (e) { /* ignore */ }
+  }
+  /* 다른 Firebase 계정(예: 방 → Google)으로 바뀔 때 이전 계정의 삭제 표시가 새 계정 자료를 지우지 않게 비운다. */
+  function scopeReset() {
+    S.queue.clear();
+    clearTimeout(S.timer); S.timer = 0;
+    S.seen = {};
+    S.tombstones = { sites: {}, logs: {} };
+    clearTimeout(S.tbTimer);
+    try { rawPut('meta', { key: 'syncTombstones', value: S.tombstones }); } catch (e) { /* ignore */ }
+  }
+
   /* ------------------------------------------------------------ status / paint */
   function statusLabel() {
     if (S.status === 'loading') return '연결 중…';
@@ -37832,10 +37926,12 @@ const v1318 = (() => {
   }
   function paint() {
     const label = statusLabel();
+    const code = roomCodeNow();
     const self = document;
     self.querySelectorAll('[data-sync-badge]').forEach((el) => {
-      el.textContent = '☁️ ' + label;
+      el.textContent = (code ? '🔗 코드 ' + code + ' · ' : '☁️ ') + label;
       el.dataset.syncStatus = S.status;
+      el.dataset.syncMode = code ? 'room' : 'account';
       el.title = S.msg || label;
     });
     self.querySelectorAll('[data-sync-state]').forEach((el) => { el.textContent = label; });
@@ -37846,19 +37942,33 @@ const v1318 = (() => {
     self.querySelectorAll('[data-sync-msg]').forEach((el) => {
       el.textContent = S.msg || '';
       el.hidden = !S.msg;
-      el.dataset.tone = S.status === 'error' ? 'err' : '';
+      el.dataset.tone = (S.status === 'error' || S.msgErr) ? 'err' : '';
     });
     self.querySelectorAll('[data-sync-out]').forEach((el) => { el.hidden = !!S.user; });
-    self.querySelectorAll('[data-sync-in]').forEach((el) => { el.hidden = !S.user; });
+    self.querySelectorAll('[data-sync-in]').forEach((el) => { el.hidden = !S.user || !!code; });
+    /* V13.75: 6자리 연결 코드 영역 — 코드로 연결 중이면 코드 카드만, 아니면 입력·만들기 칸만 보인다 */
+    self.querySelectorAll('[data-code-off]').forEach((el) => { el.hidden = !!code; });
+    self.querySelectorAll('[data-code-on]').forEach((el) => { el.hidden = !code; });
+    self.querySelectorAll('[data-code-show]').forEach((el) => { el.textContent = code ? code.split('').join(' ') : '------'; });
+    self.querySelectorAll('[data-code-state]').forEach((el) => { el.textContent = label; });
+    self.querySelectorAll('[data-code-at]').forEach((el) => { el.textContent = S.at ? fmtStamp(isoOf(S.at)) : '—'; });
+    self.querySelectorAll('[data-code-pill]').forEach((el) => {
+      el.textContent = code ? ('🔗 코드 ' + code + ' 연결됨') : '연결 안 됨';
+      el.dataset.on = code ? '1' : '0';
+    });
+    self.querySelectorAll('[data-code-blocked]').forEach((el) => {
+      /* Firebase SDK를 못 불러왔거나 피클 미니앱 환경이면 안내를 보여 준다 */
+      el.hidden = !(S.sdkFailed || (inMiniApp() && !S.mods));
+    });
     self.querySelectorAll('[data-sync-busy]').forEach((el) => { el.hidden = S.status !== 'loading' && S.status !== 'syncing'; });
     self.querySelectorAll('[data-sync-backup]').forEach((el) => {
       el.hidden = !S.backupInfo;
       if (S.backupInfo) el.textContent = '병합 전 백업 보관함 · ' + (S.backupInfo.count || 0) + '건 · ' + fmtStamp(S.backupInfo.at);
     });
   }
-  function setStatus(st, msg) {
+  function setStatus(st, msg, err) {
     S.status = st;
-    if (msg !== undefined) S.msg = msg;
+    if (msg !== undefined) { S.msg = msg; S.msgErr = !!err; }
     paint();
   }
 
@@ -37867,7 +37977,31 @@ const v1318 = (() => {
     return `<section class="v1318" data-sync-root>
       ${head === false ? '' : `<div class="v1318-head"><b>☁️ 클라우드 동기화</b><span class="v1318-badge" data-sync-badge data-sync-status="local">☁️ 로컬 전용</span></div>`}
       <p class="muted v1318-lead">아이폰과 PC가 같은 현장·작업일지를 함께 씁니다. 인터넷이 없어도 이 기기에는 그대로 저장되고, 연결되면 자동으로 맞춥니다.</p>
+      <div class="v1375" data-code-root>
+        <div class="v1375-head"><b>🔗 6자리 코드로 연결</b><span class="v1375-pill" data-code-pill data-on="0">연결 안 됨</span></div>
+        <p class="muted v1375-lead">PC에서 코드를 만들고, 휴대폰에는 <b>6자리 숫자만</b> 넣으면 Google 로그인 없이 바로 같은 자료로 실시간 동기화됩니다.</p>
+        <div data-code-off>
+          <div class="v1375-inrow">
+            <input class="input v1375-input" data-code-input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="숫자 6자리" aria-label="6자리 연결 코드">
+            <button class="btn primary" type="button" data-sync-act="codejoin">연결하기</button>
+          </div>
+          <button class="btn block v1375-make" type="button" data-sync-act="codecreate">＋ 이 PC의 자료로 새 6자리 코드 만들기</button>
+          <p class="muted v1318-small">PC(Google 로그인 상태)에서 위 버튼을 누르면 새 6자리 코드가 만들어지고 이 PC의 현장·작업일지·설정이 그 코드로 올라갑니다. 그 6자리를 휴대폰에 그대로 입력하세요.</p>
+        </div>
+        <div data-code-on hidden>
+          <div class="v1375-codebox"><small>연결 코드</small><b data-code-show>------</b></div>
+          <div class="kv"><span>상태</span><b data-code-state>—</b></div>
+          <div class="kv"><span>마지막</span><b data-code-at>—</b></div>
+          <div class="v1318-row">
+            <button class="btn primary" type="button" data-sync-act="now">지금 동기화</button>
+            <button class="btn" type="button" data-sync-act="codeout">연결 끊기</button>
+          </div>
+          <p class="muted v1318-small">앱을 껐다 켜도 이 기기는 이 코드에 자동으로 연결돼 있습니다. 연결을 끊으면 아래 Google·이메일 로그인을 다시 쓸 수 있고, 이 기기의 자료는 그대로 남습니다.</p>
+        </div>
+        <p class="v1375-blocked" data-code-blocked hidden>피클 미니앱 안에서는 인터넷 동기화가 차단돼요. 사파리(홈 화면 앱)에서 열어 연결 코드를 입력하세요.</p>
+      </div>
       <div data-sync-out>
+        <div class="v1318-or"><span>또는 계정으로 로그인</span></div>
         <button class="btn block v1318-google" type="button" data-sync-act="google">Google 계정으로 로그인</button>
         <p class="muted v1318-small">아이폰 홈 화면 앱에서는 Google 창이 막히면 이동 방식으로 다시 시도합니다. 그래도 안 되면 아래 이메일 로그인을 쓰세요.</p>
         <div class="v1318-or"><span>이메일로 로그인</span></div>
@@ -37915,17 +38049,34 @@ const v1318 = (() => {
         if (act === 'signup') return emailSignIn(root, true);
         if (act === 'now') return runMerge({ manual: true });
         if (act === 'out') return signOutUser();
+        if (act === 'codecreate') return createRoomCode();
+        if (act === 'codejoin') {
+          const inp = root.querySelector('.v1375-input');
+          return joinRoomCode(inp ? inp.value : '');
+        }
+        if (act === 'codeout') return leaveRoomCode();
         return null;
       };
       run().catch((err) => {
         S.err = errMsg(err);
-        setStatus(S.user ? 'error' : 'local', S.err);
+        setStatus(S.user ? 'error' : 'local', S.err, true);
       });
     });
+    /* V13.75: 코드 칸에는 숫자 6자리만 들어가게 하고, Enter로 바로 연결한다 */
+    root.addEventListener('input', (e) => {
+      if (!e.target || !e.target.matches || !e.target.matches('.v1375-input')) return;
+      const clean = normalizeCode(e.target.value);
+      if (e.target.value !== clean) e.target.value = clean;
+    });
     root.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target && e.target.matches && e.target.matches('.v1375-input')) {
+        e.preventDefault();
+        joinRoomCode(e.target.value).catch((err) => setStatus(S.user ? 'error' : 'local', errMsg(err), true));
+        return;
+      }
       if (e.key !== 'Enter' || !e.target || !e.target.matches('.v1318-email,.v1318-pass')) return;
       e.preventDefault();
-      emailSignIn(root, false).catch((err) => setStatus(S.user ? 'error' : 'local', errMsg(err)));
+      emailSignIn(root, false).catch((err) => setStatus(S.user ? 'error' : 'local', errMsg(err), true));
     });
   }
 
@@ -38469,12 +38620,22 @@ const v1318 = (() => {
   async function onUser(u) {
     if (!u) {
       S.user = null;
+      S.room = '';
       stopListeners();
       if (S.status !== 'local') setStatus('local');
       return;
     }
-    S.user = { uid: u.uid, email: u.email || '', name: u.displayName || '' };
-    try { localStorage.setItem(LS_USER, JSON.stringify({ uid: u.uid, email: u.email || '', at: nowMs() })); } catch (e) { /* ignore */ }
+    const uid = String(u.uid);
+    const prev = savedScope() || S.scopeUid || '';
+    if (prev && prev !== uid) scopeReset();   /* V13.75: 다른 계정(방 ↔ Google)으로 바뀌면 삭제 표시가 넘어가지 않게 */
+    rememberScope(uid);
+    S.user = { uid: uid, email: u.email || '', name: u.displayName || '' };
+    S.room = roomCodeOfUser(S.user);
+    try { localStorage.setItem(LS_USER, JSON.stringify({ uid: uid, email: u.email || '', room: S.room || '', at: nowMs() })); } catch (e) { /* ignore */ }
+    try {
+      if (S.room) localStorage.setItem(LS_ROOM, JSON.stringify({ code: S.room, uid: uid, at: nowMs() }));
+      else localStorage.removeItem(LS_ROOM);
+    } catch (e) { /* ignore */ }
     S.backedUp = false;
     await runMerge({ auto: true });
   }
@@ -38511,12 +38672,106 @@ const v1318 = (() => {
     }
   }
 
+
+  /* ------------------------------------------------------------ V13.75 방 만들기 / 붙기 / 끊기 */
+  async function createRoomCode() {
+    const prevStatus = S.status;
+    if (navigator.onLine === false) {
+      setStatus(S.user ? prevStatus : 'local', '인터넷에 연결되어 있지 않습니다. 연결된 뒤에 다시 눌러 주세요.', true);
+      return false;
+    }
+    setStatus('loading', '6자리 연결 코드를 만드는 중…');
+    let m;
+    try { m = await ensureSDK(); } catch (e) { throw e; }
+    /* 지금 Google·이메일 계정으로 쓰는 중이면 먼저 클라우드와 한 번 맞춰 이 기기 자료를 최신으로 만든다 */
+    if (S.user && !roomCodeOfUser(S.user)) {
+      try { await runMerge({ auto: true }); } catch (e) { /* 합치기가 실패해도 이 기기 자료로 방은 만들 수 있다 */ }
+    }
+    let lastErr = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = genRoomCode();
+      try {
+        setStatus('loading', '코드 ' + code + ' 연결 방을 만드는 중…');
+        /* 새 방 계정으로 로그인되면서 onUser → runMerge 가 이 기기의 현장·일지·설정을 그 방으로 모두 올린다 */
+        const cred = await m.authM.createUserWithEmailAndPassword(m.auth, roomEmailOf(code), roomPassOf(code));
+        const ok = await waitSynced(cred.user.uid, 60000);
+        if (!ok) {
+          setStatus('error', '코드 ' + code + ' 는 만들어졌지만 자료를 올리지 못했습니다. [지금 동기화]를 눌러 주세요.', true);
+          return false;
+        }
+        setStatus('synced', '🔗 코드 ' + code + ' 가 만들어졌습니다. 휴대폰 설정 > 계정관리에서 이 6자리를 그대로 입력하세요.');
+        return true;
+      } catch (e) {
+        lastErr = e;
+        if (e && e.code === 'auth/email-already-in-use') continue;   /* 드문 코드 겹침 → 새 번호로 다시 */
+        if (e && e.code === 'auth/weak-password') throw e;
+        setStatus(S.user ? 'error' : 'local', errMsg(e), true);
+        return false;
+      }
+    }
+    setStatus(S.user ? 'error' : 'local', errMsg(lastErr), true);
+    return false;
+  }
+
+  async function joinRoomCode(raw) {
+    const code = normalizeCode(raw);
+    const prevStatus = S.status;
+    if (!/^\d{6}$/.test(code)) {
+      setStatus(S.user ? prevStatus : 'local', '6자리 숫자를 입력하세요. (예: 482913)', true);
+      return false;
+    }
+    if (navigator.onLine === false) {
+      setStatus(S.user ? prevStatus : 'local', '인터넷에 연결되어 있지 않습니다. 연결된 뒤에 다시 눌러 주세요.', true);
+      return false;
+    }
+    if (roomCodeOfUser(S.user) === code) {
+      setStatus(S.status, '이미 코드 ' + code + ' 에 연결돼 있습니다.');
+      return true;
+    }
+    setStatus('loading', '코드 ' + code + ' 연결 방을 찾는 중…');
+    let m;
+    try { m = await ensureSDK(); } catch (e) { throw e; }
+    try {
+      /* 로그인에 성공하면 그 방 계정으로 바뀌고(실패하면 지금 로그인 상태가 그대로 남는다) onUser → runMerge 가 자료를 받아온다 */
+      const cred = await m.authM.signInWithEmailAndPassword(m.auth, roomEmailOf(code), roomPassOf(code));
+      const ok = await waitSynced(cred.user.uid, 60000);
+      if (!ok) {
+        setStatus('error', '코드 ' + code + ' 에 붙었지만 자료를 맞추지 못했습니다. 잠시 뒤 [지금 동기화]를 눌러 주세요.', true);
+        return false;
+      }
+      setStatus(S.online ? 'synced' : 'pending', '🔗 코드 ' + code + ' 에 연결됐습니다. 이제 PC와 실시간으로 양방향 동기화됩니다.');
+      return true;
+    } catch (e) {
+      const c = (e && e.code) || '';
+      if (/invalid-credential|invalid-login-credentials|wrong-password|user-not-found|invalid-email/.test(c)) {
+        setStatus(S.user ? prevStatus : 'local', '코드 ' + code + ' 를 찾지 못했어요. PC에 표시된 6자리를 다시 확인해 주세요.', true);
+        return false;
+      }
+      setStatus(S.user ? 'error' : 'local', errMsg(e), true);
+      return false;
+    }
+  }
+
+  async function leaveRoomCode() {
+    setStatus('loading', '연결을 끊는 중…');
+    S.queue.clear();
+    clearTimeout(S.timer); S.timer = 0;
+    stopListeners();
+    try { if (S.mods) await S.mods.authM.signOut(S.mods.auth); } catch (e) { /* ignore */ }
+    S.user = null; S.room = ''; S.at = null;
+    try { localStorage.removeItem(LS_USER); localStorage.removeItem(LS_ROOM); } catch (e) { /* ignore */ }
+    setStatus('local', '연결을 끊었습니다. 이 기기의 자료는 그대로 남아 있고, 위에서 Google·이메일 로그인을 다시 쓸 수 있어요.');
+  }
+
   async function signOutUser() {
     try { if (S.mods) await S.mods.authM.signOut(S.mods.auth); } catch (e) { /* ignore */ }
     S.user = null;
+    S.room = '';
     S.at = null;
     stopListeners();
-    try { localStorage.removeItem(LS_USER); } catch (e) { /* ignore */ }
+    S.queue.clear();
+    clearTimeout(S.timer); S.timer = 0;
+    try { localStorage.removeItem(LS_USER); localStorage.removeItem(LS_ROOM); } catch (e) { /* ignore */ }
     setStatus('local', '로그아웃했습니다. 이 기기의 자료는 그대로 남아 있습니다.');
   }
 
@@ -38545,6 +38800,7 @@ const v1318 = (() => {
     if (!saved || !saved.uid) { paint(); return; }
     if (navigator.onLine === false) {
       S.user = { uid: saved.uid, email: saved.email || '', name: '' };
+      S.room = roomCodeOfUser(S.user) || saved.room || '';
       S.status = 'pending';
       S.msg = '오프라인입니다. 연결되면 자동으로 동기화합니다.';
       paint();
@@ -38575,10 +38831,13 @@ const v1318 = (() => {
     /* V13.30: 분할 패널(iframe)이 저장한 내용을 부모 문서가 클라우드로 올릴 때 쓴다. */
     pushLocal: (store, value) => onLocalWrite(store, value),
     runMerge, planMerge, applyRemote, localMap, msOf, hashObj, errMsg,
+    createRoomCode, joinRoomCode, leaveRoomCode,
+    room: { normalizeCode, emailOf: roomEmailOf, passOf: roomPassOf, codeOfUser: roomCodeOfUser, codeNow: roomCodeNow, inMiniApp },
     status: () => ({
       status: S.status, label: statusLabel(),
       user: S.user ? { uid: S.user.uid, email: S.user.email } : null,
-      msg: S.msg, at: S.at, online: S.online, deferred: S.deferred,
+      room: roomCodeNow(), msg: S.msg, msgErr: S.msgErr, sdkFailed: S.sdkFailed,
+      at: S.at, online: S.online, deferred: S.deferred,
       backup: S.backupInfo,
     }),
     stats: () => ({ merges: S.merges, pushes: S.pushes, applies: S.applies, queue: S.queue.size, seen: Object.keys(S.seen).length }),
@@ -41488,7 +41747,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.74';
+  const VERSION = '13.75';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -43384,7 +43643,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.74';
+  const VERSION = '13.75';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -44525,7 +44784,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.74';
+  const VERSION = '13.75';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -44954,7 +45213,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.74</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.75</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -45479,7 +45738,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.74';
+  const VERSION = '13.75';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
