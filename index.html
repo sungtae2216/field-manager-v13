@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.76</title>
+<title>운동장 종합관리 V13.77</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -2359,7 +2359,7 @@ body::before {
 .v1318 .kv b{font-weight:650;text-align:right;overflow-wrap:anywhere}
 @media(max-width:360px){.v1318-row{grid-template-columns:1fr}}
 
-/* ===== V13.76 🔗 6자리 연결 코드 ===== */
+/* ===== V13.77 🔗 6자리 연결 코드 ===== */
 .v1375{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
 .v1375-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .v1375-head b{font-size:14px}
@@ -9304,7 +9304,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.76</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.77</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -27695,7 +27695,7 @@ v1356Badge = function () {
   return r;
 };
 window.__FM1362 = {
-  version: '13.76',
+  version: '13.77',
   preview: () => { try { return v1362DustPreview(); } catch (e) { return null; } },
   previewText: () => { const b = document.querySelector('[data-v1362-prev]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   snap: () => { try { return v1362DustSnap(); } catch (e) { return null; } },
@@ -27703,7 +27703,7 @@ window.__FM1362 = {
 
 /* ④ 확인용 API */
 window.__FM1361A = {
-  version: '13.76',
+  version: '13.77',
   barText: () => { const b = document.querySelector('[data-v1361a]'); return b ? b.innerText.replace(/\s+/g, ' ').trim() : ''; },
   dirty: () => { try { return v1356Dirty(); } catch (e) { return null; } },
   axisDirty: (a) => { try { return v1356AxisDirty(a); } catch (e) { return null; } },
@@ -27817,7 +27817,7 @@ setTimeout(() => { try { v1367Measure(); } catch (e) { /* ignore */ } }, 400);
 
 /* 검증용 API */
 window.__FM1367 = {
-  version: '13.76',
+  version: '13.77',
   revert: () => { try { return v1367Revert(); } catch (e) { return false; } },
   previews: () => Array.prototype.map.call(document.querySelectorAll('[data-v1362-prev]'), (e) => e.innerText.replace(/\s+/g, ' ').trim()),
   localText: (ax) => { const e = document.querySelector('[data-v1367-local="' + (ax || 'short') + '"]'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
@@ -28615,7 +28615,7 @@ if (!v1369Inited) {
 
 /* ---------------------------------------------------------- 검증용 API */
 window.__FM1369 = {
-  version: '13.76',
+  version: '13.77',
   calc: function () { try { return v1369Calc(); } catch (e) { return null; } },
   sel: function () { try { return v1369SelectedRods().map((p) => p.id); } catch (e) { return []; } },
   count: function () { try { return v1369SelectedRods().length; } catch (e) { return 0; } },
@@ -28663,7 +28663,7 @@ window.__FM1369 = {
   geom: function () { try { const G = v1369Geom(); if (!G) return null; return { L: G.L, W: G.W, nx: G.nx, ny: G.ny, dx: G.dx, dy: G.dy, area: G.area, cell: G.cell, strip: G.strip }; } catch (e) { return null; } },
   mode: function (m) { v1369.mode = m === 'del' ? 'del' : 'add'; try { v1369PaintVisual(); } catch (e) { /* ignore */ } return v1369.mode; },
 };
-try { if (window.__FM1361A) window.__FM1361A.version = '13.76'; } catch (e) { /* ignore */ }
+try { if (window.__FM1361A) window.__FM1361A.version = '13.77'; } catch (e) { /* ignore */ }
 
 
 /* ===================== V13.63 ② 차량 대수 — [적용] 전에는 이전 확정값 =====================
@@ -28683,7 +28683,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.76'; } catch (e) { /*
    ⑤ 기존 V13.62 기능(표면도 철근·칠한 면적 예상·반입 체크·④⑧ PCHIP·재생골재·5종 디자인)은 그대로 둔다. */
 (function v1363Module() {
   'use strict';
-  const VERSION = '13.76';
+  const VERSION = '13.77';
   const KEY = 'cars';
   let dirty = false;      /* 이 칸에서 사용자가 직접 고쳤고 아직 [적용]하지 않은 상태 */
   let lastField = null;
@@ -28915,7 +28915,7 @@ try { if (window.__FM1361A) window.__FM1361A.version = '13.76'; } catch (e) { /*
       직선 대비 +전/루베/대수·사이드 구배 %를 길게 편다.
    ④ 기존 미세조정(센터·중간점 숫자)은 지우지 않고 '세부 미세조정 열기' 아코디언으로 기본 접힘.
    기존 계산·저장 구조·5종 디자인은 하나도 바꾸지 않는다 — v.ideal 이 없으면 예전 그대로 동작한다. */
-var V1373_VER = '13.76';
+var V1373_VER = '13.77';
 const V1373_DIRS = ['bottom', 'top', 'left', 'right'];
 const V1373_NAME = { bottom: '하단', top: '상단', left: '왼쪽', right: '오른쪽' };
 var v1373Fold = false;          /* 카드 펼침 */
@@ -29672,7 +29672,7 @@ window.__FM1373 = {
    ④ 가로·세로·센터·철근 개수·[트랙터 다짐 여유 +1전]을 바꾸면 카드 안 이미지가 즉시 다시 그려진다.
       [적용]을 누르기 전에는 저장값이 절대 바뀌지 않는다(그리기만 한다).
    기존 계산 코어·저장 구조·5종 디자인은 건드리지 않는다. */
-var V1374_VER = '13.76';
+var V1374_VER = '13.77';
 var V1374_W = 1080;
 const V1374_FONT = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
 const V1374_K = {
@@ -29997,7 +29997,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.76 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.77 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30030,7 +30030,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.76 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.77 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30233,22 +30233,22 @@ window.__FM1374 = {
   emptyText() { const e = document.querySelector('#v1373card .v1374-empty'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; },
 };
 
-/* ===================== V13.76 ⑨ 트랙터 시뮬레이션 — 계산 엔진 =====================
-   사용자 요청 (2026-12-19 00:35~00:50 음성)
-     "입체 도면식으로 해서 … 트랙터가 움직이는 방향을 시뮬레이션으로 … 트랙터 빔은 2개를 붙이면 3m,
-      무게 50kg, 트랙터 뒤에 줄을 매달아서 끌고 가는 형식(줄 2.5~3m). 그레이더 날은 2.5m, 무게추 합치면 100kg 이상.
-      석분이 다짐이 안 돼 있으면 3전, 다짐이 들어가면 2~3전, 단단한 곳은 1전 미만, 완전 단단한 곳은 겉면만 살짝.
-      사이드·사이드·중간 총 3폭으로 돌리고 서로 겹쳐서 돈다. 돌리고 돌리고 다지는 게 나은지
-      계속 돌리고 나서 마지막에 다지는 게 나은지 시뮬레이션으로 알고 싶다."
-   이 블록은 순수 계산(격자·경로·절토/성토·다짐·최적 조건)만 한다. DOM·저장값과 무관하다.
-   - 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm).
-   - 절토: 셀 높이가 목표(t)보다 높으면 1회 통과에 cutMax(땅 상태·장비별)까지 깎는다.
-   - 성토: 장비가 실어 온 흙(carry)을 목표보다 낮은 셀에 fillMax까지 채운다.
-   - 옆 밀기: 장비 앞날이 기울어져 깎인 흙의 일부(latFrac)를 옆 줄(next lane)로 밀어 놓는다(윈드로우).
-     → 바깥→중간(모으기)은 흙이 센터 쪽으로, 중간→바깥(퍼뜨리기)은 양옆으로 흘러간다.
-   - 다짐: 경도 한 단계 상승 + 느슨한 흙(loose)의 침하(settle). 매 회 다짐 vs 마지막 한 번 다짐.
-   원본 현장 데이터는 읽기만 한다. */
-var V1376_VER = '13.76';
+/* ===================== V13.77 ⑨ 트랙터 시뮬레이션 — 계산 엔진 =====================
+   V13.76(트랙터 주행·빔/그레이더·다짐·최적 조건)을 그대로 두고 아래를 더한다.
+   · 장비 3종: ① 뒤 빔(줄 매단) ② 그레이더 날(직결) ③ 그레이더+줄 빔 동시
+       - ③은 앞쪽 직결 그레이더 날(2.5m)이 먼저 강하게 절토·성토한 뒤,
+         히치 뒤 2.5~3.0m 줄에 매달린 뒤 빔(3.0m)이 회전 안쪽 궤적을 따라 돌며 겉면을 2차 고르기·평탄화.
+   · 입구 위치 4종(좌하단·우하단·좌상단·우상단) — 모든 패턴이 마지막에 선택한 입구로 빠져나가며 종료.
+   · 새 패턴 2종(기존 4종 유지):
+       - 루프 겹침 회전(손그림): ①~④ 외곽 변을 따라 큰 원 루프로 겹쳐가며 전진 → ⑤ 중앙 통과 → 입구 탈출
+       - 외곽 직각→중간 탈출: 사이드를 직각/큰 라운딩(둥근 모서리)으로 돌고 ⑤ 중앙 → 입구 탈출
+   · 분할 폭 수 자동: 현장 폭·장비 폭·겹침 → 차선 수로 계산(3~8폭, 수동 선택도 가능). 3폭 고정 아님.
+   · 자체 계산: 트랙터 최소 회전 반경 · 빔 추종 스윙 폭 · 회전 외곽 반경 → 사이드 안전 회전 한계선 D(m).
+   · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
+   · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
+   원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
+var V1376_VER = '13.77';
+var V1377_VER = '13.77';
 var V1376_EQ = {
   beam: {
     key: 'beam', name: '트랙터 + 뒤 빔 (줄 매단)', short: '뒤 빔', badge: '2개 연결 · 3.0m · 약 50kg',
@@ -30263,6 +30263,15 @@ var V1376_EQ = {
     cut: [3.0, 2.5, 0.8, 0.25],      /* 미다짐 3전 · 보통 2.5전 · 단단함 0.8전 · 완전단단 0.25전 */
     lat: 0.55, throwEx: 1.5, hitch: 1.45, along: 0.55, kind: 'rigid', mass: 105,
     note: '날 30~40kg + 무게추 100kg 이상 · 직결로 강하게 절토·성토'
+  },
+  combo: {
+    key: 'combo', name: '트랙터 + 그레이더 날 + 줄 빔 (동시 장착)', short: '그레이더+빔', badge: '직결 2.5m + 줄 빔 3.0m',
+    width: 2.5, wmin: 2.0, wmax: 3.5, beamWidth: 3.0, rope: 2.75, rmin: 2.5, rmax: 3.0, ovl: 0.8,
+    cut: [3.0, 2.5, 0.8, 0.25],      /* 앞 직결 그레이더 날: 강하게 절토·성토 */
+    beamCut: [2.2, 1.5, 0.5, 0.15],  /* 뒤 빔: 줄에 매달려 2차 고르기·평탄화(얕게) */
+    lat: 0.55, throwEx: 1.5, hitch: 1.55, along: 0.55, beamAlong: 0.85, beamLat: 0.30, beamThrowEx: 0.6,
+    kind: 'combo', mass: 155,
+    note: '그레이더 날이 먼저 절토·성토 → 줄에 매단 뒤 빔(3.0m)이 회전 안쪽을 따라 돌며 겉면을 2차 고르기·평탄화'
   }
 };
 var V1376_SOIL = [
@@ -30276,7 +30285,9 @@ var V1376_PAT = [
   ['out-in', '바깥 → 중간 (모으기)'],
   ['in-out', '중간 → 바깥 (퍼뜨리기)'],
   ['reverse', '반대 방향 (역회전)'],
-  ['spiral', '연속 나선']
+  ['spiral', '연속 나선'],
+  ['loop', '루프 겹침 회전 (손그림 · 외곽 ①~④ 루프 겹침 → ⑤ 중간 → 입구)'],
+  ['corner', '외곽 직각→중간 탈출 (사이드 직각·큰 라운딩 → ⑤ 중간 → 입구)']
 ];
 var V1376_PRESET = [
   ['current', '현재 현장'],
@@ -30293,12 +30304,103 @@ var V1376_TIMING = [
   ['last', '연속으로 다 돌린 뒤 마지막에 한 번 다짐']
 ];
 var V1376_OVL = [0.0, 0.2, 0.5, 0.8, 1.0, 1.2];
+var V1377_ENT = [
+  ['BL', '좌하단'], ['BR', '우하단'], ['TL', '좌상단'], ['TR', '우상단']
+];
+/* 트랙터 제원(자체 계산 기준 · 소형~중형 트랙터) — 최소 회전 반경·스윙 폭 계산에 쓴다 */
+var V1377_TRACTOR = { wheelbase: 1.80, steerDeg: 55, track: 1.55, front: 2.20, rear: 0.30, margin: 0.5 };
+var V1377_PAINT = { hardFactor: 0.25, dipDepth: 4.0, patchBorrow: 0.8, patchSink: 2.5, patchRMin: 10.0 };
 
 var V1376ENG = (function () {
   'use strict';
   var EQ = V1376_EQ;
+  var PAT_IDS = ['out-in', 'in-out', 'reverse', 'spiral', 'loop', 'corner'];
 
   function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+  function hasBeam(eq) { return eq.kind === 'towed' || eq.kind === 'combo'; }
+  function hasGrader(eq) { return eq.kind === 'rigid' || eq.kind === 'combo'; }
+  /* 장비 실제 폭: 주 장비(그레이더/빔) = cfg.width, 동시 장착의 뒤 빔 = eq.beamWidth(3.0) */
+  function equipWidths(eq, cfg) {
+    var c = cfg || {};
+    var w = Number(c.width) || eq.width;
+    var bw = eq.kind === 'combo' ? (eq.beamWidth || 3.0) : (eq.kind === 'towed' ? w : 0);
+    var gw = hasGrader(eq) ? w : 0;
+    var rope = hasBeam(eq) ? (Number(c.rope) || eq.rope || 2.75) : 0;
+    return { w: w, gw: gw, bw: bw, rope: rope, hitch: eq.hitch };
+  }
+
+  /* ---------------- 트랙터 최소 회전 반경 · 빔 추종 스윙 폭 · 회전 외곽 반경(자체 계산) ---------------- */
+  function turnGeom(equipKey, opts) {
+    var eq = EQ[equipKey] || EQ.grader;
+    var TR = V1377_TRACTOR;
+    var W = equipWidths(eq, opts);
+    var HIT = eq.hitch;
+    var rMin = TR.wheelbase / Math.tan(TR.steerDeg * Math.PI / 180);      /* 뒷축 중심 최소 회전 반경 */
+    var rWork = rMin;
+    if (W.bw > 0 && W.rope > 0) {
+      /* 줄 매단 빔이 접히지 않고 따라오려면 히치 궤적 반지름 sqrt(R²+hitch²) > 줄 길이(여유 5%) */
+      var need = Math.sqrt(Math.pow(W.rope * 1.05, 2) - HIT * HIT);
+      if (isFinite(need) && need > rWork) rWork = need;
+    }
+    /* 반지름 R인 정원 선회에서 트랙터 차체·직결 날·줄 매단 빔이 쓸고 지나가는 최대/최소 반경을 수치 계산 */
+    function envAt(R) {
+      if (!(R > 0.2)) R = 0.2;
+      var N = 360, beam = null;
+      var rmax = 0, rmin = 1e9, bMin = 1e9, bMax = -1e9, gMin = 1e9, gMax = -1e9, tMax = 0;
+      for (var k = 0; k <= N * 5; k++) {
+        var th = k / N * Math.PI * 2;
+        var px = R * Math.cos(th), py = R * Math.sin(th);
+        var hx = -Math.sin(th), hy = Math.cos(th);
+        var lx = -hy, ly = hx;
+        var hcx = px - hx * HIT, hcy = py - hy * HIT;
+        if (hasBeam(eq) && W.rope > 0) {
+          if (beam === null) beam = { x: hcx - hx * W.rope, y: hcy - hy * W.rope };
+          else {
+            var vx = beam.x - hcx, vy = beam.y - hcy, vl = Math.hypot(vx, vy) || 1;
+            beam.x = hcx + vx / vl * W.rope; beam.y = hcy + vy / vl * W.rope;
+          }
+        }
+        if (k < N * 4) continue;   /* 앞 네 바퀴는 따라오기 예열(빔 추종 수렴) */
+        var corners = [[TR.front, TR.track / 2], [TR.front, -TR.track / 2], [-TR.rear, TR.track / 2], [-TR.rear, -TR.track / 2]];
+        for (var c = 0; c < 4; c++) {
+          var x = px + hx * corners[c][0] + lx * corners[c][1], y = py + hy * corners[c][0] + ly * corners[c][1];
+          var dd = Math.hypot(x, y); if (dd > tMax) tMax = dd; if (dd > rmax) rmax = dd;
+        }
+        if (hasGrader(eq) && W.gw > 0) {
+          var gd = HIT + 0.8;
+          var gx = px - hx * gd, gy = py - hy * gd;
+          for (var s = -1; s <= 1; s += 2) {
+            var qx = gx + lx * s * W.gw / 2, qy = gy + ly * s * W.gw / 2;
+            var qd = Math.hypot(qx, qy);
+            if (qd > gMax) gMax = qd; if (qd < gMin) gMin = qd;
+            if (qd > rmax) rmax = qd; if (qd < rmin) rmin = qd;
+          }
+        }
+        if (hasBeam(eq) && W.rope > 0 && beam) {
+          var ux = (hcx - beam.x) / W.rope, uy = (hcy - beam.y) / W.rope;
+          var bx = -uy, by = ux;   /* 빔 길이 방향(줄에 수직) */
+          for (var s2 = -1; s2 <= 1; s2 += 2) {
+            var ex = beam.x + bx * s2 * W.bw / 2, ey = beam.y + by * s2 * W.bw / 2;
+            var ed = Math.hypot(ex, ey);
+            if (ed > bMax) bMax = ed; if (ed < bMin) bMin = ed;
+            if (ed > rmax) rmax = ed; if (ed < rmin) rmin = ed;
+          }
+        }
+      }
+      return { R: R, rmax: rmax, rmin: rmin, tractorMax: tMax, graderMin: gMin, graderMax: gMax, beamMin: bMin, beamMax: bMax };
+    }
+    var eMin = envAt(rWork);
+    var e3 = envAt(Math.max(3.0, rWork));
+    var D = eMin.rmax + TR.margin;                 /* 배수판에서 안쪽 D m: 회전 외곽 + 여유 0.5m */
+    var swing = (hasBeam(eq) && W.rope > 0) ? (eMin.beamMax - eMin.beamMin) : 0;
+    return {
+      equip: eq.key, Rmin: rMin, Rwork: rWork, bodyR: envAt(rMin).tractorMax,
+      envMin: eMin, env3: e3, envAt: envAt, D: D, margin: TR.margin,
+      beamSwing: swing, beamIn: eMin.beamMin, beamOut: eMin.beamMax,
+      graderIn: eMin.graderMin, graderOut: eMin.graderMax, hasBeam: hasBeam(eq), hasGrader: hasGrader(eq),
+      widths: W
+    };
+  }
 
   /* ---------------- 차선(y 중심) 배치: 가장자리에서 폭 w, 간격 = w − 겹침 ---------------- */
   function laneLayout(W, w, ov) {
@@ -30310,16 +30412,23 @@ var V1376ENG = (function () {
     if (last - out[out.length - 1] > 0.05) out.push(last);
     return { lanes: out, step: s };
   }
+  /* 분할 폭 수: 차선 수 ÷ 12 올림 → 3~8폭 (현장 폭·장비 폭·겹침으로 자동). sel=auto|3..8 */
+  function resolveBands(W, w, ov, sel) {
+    var lay = laneLayout(W, w, ov);
+    var nLanes = lay.lanes.length;
+    var auto = Math.max(3, Math.min(8, Math.ceil(nLanes / 12)));
+    if (auto > nLanes) auto = Math.max(1, nLanes);
+    var n = auto;
+    if (sel !== undefined && sel !== null && sel !== 'auto') {
+      var v = Math.round(Number(sel));
+      if (v >= 1) n = Math.max(3, Math.min(8, v));
+    }
+    n = Math.max(1, Math.min(n, nLanes));
+    return { n: n, auto: auto, lanes: nLanes, step: lay.step };
+  }
 
   /* ---------------- 반원 턴: (xEnd,y1)에서 heading(dirPrev,0)로 출발해 (xEnd,y2)로 ---------------- */
-  function semicircle(xEnd, y1, y2, dirPrev) {
-    var cy = (y1 + y2) / 2, r = Math.abs(y2 - y1) / 2, b0 = Math.atan2(y1 - cy, 0);
-    var tx = -Math.sin(b0), ty = Math.cos(b0);
-    var sgn = (tx * dirPrev) >= 0 ? 1 : -1;
-    return { kind: 'arc', cx: xEnd, cy: cy, r: r, b0: b0, b1: b0 + sgn * Math.PI };
-  }
   function quarterArc(C, u1, u2, r) {
-    /* u1: 들어오는 방향, u2: 나가는 방향 (축 정렬 단위벡터) */
     var ox = C.x - r * u1.x + r * u2.x, oy = C.y - r * u1.y + r * u2.y;
     var S = { x: C.x - r * u1.x, y: C.y - r * u1.y }, E = { x: C.x + r * u2.x, y: C.y + r * u2.y };
     var b0 = Math.atan2(S.y - oy, S.x - ox);
@@ -30328,13 +30437,257 @@ var V1376ENG = (function () {
     return { kind: 'arc', cx: ox, cy: oy, r: r, b0: b0, b1: b0 + sg * Math.PI / 2 };
   }
 
+  /* ---------------- 조각 만들기 도우미 ---------------- */
+  function lineP(x1, y1, x2, y2, work, latx, laty, extra) {
+    var p = { kind: 'line', ax: x1, ay: y1, bx: x2, by: y2, work: !!work, latx: latx || 0, laty: laty || 0, pass: -1 };
+    if (extra) for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  function arcP(cx, cy, r, b0, b1, work, latx, laty, extra) {
+    var p = { kind: 'arc', cx: cx, cy: cy, r: r, b0: b0, b1: b1, work: !!work, latx: latx || 0, laty: laty || 0, pass: -1 };
+    if (extra) for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  function bezP(x0, y0, x1, y1, x2, y2, x3, y3, n, work) {
+    var out = [], px = x0, py = y0;
+    for (var k = 1; k <= n; k++) {
+      var t = k / n, u = 1 - t;
+      var x = u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3;
+      var y = u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3;
+      out.push(lineP(px, py, x, y, work, 0, 0));
+      px = x; py = y;
+    }
+    return out;
+  }
+  function pieceEndPose(p) {
+    if (p.kind === 'line') {
+      var dx = p.bx - p.ax, dy = p.by - p.ay, l = Math.hypot(dx, dy) || 1;
+      return { x: p.bx, y: p.by, hx: dx / l, hy: dy / l };
+    }
+    var ang = p.b1, sg = p.b1 >= p.b0 ? 1 : -1;
+    return { x: p.cx + p.r * Math.cos(ang), y: p.cy + p.r * Math.sin(ang), hx: -Math.sin(ang) * sg, hy: Math.cos(ang) * sg };
+  }
+  function pieceStartPose(p) {
+    if (p.kind === 'line') {
+      var dx = p.bx - p.ax, dy = p.by - p.ay, l = Math.hypot(dx, dy) || 1;
+      return { x: p.ax, y: p.ay, hx: dx / l, hy: dy / l };
+    }
+    var ang = p.b0, sg = p.b1 >= p.b0 ? 1 : -1;
+    return { x: p.cx + p.r * Math.cos(ang), y: p.cy + p.r * Math.sin(ang), hx: -Math.sin(ang) * sg, hy: Math.cos(ang) * sg };
+  }
+  function piecesEndPose(pieces) {
+    for (var i = pieces.length - 1; i >= 0; i--) { if (pieces[i].kind === 'line' || pieces[i].kind === 'arc') return pieceEndPose(pieces[i]); }
+    return { x: 0, y: 0, hx: 1, hy: 0 };
+  }
+
+  /* 입구 탈출 꼬리: 지금 자세 → (입구 모서리) → 바깥 3m (자연스러운 곡선 3차 베지어) */
+  function exitTailPieces(pose, ent, L, W) {
+    var right = ent === 'BR' || ent === 'TR', top = ent === 'TL' || ent === 'TR';
+    var cx = right ? L : 0, cy = top ? W : 0;
+    var ox = right ? 1 : -1, oy = top ? 1 : -1;
+    var X = { x: cx + ox * 3.0, y: cy + oy * 3.0 };
+    var P1 = { x: pose.x + pose.hx * 8, y: pose.y + pose.hy * 8 };
+    var P2 = { x: cx - ox * 4.0, y: cy - oy * 4.0 };
+    return bezP(pose.x, pose.y, P1.x, P1.y, P2.x, P2.y, X.x, X.y, 18, false);
+  }
+
+  /* 구역 칠하기(딥) 덩어리 중심 — 보충 패스(크게 돌아 채움) 중심으로 쓴다 */
+  function dipCenters(terr) {
+    if (!terr || !terr.dip) return [];
+    var nx = terr.nx, ny = terr.ny, dip = terr.dip, res = terr.res;
+    var seen = new Uint8Array(nx * ny), out = [];
+    for (var i0 = 0; i0 < nx * ny; i0++) {
+      if (!dip[i0] || seen[i0]) continue;
+      var stack = [i0], cells = [], sx = 0, sy = 0; seen[i0] = 1;
+      while (stack.length) {
+        var q = stack.pop(); cells.push(q);
+        var ci = q % nx, cj = Math.floor(q / nx);
+        sx += ci + 0.5; sy += cj + 0.5;
+        var nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (var n = 0; n < 4; n++) {
+          var a = ci + nb[n][0], b = cj + nb[n][1];
+          if (a < 0 || b < 0 || a >= nx || b >= ny) continue;
+          var k = b * nx + a;
+          if (dip[k] && !seen[k]) { seen[k] = 1; stack.push(k); }
+        }
+      }
+      var cx = (sx / cells.length) * res, cy = (sy / cells.length) * res, r = 1;
+      for (var c2 = 0; c2 < cells.length; c2++) {
+        var qi = cells[c2] % nx, qj = Math.floor(cells[c2] / nx);
+        var dd = Math.hypot((qi + 0.5) * res - cx, (qj + 0.5) * res - cy);
+        if (dd > r) r = dd;
+      }
+      out.push({ x: cx, y: cy, r: r, n: cells.length });
+    }
+    return out;
+  }
+
+  /* ---------------- 손그림 루프 겹침: 원형 루프를 겹치며 앞으로 ---------------- */
+  function loopChainPieces(cx0, cy0, ux, uy, count, spacing, r, latx, laty, passRef, leg) {
+    var nx = uy, ny = -ux;                 /* 진행 방향 오른쪽(원 중심 쪽) 수직 */
+    var out = [];
+    for (var k = 0; k < count; k++) {
+      var cx = cx0 + ux * spacing * k, cy = cy0 + uy * spacing * k;
+      var sx = cx - r * nx, sy = cy - r * ny;
+      var a = Math.atan2(sy - cy, sx - cx);
+      out.push(arcP(cx, cy, r, a, a - 2 * Math.PI, true, latx, laty, { pass: passRef.v++, leg: leg, turn: r }));
+      if (k < count - 1) {
+        out.push(lineP(sx, sy, sx + ux * spacing, sy + uy * spacing, true, latx, laty, { pass: passRef.v++, leg: leg }));
+      }
+    }
+    return out;
+  }
+
+  /* 🕳️ 깊은 패임 보충 패스: 패임 덩어리 둘레를 크게 돌며(반지름 ≥ 10m) 주변 흙을 안쪽으로 밀어 채운다 */
+  function patchPieceList(cfg, pieces, legNo) {
+    var cs = (cfg && cfg.patch && cfg.patchCenters) ? cfg.patchCenters : [];
+    if (!cs.length) return 0;
+    var Lf = cfg.L || 100, Wf = cfg.W || 65;
+    for (var k = 0; k < cs.length; k++) {
+      var c = cs[k];
+      var Rc = Math.max(c.r + 5.0, 8.0);
+      var cx = Math.min(Math.max(c.x, Rc + 0.5), Lf - Rc - 0.5);
+      var cy = Math.min(Math.max(c.y, Rc + 0.5), Wf - Rc - 0.5);
+      if (Lf < 2 * Rc + 1) cx = Lf / 2;
+      if (Wf < 2 * Rc + 1) cy = Wf / 2;
+      var lp = piecesEndPose(pieces);
+      var a0 = Math.atan2(lp.y - cy, lp.x - cx);
+      var sx = cx + Rc * Math.cos(a0), sy = cy + Rc * Math.sin(a0);
+      var hx0 = -Math.sin(a0), hy0 = Math.cos(a0);
+      var bz = bezP(lp.x, lp.y, lp.x + lp.hx * 6, lp.y + lp.hy * 6, sx - hx0 * 6, sy - hy0 * 6, sx, sy, 14, false);
+      for (var b = 0; b < bz.length; b++) { bz[b].leg = legNo; pieces.push(bz[b]); }
+      var NS = 16;
+      for (var q = 0; q < NS; q++) {
+        var a1 = a0 + q * 2 * Math.PI / NS, a2 = a0 + (q + 1) * 2 * Math.PI / NS, am = (a1 + a2) / 2;
+        var lx = -Math.cos(am), ly = -Math.sin(am);
+        var pushM = Math.max(1.5, Rc - Math.max(0.5, c.r * 0.5));
+        pieces.push(arcP(cx, cy, Rc, a1, a2, true, lx, ly, { pass: 7000 + k * 16 + q, patch: true, leg: legNo, turn: Rc, pushM: pushM }));
+      }
+    }
+    return cs.length;
+  }
+
   /* ---------------- 한 회차(전체 1바퀴) 경로 만들기 ---------------- */
   function buildRound(cfg) {
-    var L = cfg.L, W = cfg.W, w = cfg.width, ov = cfg.overlap;
-    var pattern = cfg.pattern;
+    cfg = cfg || {};
+    var L = cfg.L, W = cfg.W;
+    var w = Number(cfg.width) || 2.5;
+    var ov = (cfg.overlap === undefined || cfg.overlap === null) ? 0.8 : Number(cfg.overlap);
+    var pattern = PAT_IDS.indexOf(cfg.pattern) >= 0 ? cfg.pattern : 'out-in';
+    var equip = EQ[cfg.equip] ? cfg.equip : 'grader';
+    var entrance = ['BL', 'BR', 'TL', 'TR'].indexOf(cfg.entrance) >= 0 ? cfg.entrance : 'BL';
+    var bandsSel = (cfg.bands === undefined || cfg.bands === null) ? 'auto' : cfg.bands;
+    var tg = turnGeom(equip, { width: w, rope: cfg.rope });
+    var E3 = tg.env3.rmax;
+    var D = tg.D;
+    var Li = (Number(cfg.inset) || 0) + D;
     var lay = laneLayout(W, w, ov), lanes = lay.lanes, step = lay.step;
     var pieces = [];
     var laneInfo = [];
+    var legs = [];
+    function addLeg(no, name) { if (!legs[no]) legs[no] = { no: no, name: name || ('구간 ' + no) }; return legs[no]; }
+
+    var isNew = (pattern === 'loop' || pattern === 'corner');
+    var mxEnt = (entrance === 'BR' || entrance === 'TR'), myEnt = (entrance === 'TL' || entrance === 'TR');
+
+    if (isNew) {
+      var passRef = { v: 0 };
+      var rLoop = Math.max(3.0, tg.Rwork);
+      var Eloop = tg.envAt(rLoop).rmax;
+      var c = Li + Eloop;                  /* 루프 원 중심: 회전 외곽이 한계선(Li)에 닿는다 */
+      if (pattern === 'loop') {
+        if (c > W / 2 - rLoop - 0.3) c = Math.max(rLoop + 0.3, W / 2 - rLoop - 0.3);
+        var sLoop = 1.2 * rLoop;           /* 루프 중심 간격 = 반지름×1.2 → 원이 서로 겹침 */
+        var spanY = W - 2 * c, spanX = L - 2 * c;
+        var nL = Math.max(1, Math.floor(spanY / sLoop) + 1);
+        var slL = nL > 1 ? spanY / (nL - 1) : 0;
+        var nT = spanX > sLoop ? Math.floor(spanX / sLoop) : 0;
+        var slT = nT > 0 ? spanX / nT : 0;
+        addLeg(1, '왼쪽 외곽 루프 ↑');
+        addLeg(2, '상단 외곽 루프 →');
+        addLeg(3, '오른쪽 외곽 루프 ↓');
+        addLeg(4, '하단 외곽 루프 ←');
+        var left = loopChainPieces(c, c, 0, 1, nL, slL, rLoop, 1, 0, passRef, 1);
+        pieces = pieces.concat(left);
+        pieces.push(arcP(c, W - c, rLoop, Math.PI, Math.PI / 2, true, 1, 0, { pass: passRef.v++, leg: 1, turn: rLoop }));
+        if (nT > 0) {
+          pieces.push(lineP(c, W - c + rLoop, c + slT, W - c + rLoop, true, 0, -1, { pass: passRef.v++, leg: 2 }));
+          pieces = pieces.concat(loopChainPieces(c + slT, W - c, 1, 0, nT, slT, rLoop, 0, -1, passRef, 2));
+          pieces.push(arcP(L - c, W - c, rLoop, Math.PI / 2, 0, true, 0, -1, { pass: passRef.v++, leg: 2, turn: rLoop }));
+          if (nL - 1 > 0) {
+            pieces.push(lineP(L - c + rLoop, W - c, L - c + rLoop, W - c - slL, true, -1, 0, { pass: passRef.v++, leg: 3 }));
+            pieces = pieces.concat(loopChainPieces(L - c, W - c - slL, 0, -1, nL - 1, slL, rLoop, -1, 0, passRef, 3));
+            pieces.push(arcP(L - c, c, rLoop, 0, -Math.PI / 2, true, -1, 0, { pass: passRef.v++, leg: 3, turn: rLoop }));
+            pieces.push(lineP(L - c, c - rLoop, L - c - slT, c - rLoop, true, 0, 1, { pass: passRef.v++, leg: 4 }));
+            pieces = pieces.concat(loopChainPieces(L - c - slT, c, -1, 0, nT, slT, rLoop, 0, 1, passRef, 4));
+          }
+        }
+      } else {
+        /* 외곽 직각→중간 탈출: 둥근 모서리(라운딩 반지름 rc) 링을 안쪽으로 겹쳐가며 돈다 */
+        var rc = Math.max(3.0, tg.Rwork);
+        var Erc = tg.envAt(rc).rmax;
+        var dStart = Li + (Erc - rc);      /* 링 모서리 회전 외곽이 한계선(Li)에 닿는다 */
+        var dMax = Math.min(L, W) / 2 - rc - 1.0;
+        var dList = [];
+        for (var d = dStart; d <= dMax + 1e-6; d += step) dList.push(d);
+        if (!dList.length) dList.push(Math.max(rc + 0.5, Math.min(dStart, dMax)));
+        for (var ri = 0; ri < dList.length; ri++) {
+          var dd = dList[ri], legNo = ri + 1;
+          addLeg(legNo, '외곽 링 ' + legNo + ' (테두리 ' + (Math.round(dd * 10) / 10) + 'm)');
+          pieces.push(lineP(dd + rc, dd, L - dd - rc, dd, true, 0, 1, { pass: passRef.v++, leg: legNo }));
+          pieces.push(arcP(L - dd - rc, dd + rc, rc, -Math.PI / 2, 0, true, 0, 1, { pass: passRef.v++, leg: legNo, turn: rc }));
+          pieces.push(lineP(L - dd, dd + rc, L - dd, W - dd - rc, true, -1, 0, { pass: passRef.v++, leg: legNo }));
+          pieces.push(arcP(L - dd - rc, W - dd - rc, rc, 0, Math.PI / 2, true, -1, 0, { pass: passRef.v++, leg: legNo, turn: rc }));
+          pieces.push(lineP(L - dd - rc, W - dd, dd + rc, W - dd, true, 0, -1, { pass: passRef.v++, leg: legNo }));
+          pieces.push(arcP(dd + rc, W - dd - rc, rc, Math.PI / 2, Math.PI, true, 0, -1, { pass: passRef.v++, leg: legNo, turn: rc }));
+          pieces.push(lineP(dd, W - dd - rc, dd, dd + rc, true, 1, 0, { pass: passRef.v++, leg: legNo }));
+          pieces.push(arcP(dd + rc, dd + rc, rc, Math.PI, Math.PI * 1.5, true, 1, 0, { pass: passRef.v++, leg: legNo, turn: rc }));
+          if (ri < dList.length - 1) {
+            var d2 = dList[ri + 1];
+            var cbz = bezP(dd + rc, dd, dd + rc + 6, dd, d2 + rc - 6, d2, d2 + rc, d2, 10, false);
+            for (var bi = 0; bi < cbz.length; bi++) { cbz[bi].leg = legNo + 1; pieces.push(cbz[bi]); }
+          }
+        }
+      }
+      /* ⑤ 중앙 통과 + 입구 탈출 (기본 좌하단 기준으로 만들고 입구에 맞춰 뒤집는다) */
+      var legMid = legs.length + 0;
+      var midLegNo = 0; for (var li = 1; li < legs.length + 1; li++) if (legs[li]) midLegNo = li;
+      midLegNo += 1;
+      addLeg(midLegNo, '중앙 통과 → 입구 탈출');
+      var lp0 = piecesEndPose(pieces);
+      var Rmid = Math.max(3.0, tg.Rwork);
+      var xStart = L - Li - w / 2;
+      var xEnd = Li + tg.envAt(Rmid).rmax;
+      if (xEnd > xStart - 1) xEnd = Math.max(Li + 1, xStart - 2);
+      var bx1 = bezP(lp0.x, lp0.y, lp0.x + lp0.hx * 8, lp0.y + lp0.hy * 8, xStart + 8, W / 2, xStart, W / 2, 22, false);
+      for (var b2 = 0; b2 < bx1.length; b2++) { bx1[b2].leg = midLegNo; pieces.push(bx1[b2]); }
+      pieces.push(lineP(xStart, W / 2, xEnd, W / 2, true, 0, 0, { pass: passRef.v++, leg: midLegNo, mid: true }));
+      pieces.push(arcP(xEnd, W / 2 - Rmid, Rmid, Math.PI / 2, Math.PI, true, 0, 0, { pass: passRef.v++, leg: midLegNo, turn: Rmid }));
+      if (cfg.patch && cfg.patchCenters && cfg.patchCenters.length) {
+        var patchLegN = midLegNo + 1;
+        addLeg(patchLegN, '보충 패스 (패임 주변에서 크게 돌아 채움)');
+        patchPieceList(cfg, pieces, patchLegN);
+      }
+      var tp0 = piecesEndPose(pieces);
+      var tp = exitTailPieces(tp0, 'BL', L, W);
+      for (var t2 = 0; t2 < tp.length; t2++) { tp[t2].leg = midLegNo; pieces.push(tp[t2]); }
+      /* 입구 위치에 맞춰 좌우/상하 뒤집기 */
+      if (mxEnt || myEnt) {
+        for (var pi2 = 0; pi2 < pieces.length; pi2++) {
+          var pp = pieces[pi2];
+          if (pp.kind === 'line') {
+            if (mxEnt) { pp.ax = L - pp.ax; pp.bx = L - pp.bx; pp.latx = -(pp.latx || 0); }
+            if (myEnt) { pp.ay = W - pp.ay; pp.by = W - pp.by; pp.laty = -(pp.laty || 0); }
+          } else {
+            if (mxEnt) { pp.cx = L - pp.cx; pp.b0 = Math.PI - pp.b0; pp.b1 = Math.PI - pp.b1; pp.latx = -(pp.latx || 0); }
+            if (myEnt) { pp.cy = W - pp.cy; pp.b0 = -pp.b0; pp.b1 = -pp.b1; pp.laty = -(pp.laty || 0); }
+          }
+        }
+      }
+      for (var lg = 1; lg < legs.length; lg++) if (legs[lg]) legs[lg].name = mirrorLegName(legs[lg].name, mxEnt, myEnt);
+      laneInfo = lanes.map(function (y) { return { y: y, band: 0 }; });
+      return finishRound(pieces, laneInfo, step, { legs: legs.filter(Boolean), bands: 0, autoBands: 0, entrance: entrance, D: D, Li: Li, E3: E3, geom: tg, rLoop: rLoop });
+    }
 
     if (pattern === 'spiral') {
       /* 직사각형 안쪽 나선: 아래 → 오른쪽 → 위 → 왼쪽 → 한 칸 안쪽 … 공회전 없이 계속 돈다 */
@@ -30345,13 +30698,13 @@ var V1376ENG = (function () {
       var dirs = [{ x: 1, y: 0, lx: 0, ly: 1 }, { x: 0, y: 1, lx: -1, ly: 0 }, { x: -1, y: 0, lx: 0, ly: -1 }, { x: 0, y: -1, lx: 1, ly: 0 }];
       var di = 0, nSeg = 0;
       var guard = 0;
+      var segLegs = [];
       while (guard++ < 400) {
         var d = dirs[di % 4];
         var tx = d.x !== 0 ? (d.x > 0 ? x1 : x0) : cur.x;
         var ty = d.y !== 0 ? (d.y > 0 ? y1 : y0) : cur.y;
         var len = Math.abs(tx - cur.x) + Math.abs(ty - cur.y);
         if (len < Math.max(0.5, w * 0.45)) break;
-        /* 나선은 항상 안쪽으로 모으기: 진행 방향의 옆 중 센터에 가까운 쪽 */
         var lat;
         if (d.x === 0) lat = { x: (cur.x < cx0 ? 1 : -1), y: 0 };
         else lat = { x: 0, y: (cur.y < cy0 ? 1 : -1) };
@@ -30360,11 +30713,11 @@ var V1376ENG = (function () {
         cur = { x: tx, y: ty };
         wp.push({ x: cur.x, y: cur.y });
         nSeg++;
+        segLegs.push(d.x > 0 ? '오른쪽 →' : d.y > 0 ? '위쪽 ↑' : d.x < 0 ? '왼쪽 ←' : '아래쪽 ↓');
         if (d.x > 0) y0 += step; else if (d.y > 0) x1 -= step; else if (d.x < 0) y1 -= step; else x0 += step;
         di++;
         if (x1 - x0 < 0.4 || y1 - y0 < 0.4) break;
       }
-      /* 남은 가운데 직사각형은 가로 왕복으로 마무리 */
       var tailLanes = [];
       if (x1 - x0 > 1 && y1 - y0 > 1) {
         var nTail = Math.max(1, Math.round((y1 - y0) / step));
@@ -30373,13 +30726,8 @@ var V1376ENG = (function () {
           tailLanes.push({ x0: x0, x1: x1, y: yy, dir: (k % 2 === 0) ? 1 : -1, lat: yy < cy0 ? 1 : -1 });
         }
       }
-      /* wp(꼭짓점) → 모서리를 반지름 r로 둥글게 자른 조각들 */
       var r = Math.min(2.4, Math.max(step / 2, 2.2));
       var pts = wp.slice();
-      /* tailLanestart: 현재 끝점에서 첫 tail lane 시작점으로 공회전 이동 */
-      var segEnd = pts[pts.length - 1];
-      var nWp = wp.length;
-      /* 연속한 중복점 제거 */
       for (var q = 0; q < pts.length - 1; q++) {
         var a = pts[q], b = pts[q + 1];
         if (Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9) { pts.splice(q + 1, 1); q--; }
@@ -30390,98 +30738,157 @@ var V1376ENG = (function () {
         var dx = pB.x - pA.x, dy = pB.y - pA.y, dl = Math.hypot(dx, dy) || 1;
         segs.push({ a: pA, b: pB, ux: dx / dl, uy: dy / dl, len: dl, lat: lats[Math.min(si, lats.length - 1)] });
       }
+      var spLeg = 1;
       for (var gi = 0; gi < segs.length; gi++) {
         var sg = segs[gi];
+        if (!legs[spLeg] && gi % 2 === 0) { addLeg(spLeg, '나선 ' + spLeg + ' (' + (segLegs[gi] || '') + ')'); spLeg++; }
+        var legOf = Math.max(1, Math.min(spLeg, Math.floor(gi / 2) + 1));
         var ax = sg.a.x, ay = sg.a.y, bx = sg.b.x, by = sg.b.y;
         var rIn = gi > 0 ? Math.min(r, segs[gi - 1].len * 0.45, sg.len * 0.45) : 0;
         var rOut = gi < segs.length - 1 ? Math.min(r, sg.len * 0.45, segs[gi + 1].len * 0.45) : 0;
         ax += sg.ux * rIn; ay += sg.uy * rIn; bx -= sg.ux * rOut; by -= sg.uy * rOut;
-        pieces.push({ kind: 'line', ax: ax, ay: ay, bx: bx, by: by, work: true, latx: sg.lat.x, laty: sg.lat.y, pass: gi, spiral: true });
+        pieces.push(lineP(ax, ay, bx, by, true, sg.lat.x, sg.lat.y, { pass: gi, spiral: true, leg: legOf }));
         if (gi < segs.length - 1) {
           var nxt = segs[gi + 1];
           var arc = quarterArc({ x: sg.b.x, y: sg.b.y }, { x: sg.ux, y: sg.uy }, { x: nxt.ux, y: nxt.uy }, rOut);
-          arc.work = true; arc.latx = sg.lat.x; arc.laty = sg.lat.y; arc.pass = -1; arc.spiral = true;
+          arc.work = true; arc.latx = sg.lat.x; arc.laty = sg.lat.y; arc.pass = -1; arc.spiral = true; arc.leg = legOf; arc.turn = rOut;
           pieces.push(arc);
         }
       }
-      /* tail lanes */
       var lastPt = pts[pts.length - 1];
       var tailPass = 1000;
       for (var tli = 0; tli < tailLanes.length; tli++) {
         var tl = tailLanes[tli];
         var sx = tl.dir > 0 ? tl.x0 : tl.x1, ex = tl.dir > 0 ? tl.x1 : tl.x0;
         if (Math.abs(lastPt.y - tl.y) > 1e-6 || Math.abs(lastPt.x - sx) > 1e-6) {
-          pieces.push({ kind: 'line', ax: lastPt.x, ay: lastPt.y, bx: sx, by: tl.y, work: false, latx: 0, laty: tl.lat, pass: -1 });
+          pieces.push(lineP(lastPt.x, lastPt.y, sx, tl.y, false, 0, tl.lat, { pass: -1, leg: spLeg }));
         }
-        pieces.push({ kind: 'line', ax: sx, ay: tl.y, bx: ex, by: tl.y, work: true, latx: 0, laty: tl.lat, pass: tailPass++, spiral: true });
+        pieces.push(lineP(sx, tl.y, ex, tl.y, true, 0, tl.lat, { pass: tailPass++, spiral: true, leg: spLeg }));
         lastPt = { x: ex, y: tl.y };
       }
-      laneInfo = lanes.map(function (y) { return { y: y, band: y < W / 3 ? 'L' : (y < 2 * W / 3 ? 'C' : 'R') }; });
-      return finishRound(pieces, laneInfo, step);
-    }
-
-    /* 3폭(좌 사이드 · 우 사이드 · 중간) 분할 주행 */
-    var mid = W / 2, t1 = W / 3, t2 = 2 * W / 3;
-    var bandOf = function (y) { return y < t1 ? 'L' : (y < t2 ? 'C' : 'R'); };
-    var Ls = lanes.filter(function (y) { return bandOf(y) === 'L'; });
-    var Cs = lanes.filter(function (y) { return bandOf(y) === 'C'; });
-    var Rs = lanes.filter(function (y) { return bandOf(y) === 'R'; });
-    var seq = [];
-    var push = function (arr, latFn) { arr.forEach(function (y) { seq.push({ y: y, lat: latFn(y), band: bandOf(y) }); }); };
-    var asc = function (a, b) { return a - b; };
-    var desc = function (a, b) { return b - a; };
-    var away = function (a, b) { return Math.abs(b - mid) - Math.abs(a - mid); };   /* 센터에서 먼 순 = 바깥 먼저 */
-    var near = function (a, b) { return Math.abs(a - mid) - Math.abs(b - mid); };
-    var toMid = function (y) { return y < mid ? 1 : -1; };
-    var fromMid = function (y) { return y < mid ? -1 : 1; };
-    if (pattern === 'in-out') {
-      push(Cs.slice().sort(near), fromMid);
-      push(Ls.slice().sort(desc), function () { return -1; });
-      push(Rs.slice().sort(asc), function () { return 1; });
-    } else if (pattern === 'reverse') {
-      push(Rs.slice().sort(desc), function () { return -1; });
-      push(Ls.slice().sort(asc), function () { return 1; });
-      push(Cs.slice().sort(away), toMid);
+      if (!legs[spLeg]) addLeg(spLeg, '나선 마무리');
+      laneInfo = lanes.map(function (y) { return { y: y, band: 0 }; });
     } else {
-      push(Ls.slice().sort(asc), function () { return 1; });
-      push(Rs.slice().sort(desc), function () { return -1; });
-      push(Cs.slice().sort(away), toMid);
-    }
-    var dir0 = pattern === 'reverse' ? -1 : 1;
-    var ext = 2.0;                       /* 줄·날이 가장자리까지 닿도록 필드 밖으로 조금 더 달린다 */
-    var dir = dir0, prev = null, pass = 0;
-    seq.forEach(function (ln) {
-      var x0 = dir > 0 ? -ext : L + ext, x1 = dir > 0 ? L + ext : -ext;
-      var isCenter = ln.band === 'C';
-      var stopMid = isCenter && pattern !== 'in-out' ? mid : null;   /* 센터 줄은 가운데선을 넘어 밀지 않는다 */
-      if (prev) {
-        var ex = prev.dir > 0 ? L + ext : -ext, ey = prev.y;
-        var dy = ln.y - ey;
-        if (Math.abs(dy) > 1e-9 && Math.abs(dy) <= 1.75 * step) {
-          /* 넓은 U턴: 필드 밖으로 조금 나가 반지름 3m 이상 반원으로 돈다 — 줄(2.75m)에 매달린 빔이
-             트랙터보다 안쪽 궤적을 따라 도는 모습이 실제와 같게 보인다 */
-          var R = Math.max(3.0, Math.abs(dy) / 2), sg = dy > 0 ? 1 : -1;
-          var xArc = ex + (prev.dir > 0 ? 1 : -1) * 2.2;
-          pieces.push({ kind: 'line', ax: ex, ay: ey, bx: xArc, by: ey, work: false, latx: 0, laty: ln.lat, pass: -1 });
-          var cen = { x: xArc, y: ey + sg * R };
-          var b0 = Math.atan2(ey - cen.y, 0);
-          var tx0 = -Math.sin(b0), ty0 = Math.cos(b0);
-          var sgn0 = (tx0 * prev.dir) >= 0 ? 1 : -1;
-          pieces.push({ kind: 'arc', cx: cen.x, cy: cen.y, r: R, b0: b0, b1: b0 + sgn0 * Math.PI, work: false, latx: 0, laty: ln.lat, pass: -1 });
-          pieces.push({ kind: 'line', ax: xArc, ay: ey + sg * 2 * R, bx: x0, by: ln.y, work: false, latx: 0, laty: ln.lat, pass: -1 });
-        } else if (Math.abs(dy) > 1e-9) {
-          pieces.push({ kind: 'line', ax: ex, ay: ey, bx: x0, by: ln.y, work: false, latx: 0, laty: ln.lat, pass: -1 });
+      /* N폭 분할 주행 — 자동: 차선 수 ÷ 12 → 3~8폭, 수동 선택 가능 */
+      var rb = resolveBands(W, w, ov, bandsSel);
+      var NB = rb.n;
+      var bandOf = function (y) { return Math.min(NB - 1, Math.max(0, Math.floor(y / W * NB))); };
+      var bandLanes = [];
+      for (var b0 = 0; b0 < NB; b0++) bandLanes.push([]);
+      lanes.forEach(function (y) { bandLanes[bandOf(y)].push(y); });
+      bandLanes.forEach(function (arr) { arr.sort(function (a, b) { return a - b; }); });
+      var seq = [];
+      var mid = W / 2;
+      var cW = (NB - 1) / 2;
+      var toMid = function (y) { return y < mid ? 1 : -1; };
+      var fromMid = function (y) { return y < mid ? -1 : 1; };
+      var sideOfBand = function (b) { return b < cW - 1e-9 ? 'L' : (b > cW + 1e-9 ? 'R' : 'C'); };
+      var distC = function (b) { return Math.abs(b - cW); };
+      var pushBand = function (b, asc, latFn, legNo) {
+        var arr = bandLanes[b].slice(); if (!asc) arr.reverse();
+        arr.forEach(function (y) { seq.push({ y: y, lat: latFn(y), band: b, leg: legNo }); });
+      };
+      var bandLeg = function (b, asc) {
+        var side = sideOfBand(b);
+        var dirWord = asc ? '↑' : '↓';
+        var kind = pattern === 'in-out' ? '퍼뜨리기' : (pattern === 'reverse' ? '역회전' : '모으기');
+        return '밴드 ' + (b + 1) + '/' + NB + ' ' + dirWord + ' (' + kind + (side === 'C' ? ' · 센터' : (side === 'L' ? ' · 아래쪽' : ' · 위쪽')) + ')';
+      };
+      if (pattern === 'in-out') {
+        var order = []; for (var bb = 0; bb < NB; bb++) order.push(bb);
+        order.sort(function (a, b) { return (distC(a) - distC(b)) || (a - b); });
+        var legI = 0;
+        order.forEach(function (b) {
+          legI++; addLeg(legI, bandLeg(b, false));
+          var arr = bandLanes[b].slice().sort(function (a, c) { return Math.abs(a - mid) - Math.abs(c - mid); });
+          arr.forEach(function (y) { seq.push({ y: y, lat: fromMid(y), band: b, leg: legI }); });
+        });
+      } else if (pattern === 'reverse') {
+        var legR = 0;
+        for (var b1 = NB - 1; b1 >= 0; b1--) if (sideOfBand(b1) === 'R') { legR++; addLeg(legR, bandLeg(b1, true)); pushBand(b1, false, function () { return -1; }, legR); }
+        for (var b2 = 0; b2 < NB; b2++) if (sideOfBand(b2) === 'L') { legR++; addLeg(legR, bandLeg(b2, true)); pushBand(b2, true, function () { return 1; }, legR); }
+        for (var b3 = 0; b3 < NB; b3++) if (sideOfBand(b3) === 'C') {
+          legR++; addLeg(legR, bandLeg(b3, false));
+          var arrc = bandLanes[b3].slice().sort(function (a, c) { return Math.abs(c - mid) - Math.abs(a - mid); });
+          arrc.forEach(function (y) { seq.push({ y: y, lat: toMid(y), band: b3, leg: legR }); });
+        }
+      } else {
+        var lo = 0, hi = NB - 1, legO = 0;
+        while (lo <= hi) {
+          if (lo === hi) {
+            legO++; addLeg(legO, bandLeg(lo, false));
+            var arrm = bandLanes[lo].slice().sort(function (a, c) { return Math.abs(c - mid) - Math.abs(a - mid); });
+            arrm.forEach(function (y) { seq.push({ y: y, lat: toMid(y), band: lo, leg: legO }); });
+          } else {
+            legO++; addLeg(legO, bandLeg(lo, true)); pushBand(lo, true, function () { return 1; }, legO);
+            legO++; addLeg(legO, bandLeg(hi, true)); pushBand(hi, false, function () { return -1; }, legO);
+          }
+          lo++; hi--;
         }
       }
-      pieces.push({ kind: 'line', ax: x0, ay: ln.y, bx: x1, by: ln.y, work: true, latx: 0, laty: ln.lat, pass: pass++, stopMid: stopMid });
-      prev = { y: ln.y, dir: dir };
-      dir = -dir;
-    });
-    laneInfo = lanes.map(function (y) { return { y: y, band: bandOf(y) }; });
-    return finishRound(pieces, laneInfo, step);
+      var dir0 = pattern === 'reverse' ? -1 : 1;
+      var ext = 2.0;
+      var dir = dir0, prev = null, pass = 0;
+      seq.forEach(function (ln) {
+        var x0b = dir > 0 ? -ext : L + ext, x1b = dir > 0 ? L + ext : -ext;
+        var isCenter = ln.band === 0 || sideOfBand(ln.band) === 'C';
+        var stopMid = (sideOfBand(ln.band) === 'C') && pattern !== 'in-out' ? mid : null;
+        if (prev) {
+          var ex2 = prev.dir > 0 ? L + ext : -ext, ey = prev.y;
+          var dy = ln.y - ey;
+          if (Math.abs(dy) > 1e-9 && Math.abs(dy) <= 1.75 * step) {
+            var R = Math.max(3.0, Math.abs(dy) / 2), sg2 = dy > 0 ? 1 : -1;
+            var xArc = ex2 + (prev.dir > 0 ? 1 : -1) * 2.2;
+            pieces.push(lineP(ex2, ey, xArc, ey, false, 0, ln.lat, { pass: -1, leg: ln.leg }));
+            var cen = { x: xArc, y: ey + sg2 * R };
+            var ba = Math.atan2(ey - cen.y, 0);
+            var tx0 = -Math.sin(ba), ty0 = Math.cos(ba);
+            var sgn0 = (tx0 * prev.dir) >= 0 ? 1 : -1;
+            pieces.push(arcP(cen.x, cen.y, R, ba, ba + sgn0 * Math.PI, false, 0, ln.lat, { pass: -1, leg: ln.leg, turn: R }));
+            pieces.push(lineP(xArc, ey + sg2 * 2 * R, x0b, ln.y, false, 0, ln.lat, { pass: -1, leg: ln.leg }));
+          } else if (Math.abs(dy) > 1e-9) {
+            pieces.push(lineP(ex2, ey, x0b, ln.y, false, 0, ln.lat, { pass: -1, leg: ln.leg }));
+          }
+        }
+        pieces.push(lineP(x0b, ln.y, x1b, ln.y, true, 0, ln.lat, { pass: pass++, stopMid: stopMid, leg: ln.leg }));
+        prev = { y: ln.y, dir: dir };
+        dir = -dir;
+      });
+      laneInfo = lanes.map(function (y) { return { y: y, band: bandOf(y) }; });
+      var lastLeg = seq.length ? seq[seq.length - 1].leg : 1;
+      var maxLegB = 0; for (var ml = 1; ml < legs.length; ml++) if (legs[ml]) maxLegB = ml;
+      var tailLegB = maxLegB + 1;
+      if (cfg.patch && cfg.patchCenters && cfg.patchCenters.length) {
+        addLeg(tailLegB, '보충 패스 (패임 주변에서 크게 돌아 채움)');
+        patchPieceList(cfg, pieces, tailLegB);
+        tailLegB++;
+      }
+      addLeg(tailLegB, '입구 탈출 (' + (V1377_ENT.filter(function (e) { return e[0] === entrance; })[0] || ['', '입구'])[1] + ')');
+      /* 마지막 패스 → 선택한 입구로 빠져나가는 탈출 꼬리 */
+      var lastPose = piecesEndPose(pieces);
+      var tail = exitTailPieces(lastPose, entrance, L, W);
+      for (var ti = 0; ti < tail.length; ti++) { tail[ti].leg = tailLegB; pieces.push(tail[ti]); }
+      /* 새 패턴이 아닌 기존 패턴은 입구 꼬리만 붙인다(패스·차선 그대로) */
+      var roundExtra = { legs: legs.filter(Boolean), bands: NB, autoBands: rb.auto, entrance: entrance, D: D, Li: Li, E3: E3, geom: tg };
+      return finishRound(pieces, laneInfo, step, roundExtra);
+    }
+
+    /* spiral 끝: 입구 탈출 꼬리 붙임 */
+    var maxLegS = 0; for (var ms = 1; ms < legs.length; ms++) if (legs[ms]) maxLegS = ms;
+    var tailLegS = maxLegS + 1;
+    if (cfg.patch && cfg.patchCenters && cfg.patchCenters.length) {
+      addLeg(tailLegS, '보충 패스 (패임 주변에서 크게 돌아 채움)');
+      patchPieceList(cfg, pieces, tailLegS);
+      tailLegS++;
+    }
+    addLeg(tailLegS, '입구 탈출 (' + (V1377_ENT.filter(function (e) { return e[0] === entrance; })[0] || ['', '입구'])[1] + ')');
+    var lpS = piecesEndPose(pieces);
+    var tailS = exitTailPieces(lpS, entrance, L, W);
+    for (var ts = 0; ts < tailS.length; ts++) { tailS[ts].leg = tailLegS; pieces.push(tailS[ts]); }
+    return finishRound(pieces, laneInfo, step, { legs: legs.filter(Boolean), bands: 0, autoBands: 0, entrance: entrance, D: D, Li: Li, E3: E3, geom: tg });
   }
 
-  function finishRound(pieces, lanes, step) {
+  function finishRound(pieces, lanes, step, extra) {
     var total = 0, cum = [0];
     pieces.forEach(function (p) {
       var len;
@@ -30489,7 +30896,29 @@ var V1376ENG = (function () {
       else len = p.r * Math.abs(p.b1 - p.b0);
       p.len = len; total += len; cum.push(total);
     });
-    return { pieces: pieces, cum: cum, total: total, lanes: lanes, step: step };
+    var r = { pieces: pieces, cum: cum, total: total, lanes: lanes, step: step };
+    if (extra) for (var k in extra) r[k] = extra[k];
+    return r;
+  }
+
+  function mirrorLegName(name, mx, my) {
+    var s = String(name || '');
+    if (mx) {
+      s = s.replace(/왼쪽/g, '\u0001').replace(/오른쪽/g, '왼쪽').replace(/\u0001/g, '오른쪽');
+      s = s.replace(/좌하단/g, '\u0002').replace(/우하단/g, '좌하단').replace(/\u0002/g, '우하단');
+      s = s.replace(/좌상단/g, '\u0003').replace(/우상단/g, '좌상단').replace(/\u0003/g, '우상단');
+      s = s.replace(/→(?=(?!$))/g, '→');
+    }
+    if (my) {
+      s = s.replace(/상단/g, '\u0004').replace(/하단/g, '상단').replace(/\u0004/g, '하단');
+      s = s.replace(/좌상단/g, '\u0005').replace(/좌하단/g, '좌상단').replace(/\u0005/g, '좌하단');
+      s = s.replace(/우상단/g, '\u0006').replace(/우하단/g, '우상단').replace(/\u0006/g, '우하단');
+    }
+    /* 위/아래(↑↓)는 뒤집힘에 따라 바뀐다 */
+    if (my) s = s.replace(/↑/g, '\u0007').replace(/↓/g, '↑').replace(/\u0007/g, '↓').replace(/위쪽/g, '\u0008').replace(/아래쪽/g, '위쪽').replace(/\u0008/g, '아래쪽');
+    /* 좌우 화살표(→←)는 좌우 뒤집힘에 따라 바뀐다 */
+    if (mx) s = s.replace(/→/g, '\u0009').replace(/←/g, '→').replace(/\u0009/g, '←');
+    return s;
   }
 
   function piecePose(p, t) {
@@ -30503,24 +30932,24 @@ var V1376ENG = (function () {
 
   /* ---------------- 시뮬레이션 상태 ---------------- */
   function makeSim(cfg, terrain) {
-    var nx = terrain.nx, ny = terrain.ny;
+    var nx = terrain.nx, ny = terrain.ny, n = nx * ny;
     var st = {
       cfg: Object.assign({}, cfg, { L: terrain.L, W: terrain.W }), L: terrain.L, W: terrain.W, res: terrain.res, nx: nx, ny: ny,
       t: terrain.t, z: new Float32Array(terrain.z0), z0: terrain.z0,
-      loose: new Float32Array(nx * ny), stamp: new Int32Array(nx * ny), stampId: 1,
-      carry: 0, soil: cfg.soil, round: 0, rounds: cfg.rounds, finished: false,
-      trail: [], stats: { worked: 0, multi: 0, cuts: 0, fills: 0, cutVol: 0, fillVol: 0 },
-      compactions: 0, lastCompact: null,
+      hard: terrain.hard || null, dip: terrain.dip || null,
+      loose: new Float32Array(n), stamp: new Int32Array(n), stampId: 1,
+      carry: 0, carryB: 0, soil: cfg.soil, round: 0, rounds: cfg.rounds, finished: false,
+      trail: [], stats: { worked: 0, multi: 0, cuts: 0, fills: 0, cutVol: 0, fillVol: 0, cutVolB: 0, fillVolB: 0 },
+      compactions: 0, lastCompact: null, roundLog: {},
       metric: { mae: 0, maxe: 0, mae0: 0, maxe0: 0 }
     };
     var s = 0, mx = 0, s0 = 0, mx0 = 0;
-    for (var i = 0; i < nx * ny; i++) {
+    for (var i = 0; i < n; i++) {
       var e = Math.abs(st.z[i] - st.t[i]); s += e; if (e > mx) mx = e;
       var e0 = Math.abs(st.z0[i] - st.t[i]); s0 += e0; if (e0 > mx0) mx0 = e0;
     }
-    var n = nx * ny;
     st.metric = { mae: s / n, maxe: mx, mae0: s0 / n, maxe0: mx0 };
-    st.worked = new Int32Array(nx * ny);     /* 몇 번 깎임/채움을 받았는지(검증·표시용) */
+    st.worked = new Int32Array(n);
     return st;
   }
 
@@ -30528,14 +30957,19 @@ var V1376ENG = (function () {
     st.round++;
     var r = buildRound(st.cfg);
     st.pieces = r.pieces; st.cum = r.cum; st.roundLen = r.total; st.lanes = r.lanes; st.step = r.step;
+    st.roundInfo = { legs: r.legs || [], bands: r.bands || 0, autoBands: r.autoBands || 0, D: r.D, Li: r.Li, entrance: r.entrance };
     st.dist = 0; st.pieceIdx = 0;
     var p0 = piecePose(r.pieces[0], 0);
     st.tractor = { x: p0.x, y: p0.y, hx: p0.hx, hy: p0.hy };
-    var eq = EQ[st.cfg.equip];
+    var eq = EQ[st.cfg.equip] || EQ.grader;
     var hx = p0.x - p0.hx * eq.hitch, hy = p0.y - p0.hy * eq.hitch;
     st.hitch = { x: hx, y: hy };
-    if (eq.kind === 'towed') st.impl = { x: hx - p0.hx * eq.rope, y: hy - p0.hy * eq.rope };
-    else st.impl = { x: hx - p0.hx * 0.8, y: hy - p0.hy * 0.8 };
+    var rope = Number(st.cfg.rope) || eq.rope || 2.75;
+    if (eq.kind === 'towed') st.impl = { x: hx - p0.hx * rope, y: hy - p0.hy * rope };
+    else if (eq.kind === 'combo') {
+      st.impl = { x: hx - p0.hx * 0.8, y: hy - p0.hy * 0.8 };
+      st.implB = { x: hx - p0.hx * rope, y: hy - p0.hy * rope };
+    } else st.impl = { x: hx - p0.hx * 0.8, y: hy - p0.hy * 0.8 };
     st.passNow = -1;
     st.pieceStampIdx = -1;
     st.roundDone = false;
@@ -30555,69 +30989,98 @@ var V1376ENG = (function () {
     return { piece: p, t: t, pose: piecePose(p, t), idx: i };
   }
 
+  /* 옆 줄 윈드로우(옆으로 밀어 놓기). used(밀어 놓은 양) 반환 */
+  function pushWindrow(st, i, j, cut, eq, latx, laty, stopMid, res, w, windCap, pushM) {
+    var nx = st.nx, ny = st.ny, z = st.z, t = st.t, loose = st.loose;
+    var lv = cut * eq.lat;
+    var ll0 = Math.hypot(latx || 0, laty || 0);
+    var lx = ll0 > 1e-9 ? latx / ll0 : 0, ly = ll0 > 1e-9 ? laty / ll0 : 0;
+    var used = 0;
+    if (pushM > 0) lv = cut * 1.6;   /* 보충 패스: 한 번 더 훑어 밀어 보내는 거리(pushM)까지 흙을 더 많이 싣고 간다 */
+    var lv0 = lv;
+    if (lv > 1e-4 && ll0 > 1e-9) {
+      var d0 = Math.max(1, Math.round((pushM > 0 ? pushM : (w / 2 + eq.throwEx)) / res));
+      var part = [0.55, 0.45];
+      for (var k = 0; k < 4 && lv > 1e-4; k++) {
+        var dd = d0 + k;
+        var ti = Math.round(i + lx * dd), tj = Math.round(j + ly * dd);
+        if (ti < 0 || tj < 0 || ti >= nx || tj >= ny) continue;
+        if (stopMid !== null && stopMid !== undefined && ly !== 0) {
+          var ys = (j + 0.5) * res, yt = (tj + 0.5) * res;
+          if ((ys - stopMid) * (yt - stopMid) < 0) continue;
+        }
+        var q = tj * nx + ti;
+        var space = Math.max(0, (t[q] + windCap) - z[q]);
+        if (space <= 0.02) continue;
+        var want = k < 2 ? lv0 * part[k] : lv;
+        var add = Math.min(want, space, lv);
+        z[q] += add; loose[q] += add; lv -= add; used += add;
+      }
+    }
+    return used;
+  }
+
   /* 한 셀 처리: 절토 → 옆 밀기(윈드로우) → 성토
      edgeF = 날 끝단 계수(0.35~1): 날 끝 0.32m 안쪽은 깎임이 덜 들어간다.
-     겹침이 작으면(폭의 15~20% 미만) 패스 사이 경계가 양쪽 다 날 끝 → 미절삭 턱(이랑)이 남는다. */
-  function cellWork(st, i, j, eq, cutMax, fillMax, pass, latx, laty, stopMid, res, edgeF) {
-    var nx = st.nx, ny = st.ny, idx = j * nx + i;
+     opts = { width, isB(뒤 빔), isPatch(보충 패스) }
+     🪨 hard: 절삭률 25%만 · 🕳️ dip: 채움 가중 1.6배 · 보충 패스: 패임 주변에서 목표 아래 0.8전까지 빌려 깎기 */
+  function cellWork(st, i, j, eq, cutMax, fillMax, pass, latx, laty, stopMid, res, edgeF, opts) {
+    var nx = st.nx, idx = j * nx + i;
     var z = st.z, t = st.t, loose = st.loose;
     var ex = z[idx] - t[idx];
-    var w = st.cfg.width;
+    var w = opts.width;
+    var isB = !!opts.isB, isPatch = !!opts.isPatch;
+    var carry = isB ? st.carryB : st.carry;
+    var hard = st.hard ? st.hard[idx] : 0;
+    var dip = st.dip ? st.dip[idx] : 0;
     var windCap = cutMax;
     if (edgeF === undefined || !(edgeF > 0)) edgeF = 1;
+    var hardK = hard ? (1 - (1 - V1377_PAINT.hardFactor) * hard) : 1;   /* 딱딱한 곳: 기본의 25%만 */
     if (ex > 0.02) {
-      var cut = Math.min(ex, cutMax * edgeF);
+      var cut = Math.min(ex, cutMax * edgeF * hardK);
       z[idx] -= cut;
       if (loose[idx] > 0) loose[idx] = Math.max(0, loose[idx] - cut);
       st.stats.cuts++; st.stats.cutVol += cut;
-      var used = 0;
-      var lv = cut * eq.lat;
-      var sigma = (latx !== 0) ? (latx > 0 ? 1 : -1) : 0;
-      var sigmay = sigma ? 0 : (laty !== 0 ? (laty > 0 ? 1 : -1) : 0);
-      if (lv > 1e-4 && (sigma || sigmay)) {
-        var d0 = Math.max(1, Math.round((w / 2 + eq.throwEx) / res));
-        /* 옆 줄 윈드로우: 가까운 두 줄에 나눠 깔고(한 줄만 솟는 띠 방지), 자리가 없으면 뒤 줄로 넘긴다 */
-        var part = [0.55, 0.45];
-        for (var k = 0; k < 4 && lv > 1e-4; k++) {
-          var ti = i + sigma * (d0 + k), tj = j + sigmay * (d0 + k);
-          if (ti < 0 || tj < 0 || ti >= nx || tj >= ny) continue;
-          if (stopMid !== null && stopMid !== undefined && sigmay !== 0) {
-            var ys = (j + 0.5) * res, yt = (tj + 0.5) * res;
-            if ((ys - stopMid) * (yt - stopMid) < 0) continue;
-          }
-          var q = tj * nx + ti;
-          var space = Math.max(0, (t[q] + windCap) - z[q]);
-          if (space <= 0.02) continue;
-          var want = k < 2 ? lv * 0 + cut * eq.lat * part[k] : lv;
-          var add = Math.min(want, space, lv);
-          z[q] += add; loose[q] += add; lv -= add; used += add;
-        }
+      if (isB) st.stats.cutVolB += cut;
+      var used = pushWindrow(st, i, j, cut, eq, latx, laty, stopMid, res, w, windCap, opts.pushM || 0);
+      carry += cut - used;
+    } else if (isPatch && !dip && ex > -V1377_PAINT.patchSink) {
+      /* 보충 패스: 패임 주변을 한 바퀴 돌며 최대 0.8전씩 깎아(목표보다 낮아도 patchSink 깊이까지) 흙을 패임 쪽으로 밀어 보낸다 */
+      var cut2 = Math.min(ex + V1377_PAINT.patchSink, V1377_PAINT.patchBorrow, cutMax * 0.5 * edgeF);
+      if (cut2 > 0.02) {
+        z[idx] -= cut2;
+        st.stats.cuts++; st.stats.cutVol += cut2;
+        if (isB) st.stats.cutVolB += cut2;
+        var used2 = pushWindrow(st, i, j, cut2, eq, latx, laty, stopMid, res, w, windCap, opts.pushM || 0);
+        carry += cut2 - used2;
       }
-      st.carry += cut - used;
-    } else if (ex < -0.02 && st.carry > 0) {
-      var fill = Math.min(-ex, fillMax * edgeF, st.carry);
-      z[idx] += fill; loose[idx] += fill; st.carry -= fill;
+    } else if (ex < -0.02 && carry > 0) {
+      var fmax = fillMax * edgeF * (dip ? 1.6 : (isPatch ? 1.3 : 1));
+      var fill = Math.min(-ex, fmax, carry);
+      z[idx] += fill; loose[idx] += fill; carry -= fill;
       st.stats.fills++; st.stats.fillVol += fill;
+      if (isB) st.stats.fillVolB += fill;
     }
-    if (st.carry > 6000) st.carry = 6000;
+    if (carry > 6000) carry = 6000;
+    if (isB) st.carryB = carry; else st.carry = carry;
   }
 
   /* 장비 중심이 P0→P1로 ds만큼 움직인 동안 쓸고 간 셀 처리 */
-  function sweep(st, P0, P1, fhx, fhy, pass, latx, laty, stopMid, eq, cutMax, fillMax, stampId) {
+  function sweep(st, P0, P1, fhx, fhy, pass, latx, laty, stopMid, eq, cutMax, fillMax, stampId, width, isPatch, isB, pushM) {
     var res = st.res, nx = st.nx, ny = st.ny;
     var mx = (P0.x + P1.x) / 2, my = (P0.y + P1.y) / 2;
     var mvx = P1.x - P0.x, mvy = P1.y - P0.y, mv = Math.hypot(mvx, mvy);
-    var half = st.cfg.width / 2, al = eq.along / 2;
+    var half = width / 2, al = eq.along / 2;
     var R = Math.sqrt(half * half + al * al) + mv * 0.5 + res;
     var i0 = Math.max(0, Math.floor((mx - R) / res)), i1 = Math.min(nx - 1, Math.floor((mx + R) / res));
     var j0 = Math.max(0, Math.floor((my - R) / res)), j1 = Math.min(ny - 1, Math.floor((my + R) / res));
     var passId = stampId;
-    /* 쓸고 간 띠(직사각형): 길이 방향 = 움직인 방향, 폭 = 장비 날 방향 */
     var ux, uy;
     if (mv > 1e-6) { ux = mvx / mv; uy = mvy / mv; } else { ux = fhx; uy = fhy; }
-    var hx2 = ux, hy2 = uy;                    /* 진행 방향 */
-    var wx = -uy, wy = ux;                     /* 날 방향(폭) = 진행 방향의 수직 */
+    var hx2 = ux, hy2 = uy;
+    var wx = -uy, wy = ux;
     var ext = al + mv * 0.5;
+    var opts = { width: width, isB: !!isB, isPatch: !!isPatch, pushM: pushM || 0 };
     for (var j = j0; j <= j1; j++) {
       for (var i = i0; i <= i1; i++) {
         var idx = j * nx + i;
@@ -30629,12 +31092,13 @@ var V1376ENG = (function () {
         workCount(st, idx);
         var ad = Math.abs(side);
         var edgeF = ad <= half - 0.32 ? 1 : Math.max(0.3, (half + res * 0.35 - ad) / (0.32 + res * 0.35));
-        cellWork(st, i, j, eq, cutMax, fillMax, pass, latx, laty, stopMid, res, edgeF);
+        cellWork(st, i, j, eq, cutMax, fillMax, pass, latx, laty, stopMid, res, edgeF, opts);
       }
     }
     /* 장비에 흙이 너무 많이 쌓이면 뒤쪽(지나온 자리)에 부려 놓는다(블레이드 뒤로 흘러내림) */
-    if (st.carry > 900) {
-      var excess = st.carry - 600, z2 = st.z, t2 = st.t, loose2 = st.loose;
+    var carryNow = isB ? st.carryB : st.carry;
+    if (carryNow > 900) {
+      var excess = carryNow - 600, z2 = st.z, t2 = st.t, loose2 = st.loose;
       for (var j2 = j0; j2 <= j1 && excess > 0.5; j2++) {
         for (var i2 = i0; i2 <= i1 && excess > 0.5; i2++) {
           var cx2 = (i2 + 0.5) * res - mx, cy2 = (j2 + 0.5) * res - my;
@@ -30644,7 +31108,8 @@ var V1376ENG = (function () {
           var cap2 = Math.max(0, t2[q2] + cutMax * 0.5 - z2[q2]);
           if (cap2 <= 0.05) continue;
           var add2 = Math.min(excess, cap2, 1.0);
-          z2[q2] += add2; loose2[q2] += add2; excess -= add2; st.carry -= add2;
+          z2[q2] += add2; loose2[q2] += add2; excess -= add2;
+          if (isB) st.carryB -= add2; else st.carry -= add2;
         }
       }
     }
@@ -30662,39 +31127,45 @@ var V1376ENG = (function () {
       if (st.round >= st.rounds) { st.finished = true; return false; }
       startRound(st);
     }
-    var cfg = st.cfg, eq = EQ[cfg.equip];
+    var cfg = st.cfg, eq = EQ[cfg.equip] || EQ.grader;
     var soil = clamp(Math.round(st.soil), 0, 3);
-    /* 깎임 깊이(전): 사용자가 직접 넣은 값(cutDepth)이 있으면 그것, 없으면 땅 상태·장비 표 기본값.
-       강도(cutMul, %)는 그 위에 곱해지는 배율. */
     var cutBase = (cfg.cutDepth !== null && cfg.cutDepth !== undefined && Number(cfg.cutDepth) > 0) ? Number(cfg.cutDepth) : eq.cut[soil];
     var cutMax = cutBase * cfg.cutMul, fillMax = cutMax;
+    var cutMaxB = 0;
+    if (eq.kind === 'combo') cutMaxB = (eq.beamCut ? eq.beamCut[soil] : eq.cut[soil]) * cfg.cutMul;
+    var rope = Number(cfg.rope) || eq.rope || 2.75;
+    var sw = Number(cfg.width) || eq.width;
     var remain = ds;
     var guard = 0;
+    var stepCap = cfg.stepMax || 0.45;
     while (remain > 1e-9 && guard++ < 64) {
       var left = st.roundLen - st.dist;
       if (left <= 1e-9) { st.roundDone = true; break; }
-      var step = Math.min(remain, left, 0.45);
+      var step = Math.min(remain, left, stepCap);
       var d1 = st.dist + step;
       var a = poseAt(st, st.dist), b = poseAt(st, d1);
-      /* 트랙터 */
       var tx = b.pose.x, ty = b.pose.y, thx = b.pose.hx, thy = b.pose.hy;
       var hx = tx - thx * eq.hitch, hy = ty - thy * eq.hitch;
-      /* 장비 자세 */
-      var ix, iy;
+      var ix, iy, ibx = null, iby = null;
       if (eq.kind === 'towed') {
         var vx = st.impl.x - hx, vy = st.impl.y - hy, vl = Math.hypot(vx, vy);
         if (vl < 1e-6) { vx = -thx; vy = -thy; vl = 1; }
-        ix = hx + vx / vl * eq.rope; iy = hy + vy / vl * eq.rope;
+        ix = hx + vx / vl * rope; iy = hy + vy / vl * rope;
+      } else if (eq.kind === 'combo') {
+        ix = hx - thx * 0.8; iy = hy - thy * 0.8;
+        var bvx = st.implB.x - hx, bvy = st.implB.y - hy, bvl = Math.hypot(bvx, bvy);
+        if (bvl < 1e-6) { bvx = -thx; bvy = -thy; bvl = 1; }
+        ibx = hx + bvx / bvl * rope; iby = hy + bvy / bvl * rope;
       } else {
         ix = hx - thx * 0.8; iy = hy - thy * 0.8;
       }
       var piece = b.piece;
       var working = !!piece.work;
       var pass = piece.pass;
-      if (st.pieceStampIdx !== b.idx) { st.pieceStampIdx = b.idx; st.pieceStamp = ++st.stampId; }
-      /* 회차 안에서 패스가 바뀌면 남은 흙을 끝자락에 쏟는다(윈드로우) */
+      if (st.pieceStampIdx !== b.idx) { st.pieceStampIdx = b.idx; st.pieceStamp = ++st.stampId; st.pieceStampB = ++st.stampId; }
       if (pass !== st.passNow) {
-        if (st.passNow !== -1 && st.carry > 0.5 && !st.roundDone) spill(st, eq, cutMax);
+        if (st.passNow !== -1 && st.carry > 0.5 && !st.roundDone) spill(st, eq, cutMax, false, sw);
+        if (st.passNow !== -1 && st.carryB > 0.5 && !st.roundDone) spill(st, eq, cutMaxB || cutMax, true, eq.beamWidth || 3.0);
         st.passNow = pass;
       }
       var implDirX = 0, implDirY = 0;
@@ -30703,13 +31174,24 @@ var V1376ENG = (function () {
       else { implDirX = thx; implDirY = thy; }
       if (working) {
         var latx = piece.latx || 0, laty = piece.laty || 0;
-        sweep(st, { x: st.impl.x, y: st.impl.y }, { x: ix, y: iy }, implDirX, implDirY, pass, latx, laty, piece.stopMid === undefined ? null : piece.stopMid, eq, cutMax, fillMax, st.pieceStamp);
+        var stopV = piece.stopMid === undefined ? null : piece.stopMid;
+        var isPatch = !!piece.patch;
+        var pushM = piece.pushM || 0;
+        sweep(st, { x: st.impl.x, y: st.impl.y }, { x: ix, y: iy }, implDirX, implDirY, pass, latx, laty, stopV, eq, cutMax, fillMax, st.pieceStamp, sw, isPatch, false, pushM);
+        if (eq.kind === 'combo') {
+          /* 뒤 빔: 히치 뒤 줄에 매달려 트랙터 회전 안쪽 궤적을 따라오며 2차 고르기 */
+          var bmx = ibx - st.implB.x, bmy = iby - st.implB.y, bml = Math.hypot(bmx, bmy);
+          var bdx = bml > 1e-6 ? bmx / bml : implDirX, bdy = bml > 1e-6 ? bmy / bml : implDirY;
+          sweep(st, { x: st.implB.x, y: st.implB.y }, { x: ibx, y: iby }, bdx, bdy, pass, latx, laty, stopV, BEAMSUB, cutMaxB, cutMaxB, st.pieceStampB, eq.beamWidth || 3.0, isPatch, true, pushM);
+        }
       }
       st.impl.x = ix; st.impl.y = iy;
+      if (eq.kind === 'combo') { st.implB.x = ibx; st.implB.y = iby; }
       st.tractor = { x: tx, y: ty, hx: thx, hy: thy };
       st.hitch = { x: hx, y: hy };
       st.dist = d1; st.pieceIdx = b.idx;
-      if (st.trail.length < 600) st.trail.push({ tx: tx, ty: ty, hx: hx, hy: hy, ix: ix, iy: iy, thx: thx, thy: thy, work: working, pass: pass, round: st.round });
+      if (st.trail.length < 600) st.trail.push({ tx: tx, ty: ty, hx: hx, hy: hy, ix: ix, iy: iy, thx: thx, thy: thy, work: working, pass: pass,
+        bx: ibx === null ? ix : ibx, by: iby === null ? iy : iby, round: st.round });
       remain -= step;
       if (d1 >= st.roundLen - 1e-9) { st.roundDone = true; break; }
     }
@@ -30719,27 +31201,34 @@ var V1376ENG = (function () {
         if (cfg.timing === 'last') compact(st);
         st.finished = true;
         refreshMetric(st);
+        st.roundLog[st.round] = { mae: st.metric.mae, maxe: st.metric.maxe, score: st.metric.mae + 0.12 * st.metric.maxe, dCenter: st.metric.dCenter, dSide: st.metric.dSide };
         return false;
       }
+      if (cfg.timing === 'each') st.roundLog[st.round] = metricOf(st, false);
+      else st.roundLog[st.round] = metricOf(st, true);
     }
     return true;
   }
+  var BEAMSUB = { along: 0.85, lat: 0.30, throwEx: 0.6 };   /* 동시 장착의 뒤 빔(2차 마감) */
 
-  function spill(st, eq, cutMax) {
-    /* 패스가 끝났을 때 장비에 남은 흙을 지금 자리 주변에 최대 cutMax까지만 부려 놓는다 */
+  function spill(st, eq, cutMax, isB, width) {
     var res = st.res, nx = st.nx, ny = st.ny, z = st.z, t = st.t, loose = st.loose;
-    var ci = Math.floor(st.impl.x / res), cj = Math.floor(st.impl.y / res);
-    var rad = Math.ceil(eq.width / 2 / res) + 1;
-    for (var dj = -rad; dj <= rad && st.carry > 0.5; dj++) {
-      for (var di = -rad; di <= rad && st.carry > 0.5; di++) {
+    var cx = isB ? st.implB.x : st.impl.x, cy = isB ? st.implB.y : st.impl.y;
+    var ci = Math.floor(cx / res), cj = Math.floor(cy / res);
+    var rad = Math.ceil((width || eq.width) / 2 / res) + 1;
+    var carry = isB ? st.carryB : st.carry;
+    var before = carry;
+    for (var dj = -rad; dj <= rad && carry > 0.5; dj++) {
+      for (var di = -rad; di <= rad && carry > 0.5; di++) {
         var i = ci + di, j = cj + dj;
         if (i < 0 || j < 0 || i >= nx || j >= ny) continue;
         var q = j * nx + i, space = Math.max(0, t[q] + cutMax * 0.6 - z[q]);
         if (space <= 0.02) continue;
-        var add = Math.min(st.carry, space, 1.5);
-        z[q] += add; loose[q] += add; st.carry -= add;
+        var add = Math.min(carry, space, 1.5);
+        z[q] += add; loose[q] += add; carry -= add;
       }
     }
+    if (isB) st.carryB = carry; else st.carry = carry;
   }
 
   function compact(st) {
@@ -30756,26 +31245,36 @@ var V1376ENG = (function () {
     }
   }
 
-  function refreshMetric(st) {
-    var z = st.z, t = st.t, n = z.length, s = 0, mx = 0;
-    for (var i = 0; i < n; i++) { var e = Math.abs(z[i] - t[i]); s += e; if (e > mx) mx = e; }
-    st.metric.mae = s / n; st.metric.maxe = mx;
-    /* 센터(가운데 1/3 띠) 와 사이드 평균 오차(현재) */
+  /* 현재(또는 한 번 더 다짐한) 상태의 오차 지표 — 지형을 바꾸지 않고 계산 */
+  function metricOf(st, settled) {
+    var z = st.z, t = st.t, loose = st.loose, n = z.length, s = 0, mx = 0;
+    var f = settled ? (V1376_SETTLE[clamp(Math.round(st.soil), 0, 3)] || 0) : 0;
+    for (var i = 0; i < n; i++) {
+      var zi = (settled && loose[i] > 1e-6) ? z[i] - loose[i] * f : z[i];
+      var e = Math.abs(zi - t[i]); s += e; if (e > mx) mx = e;
+    }
     var nx = st.nx, ny = st.ny, res = st.res, W = st.W;
     var cS = 0, cN = 0, sS = 0, sN = 0;
     for (var j = 0; j < ny; j++) {
       var yc = (j + 0.5) * res, isC = yc >= W / 3 && yc < 2 * W / 3;
-      for (var i = 0; i < nx; i++) {
-        var e2 = st.z[j * nx + i] - st.t[j * nx + i];
+      for (var i2 = 0; i2 < nx; i2++) {
+        var idx = j * nx + i2;
+        var zi2 = (settled && loose[idx] > 1e-6) ? z[idx] - loose[idx] * f : z[idx];
+        var e2 = zi2 - t[idx];
         if (isC) { cS += e2; cN++; } else { sS += e2; sN++; }
       }
     }
-    st.metric.dCenter = cN ? cS / cN : 0;
-    st.metric.dSide = sN ? sS / sN : 0;
-    st.metric.dAll = (cS + sS) / Math.max(1, cN + sN);
+    var mae = s / n;
+    return { mae: mae, maxe: mx, score: mae + 0.12 * mx, dCenter: cN ? cS / cN : 0, dSide: sN ? sS / sN : 0, dAll: (cS + sS) / Math.max(1, cN + sN) };
   }
 
-  /* ---------------- 최적 조건 고속 비교: 같은 초기 지형에서 조합 하나를 끝까지 돌린다 ---------------- */
+  function refreshMetric(st) {
+    var m = metricOf(st, false);
+    st.metric.mae = m.mae; st.metric.maxe = m.maxe;
+    st.metric.dCenter = m.dCenter; st.metric.dSide = m.dSide; st.metric.dAll = m.dAll;
+  }
+
+  /* ---------------- 최적 조건 고속 비교 ---------------- */
   function simulateToEnd(terrain, cfg, ds) {
     var st = makeSim(cfg, terrain);
     var step = ds || 0.5;
@@ -30783,29 +31282,33 @@ var V1376ENG = (function () {
     while (!st.finished && guard++ < 400000) stepDist(st, step);
     refreshMetric(st);
     var sc = st.metric.mae + 0.12 * st.metric.maxe;
-    return { mae: st.metric.mae, maxe: st.metric.maxe, score: sc, dCenter: st.metric.dCenter, dSide: st.metric.dSide, sim: st };
+    return { mae: st.metric.mae, maxe: st.metric.maxe, score: sc, dCenter: st.metric.dCenter, dSide: st.metric.dSide, sim: st, roundLog: st.roundLog };
   }
-  /* 빠른 평가용: 지형(z0,t)만 복사해 조합을 여러 개 돌린다 */
   function runCombo(terrain, base, patch) {
     var cfg = {};
     Object.keys(base).forEach(function (k) { cfg[k] = base[k]; });
-    Object.keys(patch).forEach(function (k) { cfg[k] = patch[k]; });
+    Object.keys(patch || {}).forEach(function (k) { cfg[k] = patch[k]; });
     var r = simulateToEnd(terrain, cfg, 0.5);
-    return { cfg: cfg, mae: r.mae, maxe: r.maxe, score: r.score, dCenter: r.dCenter, dSide: r.dSide };
+    return { cfg: cfg, mae: r.mae, maxe: r.maxe, score: r.score, dCenter: r.dCenter, dSide: r.dSide, roundLog: r.roundLog };
+  }
+  /* 회차 후보 비교용: maxRounds 회차까지 한 번에 돌려 회차별 성적(roundLog)을 남긴다 */
+  function simulateRounds(terrain, cfg, ds) {
+    var r = simulateToEnd(terrain, cfg, ds || 0.6);
+    return { mae: r.mae, maxe: r.maxe, score: r.score, roundLog: r.roundLog, sim: r.sim };
   }
 
-  /* 시작 자세(출발선)를 미리 잡아 둔다 — 재생 전에도 트랙터가 보이도록 */
   function prime(st) { if (st && st.round === 0) startRound(st); return st; }
 
   return {
     prime: prime,
-    laneLayout: laneLayout, buildRound: buildRound, makeSim: makeSim, stepDist: stepDist,
-    compact: compact, refreshMetric: refreshMetric, simulateToEnd: simulateToEnd, runCombo: runCombo,
-    piecePose: piecePose, poseAt: poseAt, clamp: clamp
+    laneLayout: laneLayout, resolveBands: resolveBands, buildRound: buildRound, makeSim: makeSim, stepDist: stepDist,
+    compact: compact, refreshMetric: refreshMetric, metricOf: metricOf, simulateToEnd: simulateToEnd, runCombo: runCombo, simulateRounds: simulateRounds,
+    piecePose: piecePose, poseAt: poseAt, clamp: clamp, turnGeom: turnGeom, dipCenters: dipCenters,
+    equipWidths: equipWidths, exitTailPieces: exitTailPieces, mirrorLegName: mirrorLegName, V1377_ENT: V1377_ENT
   };
 })();
 
-/* ===================== V13.76 ⑨ 트랙터 시뮬레이션 — 화면 · 입체 도면 · 최적 조건 =====================
+/* ===================== V13.77 ⑨ 트랙터 시뮬레이션 — 화면 · 입체 도면 · 평면도 · 구역 칠하기 · 최적 조건 =====================
    · ⑨ 탭을 열면 현재 현장의 규격(L×W) · ④ 목표 곡선(v135Surface) · ⑥ 실측 맨바닥(v1332Samples/GroundAt)을
      읽기 전용으로 읽어 가상 격자를 만든다. 원본 저장값은 건드리지 않는다(v.sim 같은 키도 만들지 않는다).
    · 입체 도면: ⑧처럼 2D Canvas 등각투영(WebGL 아님) — 회전·줌·시점 초기화, 격자 색 = 목표 대비 남은 오차.
@@ -30819,13 +31322,17 @@ var v1376 = {
   cfg: null, terrain: null, sim: null, siteKey: '',
   cam: { yaw: V1376_CAM0.yaw, pitch: V1376_CAM0.pitch, zoom: V1376_CAM0.zoom },
   playing: false, speed: 3, raf: 0, lastTs: 0, frame: 0,
-  best: null, busy: false, secAxis: 'short', runOver: false, notice: '', measured: false
+  best: null, busy: false, secAxis: 'short', runOver: false, notice: '', measured: false,
+  /* V13.77 */
+  brush: 'view', brushR: 3.0, painting: null, inset: 0, diagSig: '', turnKey: '', turn: null,
+  planKey: '', planRound: null, planCombo: null, bestProg: 0, bestTotal: 0, paintDirty: true
 };
 
 function v1376DefaultCfg() {
   /* 기본 폭 겹침 = 장비 폭의 1/3 (뒤 빔 3.0m → 1.0m, 그레이더 2.5m → 0.8m) */
   return { preset: 'current', testKind: 'uneven', equip: 'grader', soil: 1, timing: 'each',
-    pattern: 'out-in', overlap: 0.8, rounds: 3, cutMul: 1, cutDepth: null, width: 2.5, rope: 2.75 };
+    pattern: 'out-in', overlap: 0.8, rounds: 3, cutMul: 1, cutDepth: null, width: 2.5, rope: 2.75,
+    entrance: 'BL', bands: 'auto', patch: true, patchCenters: [] };
 }
 function v1376Eq(key) { return V1376_EQ[key] || V1376_EQ.grader; }
 /* 지금 조건의 1회 깎임(전): 직접 입력(cutDepth) 우선, 없으면 땅 상태·장비 표 기본값 × 강도(%) */
@@ -30906,7 +31413,8 @@ function v1376BuildTerrain(cfg) {
     }
   }
   var terr = { L: L, W: W, res: res, nx: nx, ny: ny, t: t, z0: z0, tAvg: tAvg, tMin: tMin, tMax: tMax,
-    measured: measured, notice: notice, have: have, P: P };
+    measured: measured, notice: notice, have: have, P: P,
+    z0base: new Float32Array(z0), hard: new Uint8Array(n), dip: new Uint8Array(n) };
   return terr;
 }
 
@@ -31049,6 +31557,9 @@ function v1376View3d() {
       ctx.moveTo(M.sx[p00], M.sy[p00]); ctx.lineTo(M.sx[p10], M.sy[p10]);
       ctx.lineTo(M.sx[p11], M.sy[p11]); ctx.lineTo(M.sx[p01], M.sy[p01]);
       ctx.closePath(); ctx.fill();
+      var hci = Math.min(nx - 1, i * stride), hcj = Math.min(ny - 1, j * stride), hk = hcj * nx + hci;
+      if (terr.dip && terr.dip[hk]) { ctx.fillStyle = 'rgba(37,99,235,0.28)'; ctx.fill(); }
+      else if (terr.hard && terr.hard[hk]) { ctx.fillStyle = 'rgba(75,85,99,0.58)'; ctx.fill(); }
     }
   }
 
@@ -31079,18 +31590,43 @@ function v1376View3d() {
     skirt([L, e * terr.res, edgeZ(nxs, e)], [L, e2 * terr.res, edgeZ(nxs, e2)], 1, 0);
   }
 
-  /* 기준점(철근·배수판) — 읽기 전용 표시 */
+  /* 사이드 안전 회전 한계선 — 배수판에서 안쪽 D m (주황 점선) */
+  try {
+    var tgS = v1377TurnGeomCached(v1376.cfg);
+    var LiS = (Number(v1376.inset) || 0) + tgS.D;
+    if (LiS > 0.5 && LiS * 2 < Math.min(L, Wf)) {
+      var lim = [[LiS, LiS], [L - LiS, LiS], [L - LiS, Wf - LiS], [LiS, Wf - LiS]];
+      ctx.save();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (var lq = 0; lq < 4; lq++) {
+        var la = lim[lq], lb = lim[(lq + 1) % 4];
+        var pa = proj(la[0], la[1], groundZ(la[0], la[1]), 0.10), pb = proj(lb[0], lb[1], groundZ(lb[0], lb[1]), 0.10);
+        if (lq === 0) ctx.moveTo(pa[0], pa[1]); else ctx.lineTo(pa[0], pa[1]);
+        ctx.lineTo(pb[0], pb[1]);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      var lpA = proj(LiS, Wf - LiS, groundZ(LiS, Wf - LiS), 0.10);
+      ctx.font = 'bold 10px system-ui,sans-serif'; ctx.fillStyle = v1376Theme().dark ? '#fbbf24' : '#b45309'; ctx.textAlign = 'left';
+      ctx.fillText('안전 회전 한계선 · 배수판 안쪽 ' + tgS.D.toFixed(1) + 'm', Math.min(W - 180, Math.max(2, lpA[0])), Math.min(H - 6, Math.max(12, lpA[1] - 4)));
+      ctx.restore();
+    }
+  } catch (eS) { /* ignore */ }
+
+  /* 기준점(철근) — 위치별 절삭/성토 진단 색: 주황=절삭 필요 · 파랑=성토 필요 · 초록=적정 */
   try {
     var g = geo();
     var rods = (g.rods || []);
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1;
+    var rdiag = null; try { rdiag = v1377RodDiag(); } catch (eR) { rdiag = null; }
+    ctx.strokeStyle = 'rgba(0,0,0,0.65)'; ctx.lineWidth = 1;
     for (var ri = 0; ri < rods.length; ri++) {
       var rp = rods[ri], rx = rp.x * L, ry2 = rp.y * Wf;
       var ci2 = Math.min(nx - 1, Math.floor(rx / terr.res)), cj2 = Math.min(ny - 1, Math.floor(ry2 / terr.res));
       var rzz = z[cj2 * nx + ci2];
       var pp = proj(rx, ry2, rzz, 0.05);
-      ctx.beginPath(); ctx.arc(pp[0], pp[1], 2.2, 0, 6.2832); ctx.fill(); ctx.stroke();
+      var rst = rdiag && rdiag.list[ri] ? rdiag.list[ri].state : 'ok';
+      ctx.fillStyle = rst === 'cut' ? '#f97316' : (rst === 'fill' ? '#2563eb' : '#22c55e');
+      ctx.beginPath(); ctx.arc(pp[0], pp[1], 2.9, 0, 6.2832); ctx.fill(); ctx.stroke();
     }
   } catch (err) { /* ignore */ }
 
@@ -31142,39 +31678,57 @@ function v1376View3d() {
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(shp[0], shp[1], 16 * G.scale / 3.2, 7 * G.scale / 3.2, 0, 0, 6.2832); ctx.fill(); ctx.restore();
     var BODY = '#23a55a', BODY2 = '#2ec66d', DARK = '#1f2937', STL = '#475569';
 
-    /* ---- 장비(뒤 빔 / 그레이더 날) ---- */
+    /* ---- 장비(뒤 빔 / 그레이더 날 / 그레이더+줄 빔 동시) ---- */
+    var equipK = sim.cfg.equip;
+    var hasBeamDraw = equipK === 'beam' || equipK === 'combo';
     var zi = groundZ(im.x, im.y);
-    if (sim.cfg.equip === 'beam') {
-      var wv = sim.cfg.width;
-      var bx = hx.x - im.x, by = hx.y - im.y, bl = Math.hypot(bx, by) || 1;
+    function drawBeam(px, py, bwid, zgu) {
+      var bx = hx.x - px, by = hx.y - py, bl = Math.hypot(bx, by) || 1;
       bx /= bl; by /= bl;                        /* 빔 → 히치 방향(줄 방향) */
       var px2 = -by, py2 = bx;                   /* 빔 길이 방향 */
-      /* 빔 2개 연결: 좌우 반쪽 + 가운데 연결구 */
-      var half = wv / 2, gap = 0.12, hb = (half - gap / 2) / 2, TK = 1.5;
-      box(im.x + px2 * (gap / 2 + hb), im.y + py2 * (gap / 2 + hb), zi, bx, by, px2, py2, 0.14 * TK, hb, 0.02, 0.34 * TK, '#e0a800');
-      box(im.x - px2 * (gap / 2 + hb), im.y - py2 * (gap / 2 + hb), zi, bx, by, px2, py2, 0.14 * TK, hb, 0.02, 0.34 * TK, '#e0a800');
-      box(im.x, im.y, zi, bx, by, px2, py2, 0.18 * TK, gap / 2 + 0.06, 0.04, 0.38 * TK, '#7c5b00', false);
-    } else {
-      var wv2 = sim.cfg.width;
-      var gx2 = tr.hx, gy2 = tr.hy, grx = -gy2, gry2 = gx2;
-      box(im.x, im.y, zi, gx2, gy2, grx, gry2, 0.14, wv2 / 2, 0.02, 0.75, STL);
+      var half = bwid / 2, gap = 0.12, hb = (half - gap / 2) / 2, TK = 1.5;
+      box(px + px2 * (gap / 2 + hb), py + py2 * (gap / 2 + hb), zgu, bx, by, px2, py2, 0.14 * TK, hb, 0.02, 0.34 * TK, '#e0a800');
+      box(px - px2 * (gap / 2 + hb), py - py2 * (gap / 2 + hb), zgu, bx, by, px2, py2, 0.14 * TK, hb, 0.02, 0.34 * TK, '#e0a800');
+      box(px, py, zgu, bx, by, px2, py2, 0.18 * TK, gap / 2 + 0.06, 0.04, 0.38 * TK, '#7c5b00', false);
     }
-    /* ---- 줄(뒤 빔) / 견인바(그레이더) ---- */
+    function drawGrader(gpos, gw, zgu, hxH, hyH) {
+      var grx = -hyH, gry2 = hxH;
+      box(gpos.x, gpos.y, zgu, hxH, hyH, grx, gry2, 0.14, gw / 2, 0.02, 0.75, STL);
+    }
+    if (equipK === 'beam') {
+      drawBeam(im.x, im.y, sim.cfg.width, zi);
+    } else if (equipK === 'combo') {
+      drawGrader(im, sim.cfg.width, zi, tr.hx, tr.hy);
+      var bm = sim.implB || im;
+      var zb = groundZ(bm.x, bm.y);
+      drawBeam(bm.x, bm.y, (V1376_EQ.combo && V1376_EQ.combo.beamWidth) || 3.0, zb);
+    } else {
+      drawGrader(im, sim.cfg.width, zi, tr.hx, tr.hy);
+    }
+    /* ---- 견인바(그레이더)·줄(뒤 빔 / 동시 장착) ---- */
     var hitchTop = proj(hx.x, hx.y, groundZ(hx.x, hx.y), 0.62);
     var implTop = proj(im.x, im.y, zi, 0.30);
-    ctx.strokeStyle = sim.cfg.equip === 'beam' ? '#facc15' : STL;
-    ctx.lineWidth = sim.cfg.equip === 'beam' ? 2.4 : 3.2;
+    ctx.strokeStyle = equipK === 'grader' ? STL : '#facc15';
+    ctx.lineWidth = equipK === 'grader' ? 3.2 : 2.4;
     ctx.beginPath(); ctx.moveTo(hitchTop[0], hitchTop[1]);
-    if (sim.cfg.equip === 'beam') {
-      var midx = (hitchTop[0] + implTop[0]) / 2, midy = (hitchTop[1] + implTop[1]) / 2 + 9;
-      ctx.quadraticCurveTo(midx, midy, implTop[0], implTop[1]);
-    } else ctx.lineTo(implTop[0], implTop[1]);
+    if (equipK === 'grader') ctx.lineTo(implTop[0], implTop[1]);
+    else {
+      var bTop = proj((sim.implB || im).x, (sim.implB || im).y, groundZ((sim.implB || im).x, (sim.implB || im).y), 0.30);
+      var midx = (hitchTop[0] + bTop[0]) / 2, midy = (hitchTop[1] + bTop[1]) / 2 + 9;
+      ctx.quadraticCurveTo(midx, midy, bTop[0], bTop[1]);
+    }
     ctx.stroke();
+    if (equipK === 'combo') {
+      /* 직결 그레이더 견인바(짧고 굵게) — 줄과 구분 */
+      ctx.strokeStyle = STL; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(hitchTop[0], hitchTop[1]); ctx.lineTo(implTop[0], implTop[1]); ctx.stroke();
+    }
     /* 반대쪽 줄도(2줄로 매단 느낌) */
-    if (sim.cfg.equip === 'beam') {
+    if (hasBeamDraw) {
       ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(250,204,21,0.55)';
       var hitchTop2 = proj(hx.x, hx.y, groundZ(hx.x, hx.y), 0.45);
-      var implTop2 = proj(im.x, im.y, zi, 0.16);
+      var bi2 = (sim.implB || im);
+      var implTop2 = proj(bi2.x, bi2.y, groundZ(bi2.x, bi2.y), 0.16);
       ctx.beginPath(); ctx.moveTo(hitchTop2[0], hitchTop2[1]); ctx.lineTo(implTop2[0], implTop2[1]); ctx.stroke();
     }
 
@@ -31306,7 +31860,7 @@ function v1376HudText() {
   if (sim.finished) {
     return '완료 · ' + sim.rounds + '회차 · 경도 ' + soilName + ' · 오차 평균 ' + v1376F(m.mae, 2) + '전 · 최대 ' + v1376F(m.maxe, 1) + '전';
   }
-  return (sim.round || 1) + '회차/' + sim.rounds + ' · 패스 ' + pi.pass + '/' + pi.passes + ' · ' + eq.short + ' ' + v1376F(cfg.width, 1) + 'm · 겹침 ' + v1376F(cfg.overlap, 1) + 'm · 경도 ' + soilName +
+  return (sim.round || 1) + '회차/' + sim.rounds + ' · 패스 ' + pi.pass + '/' + pi.passes + ' · ' + eq.short + ' ' + v1376F(cfg.width, 1) + 'm · 겹침 ' + v1376F(cfg.overlap, 1) + 'm · ' + v1377BandInfo(cfg).txt + ' · 입구 ' + v1377EntName(cfg.entrance) + ' · 경도 ' + soilName +
     ' · 오차 평균 ' + v1376F(m.mae, 2) + '전 · 최대 ' + v1376F(m.maxe, 1) + '전';
 }
 function v1376StatsHTML() {
@@ -31343,6 +31897,8 @@ function v1376DrawAll() {
   v1376View3d();
   v1376DrawSection();
   v1376UpdateHud();
+  try { v1377DrawMap(); } catch (e) { /* ignore */ }
+  try { v1377UpdateDiag(); } catch (e2) { /* ignore */ }
 }
 
 /* ---------------- 재생 루프 ---------------- */
@@ -31406,6 +31962,7 @@ function v1376SetCfg(patch, keepRun) {
   var terrAff = false;
   for (k in patch) if (v1376TerrAffecting(k)) terrAff = true;
   if (terrAff || !v1376.terrain) v1376.terrain = v1376BuildTerrain(cfg);
+  v1377ApplyPatchCfg(cfg);
   v1376NewSim();
   v1376View();
 }
@@ -31413,6 +31970,424 @@ function v1376Render() {
   v1376Pause();
   v1376View();
 }
+
+/* ===================== V13.77 도우미: 회전 계산 · 철근 진단 · 구역 칠하기 · 평면도 ===================== */
+function v1377EntName(k) { for (var i = 0; i < V1377_ENT.length; i++) if (V1377_ENT[i][0] === k) return V1377_ENT[i][1]; return '좌하단'; }
+function v1377TurnGeomCached(cfg) {
+  if (!cfg) cfg = v1376.cfg || v1376DefaultCfg();
+  var key = [cfg.equip, cfg.width, cfg.rope].join('|');
+  if (v1376.turnKey !== key || !v1376.turn) {
+    try { v1376.turn = V1376ENG.turnGeom(cfg.equip, { width: cfg.width, rope: cfg.rope }); } catch (e) { v1376.turn = null; }
+    v1376.turnKey = key;
+  }
+  return v1376.turn;
+}
+function v1377BandInfo(cfg) {
+  var terr = v1376.terrain;
+  if (!terr) return { n: 0, auto: 0, lanes: 0, step: 0, txt: '' };
+  var rb = V1376ENG.resolveBands(terr.W, cfg.width, cfg.overlap, cfg.bands);
+  var isNewPat = cfg.pattern === 'loop' || cfg.pattern === 'corner' || cfg.pattern === 'spiral';
+  return { n: rb.n, auto: rb.auto, lanes: rb.lanes, step: rb.step, isNewPat: isNewPat,
+    txt: isNewPat ? (cfg.pattern === 'loop' ? '루프 겹침(분할 무관)' : (cfg.pattern === 'corner' ? '직각 링(분할 무관)' : '나선(분할 무관)')) : (rb.n + '폭 분할' + (String(cfg.bands) === 'auto' ? '(자동)' : '(수동)')) };
+}
+function v1377PatchCenters(cfg) {
+  try { if (cfg && cfg.patch && v1376.terrain && v1376.terrain.dip) return V1376ENG.dipCenters(v1376.terrain); } catch (e) { /* ignore */ }
+  return [];
+}
+function v1377ApplyPatchCfg(cfg) { cfg.patchCenters = v1377PatchCenters(cfg); return cfg; }
+
+/* 회전 반경 · 빔 추종 스윙 폭 · 사이드 안전 회전 한계선 카드 */
+function v1377TurnHTML() {
+  var cfg = v1376.cfg, tg = v1377TurnGeomCached(cfg);
+  if (!tg) return '';
+  var inset = Number(v1376.inset) || 0;
+  var Li = inset + tg.D;
+  var hasB = tg.hasBeam;
+  var beamTxt = hasB ? (v1376F(tg.beamSwing, 2) + 'm <i>(회전 중심에서 ' + v1376F(tg.beamIn, 2) + '~' + v1376F(tg.beamOut, 2) + 'm)</i>') : '<i>빔 없음 (그레이더 직결)</i>';
+  return '<div class="v1377-turn" id="v1377turninfo">' +
+    '<div class="v1377-th"><b>회전 반경 · 빔 스윙 폭 · 사이드 안전 한계선</b><small>자체 계산</small></div>' +
+    '<div class="v1377-tg">' +
+    '<div><small>트랙터 최소 회전 반경</small><b>' + v1376F(tg.Rmin, 2) + 'm</b> <i>뒷축 중심 · 차체 외곽 ' + v1376F(tg.bodyR, 2) + 'm</i></div>' +
+    '<div><small>장비 포함 최소 작업 회전</small><b>' + v1376F(tg.Rwork, 2) + 'm</b></div>' +
+    '<div><small>빔 추종 스윙 폭(회전 폭)</small><b>' + beamTxt + '</b></div>' +
+    '<div><small>회전 외곽 반경(장비 포함)</small><b>' + v1376F(tg.envMin.rmax, 2) + 'm</b> <i>루프 반경 3m 회전 시 ' + v1376F(tg.env3.rmax, 2) + 'm</i></div>' +
+    '</div>' +
+    '<div class="v1377-safe"><b>사이드 안전 회전 한계선 — 배수판에서 안쪽 ' + v1376F(tg.D, 1) + 'm</b><br>' +
+    '배수판 안쪽 <b>' + v1376F(tg.D, 1) + 'm</b> 지점(배수판 인셋 ' + v1376F(inset, 1) + 'm 반영 → 가장자리에서 ' + v1376F(Li, 1) + 'm)까지 회전 주행 가능 — 이 선 안쪽에서만 회전(U턴·루프)하고, <b>바깥 가장자리 ' + v1376F(tg.D, 1) + 'm 띠는 직선 주행/마감 구간</b>입니다 (회전 외곽 ' + v1376F(tg.envMin.rmax, 2) + 'm + 여유 ' + tg.margin + 'm). 입체 도면·평면도의 주황 점선이 이 한계선입니다.</div>' +
+    '</div>';
+}
+
+/* 철근 위치별 절삭/성토 진단 */
+function v1377RodDiag() {
+  var terr = v1376.terrain, sim = v1376.sim;
+  if (!terr || !sim) return null;
+  var g = null; try { g = geo(); } catch (e) { g = null; }
+  var rods = (g && g.rods) || [];
+  var nx = terr.nx, ny = terr.ny, res = terr.res, L = terr.L, W = terr.W;
+  var out = { list: [], cut: 0, fill: 0, ok: 0, cut0: 0, fill0: 0, ok0: 0, total: rods.length, thr: 0.5 };
+  function at(arr, x, y) {
+    var ci = Math.min(nx - 1, Math.max(0, Math.floor(x / res))), cj = Math.min(ny - 1, Math.max(0, Math.floor(y / res)));
+    return arr[cj * nx + ci];
+  }
+  for (var i = 0; i < rods.length; i++) {
+    var p = rods[i], wx = p.x * L, wy = p.y * W;
+    var t = at(terr.t, wx, wy), e0 = at(sim.z0, wx, wy) - t, e1 = at(sim.z, wx, wy) - t;
+    var st = e1 > 0.5 ? 'cut' : (e1 < -0.5 ? 'fill' : 'ok');
+    var st0 = e0 > 0.5 ? 'cut' : (e0 < -0.5 ? 'fill' : 'ok');
+    if (st === 'cut') out.cut++; else if (st === 'fill') out.fill++; else out.ok++;
+    if (st0 === 'cut') out.cut0++; else if (st0 === 'fill') out.fill0++; else out.ok0++;
+    var no = ''; try { no = (rec && rec[p.id] && rec[p.id].no) || ''; } catch (e2) { no = ''; }
+    out.list.push({ id: p.id, label: no ? ('No.' + no) : (p.name || ('철근 ' + (i + 1))), col: p.col, row: p.row, x: wx, y: wy, before: e0, after: e1, state: st, state0: st0 });
+  }
+  return out;
+}
+function v1377RodHTML() {
+  var d = v1377RodDiag(); if (!d) return '';
+  var html = '<div class="v1377-rodhead"><b>철근 위치별 절삭/성토 진단</b><small>목표 대비 높이 차(전) · 적정 ±0.5전 이내</small></div>';
+  html += '<div class="v1377-rodsum">지금: 총 절삭 <b class="cut">' + d.cut + '곳</b> · 성토 <b class="fill">' + d.fill + '곳</b> · 적정 <b class="ok">' + d.ok + '곳</b> <span>(전체 ' + d.total + '곳)</span><br><small>처음: 절삭 ' + d.cut0 + '곳 · 성토 ' + d.fill0 + '곳 · 적정 ' + d.ok0 + '곳</small></div>';
+  if (!d.list.length) html += '<div class="v1376-note">① 규격·철근 개수를 넣으면 철근 위치별로 계산합니다.</div>';
+  else {
+    html += '<div class="scroll v1377-rodscroll"><table class="v1377-rodtab"><thead><tr><th>철근</th><th>위치</th><th>전</th><th>후</th><th>상태</th></tr></thead><tbody>';
+    d.list.forEach(function (r) {
+      var stTxt = r.state === 'cut' ? ('절삭 필요 −' + v1376F(Math.abs(r.after), 1) + '전') : (r.state === 'fill' ? ('성토 필요 +' + v1376F(Math.abs(r.after), 1) + '전') : '적정');
+      var cl = r.state === 'cut' ? 'cut' : (r.state === 'fill' ? 'fill' : 'ok');
+      html += '<tr><td>' + esc(r.label) + '</td><td>' + r.col + '열 ' + r.row + '행</td><td>' + (r.before > 0 ? '+' : '') + v1376F(r.before, 1) + '</td><td>' + (r.after > 0 ? '+' : '') + v1376F(r.after, 1) + '</td><td><span class="v1377-rs ' + cl + '">' + stTxt + '</span></td></tr>';
+    });
+    html += '</tbody></table></div>';
+  }
+  return html;
+}
+function v1377UpdateDiag() {
+  var host = document.getElementById('v1377roddiag'); if (!host) return;
+  var d = v1377RodDiag(); if (!d) return;
+  var sig = d.cut + '/' + d.fill + '/' + d.ok + '/' + d.list.map(function (r) { return r.state + Math.round(r.after * 10); }).join(',');
+  if (sig === v1376.diagSig) return;
+  v1376.diagSig = sig;
+  host.innerHTML = v1377RodHTML();
+  var pi = document.getElementById('v1377paintinfo');
+  if (pi) pi.textContent = v1377PaintCounts();
+}
+
+/* ---------- 구역 칠하기(마킹): 🪨 딱딱한 곳 · 🕳️ 깊은 패임 · 🧹 지우기 ---------- */
+var V1377_BRUSHES = [['view', '보기/회전'], ['hard', '🪨 딱딱한 곳'], ['dip', '🕳️ 깊은 패임'], ['erase', '🧹 지우기']];
+function v1377PaintCounts() {
+  var terr = v1376.terrain; if (!terr || !terr.hard) return '';
+  var h = 0, d = 0, i;
+  for (i = 0; i < terr.hard.length; i++) { if (terr.hard[i]) h++; if (terr.dip[i]) d++; }
+  return '칠한 구역: 딱딱한 곳 ' + h + '칸 · 깊은 패임 ' + d + '칸' + (d ? ' (보충 패스 ' + (v1376.cfg && v1376.cfg.patch ? '켜짐' : '꺼짐') + ')' : '');
+}
+function v1377PaintAt(wx, wy, brush) {
+  var terr = v1376.terrain; if (!terr || !terr.hard || !terr.dip) return 0;
+  var L = terr.L, Wf = terr.W, res = terr.res, nx = terr.nx, ny = terr.ny;
+  if (wx < -1 || wy < -1 || wx > L + 1 || wy > Wf + 1) return 0;
+  var R = v1376.brushR || 3.0, n = 0;
+  var i0 = Math.max(0, Math.floor((wx - R) / res)), i1 = Math.min(nx - 1, Math.floor((wx + R) / res)), j0 = Math.max(0, Math.floor((wy - R) / res)), j1 = Math.min(ny - 1, Math.floor((wy + R) / res));
+  for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+    var cx = (i + 0.5) * res, cy = (j + 0.5) * res;
+    if (Math.hypot(cx - wx, cy - wy) > R) continue;
+    var k = j * nx + i;
+    if (brush === 'hard') { if (!terr.hard[k]) n++; terr.hard[k] = 1; terr.dip[k] = 0; terr.z0[k] = terr.z0base[k]; }
+    else if (brush === 'dip') { terr.dip[k] = 1; terr.hard[k] = 0; terr.z0[k] = terr.z0base[k] - 4.0; n++; }
+    else if (brush === 'erase') { if (terr.hard[k] || terr.dip[k]) n++; terr.hard[k] = 0; terr.dip[k] = 0; terr.z0[k] = terr.z0base[k]; }
+  }
+  return n;
+}
+function v1377PaintClear() {
+  var terr = v1376.terrain; if (!terr || !terr.hard) return;
+  terr.hard.fill(0); terr.dip.fill(0);
+  if (terr.z0base) terr.z0.set(terr.z0base);
+}
+function v1377AfterPaint() {
+  v1376Pause();
+  v1377ApplyPatchCfg(v1376.cfg);
+  v1376NewSim();
+  v1376DrawAll();
+  var pi = document.getElementById('v1377paintinfo');
+  if (pi) pi.textContent = v1377PaintCounts();
+}
+
+/* 위에서 본 미니 평면도(구역 칠하기·현재 경로) */
+function v1377MapGeom() {
+  var cv = document.getElementById('v1377map'); if (!cv) return null;
+  var terr = v1376.terrain; if (!terr) return null;
+  var rect = cv.getBoundingClientRect();
+  var W = Math.max(240, Math.round(rect.width || 340)), H = 240;
+  cv.style.height = H + 'px';
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  var pad = 7;
+  var sc = Math.min((W - pad * 2) / terr.L, (H - pad * 2) / terr.W);
+  var ox = (W - terr.L * sc) / 2, oy = (H - terr.W * sc) / 2;
+  return { cv: cv, ctx: cv.getContext('2d'), W: W, H: H, dpr: dpr, sc: sc, ox: ox, oy: oy,
+    X: function (x) { return ox + x * sc; }, Y: function (y) { return oy + (terr.W - y) * sc; },
+    wx: function (px) { return (px - ox) / sc; }, wy: function (py) { return terr.W - (py - oy) / sc; } };
+}
+function v1377ErrCol(e) {
+  if (e > 0.5) return e > 3 ? '#dc2626' : (e > 1.5 ? '#f97316' : '#fbbf24');
+  if (e < -0.5) return e < -3 ? '#1d4ed8' : (e < -1.5 ? '#3b82f6' : '#60a5fa');
+  return '#22c55e';
+}
+function v1377Arrow(ctx, x, y, ux, uy, col, size) {
+  var sz = size || 7;
+  ctx.save(); ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(x + ux * sz, y + uy * sz);
+  ctx.lineTo(x - ux * sz * 0.75 - uy * sz * 0.6, y - uy * sz * 0.75 + ux * sz * 0.6);
+  ctx.lineTo(x - ux * sz * 0.75 + uy * sz * 0.6, y - uy * sz * 0.75 - ux * sz * 0.6);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function v1377StrokePiece(ctx, p, GX, GY) {
+  ctx.beginPath();
+  if (p.kind === 'line') { ctx.moveTo(GX(p.ax), GY(p.ay)); ctx.lineTo(GX(p.bx), GY(p.by)); }
+  else {
+    var n = Math.max(4, Math.ceil(Math.abs(p.b1 - p.b0) / 0.35));
+    for (var q = 0; q <= n; q++) { var a = p.b0 + (p.b1 - p.b0) * q / n; var px = GX(p.cx + p.r * Math.cos(a)), py = GY(p.cy + p.r * Math.sin(a)); if (q === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  }
+  ctx.stroke();
+}
+function v1377DrawMap() {
+  var G = v1377MapGeom(); if (!G) return;
+  var terr = v1376.terrain, sim = v1376.sim, ctx = G.ctx, W = G.W, H = G.H;
+  if (!terr || !sim) return;
+  var dark = v1376Theme().dark;
+  ctx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = dark ? '#0d1a14' : '#f4faf6'; ctx.fillRect(0, 0, W, H);
+  var nx = terr.nx, ny = terr.ny;
+  var stx = Math.max(1, Math.round(nx / 64)), sty = Math.max(1, Math.round(ny / 64));
+  var pxw = terr.L * G.sc / Math.ceil(nx / stx) + 0.6, pxh = terr.W * G.sc / Math.ceil(ny / sty) + 0.6;
+  for (var j = 0; j < ny; j += sty) for (var i = 0; i < nx; i += stx) {
+    var k = j * nx + i;
+    var e = sim.z[k] - terr.t[k];
+    ctx.fillStyle = v1377ErrCol(e);
+    var x = G.X(i * terr.res), y = G.Y((j + sty) * terr.res);
+    ctx.fillRect(x, y, pxw, pxh);
+    if (terr.dip[k]) { ctx.fillStyle = 'rgba(29,78,216,0.62)'; ctx.fillRect(x, y, pxw, pxh); }
+    else if (terr.hard[k]) { ctx.fillStyle = 'rgba(75,85,99,0.72)'; ctx.fillRect(x, y, pxw, pxh); }
+  }
+  /* 안전 한계선·밴드 경계 */
+  var tg = v1377TurnGeomCached(v1376.cfg);
+  var Li = (Number(v1376.inset) || 0) + (tg ? tg.D : 0);
+  if (tg && Li > 0.3 && Li * 2 < Math.min(terr.L, terr.W)) {
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+    ctx.strokeRect(G.X(Li), G.Y(terr.W - Li), (terr.L - 2 * Li) * G.sc, (terr.W - 2 * Li) * G.sc);
+    ctx.setLineDash([]);
+  }
+  /* 현재 경로 */
+  if (sim.pieces) {
+    for (var wpass = 0; wpass < 2; wpass++) {
+      for (var pi = 0; pi < sim.pieces.length; pi++) {
+        var p = sim.pieces[pi]; if (!!p.work !== (wpass === 1)) continue;
+        if (wpass === 0) { ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 0.8; ctx.setLineDash([2, 3]); }
+        else { ctx.strokeStyle = p.patch ? '#dc2626' : '#fde047'; ctx.lineWidth = 1.4; ctx.setLineDash([]); }
+        v1377StrokePiece(ctx, p, G.X, G.Y);
+      }
+    }
+    ctx.setLineDash([]);
+  }
+  /* 철근 */
+  try {
+    var g = geo(); var rdiag = v1377RodDiag();
+    var rods = g.rods || [];
+    for (var ri = 0; ri < rods.length; ri++) {
+      var rp = rods[ri];
+      var rst = rdiag && rdiag.list[ri] ? rdiag.list[ri].state : 'ok';
+      ctx.fillStyle = rst === 'cut' ? '#f97316' : (rst === 'fill' ? '#2563eb' : '#16a34a');
+      ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(G.X(rp.x * terr.L), G.Y(rp.y * terr.W), 2.4, 0, 6.2832); ctx.fill(); ctx.stroke();
+    }
+  } catch (e) { /* ignore */ }
+  /* 트랙터·장비 */
+  var tr = sim.tractor, im = sim.impl;
+  if (tr) {
+    if (im) { ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(G.X(im.x), G.Y(im.y), 3.2, 0, 6.2832); ctx.fill(); }
+    if (sim.implB) { ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(G.X(sim.implB.x), G.Y(sim.implB.y), 3.2, 0, 6.2832); ctx.fill(); }
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(G.X(tr.x), G.Y(tr.y), 4.4, 0, 6.2832); ctx.fill(); ctx.stroke();
+  }
+  /* 입구 표시 */
+  var ent = v1376.cfg.entrance || 'BL', right = ent === 'BR' || ent === 'TR', top = ent === 'TL' || ent === 'TR';
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath(); ctx.arc(G.X(right ? terr.L : 0), G.Y(top ? terr.W : 0), 4, 0, 6.2832); ctx.fill();
+  ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = right ? 'right' : 'left';
+  ctx.fillText('입구 ' + v1377EntName(ent), G.X(right ? terr.L : 0) + (right ? -6 : 6), G.Y(top ? terr.W : 0) + (top ? -6 : 12));
+  ctx.textAlign = 'left'; ctx.fillStyle = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'; ctx.font = '9px system-ui,sans-serif';
+  ctx.fillText('초록=목표 근처 · 주황/빨강=높음(깎음) · 파랑=낮음(채움) · 회색=딱딱한 곳 · 노랑선=현재 경로', 6, H - 4);
+}
+function v1377Unproject(lx, ly) {
+  var terr = v1376.terrain, G = v1376.G; if (!terr || !G) return null;
+  var rx = (lx - G.ox) / G.scale, py = (G.oy - ly) / G.scale;
+  var z = terr.tAvg, x = terr.L / 2, y = terr.W / 2;
+  for (var it = 0; it < 4; it++) {
+    var ry = py / G.sP + z * V1376_ZS * G.cP / G.sP;
+    var X = rx * G.cY + ry * G.sY, Y = -rx * G.sY + ry * G.cY;
+    x = G.cx + X; y = G.cy + Y;
+    var ci = Math.min(terr.nx - 1, Math.max(0, Math.floor(x / terr.res))), cj = Math.min(terr.ny - 1, Math.max(0, Math.floor(y / terr.res)));
+    z = v1376.sim ? v1376.sim.z[cj * terr.nx + ci] : terr.tAvg;
+  }
+  return { x: x, y: y };
+}
+
+/* ---------- 최적 조건 결과 평면도(위에서 본 2D 도면) ---------- */
+function v1377PlanRound(c) {
+  var terr = v1376.terrain; if (!terr || !c) return null;
+  try {
+    var eq = v1376Eq(c.equip);
+    var w = c.width || eq.width;
+    var key = [c.equip, c.pattern, c.overlap, c.timing, c.roundsBest, c.bands, c.entrance, w, c.rope, terr.L, terr.W, v1376.inset, terr.nx, terr.ny].join('|');
+    if (v1376.planKey === key && v1376.planRound) return v1376.planRound;
+    var r = V1376ENG.buildRound({ L: terr.L, W: terr.W, width: w, overlap: c.overlap, pattern: c.pattern, entrance: c.entrance || v1376.cfg.entrance || 'BL', equip: c.equip, rope: c.rope, bands: c.bands || 'auto', inset: Number(v1376.inset) || 0, patch: false, patchCenters: [] });
+    v1376.planKey = key; v1376.planRound = r;
+    return r;
+  } catch (e) { return null; }
+}
+function v1377DrawPlan() {
+  var cv = document.getElementById('v1377plan'); if (!cv) return;
+  var terr = v1376.terrain; if (!terr) return;
+  var res = v1376.best;
+  var c = v1376.planCombo || (res && res.rec) || null;
+  if (!c) return;
+  var r = v1377PlanRound(c); if (!r) return;
+  var rect = cv.getBoundingClientRect();
+  var W = Math.max(260, Math.round(rect.width || 340));
+  var H = Math.round(Math.min(360, Math.max(230, (W - 40) * (terr.W / terr.L) + 52)));
+  cv.style.height = H + 'px';
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  var ctx = cv.getContext('2d'); if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var dark = v1376Theme().dark;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = dark ? '#0d1a14' : '#f4faf6'; ctx.fillRect(0, 0, W, H);
+  var padL = 24, padR = 8, padT = 16, padB = 24;
+  var sc = Math.min((W - padL - padR) / terr.L, (H - padT - padB) / terr.W);
+  var ox = padL + ((W - padL - padR) - terr.L * sc) / 2, oy = padT + ((H - padT - padB) - terr.W * sc) / 2;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy + (terr.W - y) * sc; }
+  var NB = r.bands || 0;
+  ctx.fillStyle = dark ? '#12251c' : '#eef5f0'; ctx.fillRect(X(0), Y(terr.W), terr.L * sc, terr.W * sc);
+  if (NB > 1) {
+    for (var b = 0; b < NB; b++) {
+      var y0 = terr.W * b / NB, y1 = terr.W * (b + 1) / NB;
+      ctx.fillStyle = b % 2 ? (dark ? 'rgba(255,255,255,0.06)' : 'rgba(25,104,77,0.08)') : (dark ? 'rgba(255,255,255,0.02)' : 'rgba(25,104,77,0.02)');
+      ctx.fillRect(X(0), Y(y1), terr.L * sc, (y1 - y0) * sc);
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(y0)); ctx.lineTo(X(terr.L), Y(y0)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = dark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'; ctx.font = '8.5px system-ui,sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('밴드 ' + (b + 1) + '/' + NB, X(0) + 3, Y((y0 + y1) / 2) + 3);
+    }
+  }
+  /* 사이드 안전 회전 한계선 */
+  var Li = r.Li || 0;
+  if (Li > 0.3 && Li * 2 < Math.min(terr.L, terr.W)) {
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+    ctx.strokeRect(X(Li), Y(terr.W - Li), (terr.L - 2 * Li) * sc, (terr.W - 2 * Li) * sc);
+    ctx.setLineDash([]);
+    ctx.fillStyle = dark ? '#fbbf24' : '#b45309'; ctx.font = 'bold 8.5px system-ui,sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('안전 회전 한계선 · 배수판 안쪽 ' + v1376F(r.D, 1) + 'm', X(Li) + 2, Y(terr.W - Li) - 3);
+  }
+  /* 경로: 비작업(회색 점선) → 작업(파랑) → 보충 패스(빨강) */
+  var pieces = r.pieces;
+  ctx.lineCap = 'round';
+  for (var pass = 0; pass < 2; pass++) {
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i]; if (!!p.work !== (pass === 1)) continue;
+      if (pass === 0) { ctx.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.22)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); }
+      else { ctx.strokeStyle = p.patch ? '#dc2626' : '#0284c7'; ctx.lineWidth = 2.2; ctx.setLineDash([]); }
+      v1377StrokePiece(ctx, p, X, Y);
+    }
+  }
+  ctx.setLineDash([]);
+  /* 사이드 안전 회전 한계선을 경로 위에 다시(가시성) */
+  if (Li > 0.3 && Li * 2 < Math.min(terr.L, terr.W)) {
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.setLineDash([7, 4]);
+    ctx.strokeRect(X(Li), Y(terr.W - Li), (terr.L - 2 * Li) * sc, (terr.W - 2 * Li) * sc);
+    ctx.setLineDash([]);
+  }
+  /* 번호(①~) · 진행 화살표 */
+  var numDone = {}, arrowDone = {}, shown = 0, arrows = 0;
+  var maxLeg = 0; for (var lx = 0; lx < pieces.length; lx++) if (pieces[lx].work && (pieces[lx].leg || 0) > maxLeg) maxLeg = pieces[lx].leg;
+  var arrowStep = Math.max(1, Math.ceil(maxLeg / 8));
+  var numLimit = maxLeg > 16 ? 12 : 16;
+  for (var li = 0; li < pieces.length; li++) {
+    var pw = pieces[li]; if (!pw.work) continue;
+    var lg = pw.leg || 0;
+    if (lg && !numDone[lg]) {
+      numDone[lg] = 1;
+      if (shown < numLimit) {
+        shown++;
+        var sp = V1376ENG.piecePose(pw, 0);
+        var bx = X(sp.x), by = Y(sp.y);
+        ctx.beginPath(); ctx.arc(bx, by, 8.5, 0, 6.2832); ctx.fillStyle = '#1d4ed8'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(lg), bx, by + 0.5); ctx.textBaseline = 'alphabetic';
+      }
+    }
+    if (lg && !arrowDone[lg] && pw.len > 1.4 && (lg === 1 || lg % arrowStep === 0) && arrows < 10) {
+      arrowDone[lg] = 1; arrows++;
+      var mp = V1376ENG.piecePose(pw, 0.5);
+      v1377Arrow(ctx, X(mp.x), Y(mp.y), mp.hx, -mp.hy, dark ? '#e2e8f0' : '#0f172a', 7);
+    }
+  }
+  /* 회전 위치(루프·라운딩·U턴 반경) — 겹치지 않게 6곳까지 */
+  var turnDone = {}, turnShown = 0;
+  for (li = 0; li < pieces.length && turnShown < 6; li++) {
+    var pt = pieces[li]; if (!pt.work || !pt.turn) continue;
+    var tl = pt.leg || 0; if (turnDone[tl]) continue;
+    turnDone[tl] = 1;
+    var keyC = Math.round(pt.cx / 4) + ',' + Math.round(pt.cy / 4) + ',' + Math.round(pt.r);
+    if (turnDone[keyC]) continue; turnDone[keyC] = 1; turnShown++;
+    ctx.beginPath(); ctx.arc(X(pt.cx), Y(pt.cy), Math.max(2, pt.r * sc), 0, 6.2832);
+    ctx.strokeStyle = 'rgba(217,119,6,0.95)'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = dark ? '#fbbf24' : '#b45309'; ctx.font = 'bold 8.5px system-ui,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText((pt.patch ? '보충 R' : '회전 R') + v1376F(pt.r, 1) + 'm', X(pt.cx), Math.max(9, Y(pt.cy) - pt.r * sc - 2));
+  }
+  /* 입구·탈출 방향 */
+  var ent = c.entrance || v1376.cfg.entrance || 'BL';
+  var right = ent === 'BR' || ent === 'TR', top = ent === 'TL' || ent === 'TR';
+  var cx0 = right ? terr.L : 0, cy0 = top ? terr.W : 0, ox2 = right ? 1 : -1, oy2 = top ? 1 : -1;
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath(); ctx.arc(X(cx0), Y(cy0), 4.5, 0, 6.2832); ctx.fill();
+  v1377Arrow(ctx, X(cx0 + ox2 * 2.6), Y(cy0 + oy2 * 2.6), ox2 * 0.707, -oy2 * 0.707, '#16a34a', 8.5);
+  ctx.fillStyle = dark ? '#4ade80' : '#15803d'; ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = right ? 'right' : 'left';
+  ctx.fillText('입구 ' + v1377EntName(ent) + ' · ⑤ 탈출', X(cx0) + (right ? -7 : 7), Y(cy0) + (top ? 15 : -8));
+  var fp = V1376ENG.piecePose(pieces[0], 0);
+  ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a'; ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('출발', X(fp.x), Math.max(10, Y(fp.y) - 11));
+  /* 아래 요약(폭·횟수) */
+  var eqc = v1376Eq(c.equip);
+  var stepM = Math.max(0.4, (c.width || eqc.width) - c.overlap);
+  ctx.fillStyle = dark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.68)'; ctx.font = '9.5px system-ui,sans-serif'; ctx.textAlign = 'left';
+  var rds = c.roundsBest || c.rounds || v1376.cfg.rounds;
+  ctx.fillText((NB ? NB + '폭 분할' : (c.pattern === 'loop' ? '루프' : '직각 링')) + ' · 간격 ' + v1376F(stepM, 1) + 'm · 겹침 ' + v1376F(c.overlap, 1) + 'm · ' + rds + '회전 · ' + (c.timing === 'each' ? '매 회 다짐' : '마지막 다짐'), 6, H - 6);
+}
+function v1377PlanExplain(c) {
+  var terr = v1376.terrain; if (!terr || !c) return '';
+  var r = v1377PlanRound(c); if (!r) return '';
+  var eq = v1376Eq(c.equip);
+  var ent = c.entrance || v1376.cfg.entrance || 'BL';
+  var legs = r.legs || [];
+  var dirTxt = legs.map(function (l) { return '<b>' + l.no + '.</b> ' + esc(l.name); }).join(' → ');
+  if (legs.length > 8) dirTxt = '<b>' + legs[0].no + '.</b> ' + esc(legs[0].name) + ' → … → <b>' + legs[legs.length - 2].no + '. ' + esc(legs[legs.length - 2].name) + ' → <b>' + legs[legs.length - 1].no + '.</b> ' + esc(legs[legs.length - 1].name);
+  var w = c.width || eq.width;
+  var tg = V1376ENG.turnGeom(c.equip, { width: w, rope: c.rope });
+  var NB = r.bands || 0;
+  var stepM = Math.max(0.4, w - c.overlap);
+  var ovPct = Math.round(c.overlap / w * 100);
+  var rounds = c.roundsBest || c.rounds || v1376.cfg.rounds;
+  var compTxt = c.timing === 'each' ? ('매 회 다짐 → 총 ' + rounds + '회(회차마다 경도 1단계 상승)') : ('마지막에 한 번만 다짐(총 1회, ' + rounds + '회차 주행 후)');
+  var rb = V1376ENG.resolveBands(terr.W, w, c.overlap, c.bands === undefined ? 'auto' : c.bands);
+  var patNm = ((V1376_PAT.filter(function (p) { return p[0] === c.pattern; })[0] || ['', c.pattern])[1]).split(' (')[0];
+  var bandTxt = NB ? ('<b>' + NB + '폭 분할</b>' + ((c.bands === undefined || c.bands === 'auto') ? (' (자동: 차선 ' + rb.lanes + '개 ÷ 12)') : ' (수동)')) : (patNm + ' (분할 폭 무관)');
+  var html = '<ol class="v1377-ord">';
+  html += '<li><b>방향</b> — 출발(입구 ' + v1377EntName(ent) + ') → ' + dirTxt + '</li>';
+  html += '<li><b>회전 위치</b> — 트랙터 최소 회전 반경 ' + v1376F(tg.Rmin, 2) + 'm(차체 외곽 ' + v1376F(tg.bodyR, 2) + 'm) · 장비 포함 작업 회전 ' + v1376F(tg.Rwork, 2) + 'm' + (tg.hasBeam ? (' · 빔 스윙 폭 ' + v1376F(tg.beamSwing, 2) + 'm') : '') + ' · 회전 외곽 ' + v1376F(tg.env3.rmax, 2) + 'm. 사이드 회전 안전 한계선은 배수판에서 안쪽 <b>' + v1376F(tg.D, 1) + 'm</b>(바깥 가장자리 ' + v1376F(tg.D, 1) + 'm 띠는 직선·마감 구간) — 평면도의 주황 점선 안쪽(주황 점선 원)에서 회전합니다</li>';
+  html += '<li><b>폭·횟수</b> — ' + bandTxt + ' · 간격 ' + v1376F(stepM, 1) + 'm · 겹침 ' + v1376F(c.overlap, 1) + 'm(폭의 ' + ovPct + '%) · <b>' + rounds + '회전</b> · 다짐: ' + compTxt + '</li>';
+  html += '</ol>';
+  return html;
+}
+
 
 /* ---------------- 최적 조건 자동 찾기 ---------------- */
 function v1376StrategyOf(c) {
@@ -31422,60 +32397,106 @@ function v1376StrategyOf(c) {
 var V1376_STRAT = {
   sides: { name: '사이드만 깎아서 올리기', sub: '바깥 → 중간(모으기) · 센터 쪽으로 흙을 민다' },
   center: { name: '중간(센터)을 깎아 낮추기', sub: '중간 → 바깥(퍼뜨리기) · 센터 흙을 양옆으로 민다' },
-  beam: { name: '안 깎고 빔으로만 돌리기', sub: '가벼운 뒤 빔으로 겉면 평탄화만' }
+  beam: { name: '안 깎고 빔으로만 돌리기', sub: '가벼운 뒤 빔으로 겉면 평탄화만' },
+  combo: { name: '그레이더+줄 빔 동시 장착', sub: '직결 날이 먼저 절토 → 줄 매단 뒤 빔이 회전 안쪽을 돌며 2차 마감' }
 };
 function v1376FindBest() {
   if (v1376.busy) return;
-  v1376.busy = true;
+  v1376.busy = true; v1376.bestProg = 0;
   var out = document.getElementById('v1376bestout');
   var btn = document.getElementById('v1376bestbtn');
   if (btn) btn.disabled = true;
-  if (out) out.innerHTML = '<div class="v1376-busy">⚡ 조합을 고속 시뮬레이션으로 비교하는 중…</div>';
-  setTimeout(function () {
+  if (out) out.innerHTML = '<div class="v1376-busy" id="v1376bestbusy">⚡ 조합을 고속 시뮬레이션으로 비교하는 중…</div>';
+  var cfg = v1376.cfg, terr = v1376.terrain;
+  if (!terr) { v1376.busy = false; if (btn) btn.disabled = false; return; }
+  var nowFn = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var t0 = nowFn();
+  /* 회전 횟수 후보: 초기 오차(평균)로 1~6회 중 후보 3개를 고른다 — 3회 고정 아님 */
+  var mae0 = 2;
+  try { mae0 = V1376ENG.metricOf(V1376ENG.makeSim({ L: terr.L, W: terr.W, soil: cfg.soil, rounds: 1, cutMul: 1, cutDepth: null, equip: 'grader', timing: 'each', pattern: 'out-in', overlap: 0.8, width: 2.5, rope: 0, bands: 'auto', entrance: cfg.entrance || 'BL', inset: Number(v1376.inset) || 0 }, terr), false).mae; } catch (e0) { mae0 = 2; }
+  var baseR = Math.max(1, Math.min(6, Math.round(mae0 / 0.9)));
+  var roundsCand = [];
+  [baseR - 1, baseR, baseR + 1].forEach(function (k) { k = Math.max(1, Math.min(6, k)); if (roundsCand.indexOf(k) < 0) roundsCand.push(k); });
+  roundsCand.sort(function (a, b) { return a - b; });
+  var maxRounds = roundsCand[roundsCand.length - 1];
+  /* 겹침 후보(장비 폭의 약 1/3 · 1/2) — 1/3 기준 */
+  var overlapsOf = { beam: [1.0, 1.3], grader: [0.8, 1.2], combo: [0.8, 1.2] };
+  var patterns = ['out-in', 'in-out', 'reverse', 'spiral', 'loop', 'corner'];
+  var equips = ['beam', 'grader', 'combo'];
+  var timings = ['each', 'last'];
+  var dipCs = v1377PatchCenters(cfg);
+  var usePatch = !!(cfg.patch && dipCs.length);
+  var base = { L: terr.L, W: terr.W, soil: cfg.soil, cutMul: cfg.cutMul, cutDepth: cfg.cutDepth, entrance: cfg.entrance || 'BL', inset: Number(v1376.inset) || 0, stepMax: 0.7, patch: usePatch, patchCenters: usePatch ? dipCs : [] };
+  var jobs = [];
+  equips.forEach(function (equip) {
+    var eq = v1376Eq(equip);
+    overlapsOf[equip].forEach(function (overlap) {
+      patterns.forEach(function (pattern) {
+        timings.forEach(function (timing) { jobs.push({ equip: equip, pattern: pattern, overlap: overlap, timing: timing, width: eq.width, rope: eq.rope, bands: 'auto' }); });
+      });
+    });
+  });
+  var results = [], idx = 0;
+  function evalJob(j) {
+    var patch = { equip: j.equip, pattern: j.pattern, overlap: j.overlap, timing: j.timing, width: j.width, rope: j.rope, bands: j.bands, rounds: maxRounds };
+    var r = V1376ENG.simulateRounds(terr, Object.assign({}, base, patch), 0.7);
+    var log = r.roundLog || {};
+    var bestK = null;
+    roundsCand.forEach(function (k) {
+      var m = log[k]; if (!m) return;
+      var sc = m.mae + 0.12 * m.maxe;
+      if (bestK === null || sc < bestK.score) bestK = { rounds: k, mae: m.mae, maxe: m.maxe, score: sc };
+    });
+    if (bestK) results.push({ equip: j.equip, pattern: j.pattern, overlap: j.overlap, timing: j.timing, width: j.width, rope: j.rope, bands: 'auto', roundsBest: bestK.rounds, mae: bestK.mae, maxe: bestK.maxe, score: bestK.score, soil: cfg.soil, entrance: cfg.entrance || 'BL' });
+  }
+  function finish() {
+    /* 분할 폭 수 비교: 상위 4개(분할이 의미 있는 패턴)는 밴드 수 후보(auto−1, auto, auto+1)도 함께 비교 */
+    results.sort(function (a, b) { return a.score - b.score; });
+    results.slice(0, 4).forEach(function (c) {
+      if (c.pattern === 'loop' || c.pattern === 'corner' || c.pattern === 'spiral') return;
+      var rb = V1376ENG.resolveBands(terr.W, c.width, c.overlap, 'auto');
+      var cands = [];
+      [rb.auto - 1, rb.auto + 1].forEach(function (n) { n = Math.max(3, Math.min(8, n)); if (n !== rb.auto && cands.indexOf(n) < 0 && n <= rb.lanes) cands.push(n); });
+      cands.forEach(function (n) {
+        var patch = { equip: c.equip, pattern: c.pattern, overlap: c.overlap, timing: c.timing, width: c.width, rope: c.rope, bands: n, rounds: c.roundsBest };
+        var r = V1376ENG.runCombo(terr, base, Object.assign({}, patch));
+        results.push({ equip: c.equip, pattern: c.pattern, overlap: c.overlap, timing: c.timing, width: c.width, rope: c.rope, bands: n, roundsBest: c.roundsBest, mae: r.mae, maxe: r.maxe, score: r.score, soil: cfg.soil, entrance: cfg.entrance || 'BL' });
+      });
+    });
+    results.sort(function (a, b) { return a.score - b.score; });
+    function bestOf(fn) { for (var i = 0; i < results.length; i++) if (fn(results[i])) return results[i]; return null; }
+    var res = {
+      combos: jobs.length, roundCands: roundsCand, rounds: roundsCand[Math.min(roundsCand.length - 1, Math.floor(roundsCand.length / 2))],
+      ms: Math.round(nowFn() - t0), top: results.slice(0, 8), rec: results[0],
+      strat: {
+        sides: bestOf(function (c) { return c.pattern !== 'in-out' && c.equip !== 'beam'; }),
+        center: bestOf(function (c) { return c.pattern === 'in-out'; }),
+        beam: bestOf(function (c) { return c.equip === 'beam'; }),
+        combo: bestOf(function (c) { return c.equip === 'combo'; })
+      },
+      diag: v1376Diag(terr), patch: usePatch, patchN: dipCs.length
+    };
+    v1376.best = res; v1376.planCombo = res.rec;
+    v1376.busy = false; v1376.bestTotal = jobs.length; v1376.bestProg = 100;
+    if (btn) btn.disabled = false;
+    v1376RenderBestOut();
+  }
+  function step() {
     try {
-      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      var cfg = v1376.cfg, terr = v1376.terrain;
-      /* 겹침 범위 = 장비 폭의 약 20%~50% (뒤 빔 0.6~1.3m · 그레이더 0.5~1.2m) — 1/3 겹침(빔 1.0 · 그레이더 0.8)이 기준 */
-      var overlapsOf = { beam: [0.6, 0.9, 1.0, 1.3], grader: [0.5, 0.7, 0.8, 1.2] };
-      var patterns = ['out-in', 'in-out', 'reverse', 'spiral'];
-      var equips = ['beam', 'grader'];
-      var timings = ['each', 'last'];
-      var base = { L: terr.L, W: terr.W, soil: cfg.soil, rounds: cfg.rounds, cutMul: cfg.cutMul, cutDepth: cfg.cutDepth };
-      var list = [];
-      for (var ei = 0; ei < equips.length; ei++) for (var pi = 0; pi < patterns.length; pi++)
-        for (var oi = 0; oi < overlapsOf[equips[ei]].length; oi++) for (var ti = 0; ti < timings.length; ti++) {
-          var equip = equips[ei], pattern = patterns[pi], overlap = overlapsOf[equip][oi], timing = timings[ti];
-          var eq = v1376Eq(equip);
-          var patch = { equip: equip, pattern: pattern, overlap: overlap, timing: timing, width: eq.width, rope: eq.rope };
-          var r = V1376ENG.runCombo(terr, base, patch);
-          list.push({ equip: equip, pattern: pattern, overlap: overlap, timing: timing, width: eq.width, rope: eq.rope, soil: cfg.soil,
-            mae: r.mae, maxe: r.maxe, score: r.score });
-        }
-      list.sort(function (a, b) { return a.score - b.score; });
-      function bestOf(fn) { for (var i = 0; i < list.length; i++) if (fn(list[i])) return list[i]; return null; }
-      var res = {
-        combos: list.length,
-        ms: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0),
-        rounds: cfg.rounds,
-        top: list.slice(0, 6),
-        rec: list[0],
-        strat: {
-          sides: bestOf(function (c) { return c.pattern !== 'in-out'; }),
-          center: bestOf(function (c) { return c.pattern === 'in-out'; }),
-          beam: bestOf(function (c) { return c.equip === 'beam'; })
-        },
-        diag: v1376Diag(terr)
-      };
-      v1376.best = res;
-      v1376.busy = false;
-      if (btn) btn.disabled = false;
-      v1376RenderBestOut();
+      var t1 = nowFn();
+      while (idx < jobs.length && (nowFn() - t1) < 26) evalJob(jobs[idx++]);
+      var pct = Math.round(idx / jobs.length * 100);
+      v1376.bestProg = pct;
+      var busyEl = document.getElementById('v1376bestbusy');
+      if (busyEl) busyEl.innerHTML = '⚡ 조합을 고속 시뮬레이션으로 비교하는 중… <b>' + pct + '%</b> (' + idx + '/' + jobs.length + ')<span class="v1377-prog"><i style="width:' + pct + '%"></i></span>';
+      if (idx < jobs.length) { setTimeout(step, 0); return; }
+      finish();
     } catch (err) {
-      v1376.busy = false;
-      if (btn) btn.disabled = false;
+      v1376.busy = false; if (btn) btn.disabled = false;
       if (out) out.innerHTML = '<div class="v1376-busy">계산 중 문제가 생겼습니다: ' + esc(String(err && err.message || err)) + '</div>';
     }
-  }, 30);
+  }
+  setTimeout(step, 30);
 }
 function v1376Diag(terr) {
   var m = null;
@@ -31506,19 +32527,27 @@ function v1376ComboLabel(c) {
   var eq = v1376Eq(c.equip);
   var pat = '';
   V1376_PAT.forEach(function (p) { if (p[0] === c.pattern) pat = p[1]; });
+  pat = pat.replace(' (', ' · ').replace('(', '').replace(')', '');
   var tm = c.timing === 'each' ? '매번 다짐' : '마지막 다짐';
-  return eq.short + ' ' + v1376F(c.width, 1) + 'm · ' + pat + ' · 겹침 ' + v1376F(c.overlap, 1) + 'm · ' + tm;
+  var noBand = c.pattern === 'loop' || c.pattern === 'corner' || c.pattern === 'spiral';
+  var nb = noBand ? '' : ((c.bands === undefined || c.bands === 'auto') ? (' · ' + V1376ENG.resolveBands(v1376.terrain ? v1376.terrain.W : 75, c.width || eq.width, c.overlap, 'auto').auto + '폭') : (' · ' + c.bands + '폭'));
+  return eq.short + ' ' + v1376F(c.width, 1) + 'm · ' + pat + ' · 겹침 ' + v1376F(c.overlap, 1) + 'm' + nb + ' · ' + (c.roundsBest || c.rounds) + '회 · ' + tm;
 }
-function v1376ComboKey(c) { return [c.equip, c.pattern, c.overlap, c.timing].join('|'); }
+function v1376ComboKey(c) {
+  return [c.equip, c.pattern, c.overlap, c.timing, (c.roundsBest !== undefined ? c.roundsBest : c.rounds), (c.bands !== undefined ? c.bands : 'auto')].join('|');
+}
 function v1376RenderBestOut() {
   var host = document.getElementById('v1376bestout');
   if (!host) return;
   var res = v1376.best;
   if (!res) { host.innerHTML = ''; return; }
   var curKey = v1376ComboKey(v1376.cfg);
-  var html = '<div class="v1376-diag"><b>진단</b> ' + esc(res.diag.text) + '</div>';
+  var rec = res.rec;
+  var recBandTxt = (rec.pattern === 'loop' || rec.pattern === 'corner') ? '' : (' · <b>' + (rec.bands === 'auto' || rec.bands === undefined ? V1376ENG.resolveBands(v1376.terrain.W, rec.width, rec.overlap, 'auto').auto : rec.bands) + '폭 분할</b>');
+  var html = '<div class="v1377-bestsum">🏆 이 운동장 최적: <b>' + esc(v1376Eq(rec.equip).short) + '</b> · <b>' + esc((V1376_PAT.filter(function (p) { return p[0] === rec.pattern; })[0] || ['', rec.pattern])[1].split(' (')[0]) + '</b>' + recBandTxt + ' · <b>' + (rec.roundsBest || rec.rounds) + '회 주행</b> · 평균 ' + v1376F(rec.mae, 2) + '전 / 최대 ' + v1376F(rec.maxe, 1) + '전' + (res.patch ? ' · <b>🕳️ 보충 패스 포함</b>' : '') + '</div>';
+  html += '<div class="v1376-diag"><b>진단</b> ' + esc(res.diag.text) + '</div>';
   html += '<div class="v1376-strat">';
-  ['sides', 'center', 'beam'].forEach(function (k) {
+  ['sides', 'center', 'beam', 'combo'].forEach(function (k) {
     var c = res.strat[k]; if (!c) return;
     var S = V1376_STRAT[k];
     var isRec = v1376ComboKey(res.rec) === v1376ComboKey(c);
@@ -31531,29 +32560,38 @@ function v1376RenderBestOut() {
       '</button>';
   });
   html += '</div>';
-  html += '<div class="v1376-besthead">상위 조합 <small>' + res.combos + '개 조합 · ' + res.rounds + '회차 기준 · ' + res.ms + 'ms · 점수 = 평균 오차 + 최대 오차×0.12</small></div>';
+  html += '<div class="v1376-besthead">상위 조합 <small>' + res.combos + '개 조합 × 회차 후보 ' + (res.roundCands || []).join('·') + '회 비교 · ' + (res.top.length ? '' : '') + res.ms + 'ms · 점수 = 평균 오차 + 최대 오차×0.12</small></div>';
   html += '<div class="scroll"><table class="v1376-besttab"><thead><tr><th>#</th><th>조합</th><th>평균 · 최대</th></tr></thead><tbody>';
   res.top.forEach(function (c, i) {
     html += '<tr data-v1376="apply-combo" data-key="' + esc(v1376ComboKey(c)) + '" class="' + (i === 0 ? 'rec' : '') + (curKey === v1376ComboKey(c) ? ' on' : '') + '"><td>' + (i + 1) + '</td><td>' + esc(v1376ComboLabel(c)) + '</td><td class="v1376-nowrap">' + v1376F(c.mae, 2) + ' · ' + v1376F(c.maxe, 1) + '전</td></tr>';
   });
   html += '</tbody></table></div>';
-  html += '<div class="v1376-note">추천을 누르면 그 조건이 시뮬레이터에 바로 세팅됩니다. ⑥ 실측이 없으면 이 결과는 테스트 지형 기준입니다.</div>';
+  /* 위에서 본 평면도 + 순서 설명 (방향 → 회전 위치 → 폭·횟수) */
+  html += '<div class="v1377-planhead"><b>위에서 본 평면도 — 추천 조건 경로</b><small id="v1377plancombo">' + esc(v1376ComboLabel(v1376.planCombo || res.rec)) + '</small></div>';
+  html += '<canvas id="v1377plan" class="v1377-plan" aria-label="추천 조건 주행 경로 평면도 — 방향·회전 위치·폭·횟수"></canvas>';
+  html += '<div id="v1377planext">' + v1377PlanExplain(v1376.planCombo || res.rec) + '</div>';
+  html += '<div class="v1376-note">추천을 누르면 그 조건이 시뮬레이터에 바로 세팅되고 위 평면도도 그 조합으로 바뀝니다. ⑥ 실측이 없으면 이 결과는 테스트 지형 기준입니다.</div>';
   host.innerHTML = html;
+  try { v1377DrawPlan(); } catch (e) { /* ignore */ }
 }
 function v1376ApplyCombo(key) {
   var res = v1376.best; if (!res) return false;
-  var all = res.top.slice(); ['sides', 'center', 'beam'].forEach(function (k) { if (res.strat[k]) all.push(res.strat[k]); });
+  var all = res.top.slice(); ['sides', 'center', 'beam', 'combo'].forEach(function (k) { if (res.strat[k]) all.push(res.strat[k]); });
   var c = null;
   for (var i = 0; i < all.length; i++) if (v1376ComboKey(all[i]) === key) { c = all[i]; break; }
   if (!c) return false;
   var eq = v1376Eq(c.equip);
   v1376.cfg.equip = c.equip; v1376.cfg.pattern = c.pattern; v1376.cfg.overlap = c.overlap; v1376.cfg.timing = c.timing;
   v1376.cfg.width = eq.width; v1376.cfg.rope = eq.rope;
-  v1376.terrain = v1376BuildTerrain(v1376.cfg);
+  if (c.roundsBest !== undefined) v1376.cfg.rounds = Math.max(1, Math.min(6, Number(c.roundsBest) || 1));
+  if (c.bands !== undefined) v1376.cfg.bands = c.bands;
+  if (c.entrance) v1376.cfg.entrance = c.entrance;
+  v1376.planCombo = c; v1376.planKey = '';
+  v1377ApplyPatchCfg(v1376.cfg);
   v1376NewSim();
   v1376.playing = false;
   v1376View();
-  try { toast('추천 조건을 세팅했습니다 — [▶ 재생]을 누르면 주행을 눈으로 확인합니다.'); } catch (e) {}
+  try { toast('추천 조건을 세팅했습니다 — [▶ 재생]을 누르면 주행을 눈으로 확인합니다.'); } catch (e) { /* ignore */ }
   return true;
 }
 
@@ -31568,7 +32606,8 @@ function v1376H() {
     }).join('') + '</div>';
   }
   var presets = V1376_PRESET.map(function (p) { return [p[0], p[1]]; });
-  var equips = [['beam', '뒤 빔<div class="v1376-b-2">줄 매단 · 3.0m · 약 50kg</div>'], ['grader', '그레이더 날<div class="v1376-b-2">직결 · 2.5m · 100kg 이상</div>']];
+  var equips = [['beam', '뒤 빔<div class="v1376-b-2">줄 매단 · 3.0m · 약 50kg</div>'], ['grader', '그레이더 날<div class="v1376-b-2">직결 · 2.5m · 100kg 이상</div>'], ['combo', '그레이더+줄 빔<div class="v1376-b-2">동시 장착 · 직결 2.5m + 줄 빔 3.0m</div>']];
+  var bandInfo = v1377BandInfo(cfg);
   var soils = V1376_SOIL.map(function (s, i) { return [i, s.short + '<div class="v1376-b-2">' + esc(s.desc) + '</div>']; });
   var pats = V1376_PAT.map(function (p) { return [p[0], p[1].replace(' (', '<div class="v1376-b-2">') + (p[1].indexOf(' (') >= 0 ? '</div>' : '')]; });
   var timings = V1376_TIMING.map(function (p) { return [p[0], p[1]]; });
@@ -31580,8 +32619,15 @@ function v1376H() {
     <div class="v1376-cvwrap">
       <canvas id="v1376canvas" class="v1376-canvas" aria-label="운동장 입체 도면 위 트랙터·장비 주행 시뮬레이션 — 끌어서 회전"></canvas>
       <div class="v1376-hud" id="v1376hud"></div>
-      <div class="v1376-legend"><span><i style="background:#2ea043"></i>목표 근처</span><span><i style="background:#f98416"></i>높음(깎을 곳)</span><span><i style="background:#2f6eeb"></i>낮음(채울 곳)</span><span><i style="background:#facc15"></i>줄</span></div>
+      <div class="v1376-legend"><span><i style="background:#2ea043"></i>목표 근처</span><span><i style="background:#f98416"></i>높음(깎을 곳)</span><span><i style="background:#2f6eeb"></i>낮음(채울 곳)</span><span><i style="background:#facc15"></i>줄</span><span><i style="background:#f59e0b"></i>안전 한계선</span></div>
     </div>
+    <div class="v1377-brushrow">
+      <div class="v1376-lab">구역 칠하기 <small>(브러시를 고르고 입체 도면 또는 아래 평면도를 터치/드래그)</small></div>
+      ${seg('brush', V1377_BRUSHES, v1376.brush, 'v1376-seg4')}
+      <div class="v1377-paintrow"><span id="v1377paintinfo">${esc(v1377PaintCounts())}</span><button type="button" data-v1376="paintclear">🧽 칠한 구역 전체 지우기</button></div>
+    </div>
+    <div class="v1377-maplab"><b>위에서 본 평면</b> <small>— 칠할 구역을 터치/드래그 (초록 목표 · 주황/빨강 높음 · 파랑 낮음 · 회색 딱딱한 곳 · 노랑선 현재 경로)</small></div>
+    <canvas id="v1377map" class="v1377-map" aria-label="위에서 본 평면 — 구역 칠하기"></canvas>
     <div class="v1376-vrow">
       <button type="button" data-v1376="rot-l" aria-label="왼쪽으로 회전">⟲ 회전</button>
       <button type="button" data-v1376="rot-r" aria-label="오른쪽으로 회전">⟳ 회전</button>
@@ -31615,21 +32661,29 @@ function v1376H() {
     <div class="v1376-note" id="v1376presetnote">${esc(terr ? (terr.notice || v1376PresetNote(cfg.preset)) : '')}</div>
 
     <div class="v1376-lab">장비 <small>(사용자 실제 스펙)</small></div>
-    ${seg('equip', equips, cfg.equip, 'v1376-seg2')}
+    ${seg('equip', equips, cfg.equip, 'v1376-seg3')}
     <div class="v1376-note">${esc(eq.note)}</div>
 
     <div class="v1376-lab">땅 상태 <small>(1회 지나갈 때 깎임 — <span id="v1376soilnow">지금 ${v1376F(v1376CutNow(cfg, undefined, eq), 2)}전</span> = 깎임 깊이 ${v1376F(v1376CutBase(cfg, undefined, eq), 2)}전 × 강도 ${Math.round((Number(cfg.cutMul) || 1) * 100)}%)</small></div>
     ${seg('soil', soils, cfg.soil, 'v1376-seg4')}
 
-    <div class="v1376-lab">주행 패턴 · 3폭 분할(좌 사이드 · 우 사이드 · 중간)</div>
+    <div class="v1376-lab">입구 위치 <small>(모든 패턴의 마지막 ⑤가 선택한 입구로 빠져나가며 종료)</small></div>
+    ${seg('entrance', V1377_ENT.map(function (x) { return [x[0], x[1]]; }), cfg.entrance, 'v1376-seg4')}
+
+    <div class="v1376-lab">주행 패턴 <small>(기존 4종 + 손그림 루프 겹침 · 외곽 직각)</small></div>
     ${seg('pattern', pats, cfg.pattern, 'v1376-seg2')}
+    <div class="v1376-lab">분할 폭 수 <small>(자동 = 현장 폭·장비 폭·겹침으로 계산 → 지금 ${esc(bandInfo.txt)} · 수동 3~8폭 · 루프·직각 패턴은 분할 무관)</small></div>
+    ${seg('bands', [['auto', '자동 (' + bandInfo.auto + '폭)'], [3, '3폭'], [4, '4폭'], [5, '5폭'], [6, '6폭'], [7, '7폭'], [8, '8폭']], cfg.bands, 'v1376-seg4')}
     <label class="v1376-range"><span>폭 겹침 <b id="v1376ovv">${v1376F(cfg.overlap, 1)}m</b> <small>(기본 = 폭의 1/3 · 간격 ${v1376F(Math.max(0.4, cfg.width - cfg.overlap), 1)}m · 1회차 ${v1376PassInfoFor(terr, cfg).passes}패스)</small></span>
       <input type="range" id="v1376ov" min="0" max="${Math.max(0.6, cfg.width * 0.6).toFixed(1)}" step="0.1" value="${v1376F(cfg.overlap, 1)}"></label>
-    <label class="v1376-range"><span>반복 회수 <small>(한 회차 = 3폭 전체 1바퀴)</small></span>
+    <label class="v1376-range"><span>반복 회수 <small>(한 회차 = 전체 1바퀴)</small></span>
       <select id="v1376rounds">${roundsOpts}</select></label>
 
     <div class="v1376-lab">다짐 시점</div>
     ${seg('timing', timings, cfg.timing, 'v1376-seg2')}
+
+    <div class="v1376-lab">🕳️ 깊은 패임 보충 패스 <small>(패임을 칠하면 주변에서 크게 돌아 끌어와 채움 · 권장)</small></div>
+    ${seg('patch', [['on', '보충 패스 켜기'], ['off', '끄기']], cfg.patch ? 'on' : 'off', 'v1376-seg2')}
 
     <div class="v1376-lab">장비 폭 · 깎임 깊이 · 강도 · 줄 길이 조절</div>
     <div class="v1376-fine v1376-open" id="v1376fine">
@@ -31639,16 +32693,25 @@ function v1376H() {
         <div class="v1376-numrow"><input type="range" id="v1376cutDepth" min="0.2" max="6" step="0.1" value="${v1376F(v1376CutBase(cfg, undefined, eq), 1)}"><input type="number" inputmode="decimal" step="0.1" id="v1376cutDepthN" min="0.1" max="8" value="${v1376F(v1376CutBase(cfg, undefined, eq), 2)}" aria-label="깎임 깊이 전"><i>전</i></div></label>
       <label class="v1376-range"><span>강도 조절 <b id="v1376cmv">${Math.round((Number(cfg.cutMul) || 1) * 100)}%</b> <small>깎임 깊이에 곱함 → 지금 1회 ${v1376F(v1376CutNow(cfg, undefined, eq), 2)}전</small></span>
         <div class="v1376-numrow"><input type="range" id="v1376cutMul" min="50" max="150" step="5" value="${Math.round((Number(cfg.cutMul) || 1) * 100)}"><input type="number" inputmode="numeric" step="5" id="v1376cutMulN" min="20" max="300" value="${Math.round((Number(cfg.cutMul) || 1) * 100)}" aria-label="강도 퍼센트"><i>%</i></div></label>
-      <label class="v1376-range"${cfg.equip === 'beam' ? '' : ' hidden'} id="v1376ropeRow"><span>줄 길이 (뒤 빔) <b id="v1376rv">${v1376F(cfg.rope, 2)}m</b> <small>2.5~3.0m · 턴할 때 줄에 매달려 안쪽 궤적</small></span>
+      <label class="v1376-range"${(cfg.equip === 'beam' || cfg.equip === 'combo') ? '' : ' hidden'} id="v1376ropeRow"><span>줄 길이 (뒤 빔) <b id="v1376rv">${v1376F(cfg.rope, 2)}m</b> <small>2.5~3.0m · 턴할 때 줄에 매달려 안쪽 궤적</small></span>
         <div class="v1376-numrow"><input type="range" id="v1376rope" min="${eq.rmin}" max="${eq.rmax}" step="0.05" value="${v1376F(cfg.rope, 2)}"><input type="number" inputmode="decimal" step="0.05" id="v1376ropeN" min="${eq.rmin}" max="${eq.rmax}" value="${v1376F(cfg.rope, 2)}" aria-label="줄 길이 m"><i>m</i></div></label>
     </div>
   </div>
 
+  <div class="panel v1377-tpanel">
+    ${v1377TurnHTML()}
+  </div>
+
+  <div class="panel v1377-rodpanel">
+    <div id="v1377roddiag"></div>
+  </div>
+
   <div class="panel v1376-best">
     <button type="button" class="primary full" data-v1376="best" id="v1376bestbtn">⚡ 최적 조건 자동 찾기</button>
-    <small class="v1376-bestsub">방향(4) × 겹침(4, 장비 폭의 20~50% — 1/3 기준) × 장비(2) × 다짐 시점(2) = 64개 조합을 고속 시뮬레이션으로 비교합니다 (${cfg.rounds}회차 기준).</small>
+    <small class="v1376-bestsub">패턴(6: 기존 4 + 루프 겹침·외곽 직각) × 장비(3: 뒤 빔·그레이더·그레이더+빔) × 겹침(2) × 다짐 시점(2) = 72개 조합을 회차 후보(초기 오차로 고른 1~6회 중 3개)로 비동기 비교하고, 상위 조합은 분할 폭(자동 ±1폭)까지 비교합니다 — 진행률 표시, UI 멈춤 없음.</small>
     <div id="v1376bestout"></div>
-  </div>`;
+  </div>
+  <div class="panel v1377-plannote"><div class="row"><b>결과 평면도</b><small>최적 조건을 찾으면 위 결과 카드 아래에 위에서 본 평면도(방향 → 회전 위치 → 폭·횟수)가 그려집니다.</small></div></div>`;
 }
 function v1376PresetNote(p) {
   if (p === 'flat') return '목표 곡선의 평균 높이에 평평한 바닥입니다.';
@@ -31658,7 +32721,7 @@ function v1376PresetNote(p) {
 }
 function v1376PassInfoFor(terr, cfg) {
   try {
-    var r = V1376ENG.buildRound({ L: terr.L, W: terr.W, width: cfg.width, overlap: cfg.overlap, pattern: cfg.pattern });
+    var r = V1376ENG.buildRound({ L: terr.L, W: terr.W, width: cfg.width, overlap: cfg.overlap, pattern: cfg.pattern, entrance: cfg.entrance || 'BL', equip: cfg.equip, rope: cfg.rope, bands: cfg.bands === undefined ? 'auto' : cfg.bands, inset: Number(v1376.inset) || 0 });
     var p = 0; r.pieces.forEach(function (x) { if (x.kind === 'line' && x.work) p++; });
     return { passes: p };
   } catch (e) { return { passes: 0 }; }
@@ -31684,13 +32747,19 @@ function v1376SyncFine(fromId) {
 }
 function v1376View() {
   if (!v1376.cfg) v1376.cfg = v1376DefaultCfg();
+  if (!v1376.cfg.entrance) v1376.cfg.entrance = 'BL';
+  if (v1376.cfg.bands === undefined) v1376.cfg.bands = 'auto';
+  if (v1376.cfg.patch === undefined) v1376.cfg.patch = true;
+  try { v1376.inset = Number(geo().inset) || 0; } catch (e) { v1376.inset = 0; }
   var key = v1376SiteKey();
   if (!v1376.terrain || v1376.siteKey !== key) {
     v1376.siteKey = key;
     v1376.terrain = v1376BuildTerrain(v1376.cfg);
     v1376NewSim();
-    v1376.best = null;
+    v1376.best = null; v1376.planCombo = null; v1376.planKey = ''; v1376.planRound = null;
   }
+  v1377ApplyPatchCfg(v1376.cfg);
+  v1376.diagSig = '';
   main.innerHTML = '<h2>⑨ 트랙터 시뮬레이션</h2>' + v1376H();
   v1376Bind();
   v1376RenderBestOut();
@@ -31727,6 +32796,18 @@ function v1376Bind() {
     if (act === 'soil') { v1376Pause(); v1376SetCfg({ soil: Number(arg) }, false); return; }
     if (act === 'pattern') { v1376Pause(); v1376SetCfg({ pattern: arg }, false); return; }
     if (act === 'timing') { v1376Pause(); v1376SetCfg({ timing: arg }, false); return; }
+    if (act === 'entrance') { v1376Pause(); v1376SetCfg({ entrance: arg }, false); return; }
+    if (act === 'bands') { v1376Pause(); v1376SetCfg({ bands: arg === 'auto' ? 'auto' : Number(arg) }, false); return; }
+    if (act === 'patch') { v1376Pause(); v1376SetCfg({ patch: arg === 'on' }, false); return; }
+    if (act === 'brush') {
+      v1376.brush = arg;
+      var bgrp = b.closest ? b.closest('#v1376brush') : null;
+      if (bgrp) bgrp.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-arg') === arg); });
+      var pin = document.getElementById('v1377paintinfo');
+      if (pin) pin.textContent = v1377PaintCounts();
+      return;
+    }
+    if (act === 'paintclear') { v1377PaintClear(); v1377AfterPaint(); return; }
     if (act === 'cutdef') { v1376Pause(); v1376.cfg.cutDepth = null; v1376NewSim(); v1376SyncFine(''); v1376UpdateHud(); v1376DrawAll(); return; }
     if (act === 'secaxis') { v1376.secAxis = arg; main.querySelectorAll('#v1376secaxis button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-arg') === arg); }); v1376DrawSection(); return; }
   });
@@ -31768,13 +32849,45 @@ function v1376Bind() {
   });
   /* 캔버스 회전·줌 */
   var ptr = new Map(), lastPinch = 0;
+  function v1377PaintPoint(t, ev) {
+    if (t.id === 'v1377map') {
+      var G = v1377MapGeom(); if (!G) return null;
+      var r2 = t.getBoundingClientRect();
+      return { x: G.wx(ev.clientX - r2.left), y: G.wy(ev.clientY - r2.top) };
+    }
+    if (t.id === 'v1376canvas') {
+      var r3 = t.getBoundingClientRect();
+      return v1377Unproject(ev.clientX - r3.left, ev.clientY - r3.top);
+    }
+    return null;
+  }
   main.addEventListener('pointerdown', function (e) {
-    var cv = e.target && e.target.id === 'v1376canvas' ? e.target : null;
+    var cv = e.target && (e.target.id === 'v1376canvas' || e.target.id === 'v1377map') ? e.target : null;
     if (!cv) return;
+    if (v1376.brush !== 'view') {
+      if (cv.id === 'v1376canvas' && !v1376.G) return;
+      var pw = v1377PaintPoint(cv, e);
+      if (pw) {
+        v1376.painting = { id: e.pointerId };
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+        v1377PaintAt(pw.x, pw.y, v1376.brush);
+        v1377AfterPaint();
+      }
+      return;
+    }
+    if (cv.id !== 'v1376canvas') return;
     ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   });
   main.addEventListener('pointermove', function (e) {
+    if (v1376.painting && v1376.painting.id === e.pointerId) {
+      var tcv = e.target && (e.target.id === 'v1376canvas' || e.target.id === 'v1377map') ? e.target : null;
+      if (tcv) {
+        var pw2 = v1377PaintPoint(tcv, e);
+        if (pw2) { v1377PaintAt(pw2.x, pw2.y, v1376.brush); v1377AfterPaint(); }
+      }
+      return;
+    }
     if (!ptr.has(e.pointerId)) return;
     var prev = ptr.get(e.pointerId);
     var cur = { x: e.clientX, y: e.clientY };
@@ -31790,7 +32903,10 @@ function v1376Bind() {
       lastPinch = d;
     }
   });
-  function up(e) { ptr.delete(e.pointerId); if (ptr.size < 2) lastPinch = 0; }
+  function up(e) {
+    if (v1376.painting && v1376.painting.id === e.pointerId) { v1376.painting = null; v1377AfterPaint(); }
+    ptr.delete(e.pointerId); if (ptr.size < 2) lastPinch = 0;
+  }
   main.addEventListener('pointerup', up); main.addEventListener('pointercancel', up);
   main.addEventListener('wheel', function (e) {
     if (tab !== 'sim' || e.target.id !== 'v1376canvas') return;
@@ -31811,7 +32927,7 @@ function v1376Bind() {
     s.textContent = `
 .v1376-cvwrap{position:relative;margin:6px 0 4px;border-radius:10px;overflow:hidden;border:1px solid var(--border,#33413a)}
 .v1376-canvas{display:block;width:100%;height:260px;touch-action:none;cursor:grab}
-.v1376-hud{position:absolute;left:6px;right:6px;top:6px;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,0.55);color:#f2fff8;font-size:10.5px;line-height:1.35;pointer-events:none;word-break:keep-all}
+.v1376-hud{position:absolute;left:6px;right:6px;top:6px;padding:4px 7px;border-radius:7px;background:rgba(8,20,14,0.97);color:#f2fff8;font-size:10.5px;line-height:1.45;pointer-events:none;word-break:keep-all}
 .v1376-legend{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:4px 7px;background:rgba(0,0,0,0.42);color:#eef7f1;font-size:9.5px;pointer-events:none}
 .v1376-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:-1px}
 .v1376-vrow{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
@@ -31884,7 +33000,47 @@ html[data-design] .v1376-play #v1376play{background:var(--fm-accent-fill,#19684d
 html[data-design] .v1376-speed button.on{background:var(--fm-accent-fill,#19684d);color:var(--fm-accent-ink,#fff)}
 html[data-design] .v1376-scard.rec{border-color:var(--fm-accent,#19684d);box-shadow:0 0 0 1px var(--fm-accent,#19684d) inset}
 html[data-design] .v1376-scard .v1376-st i{background:var(--fm-accent-fill,#19684d);color:var(--fm-accent-ink,#fff)}
-@media(min-width:620px){.v1376-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.v1376-strat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:620px){.v1376-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.v1376-strat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v1376-seg.v1376-seg3 button{flex:1 1 calc(33.3% - 5px);font-size:11px}
+.v1377-brushrow{margin-top:6px;border-top:1px dashed var(--border,#c9d3ce);padding-top:4px}
+.v1377-paintrow{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--muted,#5d6b65);margin:2px 0 4px;flex-wrap:wrap}
+.v1377-paintrow button{min-height:30px;padding:0 8px;font-size:11px;font-weight:700;border-radius:8px}
+.v1377-maplab{font-size:11px;margin:6px 0 2px}
+.v1377-maplab small{font-weight:500}
+.v1377-map{display:block;width:100%;height:240px;border-radius:9px;border:1px solid var(--border,#33413a);margin:4px 0 6px;touch-action:none;cursor:crosshair}
+.v1377-plan{display:block;width:100%;height:260px;border-radius:9px;border:1px solid var(--border,#33413a);margin:4px 0 6px}
+.v1377-planhead{margin:10px 0 2px;font-size:12px;display:flex;flex-direction:column;gap:1px}
+.v1377-planhead small{font-weight:500}
+.v1377-ord{margin:4px 0 6px;padding-left:18px;font-size:11px;line-height:1.55;word-break:keep-all}
+.v1377-ord li{margin:3px 0}
+.v1377-bestsum{font-size:12px;line-height:1.5;background:var(--soft,#edf2ef);border-radius:8px;padding:7px 8px;margin:4px 0 6px;word-break:keep-all}
+.v1377-bestsum b{color:var(--green,#19684d)}
+.v1377-prog{display:block;height:7px;background:var(--soft,#e2e8e4);border-radius:99px;overflow:hidden;margin-top:5px}
+.v1377-prog i{display:block;height:100%;background:var(--green,#19684d);border-radius:99px;transition:width .12s linear}
+.v1377-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
+.v1377-tg>div{background:var(--soft,#edf2ef);border-radius:8px;padding:5px 7px;min-width:0}
+.v1377-tg small{display:block;font-size:9.5px;color:var(--muted,#5d6b65)}
+.v1377-tg b{font-size:12.5px}
+.v1377-tg i{font-style:normal;font-size:10px;color:var(--muted,#5d6b65);display:block}
+.v1377-th{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12.5px}
+.v1377-th small{font-weight:500;color:var(--muted,#5d6b65)}
+.v1377-safe{font-size:11px;line-height:1.55;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:6px 8px;word-break:keep-all}
+.v1377-rodhead{display:flex;flex-direction:column;font-size:12.5px}
+.v1377-rodhead small{font-weight:500;color:var(--muted,#5d6b65)}
+.v1377-rodsum{font-size:12px;margin:4px 0 5px;line-height:1.5}
+.v1377-rodsum .cut{color:#c2410c}
+.v1377-rodsum .fill{color:#1d4ed8}
+.v1377-rodsum .ok{color:#15803d}
+.v1377-rodscroll{max-height:260px;overflow:auto;border:1px solid var(--border,#c9d3ce);border-radius:8px}
+.v1377-rodtab{width:100%;font-size:10.5px;border-collapse:collapse}
+.v1377-rodtab th,.v1377-rodtab td{padding:4px 4px;border-bottom:1px solid var(--border,#c9d3ce);text-align:left;white-space:nowrap}
+.v1377-rodtab th{position:sticky;top:0;background:var(--paper,#fff)}
+.v1377-rs{font-weight:750;font-size:10px;border-radius:99px;padding:1px 6px;display:inline-block}
+.v1377-rs.cut{background:#ffedd5;color:#9a3412}
+.v1377-rs.fill{background:#dbeafe;color:#1e40af}
+.v1377-rs.ok{background:#dcfce7;color:#166534}
+.v1377-plannote{margin:9px 0}
+@media(min-width:620px){.v1377-tg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 `;
     document.head.appendChild(s);
   } catch (e) { /* ignore */ }
@@ -31893,7 +33049,9 @@ html[data-design] .v1376-scard .v1376-st i{background:var(--fm-accent-fill,#1968
 /* ---------------- 검증용 API ---------------- */
 window.__FM1376 = {
   version: V1376_VER,
-  spec: { eq: V1376_EQ, soil: V1376_SOIL, pat: V1376_PAT, preset: V1376_PRESET, timing: V1376_TIMING },
+  spec: { eq: V1376_EQ, soil: V1376_SOIL, pat: V1376_PAT, preset: V1376_PRESET, timing: V1376_TIMING, ent: V1377_ENT, tractor: V1377_TRACTOR, paint: V1377_PAINT, brushes: V1377_BRUSHES },
+  eng: V1376ENG,
+  terrainObj: function () { return v1376.terrain; },
   state: function () {
     var s = v1376.sim, c = v1376.cfg, t = v1376.terrain;
     return {
@@ -31907,11 +33065,46 @@ window.__FM1376 = {
       cam: { yaw: v1376.cam.yaw, pitch: v1376.cam.pitch, zoom: v1376.cam.zoom },
       tractor: s && s.tractor ? { x: s.tractor.x, y: s.tractor.y } : null,
       impl: s && s.impl ? { x: s.impl.x, y: s.impl.y } : null,
-      trailN: s ? s.trail.length : 0, best: v1376.best ? { combos: v1376.best.combos, ms: v1376.best.ms, rec: v1376.best.rec, strat: v1376.best.strat, diag: v1376.best.diag } : null,
+      trailN: s ? s.trail.length : 0, best: v1376.best ? { combos: v1376.best.combos, ms: v1376.best.ms, rec: v1376.best.rec, strat: v1376.best.strat, diag: v1376.best.diag, top: v1376.best.top, roundCands: v1376.best.roundCands, patch: v1376.best.patch, patchN: v1376.best.patchN } : null,
       busy: !!v1376.busy,
       cutBase: c ? +(v1376CutBase(c, s ? s.soil : c.soil, v1376Eq(c.equip))).toFixed(3) : null,
-      cutNow: c ? +(v1376CutNow(c, s ? s.soil : c.soil, v1376Eq(c.equip))).toFixed(3) : null
+      cutNow: c ? +(v1376CutNow(c, s ? s.soil : c.soil, v1376Eq(c.equip))).toFixed(3) : null,
+      /* V13.77 */
+      entrance: c ? (c.entrance || 'BL') : null, bands: c ? (c.bands === undefined ? 'auto' : c.bands) : null,
+      patch: c ? !!c.patch : false, patchCents: c && c.patchCenters ? c.patchCenters.length : 0,
+      bandInfo: c ? v1377BandInfo(c) : null, brush: v1376.brush, painting: !!v1376.painting,
+      implB: s && s.implB ? { x: s.implB.x, y: s.implB.y } : null,
+      turn: (function () { try { var tg = v1377TurnGeomCached(c); return tg ? { Rmin: +tg.Rmin.toFixed(3), Rwork: +tg.Rwork.toFixed(3), bodyR: +tg.bodyR.toFixed(3), D: +tg.D.toFixed(3), swing: +tg.beamSwing.toFixed(3), beamIn: +tg.beamIn.toFixed(3), beamOut: +tg.beamOut.toFixed(3), envMin: +tg.envMin.rmax.toFixed(3), env3: +tg.env3.rmax.toFixed(3), margin: tg.margin } : null; } catch (e) { return null; } })(),
+      rodDiag: (function () { try { var d = v1377RodDiag(); return d ? { cut: d.cut, fill: d.fill, ok: d.ok, total: d.total, cut0: d.cut0, fill0: d.fill0, ok0: d.ok0 } : null; } catch (e) { return null; } })(),
+      roundInfo: s && s.roundInfo ? { legs: (s.roundInfo.legs || []).map(function (l) { return l.no + ':' + l.name; }), bands: s.roundInfo.bands, autoBands: s.roundInfo.autoBands, D: s.roundInfo.D, Li: s.roundInfo.Li, entrance: s.roundInfo.entrance } : null,
+      paint: (function () { var t = v1376.terrain; if (!t || !t.hard) return null; var h = 0, d2 = 0; for (var i = 0; i < t.hard.length; i++) { if (t.hard[i]) h++; if (t.dip[i]) d2++; } return { hard: h, dip: d2 }; })()
     };
+  },
+  setBrush: function (b) { v1376.brush = b; return v1376.brush; },
+  paintAt: function (x, y, brush) { var n = v1377PaintAt(x, y, brush || v1376.brush); v1377AfterPaint(); return n; },
+  paintClear: function () { v1377PaintClear(); v1377AfterPaint(); return true; },
+  rodDiag: function () { var d = v1377RodDiag(); return d ? { cut: d.cut, fill: d.fill, ok: d.ok, total: d.total, list: d.list.map(function (r) { return { label: r.label, before: +r.before.toFixed(2), after: +r.after.toFixed(2), state: r.state }; }) } : null; },
+  turnInfo: function (equip, w, rope) {
+    var c = v1376.cfg || v1376DefaultCfg();
+    var t = V1376ENG.turnGeom(equip || c.equip, { width: w || c.width, rope: rope === undefined ? c.rope : rope });
+    return t ? { Rmin: t.Rmin, bodyR: t.bodyR, Rwork: t.Rwork, D: t.D, swing: t.beamSwing, beamIn: t.beamIn, beamOut: t.beamOut, envMin: t.envMin.rmax, env3: t.env3.rmax, margin: t.margin } : null;
+  },
+  bandInfo: function (sel, w, ov, W) { var c = v1376.cfg; return V1376ENG.resolveBands(W || v1376.terrain.W, w || c.width, ov === undefined ? c.overlap : ov, sel === undefined ? c.bands : sel); },
+  planFor: function (c) {
+    if (!c) return null;
+    var d = v1376.cfg;
+    v1376.planCombo = Object.assign({ equip: d.equip, pattern: d.pattern, overlap: d.overlap, timing: d.timing, width: d.width, rope: d.rope, bands: d.bands === undefined ? 'auto' : d.bands, roundsBest: d.rounds, entrance: d.entrance || 'BL' }, c);
+    v1376.planKey = ''; v1376.planRound = null;
+    if (v1376.best) v1376RenderBestOut(); else { try { v1377DrawPlan(); } catch (e) {} }
+    return __FM1376.planInfo();
+  },
+  planInfo: function () {
+    var c = v1376.planCombo || (v1376.best && v1376.best.rec); if (!c) return null;
+    var r = v1377PlanRound(c); var cv = document.getElementById('v1377plan');
+    var ex = document.getElementById('v1377planext');
+    return r ? { combo: v1376ComboKey(c), legs: (r.legs || []).map(function (l) { return l.no + ':' + l.name; }), pieces: r.pieces.length, total: Math.round(r.total), D: r.D, Li: r.Li, bands: r.bands, bandsAuto: r.autoBands, entrance: r.entrance,
+      canvas: !!cv, colors: (function () { try { var cx = cv.getContext('2d'); var im = cx.getImageData(0, 0, cv.width, cv.height).data; var set = new Set(); for (var i = 0; i < im.length; i += 4 * 97) set.add((im[i] >> 4) + ',' + (im[i + 1] >> 4) + ',' + (im[i + 2] >> 4)); return set.size; } catch (e) { return 0; } })(),
+      explain: ex ? ex.innerText : '' } : null;
   },
   cfg: function (patch) { if (!patch) return JSON.parse(JSON.stringify(v1376.cfg)); v1376Pause(); v1376SetCfg(patch, false); return JSON.parse(JSON.stringify(v1376.cfg)); },
   reset: function () { v1376ResetRun(); return true; },
@@ -31962,13 +33155,17 @@ window.__FM1376 = {
   /* 경로·겹침 검증: 한 회차의 패스 y 목록과 간격 */
   pathInfo: function () {
     var c = v1376.cfg, t = v1376.terrain; if (!c || !t) return null;
-    var r = V1376ENG.buildRound({ L: t.L, W: t.W, width: c.width, overlap: c.overlap, pattern: c.pattern });
+    var r = V1376ENG.buildRound({ L: t.L, W: t.W, width: c.width, overlap: c.overlap, pattern: c.pattern, entrance: c.entrance || 'BL', equip: c.equip, rope: c.rope, bands: c.bands === undefined ? 'auto' : c.bands, inset: Number(v1376.inset) || 0 });
     var lanes = r.lanes.map(function (l) { return +l.y.toFixed(3); });
     var gaps = [];
     for (var i = 1; i < lanes.length; i++) gaps.push(+(lanes[i] - lanes[i - 1]).toFixed(3));
     var passes = r.pieces.filter(function (p) { return p.kind === 'line' && p.work; }).length;
     var arcs = r.pieces.filter(function (p) { return p.kind === 'arc'; }).length;
-    return { lanes: lanes, gaps: gaps, step: +(Math.max(0.4, c.width - c.overlap)).toFixed(3), passes: passes, arcs: arcs, total: r.total, pieces: r.pieces.length };
+    var end = V1376ENG.piecePose(r.pieces[r.pieces.length - 1], 1);
+    var lastW = null; for (var k = r.pieces.length - 1; k >= 0; k--) if (r.pieces[k].work) { lastW = V1376ENG.piecePose(r.pieces[k], 1); break; }
+    return { lanes: lanes, gaps: gaps, step: +(Math.max(0.4, c.width - c.overlap)).toFixed(3), passes: passes, arcs: arcs, total: r.total, pieces: r.pieces.length,
+      bands: r.bands, autoBands: r.autoBands, entrance: r.entrance, D: r.D, Li: r.Li, legs: (r.legs || []).map(function (l) { return l.no + ':' + l.name; }),
+      end: { x: +end.x.toFixed(2), y: +end.y.toFixed(2) }, lastWork: lastW ? { x: +lastW.x.toFixed(2), y: +lastW.y.toFixed(2) } : null };
   },
   /* 줄 매단 빔 추종 검증: 최근 트레일에서 트랙터-장비 거리와 턴 구간 안쪽 궤적을 잰다 */
   ropeCheck: function () {
@@ -32002,9 +33199,26 @@ window.__FM1376 = {
       var lag = Math.acos(cs) * 180 / Math.PI;
       if (lag > maxLag) { maxLag = lag; lagAt = { tx: +tr[i].tx.toFixed(1), ty: +tr[i].ty.toFixed(1), ix: +tr[i].ix.toFixed(1), iy: +tr[i].iy.toFixed(1) }; }
     }
-    return { n: tr.length, ropeMin: dmin, ropeMax: dmax, ropeMean: dsum / tr.length, rope: c.equip === 'beam' ? c.rope : 0,
+    /* V13.77 동시 장착: 뒤 빔(bx,by)의 히치→빔 거리·각도 벌어짐 */
+    var bdMin = 1e9, bdMax = 0, bLagMax = 0, bR = [];
+    for (i = 0; i < tr.length; i++) {
+      var bx0 = tr[i].bx === undefined ? tr[i].ix : tr[i].bx, by0 = tr[i].by === undefined ? tr[i].iy : tr[i].by;
+      var hx4 = tr[i].hx === undefined ? tr[i].tx : tr[i].hx, hy4 = tr[i].hy === undefined ? tr[i].ty : tr[i].hy;
+      var bd = Math.hypot(bx0 - hx4, by0 - hy4); if (bd < bdMin) bdMin = bd; if (bd > bdMax) bdMax = bd;
+      if (i > 0 && i < tr.length - 1) {
+        var t1x2 = tr[i].thx, t1y2 = tr[i].thy, tl2 = 1;
+        if (t1x2 === undefined) { t1x2 = tr[i + 1].tx - tr[i - 1].tx; t1y2 = tr[i + 1].ty - tr[i - 1].ty; tl2 = Math.hypot(t1x2, t1y2); }
+        var r2x = bx0 - hx4, r2y = by0 - hy4, rl2 = Math.hypot(r2x, r2y);
+        if (tl2 > 1e-9 && rl2 > 1e-9) {
+          var cs2 = (-(t1x2 / tl2) * (r2x / rl2) - (t1y2 / tl2) * (r2y / rl2)); cs2 = Math.max(-1, Math.min(1, cs2));
+          var lag2 = Math.acos(cs2) * 180 / Math.PI; if (lag2 > bLagMax) bLagMax = lag2;
+        }
+      }
+    }
+    return { n: tr.length, ropeMin: dmin, ropeMax: dmax, ropeMean: dsum / tr.length, rope: (c.equip === 'beam' || c.equip === 'combo') ? c.rope : 0,
       centerMin: dcMin, centerMax: dcMax, maxLagDeg: maxLag, lagAt: lagAt,
-      implTurnMinR: implR.length ? Math.min.apply(null, implR) : 0, implTurnMaxR: implR.length ? Math.max.apply(null, implR) : 0 };
+      implTurnMinR: implR.length ? Math.min.apply(null, implR) : 0, implTurnMaxR: implR.length ? Math.max.apply(null, implR) : 0,
+      beamMin: bdMin, beamMax: bdMax, beamLagDeg: bLagMax };
   },
   best: function () { return v1376.best; },
   findBest: function () { v1376FindBest(); return true; },
@@ -32020,7 +33234,7 @@ window.__FM1376 = {
   },
   simulate: function (patch) {
     var base = { L: v1376.terrain.L, W: v1376.terrain.W, soil: v1376.cfg.soil, rounds: v1376.cfg.rounds, cutMul: v1376.cfg.cutMul, cutDepth: v1376.cfg.cutDepth };
-    var b2 = Object.assign({ equip: v1376.cfg.equip, pattern: v1376.cfg.pattern, overlap: v1376.cfg.overlap, timing: v1376.cfg.timing, width: v1376.cfg.width, rope: v1376.cfg.rope }, base, patch || {});
+    var b2 = Object.assign({ equip: v1376.cfg.equip, pattern: v1376.cfg.pattern, overlap: v1376.cfg.overlap, timing: v1376.cfg.timing, width: v1376.cfg.width, rope: v1376.cfg.rope, entrance: v1376.cfg.entrance || 'BL', bands: v1376.cfg.bands === undefined ? 'auto' : v1376.cfg.bands, inset: Number(v1376.inset) || 0, patch: false, patchCenters: (v1376.cfg.patchCenters || []) }, base, patch || {});
     var eq = v1376Eq(b2.equip); if (!patch || !patch.width) b2.width = eq.width;
     var r = V1376ENG.runCombo(v1376.terrain, b2, b2);
     return { mae: r.mae, maxe: r.maxe, score: r.score, dCenter: r.dCenter, dSide: r.dSide };
@@ -34959,7 +36173,7 @@ function workManualIsLogDefault(rec) {
   return !!(rec && rec.manual && !rec.off && Math.abs((Number(rec.days) || 0) - WORK_LOG_DEFAULT_DAYS) < 1e-9);
 }
 /* future = 아직 도래하지 않은 날(예정 근무). 달력과 정산에서 실제/예정을 나눈다. */
-/* V13.76: 자동 연동 기준 확대 — 작업일지가 0건이어도 메인 달력에 그 날짜 현장 일정이 있고
+/* V13.77: 자동 연동 기준 확대 — 작업일지가 0건이어도 메인 달력에 그 날짜 현장 일정이 있고
    그 날짜 상태가 '진행중' 또는 '완료'인 현장이 1곳 이상이면 1.0일로 자동 연동한다.
    현장답사·예정·보류·연기·취소는 자동 연동에서 제외(작업일지가 따로 있으면 일지 기준 유지).
    대표 현장은 진행중 > 완료 우선순위로 골라 달력 칸에 현장명이 뜨게 한다. */
@@ -34979,7 +36193,7 @@ function workPlanAutoSites(iso) {
 function workEntry(iso) {
   const rec = State.workDays[iso];
   const logs = logsOnDate(iso);   /* V13.50: 일지 날짜 비교를 한 곳으로 */
-  const planSites = workPlanAutoSites(iso);   /* V13.76: 진행중·완료 현장 일정 */
+  const planSites = workPlanAutoSites(iso);   /* V13.77: 진행중·완료 현장 일정 */
   const future = isFutureDate(iso);
   const autoSrc = logs.length ? 'log' : (planSites.length ? 'plan' : '');
   const excluded = !!((logs.length || planSites.length) && workExclusion(iso));
@@ -35054,7 +36268,7 @@ function workMonthStats() {
     autoActual: round2(autoActual), autoPlanned: round2(autoPlanned),
     manualActual: round2(manualActual), manualPlanned: round2(manualPlanned),
     workDates, actualWorkDates, plannedWorkDates, excludedDates,
-    planAuto: round2(planAuto),   /* V13.76: 그중 현장 일정(진행중·완료)으로 잡힌 일수 */
+    planAuto: round2(planAuto),   /* V13.77: 그중 현장 일정(진행중·완료)으로 잡힌 일수 */
     sameManual: workLogDefaultManualCount(),   /* V13.71: 일지 기본값과 같은 값의 수동 기록 */
   };
 }
@@ -35666,7 +36880,7 @@ function openSettings(section) {
         <button type="button" id="fmQuickExport"><span class="qi">💾</span>저장하기<small>JSON 내보내기</small></button>
         <button type="button" id="fmQuickImport"><span class="qi">📂</span>불러오기<small>JSON 가져오기</small></button>
       </div>
-      <div class="fmset-ver"><span><b>운동장 종합관리 V13.76</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
+      <div class="fmset-ver"><span><b>운동장 종합관리 V13.77</b></span><span class="muted">계산 코어 V12.17 · ${esc(offlineText())}</span></div>
       <div class="fmset-tabs" role="tablist" aria-label="설정 항목">
         <button type="button" role="tab" data-fmset-tab="design" class="on" aria-selected="true">편집기능</button>
         <button type="button" role="tab" data-fmset-tab="account" aria-selected="false">계정관리</button>
@@ -35707,7 +36921,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.76</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.77</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -38888,6 +40102,14 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.77', d: '2026-12-19', t: '⑨ 시뮬레이션 고도화 — 그레이더+줄 빔 동시 장착 · 입구 위치 4종(모든 패턴 마지막 ⑤ 입구 탈출) · 루프 겹침 회전(손그림)·외곽 직각→중간 탈출 · 철근 위치별 절삭/성토 진단 · 트랙터 회전 반경·빔 스윙 폭·사이드 안전 회전 한계선 · 분할 폭 수 자동(3~8폭) · 최적 조건이 회전 횟수·분할 폭까지 비교 · 구역 칠하기(딱딱한 곳·깊은 패임·보충 패스) · 결과 평면도',
+      li: ['**장비 3종** — 기존 `뒤 빔(줄 매단 3.0m)`, `그레이더 날(직결 2.5m)`에 `그레이더+줄 빔 동시 장착`이 생겼습니다. 앞쪽 직결 그레이더 날이 먼저 강하게 절토·성토하고, 히치 뒤 2.5~3.0m 줄에 매달린 뒤 빔(3.0m)이 트랙터 회전 궤적의 안쪽을 따라 돌며 겉면을 2차 고르기·평탄화합니다. 입체 도면에 트랙터·직결 그레이더·줄·뒤 빔이 함께 그려지고, 트랙터 최소 회전 반경·빔 추종 스윙 폭(회전 폭)을 자체 계산해 카드로 보여 줍니다',
+        '**입구 위치 4종 · 새 패턴 2종** — 입구(좌하단·우하단·좌상단·우상단)를 고르면 모든 패턴의 마지막 ⑤가 그 입구로 빠져나가며 종료됩니다. `루프 겹침 회전(손그림)`은 ①~④ 외곽 변을 따라 큰 원 루프로 겹쳐가며 전진하고 ⑤ 중앙을 거쳐 입구로 탈출, `외곽 직각→중간 탈출`은 둥근 모서리(직각/큰 라운딩) 링으로 외곽을 돌고 ⑤ 중앙을 타며 입구로 탈출합니다',
+        '**철근 위치별 절삭/성토 진단** — 현장의 철근 배치(3×3·7×5 등)를 읽어 철근마다 시뮬레이션 전·후의 목표 대비 높이 차(전)를 계산합니다. 적정(±0.5전 이내) / 절삭 필요(−N전) / 성토 필요(+N전)로 요약(총 절삭 N곳 · 성토 N곳 · 적정 N곳)하고 철근별 표와 입체 도면 점 색(주황·파랑·초록)으로 보여 줍니다',
+        '**사이드 안전 회전 한계선** — 트랙터 회전 반경 + 장비/줄 매단 빔 회전 폭 + 배수판 경계를 계산해 `배수판 안쪽 D m 지점까지 회전 주행 가능(그 바깥 가장자리 D m 띠는 직선 주행/마감 구간)`을 산출하고 입체 도면·평면도에 주황 점선으로 그립니다(예: 그레이더 3.9m · 뒤 빔 4.4m · 동시 4.9m)',
+        '**분할 폭 수 자동 · 회전 횟수 함께 비교** — 운동장 폭·장비 폭·겹침으로 차선 수를 계산해 분할 폭 수를 자동으로 정합니다(차선 수 ÷ 12, 3~8폭 · 수동 3~8폭 선택도 가능). `⚡ 최적 조건 자동 찾기`는 패턴 6 × 장비 3 × 겹침 2 × 다짐 시점 2 조합을 회차 후보(초기 오차로 고른 1~6회 중 3개)로 비동기 청크 비교하고 상위 조합은 분할 폭(자동 ±1폭)까지 비교해 `N폭 분할 · M회 주행` 최적을 알려 줍니다(진행률 표시)',
+        '**구역 직접 칠하기(마킹)** — 브러시 `보기/회전` · `🪨 딱딱한 곳(안 깎임 · 절삭률 25%)` · `🕳️ 깊은 패임·바퀴자국(초기 높이 −4전)` · `🧹 지우기`로 입체 도면이나 위에서 본 평면도를 터치/드래그해 칠합니다. 딱딱한 곳은 반복·근접 통과로 서서히 깎이고, 깊은 패임은 `보충 패스`(패임 주변을 반지름 8m 이상 크게 돌며 흙을 안쪽으로 끌어와 채움)가 작동합니다',
+        '**결과 평면도(위에서 본 2D 도면)** — 최적 조건 결과에 평면도를 함께 그립니다. ① 방향(출발 → 번호·진행 화살표 → 마지막 입구 탈출), ② 회전 위치(회전·루프 반경 원 + 사이드 회전 안전 한계선), ③ 폭·횟수(분할 폭·간격·겹침·회전 횟수·다짐 순서) 순서로 도면과 바로 아래 설명이 정리됩니다']},
     { v: 'V13.76', d: '2026-12-19', t: '⑨ 트랙터 시뮬레이션 — 입체 도면 위 트랙터 주행 · 뒤 빔(줄 매단 3.0m)·그레이더 날(직결 2.5m) · 땅 상태 4단계 · 3폭 겹침 주행(4방향) · 매번 다짐 vs 마지막 다짐 · ⚡ 최적 조건 자동 찾기 · 근무일수 현장 일정(진행중·완료) 자동 연동',
       li: ['**⑨ 시뮬레이션 탭** — 계산기 메뉴 맨 끝에 `⑨ 시뮬레이션`이 생겼습니다(5종 디자인 홈의 계산기 칩·타일에서도 진입). 지금 현장의 규격·④ 목표 곡선·⑥ 실측 맨바닥을 읽기만 해서 가상 격자(1~2m)로 트랙터 주행을 돌려 봅니다 — 원본 현장 저장값은 바뀌지 않습니다',
         '**입체 도면 위 주행** — ⑧처럼 2D Canvas 입체 도면(회전·줌·시점 초기화)에서 트랙터와 뒤 빔(줄로 매달아 끌기) 또는 그레이더 날(직결)이 실제로 달립니다. 지나간 자리는 석분이 깎여 장비에 실리고 낮은 곳에 채워지며, 높이·색(초록 목표 근처 / 주황·빨강 높음 / 파랑 낮음)이 실시간으로 변합니다. 아래 `하단 실시간 단면 비교`는 목표 곡선(점선)과 지금 시뮬레이션(실선), 처음 지형(회색)을 트랙터 위치에서 함께 보여 줍니다',
@@ -39345,7 +40567,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.76</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.77</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -39581,7 +40803,7 @@ try {
   }
 } catch (err) { console.warn('[FM1316] dest hook', err); }
 
-/* ================= V13.18 ☁️ 클라우드 동기화 (Firebase Auth · Firestore) · V13.76 🔗 6자리 연결 코드 =================
+/* ================= V13.18 ☁️ 클라우드 동기화 (Firebase Auth · Firestore) · V13.77 🔗 6자리 연결 코드 =================
    원본은 이 기기의 IndexedDB. Firestore는 기기 사이를 잇는 사본이다.
    SDK는 동기화를 켤 때만 불러오고, 오프라인·미니앱·SDK 차단에서도 앱은 로컬로 그대로 동작한다. */
 const v1318 = (() => {
@@ -39592,8 +40814,8 @@ const v1318 = (() => {
   const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
   const COLLS = ['sites', 'logs', 'meta'];
   const LS_USER = 'fm_v13_sync_user';
-  const LS_ROOM = 'fm_v13_sync_room';      /* V13.76: 6자리 연결 코드 방 정보 */
-  const LS_SCOPE = 'fm_v13_sync_scope';    /* V13.76: 마지막으로 동기화한 Firebase uid (계정 전환 감지) */
+  const LS_ROOM = 'fm_v13_sync_room';      /* V13.77: 6자리 연결 코드 방 정보 */
+  const LS_SCOPE = 'fm_v13_sync_scope';    /* V13.77: 마지막으로 동기화한 Firebase uid (계정 전환 감지) */
   const ROOM_DOMAIN = 'field-manager-sync.app';
   const SKIP_META = new Set([
     'activeSiteId', 'schemaVersion', 'migration_v1217',
@@ -39603,7 +40825,7 @@ const v1318 = (() => {
   const S = {
     user: null, mods: null, loading: null, sdkFailed: false,
     status: 'local', msg: '', err: '', at: null, online: true,
-    scopeUid: '', room: '', msgErr: false,   /* V13.76 */
+    scopeUid: '', room: '', msgErr: false,   /* V13.77 */
     applying: false, merging: false, deferred: 0,
     merges: 0, pushes: 0, applies: 0,
     tombstones: { sites: {}, logs: {} }, metaTs: {},
@@ -39684,7 +40906,7 @@ const v1318 = (() => {
   }
 
 
-  /* ------------------------------------------------------------ V13.76 🔗 6자리 연결 코드
+  /* ------------------------------------------------------------ V13.77 🔗 6자리 연결 코드
      배경: 아이폰 사파리·홈 화면 앱에서는 Google 로그인 창이 막히고, PC의 Google 계정 비밀번호도 없어
      이메일 로그인이 안 된다. 그래서 PC가 만든 6자리 숫자 하나로 두 기기가 같은 방에 붙게 한다.
      구조(실제 Firebase field-manager-sync 테스트 결과):
@@ -39779,7 +41001,7 @@ const v1318 = (() => {
     });
     self.querySelectorAll('[data-sync-out]').forEach((el) => { el.hidden = !!S.user; });
     self.querySelectorAll('[data-sync-in]').forEach((el) => { el.hidden = !S.user || !!code; });
-    /* V13.76: 6자리 연결 코드 영역 — 코드로 연결 중이면 코드 카드만, 아니면 입력·만들기 칸만 보인다 */
+    /* V13.77: 6자리 연결 코드 영역 — 코드로 연결 중이면 코드 카드만, 아니면 입력·만들기 칸만 보인다 */
     self.querySelectorAll('[data-code-off]').forEach((el) => { el.hidden = !!code; });
     self.querySelectorAll('[data-code-on]').forEach((el) => { el.hidden = !code; });
     self.querySelectorAll('[data-code-show]').forEach((el) => { el.textContent = code ? code.split('').join(' ') : '------'; });
@@ -39895,7 +41117,7 @@ const v1318 = (() => {
         setStatus(S.user ? 'error' : 'local', S.err, true);
       });
     });
-    /* V13.76: 코드 칸에는 숫자 6자리만 들어가게 하고, Enter로 바로 연결한다 */
+    /* V13.77: 코드 칸에는 숫자 6자리만 들어가게 하고, Enter로 바로 연결한다 */
     root.addEventListener('input', (e) => {
       if (!e.target || !e.target.matches || !e.target.matches('.v1375-input')) return;
       const clean = normalizeCode(e.target.value);
@@ -40460,7 +41682,7 @@ const v1318 = (() => {
     }
     const uid = String(u.uid);
     const prev = savedScope() || S.scopeUid || '';
-    if (prev && prev !== uid) scopeReset();   /* V13.76: 다른 계정(방 ↔ Google)으로 바뀌면 삭제 표시가 넘어가지 않게 */
+    if (prev && prev !== uid) scopeReset();   /* V13.77: 다른 계정(방 ↔ Google)으로 바뀌면 삭제 표시가 넘어가지 않게 */
     rememberScope(uid);
     S.user = { uid: uid, email: u.email || '', name: u.displayName || '' };
     S.room = roomCodeOfUser(S.user);
@@ -40506,7 +41728,7 @@ const v1318 = (() => {
   }
 
 
-  /* ------------------------------------------------------------ V13.76 방 만들기 / 붙기 / 끊기 */
+  /* ------------------------------------------------------------ V13.77 방 만들기 / 붙기 / 끊기 */
   async function createRoomCode() {
     const prevStatus = S.status;
     if (navigator.onLine === false) {
@@ -43580,7 +44802,7 @@ function sitePlanView(site, iso) {
 
 const v1346 = (() => {
   'use strict';
-  const VERSION = '13.76';
+  const VERSION = '13.77';
   const KEY = 'fm1346Notices';
   const BARKEY = 'fm1346_bar_closed_v1';
   const MAX = 240;
@@ -45476,7 +46698,7 @@ const v1346 = (() => {
    · ② 의 석분·골재 계산(952.18루베 등)·골재 설정과 V13.59 공지함은 건드리지 않는다. */
 const v1360 = (() => {
   'use strict';
-  const VERSION = '13.76';
+  const VERSION = '13.77';
   const KEY = 'fm1360Trucks';
   const MAT_PRESETS = ['석분', '골재', '재생골재'];   /* V13.62: 자재 이름 빠른 선택 */
   const S = { open: false, date: '', seg: 'all', pend: 0, openL: {} };
@@ -46617,7 +47839,7 @@ setTimeout(() => { try { if (!(window.FM1330 && FM1330.embed)) v1318.lateBoot();
 */
 const FM1357 = (() => {
   'use strict';
-  const VERSION = '13.76';
+  const VERSION = '13.77';
   const KEY = 'fm_design_mode';
   const MODES = [
     ['classic', '기존 기본', '지금 쓰던 화면 그대로'],
@@ -47048,7 +48270,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? '예상 실수령 ' + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.76</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.77</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -47574,7 +48796,7 @@ const FM1357 = (() => {
 const FM1364 = (() => {
   'use strict';
 
-  const VERSION = '13.76';
+  const VERSION = '13.77';
   const DB_KEY = 'fm1364_db_v1';
   const SESS_KEY = 'fm1364_session_v1';
   const MODE_KEY = 'fm1364_mode_v1';
