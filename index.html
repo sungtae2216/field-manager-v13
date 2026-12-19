@@ -32332,16 +32332,21 @@ function v1377DrawPlan() {
   }
   /* 회전 위치(루프·라운딩·U턴 반경) — 겹치지 않게 6곳까지 */
   var turnDone = {}, turnShown = 0;
-  for (li = 0; li < pieces.length && turnShown < 6; li++) {
+  var simplePat = maxLeg > 8;   /* 나선·직각 링처럼 회전이 많은 패턴은 원만 그리고 라벨은 1개 */
+  for (li = 0; li < pieces.length && turnShown < 4; li++) {
     var pt = pieces[li]; if (!pt.work || !pt.turn) continue;
     var tl = pt.leg || 0; if (turnDone[tl]) continue;
     turnDone[tl] = 1;
-    var keyC = Math.round(pt.cx / 4) + ',' + Math.round(pt.cy / 4) + ',' + Math.round(pt.r);
+    var keyC = Math.round(pt.r * 10) / 10 + '@' + (simplePat ? 'x' : (Math.round(pt.cx / 4) + ',' + Math.round(pt.cy / 4)));
     if (turnDone[keyC]) continue; turnDone[keyC] = 1; turnShown++;
     ctx.beginPath(); ctx.arc(X(pt.cx), Y(pt.cy), Math.max(2, pt.r * sc), 0, 6.2832);
     ctx.strokeStyle = 'rgba(217,119,6,0.95)'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = dark ? '#fbbf24' : '#b45309'; ctx.font = 'bold 8.5px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText((pt.patch ? '보충 R' : '회전 R') + v1376F(pt.r, 1) + 'm', X(pt.cx), Math.max(9, Y(pt.cy) - pt.r * sc - 2));
+    if (turnShown === 1) {
+      ctx.fillStyle = dark ? '#fbbf24' : '#b45309'; ctx.font = 'bold 8.5px system-ui,sans-serif'; ctx.textAlign = 'center';
+      var tLX = Math.min(W - 40, Math.max(40, X(pt.cx)));
+      var tLY = Math.min(H - 16, Math.max(11, Y(pt.cy) - pt.r * sc - 4));
+      ctx.fillText((pt.patch ? '보충 R' : (simplePat ? '회전(라운딩) R' : '회전 R')) + v1376F(pt.r, 1) + 'm', tLX, tLY);
+    }
   }
   /* 입구·탈출 방향 */
   var ent = c.entrance || v1376.cfg.entrance || 'BL';
@@ -32351,10 +32356,15 @@ function v1377DrawPlan() {
   ctx.beginPath(); ctx.arc(X(cx0), Y(cy0), 4.5, 0, 6.2832); ctx.fill();
   v1377Arrow(ctx, X(cx0 + ox2 * 2.6), Y(cy0 + oy2 * 2.6), ox2 * 0.707, -oy2 * 0.707, '#16a34a', 8.5);
   ctx.fillStyle = dark ? '#4ade80' : '#15803d'; ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = right ? 'right' : 'left';
-  ctx.fillText('입구 ' + v1377EntName(ent) + ' · ⑤ 탈출', X(cx0) + (right ? -7 : 7), Y(cy0) + (top ? 15 : -8));
+  var entLX = Math.min(W - 4, Math.max(4, X(cx0) + (right ? -7 : 7)));
+  var entLY = Math.min(H - 18, Math.max(11, Y(cy0) + (top ? 16 : -10)));
+  ctx.fillText('입구 ' + v1377EntName(ent) + ' · ⑤ 탈출', entLX, entLY);
   var fp = V1376ENG.piecePose(pieces[0], 0);
-  ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a'; ctx.font = 'bold 9px system-ui,sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('출발', X(fp.x), Math.max(10, Y(fp.y) - 11));
+  ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a'; ctx.font = 'bold 9px system-ui,sans-serif';
+  ctx.textAlign = right ? 'right' : 'left';
+  var stLX = Math.min(W - 4, Math.max(4, X(fp.x) + (right ? -9 : 9)));
+  var stLY = Math.min(H - 18, Math.max(11, Y(fp.y) + (top ? 15 : -12)));
+  if (Math.hypot(fp.x - cx0, fp.y - cy0) > 15) ctx.fillText('출발', stLX, stLY);
   /* 아래 요약(폭·횟수) */
   var eqc = v1376Eq(c.equip);
   var stepM = Math.max(0.4, (c.width || eqc.width) - c.overlap);
