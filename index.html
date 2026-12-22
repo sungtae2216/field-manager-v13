@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.81</title>
+<title>운동장 종합관리 V13.82</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -516,9 +516,17 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.45}
 .wd-seg button.on{background:#123c28;border-color:#2f8a5c;color:#c9ffdf}
 
 /* V13.7.2 — 예정 근무 구분 · 연동 제외 표시 · 삭제/복원 버튼 */
-.wd-cell.future{border-color:#2a4a63;background:#081018}
-.wd-cell.future .wd-badge{color:#a8dcff}
-.wd-cell .wd-plan{position:absolute;top:4px;right:4px;background:#8fc0ff;color:#06121b;border-radius:5px;padding:1px 3px;font-size:8.5px;font-weight:800;line-height:1.25;letter-spacing:.01em}
+/* V13.82 — 근무일수 달력: 확정 = 기존 색, 예정 = 따뜻한 앰버 + 점선 테두리(색만 봐도 구분) */
+.wd-cell.future{border:1px dashed rgba(251,191,36,.72);background:rgba(245,158,11,.14)}
+.wd-cell.future .wd-badge{color:#fcd34d}
+.wd-cell.future .wd-site{color:#d9b36a}
+.wd-cell .wd-plan{position:absolute;top:4px;right:4px;background:#fbbf24;color:#2a1a00;border-radius:5px;padding:1px 3px;font-size:8.5px;font-weight:800;line-height:1.25;letter-spacing:.01em}
+/* V13.82 — 근무일수 달력 색상 범례 (확정 = 실선 · 예정 = 점선) */
+.wd-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.2}
+.wd-legend .wd-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wd-legend .wd-lg-sw{display:inline-block;width:14px;height:14px;border-radius:4px;flex:0 0 auto;box-sizing:border-box}
+.wd-legend .wd-lg-done{background:#0b1711;border:1px solid #245139}
+.wd-legend .wd-lg-plan{background:rgba(245,158,11,.14);border:1px dashed rgba(251,191,36,.72)}
 .wd-cell.excluded{border-style:dashed;border-color:#333b36;background:#0a0b0a}
 .wd-cell.excluded .wd-site{color:#8a978f;font-size:8.5px}
 .wd-sum-block{margin-top:10px;padding:8px 0 2px;border-top:1px solid var(--border)}
@@ -3746,9 +3754,16 @@ html[data-fm-theme="light"][data-fm-theme="light"] .wd-cell.off .wd-badge{color:
 html[data-fm-theme="light"] .wd-sum-row{border-bottom:1px solid #f0f2f1}
 html[data-fm-theme="light"] .wd-sum-row.sub b{color:#786036}
 html[data-fm-theme="light"][data-fm-theme="light"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="light"] .wd-cell.future{border-color:#b0cade;background:#d9e6f2}
-html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#0966a5}
-html[data-fm-theme="light"] .wd-cell .wd-plan{background:#d9e4f2}
+html[data-fm-theme="light"] .wd-cell.future{border:1px dashed #d97706;background:#fffbeb}
+html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#b45309}
+html[data-fm-theme="light"] .wd-cell.future .wd-site{color:#a16207}
+html[data-fm-theme="light"] .wd-cell .wd-plan{background:#fde68a;color:#92400e}
+html[data-fm-theme="light"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="light"] .wd-legend .wd-lg-plan{background:#fffbeb;border:1px dashed #d97706}
+html[data-design="kakao"] .wd-cell.future{border-color:#c2410c;background:#fff3d6}
+html[data-design="kakao"] .wd-cell.future .wd-badge{color:#9a3412}
+html[data-design="kakao"] .wd-cell .wd-plan{background:#fb923c;color:#3b1500}
+html[data-design="kakao"] .wd-legend .wd-lg-plan{background:#fff3d6;border:1px dashed #c2410c}
 html[data-fm-theme="light"] .wd-cell.excluded{border-color:#e4e7e5;background:#ffffff}
 html[data-fm-theme="light"] .wd-cell.excluded .wd-site{color:#495a50}
 html[data-fm-theme="light"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #fafafa}
@@ -4707,7 +4722,12 @@ html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-cell.off{background:#
 html[data-fm-theme="darkpro"] .wd-cell .wd-badge{color:var(--fm-accent)}
 html[data-fm-theme="darkpro"] .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
-html[data-fm-theme="darkpro"] .wd-cell .wd-plan{color:#8abee5}
+html[data-fm-theme="darkpro"] .wd-cell.future{border:1px dashed rgba(251,191,36,.72);background:rgba(245,158,11,.14)}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-badge{color:#fcd34d}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-site{color:#d9b36a}
+html[data-fm-theme="darkpro"] .wd-cell .wd-plan{background:#fbbf24;color:#2a1a00}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-plan{background:rgba(245,158,11,.14);border:1px dashed rgba(251,191,36,.72)}
 html[data-fm-theme="darkpro"] .wd-cell.excluded{border-color:#2e3642;background:#131820}
 html[data-fm-theme="darkpro"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"] .log-sum{background:linear-gradient(180deg,var(--fm-accent-tint),#131820);border:1px solid var(--fm-accent-border)}
@@ -5697,9 +5717,16 @@ html[data-fm-theme="light"][data-fm-theme="light"] .wd-cell.off .wd-badge{color:
 html[data-fm-theme="light"] .wd-sum-row{border-bottom:1px solid #f0f2f1}
 html[data-fm-theme="light"] .wd-sum-row.sub b{color:#786036}
 html[data-fm-theme="light"][data-fm-theme="light"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="light"] .wd-cell.future{border-color:#b0cade;background:#d9e6f2}
-html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#0966a5}
-html[data-fm-theme="light"] .wd-cell .wd-plan{background:#d9e4f2}
+html[data-fm-theme="light"] .wd-cell.future{border:1px dashed #d97706;background:#fffbeb}
+html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#b45309}
+html[data-fm-theme="light"] .wd-cell.future .wd-site{color:#a16207}
+html[data-fm-theme="light"] .wd-cell .wd-plan{background:#fde68a;color:#92400e}
+html[data-fm-theme="light"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="light"] .wd-legend .wd-lg-plan{background:#fffbeb;border:1px dashed #d97706}
+html[data-design="kakao"] .wd-cell.future{border-color:#c2410c;background:#fff3d6}
+html[data-design="kakao"] .wd-cell.future .wd-badge{color:#9a3412}
+html[data-design="kakao"] .wd-cell .wd-plan{background:#fb923c;color:#3b1500}
+html[data-design="kakao"] .wd-legend .wd-lg-plan{background:#fff3d6;border:1px dashed #c2410c}
 html[data-fm-theme="light"] .wd-cell.excluded{border-color:#e4e7e5;background:#ffffff}
 html[data-fm-theme="light"] .wd-cell.excluded .wd-site{color:#495a50}
 html[data-fm-theme="light"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #fafafa}
@@ -6658,7 +6685,12 @@ html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-cell.off{background:#
 html[data-fm-theme="darkpro"] .wd-cell .wd-badge{color:var(--fm-accent)}
 html[data-fm-theme="darkpro"] .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
-html[data-fm-theme="darkpro"] .wd-cell .wd-plan{color:#8abee5}
+html[data-fm-theme="darkpro"] .wd-cell.future{border:1px dashed rgba(251,191,36,.72);background:rgba(245,158,11,.14)}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-badge{color:#fcd34d}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-site{color:#d9b36a}
+html[data-fm-theme="darkpro"] .wd-cell .wd-plan{background:#fbbf24;color:#2a1a00}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-plan{background:rgba(245,158,11,.14);border:1px dashed rgba(251,191,36,.72)}
 html[data-fm-theme="darkpro"] .wd-cell.excluded{border-color:#2e3642;background:#131820}
 html[data-fm-theme="darkpro"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"] .log-sum{background:linear-gradient(180deg,var(--fm-accent-tint),#131820);border:1px solid var(--fm-accent-border)}
@@ -7648,9 +7680,16 @@ html[data-fm-theme="light"][data-fm-theme="light"] .wd-cell.off .wd-badge{color:
 html[data-fm-theme="light"] .wd-sum-row{border-bottom:1px solid #f0f2f1}
 html[data-fm-theme="light"] .wd-sum-row.sub b{color:#786036}
 html[data-fm-theme="light"][data-fm-theme="light"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent-strong)}
-html[data-fm-theme="light"] .wd-cell.future{border-color:#b0cade;background:#d9e6f2}
-html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#0966a5}
-html[data-fm-theme="light"] .wd-cell .wd-plan{background:#d9e4f2}
+html[data-fm-theme="light"] .wd-cell.future{border:1px dashed #d97706;background:#fffbeb}
+html[data-fm-theme="light"] .wd-cell.future .wd-badge{color:#b45309}
+html[data-fm-theme="light"] .wd-cell.future .wd-site{color:#a16207}
+html[data-fm-theme="light"] .wd-cell .wd-plan{background:#fde68a;color:#92400e}
+html[data-fm-theme="light"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="light"] .wd-legend .wd-lg-plan{background:#fffbeb;border:1px dashed #d97706}
+html[data-design="kakao"] .wd-cell.future{border-color:#c2410c;background:#fff3d6}
+html[data-design="kakao"] .wd-cell.future .wd-badge{color:#9a3412}
+html[data-design="kakao"] .wd-cell .wd-plan{background:#fb923c;color:#3b1500}
+html[data-design="kakao"] .wd-legend .wd-lg-plan{background:#fff3d6;border:1px dashed #c2410c}
 html[data-fm-theme="light"] .wd-cell.excluded{border-color:#e4e7e5;background:#ffffff}
 html[data-fm-theme="light"] .wd-cell.excluded .wd-site{color:#495a50}
 html[data-fm-theme="light"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #fafafa}
@@ -8609,7 +8648,12 @@ html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-cell.off{background:#
 html[data-fm-theme="darkpro"] .wd-cell .wd-badge{color:var(--fm-accent)}
 html[data-fm-theme="darkpro"] .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"][data-fm-theme="darkpro"] .wd-seg button.on{background:var(--fm-accent-tint);border-color:var(--fm-accent-border);color:var(--fm-accent)}
-html[data-fm-theme="darkpro"] .wd-cell .wd-plan{color:#8abee5}
+html[data-fm-theme="darkpro"] .wd-cell.future{border:1px dashed rgba(251,191,36,.72);background:rgba(245,158,11,.14)}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-badge{color:#fcd34d}
+html[data-fm-theme="darkpro"] .wd-cell.future .wd-site{color:#d9b36a}
+html[data-fm-theme="darkpro"] .wd-cell .wd-plan{background:#fbbf24;color:#2a1a00}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-done{background:var(--fm-accent-tint);border:1px solid var(--fm-accent-border)}
+html[data-fm-theme="darkpro"] .wd-legend .wd-lg-plan{background:rgba(245,158,11,.14);border:1px dashed rgba(251,191,36,.72)}
 html[data-fm-theme="darkpro"] .wd-cell.excluded{border-color:#2e3642;background:#131820}
 html[data-fm-theme="darkpro"] .wd-sum-block .wd-sum-row{border-bottom:1px solid #1c222c}
 html[data-fm-theme="darkpro"] .log-sum{background:linear-gradient(180deg,var(--fm-accent-tint),#131820);border:1px solid var(--fm-accent-border)}
@@ -9312,7 +9356,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.81</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.82</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -9433,6 +9477,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
         <button class="cal-nav" type="button" id="wdNext" aria-label="다음 달">›</button>
       </div>
       <div class="cal-grid" id="wdGrid"></div>
+      <div class="wd-legend" id="wdLegend" aria-label="근무일수 달력 색상 안내"><span class="wd-lg"><i class="wd-lg-sw wd-lg-done"></i>확정 근무</span><span class="wd-lg"><i class="wd-lg-sw wd-lg-plan"></i>예정 근무</span></div>
       <div class="row between" style="margin-top:10px">
         <small class="muted">날짜를 누르면 공수를 바꿀 수 있습니다</small>
         <button class="btn sm ghost" type="button" id="wdToday">오늘</button>
@@ -30005,7 +30050,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.81 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.82 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30038,7 +30083,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.81 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.82 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30255,7 +30300,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.81';
+var V1376_VER = '13.82';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -38289,7 +38334,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.81</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.82</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -41470,6 +41515,10 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.82', d: '2026-12-23', t: '근무일수 달력 — 확정 근무(기존 색)와 예정 근무(따뜻한 앰버·점선 테두리)를 색만 봐도 구분되게 변경 · 달력 아래 색상 범례(확정 근무 · 예정 근무) 추가 (5종 디자인 모두)',
+      li: ['**예정 근무일 색 구분** — 근무일수 달력에서 실제로 일한 `확정` 날짜는 기존 색 그대로 두고, 오늘 이후의 `예정` 근무일(미래 현장 일정·직접 입력 포함)은 따뜻한 주황·노랑 계열에 점선 테두리로 바꿨습니다. `예정` 배지와 `1일` 글자도 앰버색으로 바뀝니다',
+        '**5종 디자인 모두 적용** — 기존 기본(다크)·토스형·네이버형·카카오형(라이트)·다크 프로형 모두에서 예정 근무가 확정 근무와 확실히 다른 색으로 보입니다',
+        '**달력 아래 색상 범례** — 달력 바로 아래에 `확정 근무`(실선) · `예정 근무`(점선) 색 견본 한 줄을 추가해 색만 보고도 뜻을 알 수 있습니다']},
     { v: 'V13.81', d: '2026-12-23', t: '근무일수 — 미래 날짜의 예정 현장 일정을 예정 근무로 표시(기본은 합계·일당 제외) · 달력 일정 등록 시트에 [+ 새 현장 등록] · 새 현장 저장 직후 달력·근무일수·리스트·홈 바로 갱신 · 하루 일정(종료일 비움) 저장 수정',
       li: ['**미래 예정 현장도 근무일수에 표시** — 현장 리스트에서 새로 등록한 `예정` 현장이 예정 기간 안의 미래 날짜(예: 12/24~12/27)에 근무일수 달력 셀에 현장명·`1일`·`예정` 배지로 보입니다. 오늘·과거 날짜에는 예정 현장을 넣지 않고, `현장답사`·`보류`·`연기`·`취소`는 어느 날짜에도 넣지 않습니다. `[ ] 예정 일정 일당 포함`은 그대로 기본 꺼짐이라 합계·일당에는 `예정 N일 제외`로만 표시되고, 체크해야 합산됩니다',
         '**달력 일정 등록 시트에 + 새 현장 등록** — 달력에서 날짜를 누르고 `일정 등록`을 열면 현장 고르는 칸 옆에 `+ 새 현장 등록` 버튼이 생겼습니다. 누르면 그 날짜가 시작일·종료일로 채워진 `새 현장 등록 (간편)`이 바로 열립니다',
@@ -41955,7 +42004,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.81</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.82</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -49660,7 +49709,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.81</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.82</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
