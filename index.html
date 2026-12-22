@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.80</title>
+<title>운동장 종합관리 V13.81</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9312,7 +9312,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.80</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.81</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -9423,7 +9423,7 @@ html[data-fm-theme="darkpro"] .v1351-pline b{color:var(--fm-accent)}
       <button class="icon-btn" type="button" id="wdSettingsBtn" aria-label="일당·공제 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg></button>
     </div>
     <div class="wd-toggle-row">
-      <div class="wd-toggle-txt"><b>작업일지·현장 일정 자동 연동</b><small>일지가 있거나 진행중·완료 일정이 있는 날은 1.0일로 자동 계산합니다 (현장답사·예정·보류·연기·취소 제외)</small></div>
+      <div class="wd-toggle-txt"><b>작업일지·현장 일정 자동 연동</b><small>일지가 있거나 진행중·완료 일정이 있는 날은 1.0일로 자동 계산합니다. 미래 날짜의 예정 일정은 예정 근무로 표시하고 기본은 합계에서 제외합니다 (현장답사·보류·연기·취소 제외)</small></div>
       <button class="switch" id="wdAutoToggle" type="button" role="switch" aria-checked="true" aria-label="작업일지 자동 연동"><i></i></button>
     </div>
     <div class="cal-card">
@@ -30005,7 +30005,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.80 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.81 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30038,7 +30038,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.80 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.81 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30255,7 +30255,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.80';
+var V1376_VER = '13.81';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -35441,16 +35441,20 @@ function openSiteForm(opts = {}) {
           let location;
           try { location = FM1311.readEditor(sheet); }
           catch (err) { const e = sheet.querySelector('#formErr'); e.textContent = err.message; e.hidden = false; return true; }
+          /* V13.81: 시작일만 넣고 종료일을 비워 두면 하루 일정으로 저장한다(종료일이 없으면 inPlanRange 가 false).
+             종료일을 직접 입력했으면(예: 2026-12-27) 그 값을 그대로 둔다. */
+          const fStartVal = sheet.querySelector('#fStart').value || '';
+          const fEndVal = sheet.querySelector('#fEnd').value || fStartVal;
           const site = {
             siteId: code, siteName: name,
             client: sheet.querySelector('#fClient').value.trim(),
             address: location.main.roadAddr,
             location,
             contact: '',
-            planStart: sheet.querySelector('#fStart').value || '',
-            planEnd: sheet.querySelector('#fEnd').value || '',
-            startDate: sheet.querySelector('#fStart').value || '',
-            planDate: sheet.querySelector('#fEnd').value || '',
+            planStart: fStartVal,
+            planEnd: fEndVal,
+            startDate: fStartVal,
+            planDate: fEndVal,
             endDate: '',
             status: normStatus(sheet.querySelector('#fStatus').value),
             archived: false,
@@ -35470,7 +35474,12 @@ function openSiteForm(opts = {}) {
           markSaved();
           close();
           toast('현장을 등록했습니다. 빈 실측으로 시작합니다.');
-          if (State.screen === 'calendar') renderCalendar();
+          /* V13.81: 저장 직후 달력·근무일수·현장 리스트·홈을 모두 바로 갱신 —
+             새 현장이 예정 기간 안에 잡히면 근무일수 예정 근무로 즉시 보인다(새로고침 불필요). */
+          try { renderCalendar(); } catch (e) { /* ignore */ }
+          try { renderWorkdays(); } catch (e) { /* ignore */ }
+          try { renderList(); } catch (e) { /* ignore */ }
+          try { renderHome(); } catch (e) { /* ignore */ }
           await openSite(site.siteId, 'calc');
         },
       },
@@ -36530,7 +36539,12 @@ function openScheduleSheet(iso) {
   openSheet({
     title: `${dateShort(iso)} 일정 등록`,
     body: `
-      <label class="field"><span>현장</span><select class="input" id="scSite">${list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === first.siteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('')}</select></label>
+      <label class="field"><span>현장</span>
+        <div class="row" style="gap:6px;flex-wrap:nowrap;align-items:stretch">
+          <select class="input" id="scSite" style="flex:1 1 auto;min-width:0">${list.map((s) => `<option value="${esc(s.siteId)}"${s.siteId === first.siteId ? ' selected' : ''}>${esc(s.siteName)}</option>`).join('')}</select>
+          <button class="btn sm" type="button" id="scNewSite" style="flex:0 0 auto;white-space:nowrap">+ 새 현장 등록</button>
+        </div>
+      </label>
       <div class="note" id="scCur">${curHTML(first)}</div>
       <div class="grid2">
         <label class="field"><span>시작일</span><input class="input" id="scStart" type="date" value="${esc(iso)}"></label>
@@ -36591,7 +36605,7 @@ function openScheduleSheet(iso) {
         },
       },
     ],
-    onMount: (sheet) => {
+    onMount: (sheet, close) => {
       const sel = sheet.querySelector('#scSite');
       const cur = sheet.querySelector('#scCur');
       const paint = () => {
@@ -36599,6 +36613,9 @@ function openScheduleSheet(iso) {
         if (s && cur) cur.innerHTML = curHTML(s);
       };
       if (sel) sel.addEventListener('change', paint);
+      /* V13.81: 일정 등록 시트 안에서 바로 새 현장 등록(간편) — 이 날짜를 시작·종료일로 채워 연다 */
+      const newSiteBtn = sheet.querySelector('#scNewSite');
+      if (newSiteBtn) newSiteBtn.addEventListener('click', () => { close(); openSiteForm({ planStart: iso, planEnd: iso, compact: true }); });
     },
   });
 }
@@ -37491,25 +37508,34 @@ function workManualIsLogDefault(rec) {
 /* future = 아직 도래하지 않은 날(예정 근무). 달력과 정산에서 실제/예정을 나눈다. */
 /* V13.78: 자동 연동 기준 확대 — 작업일지가 0건이어도 메인 달력에 그 날짜 현장 일정이 있고
    그 날짜 상태가 '진행중' 또는 '완료'인 현장이 1곳 이상이면 1.0일로 자동 연동한다.
-   현장답사·예정·보류·연기·취소는 자동 연동에서 제외(작업일지가 따로 있으면 일지 기준 유지).
-   대표 현장은 진행중 > 완료 우선순위로 골라 달력 칸에 현장명이 뜨게 한다. */
+   현장답사·보류·연기·취소는 자동 연동에서 제외(작업일지가 따로 있으면 일지 기준 유지).
+   V13.81: 미래 날짜의 '예정' 현장 일정은 예정 근무(plannedDays)로 잡아 근무일수 달력에 보여 준다
+   (기본은 합계·일당에서 제외 — [예정 일정 일당 포함] 체크 때만 합산).
+   대표 현장은 진행중 > 완료 > 예정 우선순위로 골라 달력 칸에 현장명이 뜨게 한다. */
 const WORK_PLAN_AUTO_STATUS = ['진행중', '완료'];
+/* V13.81: 미래 날짜(isFutureDate)에 한해 '예정' 상태 현장 일정도 예정 근무(plannedDays)로 잡는다.
+   오늘·과거 날짜에는 '예정'을 넣지 않고, 현장답사·보류·연기·취소는 어느 날짜에도 넣지 않는다.
+   예정 근무는 [예정 일정 일당 포함] 체크 전까지 근무일수 합계·일당에서는 제외된다(V13.80 규칙 그대로). */
+const WORK_PLAN_FUTURE_STATUS = ['예정'];
+const WORK_PLAN_SORT_RANK = { '진행중': 0, '완료': 1, '예정': 2 };
 function workPlanAutoSites(iso) {
   const out = [];
+  const future = isFutureDate(iso);
   try {
     (State.sites || new Map()).forEach((s) => {
       if (!s || !inPlanRange(s, iso)) return;
       const stt = siteEffStatus(s, iso);
-      if (WORK_PLAN_AUTO_STATUS.includes(stt)) out.push({ siteId: String(s.siteId), name: s.siteName || '', status: stt });
+      const ok = WORK_PLAN_AUTO_STATUS.includes(stt) || (future && WORK_PLAN_FUTURE_STATUS.includes(stt));
+      if (ok) out.push({ siteId: String(s.siteId), name: s.siteName || '', status: stt });
     });
   } catch (e) { /* ignore */ }
-  out.sort((a, b) => (a.status === '진행중' ? 0 : 1) - (b.status === '진행중' ? 0 : 1));
+  out.sort((a, b) => (WORK_PLAN_SORT_RANK[a.status] ?? 9) - (WORK_PLAN_SORT_RANK[b.status] ?? 9));
   return out;
 }
 function workEntry(iso) {
   const rec = State.workDays[iso];
   const logs = logsOnDate(iso);   /* V13.50: 일지 날짜 비교를 한 곳으로 */
-  const planSites = workPlanAutoSites(iso);   /* V13.78: 진행중·완료 현장 일정 */
+  const planSites = workPlanAutoSites(iso);   /* V13.78: 진행중·완료 현장 일정 · V13.81: 미래 날짜의 예정 현장 일정 포함 */
   const future = isFutureDate(iso);
   const autoSrc = logs.length ? 'log' : (planSites.length ? 'plan' : '');
   const excluded = !!((logs.length || planSites.length) && workExclusion(iso));
@@ -37594,7 +37620,7 @@ function workMonthStats() {
     manualActual: round2(manualActual), manualPlanned: round2(manualPlanned),
     workDates: includePlan ? workDates : actualWorkDates, workDatesAll: workDates,
     actualWorkDates, plannedWorkDates, excludedDates,
-    planAuto: round2(planAuto),   /* V13.78: 그중 현장 일정(진행중·완료)으로 잡힌 일수 */
+    planAuto: round2(planAuto),   /* V13.78: 그중 현장 일정(진행중·완료)으로 잡힌 일수 · V13.81: 미래 예정 포함 */
     sameManual: workLogDefaultManualCount(),   /* V13.71: 일지 기본값과 같은 값의 수동 기록 */
   };
 }
@@ -38263,7 +38289,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.78</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.81</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -41444,6 +41470,10 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.81', d: '2026-12-23', t: '근무일수 — 미래 날짜의 예정 현장 일정을 예정 근무로 표시(기본은 합계·일당 제외) · 달력 일정 등록 시트에 [+ 새 현장 등록] · 새 현장 저장 직후 달력·근무일수·리스트·홈 바로 갱신 · 하루 일정(종료일 비움) 저장 수정',
+      li: ['**미래 예정 현장도 근무일수에 표시** — 현장 리스트에서 새로 등록한 `예정` 현장이 예정 기간 안의 미래 날짜(예: 12/24~12/27)에 근무일수 달력 셀에 현장명·`1일`·`예정` 배지로 보입니다. 오늘·과거 날짜에는 예정 현장을 넣지 않고, `현장답사`·`보류`·`연기`·`취소`는 어느 날짜에도 넣지 않습니다. `[ ] 예정 일정 일당 포함`은 그대로 기본 꺼짐이라 합계·일당에는 `예정 N일 제외`로만 표시되고, 체크해야 합산됩니다',
+        '**달력 일정 등록 시트에 + 새 현장 등록** — 달력에서 날짜를 누르고 `일정 등록`을 열면 현장 고르는 칸 옆에 `+ 새 현장 등록` 버튼이 생겼습니다. 누르면 그 날짜가 시작일·종료일로 채워진 `새 현장 등록 (간편)`이 바로 열립니다',
+        '**새 현장 저장 직후 바로 반영** — 현장을 등록하면 달력·근무일수·현장 리스트·홈을 한 번에 다시 그려 새로고침 없이 모든 탭에 바로 보입니다. 시작일만 넣고 종료일을 비워 두면 그 시작일 하루 일정으로 저장됩니다(종료일을 넣으면 그 값을 그대로 유지)']},
     { v: 'V13.80', d: '2026-12-19', t: '근무일수·일당 예정 일정 기본 제외(+[예정 일정 일당 포함] 체크) · ⑨ 시뮬레이션 학습형 진화 탐색 — 최소 회전 폭 10m·옆 칸 1/3~1/2 겹침 회전 · 유전자 자유 변형(코일 루프·8자·외곽→내부·고지대 집중·지형 추적 × 가로/세로/대각선/역방향 × 회전 폭 10~21m) · 2단계 360회 진화 탐색 · 학습 메모리 + 👍/👎 피드백',
       li: ['**근무일수·일당에서 예정 일정 기본 제외** — 오늘 이후 도래하지 않은 `예정` 근무는 이제 근무일수 합계와 일당(세전·실수령) 계산에서 완전히 빠집니다. 근무일수 화면 정산 위에 `[ ] 예정 일정 일당 포함` 체크박스가 생겼고 기본은 꺼짐(OFF)이라, 켜지 않으면 실제 근무일수만으로 계산합니다(예: `이번 달 근무 14일 · 예정 3일 제외`). 체크하면 예정 3일을 더해 `예상 정산금액`까지 함께 보여 줍니다. 메인 달력 하단 요약·홈의 근무일수·실수령 카드·5종 디자인 홈 모두 같은 규칙으로 맞췄고, 설정은 저장·6자리 코드 동기화에 함께 따라갑니다',
         '**최소 회전 폭 10m · 옆 칸도 겹쳐 회전** — ⑨ 시뮬레이션의 회전은 최소 회전 지름 10m(R 5.0m) 이상, 최대 R 10.5m(지름 21m) 범위에서 유전자가 고릅니다. 한 바퀴(코일)를 돌면 회전 띠 폭 2R(10~21m)이 남고, 옆 칸(인접 행)으로 갈 때도 이전에 돈 영역과 `옆 칸 겹침률 1/3~1/2`만큼 겹쳐 회전하도록 행 간격을 `띠 폭 × (1−겹침률)`로 잡습니다',
@@ -41925,7 +41955,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.78</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.81</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -49630,7 +49660,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.80</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.81</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
