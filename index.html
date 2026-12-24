@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.86</title>
+<title>운동장 종합관리 V13.87</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9716,6 +9716,135 @@ html[data-fm-theme="light"] .fm1386-cmpov .fm1386-diamond,html[data-fm-theme="li
 html[data-fm-theme="darkpro"] .fm1386-cmpov .fm1386-dim,html[data-fm-theme="darkpro"] .fm1386-miniov .fm1386-dim{fill:#111A2B}
 html[data-fm-theme="darkpro"] .fm1386-cmpov .fm1386-outline,html[data-fm-theme="darkpro"] .fm1386-miniov .fm1386-outline{stroke:var(--fm-accent,#38bdf8)}
 </style>
+<style id="fm1387-style">
+/* ===== V13.87: ⚾ 야구장 4단계 × 국내/국제 · 전체 부지 기준 · 시공 상세 치수표 · 내야 시공 치수도 ===== */
+.fm1386-bbseg.fm1387-bbseg4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.fm1387-bbseg4 .fm1386-bbp-btn{min-height:64px;padding:4px 2px;gap:0}
+.fm1387-bbseg4 .fm1386-bbp-btn b{font-size:12.5px;letter-spacing:-.2px;white-space:nowrap}
+.fm1387-bbseg4 .fm1386-bbp-btn small{font-size:8.5px;font-weight:750}
+.fm1387-bbseg4 .fm1386-bbp-btn em{font-size:8.5px;font-weight:800}
+
+/* 기준 토글: 국내 기준 | 국제 기준 */
+.fm1387-stdseg{display:flex;align-items:center;gap:5px;margin:0 0 6px}
+.fm1387-stdseg .fm1387-seglab{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted,#95a39b);padding-right:2px}
+.fm1387-stdseg button{flex:1 1 0;min-height:40px;padding:4px 6px;border-radius:10px;border:1px solid var(--border,#242c27);background:var(--card,#121614);
+  color:inherit;font-size:12.5px;font-weight:850}
+.fm1387-stdseg button.on{border-color:#22c55e;background:#15803d;color:#fff}
+html[data-fm-theme="light"] .fm1387-stdseg button{background:#fff;border-color:#d6dee3;color:#27313b}
+html[data-fm-theme="light"] .fm1387-stdseg button.on{border-color:var(--fm-accent-fill);background:var(--fm-accent-fill);color:#fff}
+html[data-fm-theme="darkpro"] .fm1387-stdseg button{background:#111A2B;border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1387-stdseg button.on{border-color:var(--fm-accent);background:var(--fm-accent);color:#04121A}
+
+/* 면적 기준 토글: 전체 부지 기준 (실제 시공) | 페어라인만 보기 */
+.fm1387-modeseq{display:grid;grid-template-columns:1.5fr 1fr;gap:5px;margin:0 0 7px}
+.fm1387-modeseq button{min-height:40px;padding:4px 6px;border-radius:10px;border:1px solid var(--border,#242c27);background:var(--card,#121614);
+  color:inherit;font-size:11.5px;font-weight:850;line-height:1.2;word-break:keep-all}
+.fm1387-modeseq button.on{border-color:#22c55e;background:#143523;color:#b9ffd6}
+html[data-fm-theme="light"] .fm1387-modeseq button{background:#fff;border-color:#d6dee3;color:#27313b}
+html[data-fm-theme="light"] .fm1387-modeseq button.on{border-color:var(--fm-accent-fill);background:var(--fm-accent-tint,#eaf6ef);color:var(--fm-accent-strong,#0b6b3a)}
+html[data-fm-theme="darkpro"] .fm1387-modeseq button{background:#111A2B;border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1387-modeseq button.on{border-color:var(--fm-accent);background:#12233a;color:var(--fm-accent)}
+
+.fm1387-srcline{margin:0 0 6px;padding:6px 8px;border-radius:9px;background:var(--card2,#171c19);font-size:10px;font-weight:700;line-height:1.4;color:var(--muted,#95a39b);word-break:keep-all}
+.fm1387-srcline b{color:#8fe0b4;font-weight:900}
+html[data-fm-theme="light"] .fm1387-srcline{background:#f3f6f4}
+html[data-fm-theme="light"] .fm1387-srcline b{color:#0b6b3a}
+html[data-fm-theme="darkpro"] .fm1387-srcline b{color:var(--fm-accent)}
+.fm1387-custom{font-style:normal;color:#fbbf24;font-weight:800}
+.fm1387-bbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm1387-bbgrid .v1351-f{font-size:11px;line-height:1.3}
+.fm1387-hint2{margin-top:2px;font-size:10.5px}
+
+/* 면적 카드: 첫 칸(전체 시공 부지)은 한 줄 전체 */
+.fm1387-stats .fm1387-wide{grid-column:1 / -1;background:linear-gradient(180deg,rgba(34,197,94,.14),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.35)}
+html[data-fm-theme="light"] .fm1387-stats .fm1387-wide{background:var(--fm-accent-tint,#eaf6ef);border-color:var(--fm-accent-border,#9cc7b0)}
+.fm1387-stats .fm1387-wide b{font-size:18px}
+.fm1387-sides b{color:#b9ffd6}
+html[data-fm-theme="light"] .fm1387-sides b{color:#0b6b3a}
+html[data-fm-theme="darkpro"] .fm1387-sides b{color:var(--fm-accent)}
+
+/* 상세 치수표 · 내야 시공 치수도 카드 */
+.fm1387-card{margin:10px 0 0;border:1px solid var(--border,#242c27);border-radius:14px;background:var(--card,#121614);padding:10px 10px 12px}
+html[data-fm-theme="light"] .fm1387-card{background:#fff;border-color:#dfe6ea}
+html[data-fm-theme="darkpro"] .fm1387-card{background:#111A2B;border-color:#22324a}
+.fm1387-cardhead{display:flex;flex-direction:column;gap:1px;margin:0 0 7px}
+.fm1387-cardhead b{font-size:13.5px;font-weight:900;letter-spacing:.1px}
+.fm1387-cardhead small{font-size:10px;font-weight:750;color:var(--muted,#95a39b);word-break:keep-all}
+.fm1387-key{display:flex;flex-direction:column;gap:3px;margin:0 0 6px;font-size:9.5px;color:var(--muted,#95a39b)}
+.fm1387-key span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fm1387-badge{display:inline-block;font-style:normal;font-size:9px;font-weight:900;line-height:1.25;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.fm1387-badge.common{background:#0f3a24;color:#8ff0c0;border:1px solid #2a6b4a}
+.fm1387-badge.std{background:#3a2408;color:#ffd9a3;border:1px solid #8a5a1a}
+html[data-fm-theme="light"] .fm1387-badge.common{background:#eaf6ef;color:#0b6b3a;border-color:#9cc7b0}
+html[data-fm-theme="light"] .fm1387-badge.std{background:#fff5e8;color:#8a4b05;border-color:#e7b070}
+html[data-fm-theme="darkpro"] .fm1387-badge.common{background:#12233a;color:var(--fm-accent,#7dd3fc);border-color:#2c4a6a}
+html[data-fm-theme="darkpro"] .fm1387-badge.std{background:#2a1c08;color:#ffd9a3;border-color:#8a5a1a}
+.fm1387-other{display:block;font-style:normal;font-size:10px;font-weight:750;color:var(--muted,#95a39b);margin-top:1px;word-break:keep-all}
+.fm1387-grp{margin:0 0 8px}
+.fm1387-grp h4{margin:6px 0 4px;font-size:11px;font-weight:900;color:#8fe0b4;letter-spacing:.1px}
+html[data-fm-theme="light"] .fm1387-grp h4{color:#0b6b3a}
+html[data-fm-theme="darkpro"] .fm1387-grp h4{color:var(--fm-accent)}
+.fm1387-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:5px 6px;border-radius:8px;background:var(--card2,#171c19)}
+.fm1387-row + .fm1387-row{margin-top:3px}
+html[data-fm-theme="light"] .fm1387-row{background:#f5f8f6}
+html[data-fm-theme="darkpro"] .fm1387-row{background:#162338}
+.fm1387-row.is-common{border-left:2px solid #2a6b4a}
+.fm1387-l{flex:1 1 42%;min-width:0}
+.fm1387-l span{display:block;font-size:11px;font-weight:800;line-height:1.3;word-break:keep-all}
+.fm1387-l small{display:block;font-size:9px;font-weight:650;line-height:1.35;color:var(--muted,#95a39b);margin-top:1px;word-break:keep-all}
+.fm1387-v{flex:1 1 58%;min-width:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.fm1387-v b{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3;word-break:keep-all}
+.fm1387-range{font-size:9px;font-weight:650;line-height:1.35;color:var(--muted,#95a39b);text-align:right;word-break:keep-all}
+
+/* 비교 칩 */
+.fm1387-cmp{margin-top:8px;padding:8px;border-radius:11px;background:var(--card2,#171c19);border:1px dashed var(--border,#2c3a33)}
+html[data-fm-theme="light"] .fm1387-cmp{background:#f7faf8;border-color:#cfd9d3}
+html[data-fm-theme="darkpro"] .fm1387-cmp{background:#162338;border-color:#2a3c58}
+.fm1387-cmph{display:flex;flex-direction:column;gap:1px;margin-bottom:5px}
+.fm1387-cmph b{font-size:11.5px;font-weight:900}
+.fm1387-cmph small{font-size:9.5px;font-weight:700;color:var(--muted,#95a39b);word-break:keep-all}
+.fm1387-chips{display:flex;flex-wrap:wrap;gap:4px}
+.fm1387-delta{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid var(--border,#2c3a33);background:var(--card,#121614);white-space:nowrap}
+.fm1387-delta i{font-style:normal;font-weight:750;color:var(--muted,#95a39b)}
+.fm1387-delta.up b{color:#4ade80}
+.fm1387-delta.down b{color:#fb923c}
+.fm1387-delta.zero b{color:var(--muted,#95a39b)}
+html[data-fm-theme="light"] .fm1387-delta{background:#fff;border-color:#d6dee3}
+html[data-fm-theme="light"] .fm1387-delta.up b{color:#15803d}
+html[data-fm-theme="light"] .fm1387-delta.down b{color:#c2410c}
+html[data-fm-theme="darkpro"] .fm1387-delta{background:#111A2B;border-color:#24344c}
+
+/* 내야 시공 치수도 */
+.fm1387-dimwrap{border-radius:11px;overflow:hidden;background:#0b1512;line-height:0}
+html[data-fm-theme="light"] .fm1387-dimwrap{background:#f7faf8;border:1px solid #e3e8ec}
+.fm1387-dimwrap svg{display:block;width:100%;height:auto}
+.fm1387-foot{margin:7px 0 0;font-size:9.5px;line-height:1.45;color:var(--muted,#95a39b);word-break:keep-all}
+@media (max-width:370px){
+  .fm1387-bbseg4 .fm1386-bbp-btn b{font-size:11.5px}
+  .fm1387-bbseg4 .fm1386-bbp-btn small,.fm1387-bbseg4 .fm1386-bbp-btn em{font-size:8px}
+  .fm1387-v b{font-size:11.5px}
+}
+
+/* ---- V13.87 ⑥·비교·① SVG 오버레이: 실제 시공 부지(바깥 굵은 실선) + 기준 라인선(안쪽 점선) ---- */
+.fm1386-planov .fm1386-sitefill,.fm1386-cmpov .fm1386-sitefill,.fm1386-miniov .fm1386-sitefill{fill:rgba(20,90,60,.12)}
+.fm1386-planov .fm1386-fairfill,.fm1386-cmpov .fm1386-fairfill,.fm1386-miniov .fm1386-fairfill{fill:rgba(34,197,94,.12)}
+.fm1386-planov .fm1386-fairline,.fm1386-cmpov .fm1386-fairline,.fm1386-miniov .fm1386-fairline{fill:none;stroke:#f3fff8;stroke-opacity:.9;stroke-width:1.4;stroke-dasharray:4 3;stroke-linejoin:round}
+.fm1386-planov .fm1386-skinfill,.fm1386-cmpov .fm1386-skinfill,.fm1386-miniov .fm1386-skinfill{fill:rgba(214,166,104,.34)}
+.fm1386-planov .fm1386-skinline,.fm1386-cmpov .fm1386-skinline,.fm1386-miniov .fm1386-skinline{fill:none;stroke:#e5c494;stroke-width:1.4;stroke-dasharray:4 3}
+.fm1386-planov .fm1386-mound,.fm1386-cmpov .fm1386-mound,.fm1386-miniov .fm1386-mound{fill:rgba(226,166,86,.42);stroke:#ffd9a3;stroke-width:1.2}
+.fm1386-planov .fm1386-plate,.fm1386-cmpov .fm1386-plate,.fm1386-miniov .fm1386-plate{fill:#ffffff;stroke:#8a6236;stroke-width:.6}
+.fm1386-planov .fm1386-batter,.fm1386-cmpov .fm1386-batter{fill:none;stroke:#ffffff;stroke-opacity:.7;stroke-width:1}
+.fm1386-planov .fm1386-outline{stroke-width:2.8}
+.fm1386-planov .fm1386-lbl.dim{font-size:9px;fill:#ffe9a8;font-weight:750}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-sitefill,html[data-fm-theme="light"] .fm1386-cmpov .fm1386-sitefill,html[data-fm-theme="light"] .fm1386-miniov .fm1386-sitefill{fill:rgba(21,128,61,.05)}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-fairfill,html[data-fm-theme="light"] .fm1386-cmpov .fm1386-fairfill,html[data-fm-theme="light"] .fm1386-miniov .fm1386-fairfill{fill:rgba(21,128,61,.10)}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-fairline,html[data-fm-theme="light"] .fm1386-cmpov .fm1386-fairline,html[data-fm-theme="light"] .fm1386-miniov .fm1386-fairline{stroke:#0b6b3a;stroke-opacity:.9}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-skinline,html[data-fm-theme="light"] .fm1386-cmpov .fm1386-skinline,html[data-fm-theme="light"] .fm1386-miniov .fm1386-skinline{stroke:#9a6a2a}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-mound,html[data-fm-theme="light"] .fm1386-cmpov .fm1386-mound{stroke:#8a5a1a}
+html[data-fm-theme="light"] .fm1386-planov .fm1386-lbl.dim{fill:#5a3a05}
+html[data-fm-theme="darkpro"] .fm1386-planov .fm1386-fairline,html[data-fm-theme="darkpro"] .fm1386-cmpov .fm1386-fairline{stroke:#dbeafe}
+html[data-fm-theme="darkpro"] .fm1386-planov .fm1386-mound,html[data-fm-theme="darkpro"] .fm1386-cmpov .fm1386-mound{stroke:var(--fm-accent,#93c5fd)}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -9726,7 +9855,7 @@ html[data-fm-theme="darkpro"] .fm1386-cmpov .fm1386-outline,html[data-fm-theme="
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.86</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.87</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -15239,7 +15368,7 @@ function v137Paint() {
   });
 
   /* 드래그 핸들 그리기 */
-  if (R.tg.handles && C.tg.layer && !cad) {
+  if (R.tg.handles && C.tg.layer && !cad && !(v && v.customShape)) {
     handles.forEach((hd) => {
       ctx.beginPath();
       if (hd.type === 'w') {
@@ -15341,7 +15470,7 @@ function v137Paint() {
   /* 하단 상태 */
   const ratio = Math.abs(exag - 1) < 1e-9 ? '실제비율 ×1' : `높이 과장 ×${v135F(exag, exag < 10 ? 1 : 0)}`;
   v137Last = {
-    handles: R.tg.handles && !cad ? handles : [], shade: R.tg.shade && isFinite(shMin) ? { min: shMin, max: shMax } : null,
+    handles: R.tg.handles && !cad && !(v && v.customShape) ? handles : [], shade: R.tg.shade && isFinite(shMin) ? { min: shMin, max: shMax } : null,
     minVis: minVisApplied,
     flow: { arrows: flow.arrows.length, drawn: flowDrawn.length, pools: risk ? risk.basins.length : 0, valleys: 0, mode: R.water, flat: !!flow.flat, N: flow.N || 0 },
     flowDetail: flowDrawn,
@@ -30428,7 +30557,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.86 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.87 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30461,7 +30590,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.86 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.87 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30678,7 +30807,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.86';
+var V1376_VER = '13.87';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -38953,7 +39082,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.86</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.87</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -42175,6 +42304,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.87', d: '2026-12-24', t: '⚾ 야구장 4단계 규격(성인·인터미디어트·리틀·키즈) × 국내/국제 기준 · 실제 시공 부지(백스톱+파울지역+외야 펜스) 2중 구조 · 현장 시공 상세 치수표 · 📐 내야 시공 치수도 · ⑥⑧ 기준라인·라벨·깜빡임 수정',
+      li: ['**4단계 규격 × 국내/국제 기준** — `⚾ 야구장 템플릿` 위 버튼을 `성인 | 인터미디어트(청소년·전환) | 리틀(유소년) | 키즈` 4개로 늘리고 `국내 기준 | 국제 기준` 토글을 붙였습니다. **국내** = KBO·KBSA 공식야구규칙 2026(프로 60·90ft, 연식야구 U-15 23/16m·U-12 18.19/14m·U-8 15/10m) + 한국티볼협회 / **국제** = WBSC Official Baseball Rules·Little League International(성인 60·90ft, 인터미디어트 50/70 = 21.336/15.24m, 리틀 46/60 = 18.288/14.0208m, 티볼 50ft). `④ 야구장 4점`(위성지도·사진) 칩도 4단계로 맞췄습니다',
+        '**실제 시공 부지 2중 구조** — 바깥 진한 실선 = 실제 야구장 시공 외곽(홈 뒤 **백스톱 거리** + 1·3루 **파울지역 여유폭** + **외야 펜스 호**), 안쪽 기준 라인선 = **파울라인·내야 마름모·내야 스킨(흙) 호·투수판·마운드**. 이제 면적·둘레·⑥ 평면도·⑧ 입체면도의 외곽이 실제 시공 부지로 바뀝니다(이전에는 파울라인 자체가 외곽이었음). **전체 시공 부지 / 페어지역 / 파울지역 / 내야 스킨** 면적을 분리 표기하고 `전체 부지 기준 (실제 시공)`(기본) | `페어라인만 보기` 토글이 있습니다. 백스톱·파울여유·스킨 반지름은 입력칸에서 직접 수정할 수 있습니다',
+        '**현장 시공 상세 치수표 + 비교 칩** — 루간·홈~투수판·홈~2루(공식값과 기하 계산값의 mm 차이 포함)·1~3루·투수판~2루·투수판~1·3루·내야 정사각형 면적 / 투수판 높이·마운드 직경·투수판 규격·타자석·홈~백스톱·홈플레이트·베이스·라인 폭 / 좌·중·우 펜스 최소~권장 범위·전체/페어/파울/스킨 면적을 한 표에 정리했습니다. 국내·국제가 같은 값은 `국내·국제 공통` 배지, 다른 값은 현재 기준 배지와 반대 기준 수치를 함께 표시합니다. 인접 규격 대비 증감(루간·투수·홈~2루·정사각형 면적·마운드·전체 부지) 칩도 붙였습니다',
+        '**📐 내야 시공 치수도** — 홈·1·2·3루·투수판·마운드·타자석·파울라인을 확대한 치수선 도면(루간 4변, 홈~2루·1~3루 대각선, 홈~투수판, 투수판~2루, 투수판~1·3루, 마운드 지름·높이, 타자석, 홈~백스톱)을 템플릿 안에 추가했습니다. `📷 PNG 저장`은 전체 시공 평면도와 내야 시공 치수도를 한 장으로 저장합니다',
+        '**⑧ 입체면도 수정** — 페어지역·스킨 호·마운드를 기준 라인선으로 표시하고, 회전·드래그 중 직사각형이 잠깐 보이던 깜빡임을 없앴습니다(코어 그리기 직후 같은 태스크에서 마스킹). 최고·최저·센터·방향 라벨은 마스크 위에 다시 그려 잘리지 않으며, 도형이 적용된 현장에서는 사각형 드래그 핸들을 숨깁니다']},
     { v: 'V13.86', d: '2026-12-24', t: '⚾ 야구장 규격 프리셋(성인·유소년·키즈) · 하단 고정 ✅ 계산기에 적용(지도·사진·템플릿 모두) · 적용한 외곽 모양이 ⑥ 덴바·평면도·비교 평면도·⑧ 입체면도에 실제로 반영',
       li: ['**야구장 규격 프리셋** — `⚾ 야구장 템플릿` 위에 큰 버튼 `성인 | 유소년 | 키즈`를 두고, 누르면 내야 베이스·좌/중/우 펜스가 바로 채워지며 면적·평면도가 즉시 다시 계산됩니다. **성인** 27.43m·90/110/90m(KBO 공식야구규칙 베이스 27.431m·기존 표준) / **유소년** 18.29m·61/68.5/61m(Little League Major·Minor 60ft·외야 최소 200ft=60.96m·세계선수권 구장 68.5m) / **키즈** 15m·40/48/40m(대한야구소프트볼협회 연식 U-8 베이스 15m·한국티볼협회 초등 저학년 외야 40:48). `④ 야구장 4점`(위성지도·사진)에도 `성인 27.43m | 유소년 18.29m | 키즈 15m` 칩을 두어 내야 마름모 루간이 바로 바뀝니다',
         '**모달 하단 고정 `✅ 계산기에 적용`** — 위성지도·사진 본뜨기·야구장 템플릿 모두에서 화면 맨 아래에 항상 보입니다. 외곽이 완성되면(꼭짓점 3개 이상·④ 4점·◯ 완성) 바로 켜지고, 한 번 누르면 면적·가로·세로와 **외곽 모양**을 계산기에 넣고 창을 닫은 뒤 `계산기에 적용했어요 · X,XXX.XX㎡` 토스트로 알려 줍니다. 결과 카드의 `✅ 계산기에 적용`과 같고, `💾 현장에 저장`은 현장에 평면도를 보관하는 별개 버튼입니다',
@@ -42685,7 +42820,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.86</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.87</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -50478,7 +50613,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.86</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.87</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -54770,7 +54905,10 @@ const FM1364 = (() => {
 
 </script>
 <script id="fm1384-script">
-/* ===================== V13.84→V13.86 🛰️ 위성·도면 평면도 + ⚾ 야구장 템플릿 =====================
+/* ===================== V13.84→V13.87 🛰️ 위성·도면 평면도 + ⚾ 야구장 템플릿 =====================
+   V13.87 덧붙임: ① ⚾ 야구장 4단계 규격(성인 / 인터미디어트 / 리틀(유소년) / 키즈) × 국내 기준(KBO·KBSA·한국티볼협회) | 국제 기준(WBSC·Little League International)
+     ② 실제 시공 부지 외곽(백스톱 거리 + 파울지역 여유폭 + 외야 펜스 호)을 바깥 진한 실선으로, 파울라인·내야 마름모·내야 스킨(흙) 호·투수판·마운드를 안쪽 기준 라인선으로 (템플릿·⑥ 평면도·⑧ 입체면도)
+     ③ 현장 시공용 상세 치수표 + 비교 칩 + 📐 내야 시공 치수도 SVG (fm1387/fm1387.js) · 백스톱/파울지역/스킨 입력칸 · 전체 부지 기준 | 페어라인만 보기
    V13.86 덧붙임: ① ⚾ 야구장 규격 프리셋 성인/유소년/키즈 (템플릿 + ④ 야구장 4점 지도·사진)
      ② 모달 하단 고정 `✅ 계산기에 적용` 버튼(지도·사진·템플릿 모두) — 누르면 v.customShape(정규화 외곽)까지 저장하고 모달 닫힘 + 토스트
      ③ 적용 시 ⑥ 덴바·평면도·비교 평면도·⑧ 입체면도가 실제 외곽 모양으로 바뀜(v1386/fm1386.js)
@@ -54790,7 +54928,7 @@ const FM1364 = (() => {
    기존 계산기·현장 데이터·5종 디자인은 건드리지 않는 덧붙임 모듈이다. */
 (function FM1384Module() {
   'use strict';
-  const VER = '13.86';
+  const VER = '13.87';
   const KAKAO_KEY = '2a8d3d80c5cb30073fc2e6fd4a3b2658';
   const LS_TAB = 'fm_v1384_tab';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -54854,8 +54992,13 @@ const FM1364 = (() => {
     return { n, pts, sides, perimeter: n >= 2 ? per : 0, area, pyeong: area / PYEONG, bbox: m.bbox, centroid: m.centroid };
   }
 
-  /* ⚾ 야구장: 내야 마름모 + 부채꼴 외야 (홈 기준 좌표: x 오른쪽+, y 외야 방향+) */
-  function baseballGeo(base, lf, cf, rf) {
+  /* ⚾ 야구장: 내야 마름모 + 부채꼴 외야 (홈 기준 좌표: x 오른쪽+, y 외야 방향+)
+     V13.87 opts = { back: 백스톱(m), foul: 파울지역 여유폭(m), skin: 홈→파울라인 내야 스킨(m), pitch: 투수판(m), moundD: 마운드 직경(m), plateD: 투수판 세로(m) }
+       · 페어 외곽(outline / total / perimeter)은 기존 그대로 = 파울라인 + 외야 펜스 호
+       · 실제 시공 부지 외곽(siteOutline / siteTotal / sitePerimeter): 홈 뒤 백스톱 직선 + 좌우 파울지역 바깥 변(파울라인과 foul 만큼 평행 이동) + 외야 펜스 호
+       · 내야 스킨 존(skinZone / skinArc / skinArea): 홈 → 파울라인 따라 skin 지점 → 마운드 중심 원호 → 반대 파울라인 → 홈
+       · 마운드(mound): 중심(pitch − 0.4572m = 투수판 앞변에서 18in 뒤) · 반지름 · 투수판 사각형 */
+  function baseballGeo(base, lf, cf, rf, opts) {
     const b = (N(base) && N(base) > 0) ? N(base) : 27.43;
     const a = (N(lf) && N(lf) > 0) ? N(lf) : 90;
     const c = (N(cf) && N(cf) > 0) ? N(cf) : 110;
@@ -54886,10 +55029,56 @@ const FM1364 = (() => {
     const bases = { home: H0, first: { x: b * s2, y: b * s2 }, second: { x: 0, y: b * Math.SQRT2 }, third: { x: -b * s2, y: b * s2 } };
     let minX = Infinity, maxX = -Infinity, maxY = -Infinity;
     outline.forEach((p) => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y; });
+
+    /* ---------- V13.87: 실제 시공 부지 외곽 · 내야 스킨 · 마운드 ---------- */
+    const o = opts || {};
+    const B = (o.back !== undefined && N(o.back) !== null && N(o.back) >= 0) ? N(o.back) : 0;
+    const F = (o.foul !== undefined && N(o.foul) !== null && N(o.foul) >= 0) ? N(o.foul) : 0;
+    const skinS = (o.skin !== undefined && N(o.skin) !== null && N(o.skin) > 0) ? N(o.skin) : 0;
+    const pitch = (o.pitch !== undefined && N(o.pitch) !== null && N(o.pitch) > 0) ? N(o.pitch) : null;
+    const moundD = (o.moundD !== undefined && N(o.moundD) !== null && N(o.moundD) > 0) ? N(o.moundD) : null;
+    const plateD = (o.plateD !== undefined && N(o.plateD) !== null && N(o.plateD) > 0) ? N(o.plateD) : 0.152;
+    let siteOutline = outline.slice(), siteTotal = total, sitePer = per;
+    let siteBBox = { minX, maxX, minY: 0, maxY };
+    if (B > 0 || F > 0) {
+      const BL = { x: B - F * Math.SQRT2, y: -B }, BR = { x: F * Math.SQRT2 - B, y: -B };
+      const LL = { x: L.x - F * s2, y: L.y - F * s2 }, RR = { x: R.x + F * s2, y: R.y - F * s2 };
+      siteOutline = [BL, LL].concat(fence.slice(1, fence.length - 1), [R, RR, BR]);
+      siteTotal = shoelace(siteOutline);
+      sitePer = 0; for (let i = 0; i < siteOutline.length; i++) { const p = siteOutline[i], q = siteOutline[(i + 1) % siteOutline.length]; sitePer += Math.hypot(q.x - p.x, q.y - p.y); }
+      let sMinX = Infinity, sMaxX = -Infinity, sMaxY = -Infinity;
+      siteOutline.forEach((p) => { if (p.x < sMinX) sMinX = p.x; if (p.x > sMaxX) sMaxX = p.x; if (p.y > sMaxY) sMaxY = p.y; });
+      siteBBox = { minX: sMinX, maxX: sMaxX, minY: -B, maxY: sMaxY };
+    }
+    const siteW = siteBBox.maxX - siteBBox.minX, siteL = siteBBox.maxY - siteBBox.minY;
+    let skinZone = null, skinArc = null, skinArea = 0, skinCenter = null, skinRadius = 0;
+    if (skinS > 0) {
+      const cyM = pitch !== null ? Math.max(0.5, pitch - 0.4572) : Math.max(0.5, 0.55 * skinS * s2);
+      skinCenter = { x: 0, y: cyM };
+      const PL = { x: -skinS * s2, y: skinS * s2 }, PR = { x: skinS * s2, y: skinS * s2 };
+      skinRadius = Math.hypot(PL.x - skinCenter.x, PL.y - skinCenter.y);
+      const aLs = Math.atan2(PL.y - skinCenter.y, PL.x - skinCenter.x);
+      const aRs = Math.atan2(PR.y - skinCenter.y, PR.x - skinCenter.x);
+      const NSEG_S = 32; skinArc = [];
+      for (let i = 0; i <= NSEG_S; i++) { const t = aLs + (aRs - aLs) * i / NSEG_S; skinArc.push({ x: skinCenter.x + skinRadius * Math.cos(t), y: skinCenter.y + skinRadius * Math.sin(t) }); }
+      skinZone = [H0, PL].concat(skinArc.slice(1, -1), [PR]);
+      skinArea = shoelace(skinZone);
+    }
+    let mound = null;
+    if (pitch !== null && moundD) {
+      const cyM = pitch - 0.4572, rM = moundD / 2;
+      mound = { c: { x: 0, y: cyM }, r: rM, plate: { x0: -0.305, x1: 0.305, y0: pitch, y1: pitch + plateD } };
+    }
     return {
       base: b, lf: a, cf: c, rf: r, total, infield, outfield, pyeong: total / PYEONG, perimeter: per,
       width: maxX - minX, length: maxY, outline, fence, bases,
       bbox: { minX, maxX, minY: 0, maxY },
+      back: B, foul: F, skinS,
+      fairTotal: total, fairPerimeter: per,
+      siteOutline, siteTotal, sitePerimeter: sitePer, siteBBox, siteW, siteL,
+      foulArea: Math.max(0, siteTotal - total),
+      skinZone, skinArc, skinArea, skinCenter, skinRadius,
+      mound, pitch, moundD: moundD || 0, plateD,
     };
   }
 
@@ -55267,48 +55456,103 @@ const FM1364 = (() => {
     g += '</svg>';
     return g;
   }
+  /* V13.87 ⚾ 야구장 시공 평면도: 바깥 진한 실선 = 실제 시공 부지(백스톱 + 파울지역 + 외야 펜스 호),
+     안쪽 기준 라인선 = 파울라인 · 내야 마름모 · 내야 스킨(흙) 호 · 투수판·마운드. opts.fairOnly 이면 페어라인만(V13.86 모양). */
   function baseballSVG(g, opts) {
     opts = opts || {};
     if (!g) return '';
-    const W = 360, H = opts.compact ? 236 : 296;
-    const bb = g.bbox;
-    const padX = 44, padTop = opts.compact ? 22 : 54, padBot = opts.compact ? 24 : 28;
-    const s = Math.min((W - padX * 2) / Math.max(1e-6, bb.maxX - bb.minX), (H - padTop - padBot) / Math.max(1e-6, bb.maxY));
-    const cx = (bb.minX + bb.maxX) / 2;
-    const top = padTop + ((H - padTop - padBot) - bb.maxY * s) / 2;
-    const X = (p) => W / 2 + (p.x - cx) * s, Y = (p) => top + (bb.maxY - p.y) * s;
+    const compact = !!opts.compact;
+    const hasSite = (g.back > 0 || g.foul > 0 || g.siteTotal > g.fairTotal + 1e-6);
+    const fairOnly = !!opts.fairOnly || !hasSite;
+    const W = 360, H = compact ? 236 : 420;
+    const bb = (fairOnly || compact) ? g.bbox : g.siteBBox;
+    const spanX = Math.max(1e-6, bb.maxX - bb.minX), spanY = Math.max(1e-6, bb.maxY - bb.minY);
+    const padX = compact ? 16 : 34, padTop = compact ? 18 : 76, padBot = compact ? 18 : 26;
+    const s = Math.min((W - padX * 2) / spanX, (H - padTop - padBot) / spanY);
+    const left = (W - spanX * s) / 2;
+    const top = padTop + ((H - padTop - padBot) - spanY * s) / 2;
+    const X = (p) => left + (p.x - bb.minX) * s, Y = (p) => top + (bb.maxY - p.y) * s;
     const light = opts.light !== undefined ? opts.light : themeLight();
     const bg = opts.bg || (light ? '#f7faf8' : '#0b1512');
     const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8', halo = bg;
-    const grass = light ? '#bfe3c8' : '#1f5c3b', grassEdge = light ? '#15803d' : '#4ade80';
-    const dirt = light ? '#e2c08e' : '#b98a55', line = light ? '#ffffff' : '#f3fff8';
-    const outPts = g.outline.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const grass = light ? '#cfe9d4' : '#1f5c3b', grassEdge = light ? '#15803d' : '#4ade80';
+    const dirt = light ? '#ecd3a6' : '#b98a55', dirtEdge = light ? '#b98a55' : '#8a6236', line = light ? '#ffffff' : '#f3fff8';
+    const siteFill = light ? '#eef4ea' : '#13271e', outerCol = light ? '#163a28' : '#eafff3';
+    const P2 = (arr) => (arr || []).map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const outPts = P2(g.outline);
+    const sitePts = P2(g.siteOutline);
     const dia = [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
-    let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="야구장 평면도">';
+    let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="야구장 시공 평면도">';
     svg += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
-    svg += '<polygon points="' + outPts + '" fill="' + grass + '" stroke="' + grassEdge + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (!fairOnly && !compact) {
+      svg += '<polygon points="' + sitePts + '" fill="' + siteFill + '" stroke="' + outerCol + '" stroke-width="2.8" stroke-linejoin="round"/>';
+    }
+    svg += '<polygon points="' + outPts + '" fill="' + grass + '" stroke="' + (fairOnly ? grassEdge : 'none') + '" stroke-width="' + (fairOnly ? 2 : 0) + '" stroke-linejoin="round"/>';
+    /* 내야 스킨(흙) 호 */
+    if (g.skinZone && g.skinZone.length > 4) {
+      svg += '<polygon points="' + P2(g.skinZone) + '" fill="' + dirt + '" fill-opacity="0.88" stroke="none"/>';
+      svg += '<polyline points="' + P2(g.skinArc) + '" fill="none" stroke="' + dirtEdge + '" stroke-width="1.5" stroke-linejoin="round"/>';
+    }
+    /* 내야 마름모 · 파울라인 */
     svg += '<polygon points="' + dia + '" fill="' + dirt + '" stroke="' + line + '" stroke-width="1.6" stroke-linejoin="round"/>';
     const H0 = g.bases.home, Lp = g.fence[0], Rp = g.fence[g.fence.length - 1], Cp = g.fence[Math.floor(g.fence.length / 2)];
-    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Lp).toFixed(1) + '" y2="' + Y(Lp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
-    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Rp).toFixed(1) + '" y2="' + Y(Rp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
-    /* 베이스·홈 점 */
-    [['home', 3.2], ['first', 2.6], ['second', 2.6], ['third', 2.6]].forEach((b) => {
+    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Lp).toFixed(1) + '" y2="' + Y(Lp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.5"/>';
+    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Rp).toFixed(1) + '" y2="' + Y(Rp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.5"/>';
+    /* 마운드 · 투수판 · 타자석 */
+    if (g.mound) {
+      const mc = g.mound.c, mr = Math.max(3.2, g.mound.r * s);
+      svg += '<circle cx="' + X(mc).toFixed(1) + '" cy="' + Y(mc).toFixed(1) + '" r="' + mr.toFixed(1) + '" fill="' + dirt + '" stroke="' + dirtEdge + '" stroke-width="1.2"/>';
+      const pl = g.mound.plate;
+      svg += '<rect x="' + X({ x: pl.x0, y: pl.y0 }).toFixed(1) + '" y="' + Y({ x: 0, y: pl.y1 }).toFixed(1) + '" width="' + Math.max(3, (pl.x1 - pl.x0) * s).toFixed(1) + '" height="' + Math.max(1.6, (pl.y1 - pl.y0) * s).toFixed(1) + '" fill="' + line + '"/>';
+    }
+    if (!compact && g.pitch && opts.spec) {
+      const sp = opts.spec, gap = (sp.batterGap || 0.152), bw = sp.batterW || 0, bh = sp.batterH || 0, hw = 0.2159 + gap;
+      [-1, 1].forEach((sg) => {
+        const x0 = sg > 0 ? hw : -(hw + bw), x1 = sg > 0 ? (hw + bw) : -hw;
+        const xa = X({ x: x0, y: 0 }), xb = X({ x: x1, y: 0 }), ya = Y({ x: 0, y: bh / 2 }), yb = Y({ x: 0, y: -bh / 2 });
+        svg += '<rect x="' + Math.min(xa, xb).toFixed(1) + '" y="' + Math.min(ya, yb).toFixed(1) + '" width="' + Math.max(2, Math.abs(xb - xa)).toFixed(1) + '" height="' + Math.max(2, Math.abs(yb - ya)).toFixed(1) + '" fill="none" stroke="' + line + '" stroke-width="1" stroke-opacity="0.85"/>';
+      });
+    }
+    /* 베이스·홈 */
+    const bsz = Math.max(2.2, Math.min(3.6, 0.38 * s));
+    [['first', bsz], ['second', bsz], ['third', bsz]].forEach((b) => {
       const p = g.bases[b[0]];
-      svg += '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="' + b[1] + '" fill="' + line + '"/>';
+      svg += '<rect x="' + (X(p) - b[1] / 2).toFixed(1) + '" y="' + (Y(p) - b[1] / 2).toFixed(1) + '" width="' + (b[1] * 2).toFixed(1) + '" height="' + (b[1] * 2).toFixed(1) + '" transform="rotate(45 ' + X(p).toFixed(1) + ' ' + Y(p).toFixed(1) + ')" fill="' + line + '" stroke="' + dirtEdge + '" stroke-width="0.5"/>';
     });
-    const fs = opts.compact ? 9 : 10;
-    const label = (p, dx, dy, txt, anchor) => '<text x="' + (X(p) + dx).toFixed(1) + '" y="' + (Y(p) + dy).toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs + '" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + esc(txt) + '</text>';
+    svg += '<circle cx="' + X(H0).toFixed(1) + '" cy="' + Y(H0).toFixed(1) + '" r="' + Math.max(2.6, bsz * 0.9).toFixed(1) + '" fill="' + line + '" stroke="' + dirtEdge + '" stroke-width="0.6"/>';
+    /* 라벨 */
+    const fs = compact ? 9 : 10;
+    const label = (px, py, txt, anchor, col) => '<text x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs + '" font-weight="800" fill="' + (col || ink) + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + esc(txt) + '</text>';
     const midLR = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-    svg += label(midLR(Lp, Cp), -10, 4, '좌 ' + F(g.lf, g.lf % 1 ? 1 : 0) + 'm', 'end');
-    svg += label(Cp, 0, 15, '중 ' + F(g.cf, g.cf % 1 ? 1 : 0) + 'm');
-    svg += label(midLR(Cp, Rp), 10, 4, '우 ' + F(g.rf, g.rf % 1 ? 1 : 0) + 'm', 'start');
-    const midD = { x: (g.bases.second.x) / 2, y: g.bases.second.y * 0.42 };
-    svg += label(midD, 0, 3, '내야 ' + F(g.base, 2) + 'm');
-    svg += label(H0, 0, 15, '홈');
-    if (!opts.compact) {
-      svg += '<text x="12" y="17" font-size="12" font-weight="900" fill="' + ink + '">야구장 평면도</text>';
-      svg += '<text x="12" y="32" font-size="9.5" font-weight="700" fill="' + sub + '">전체 ' + esc(F(g.total, 1)) + '㎡ · ' + esc(F(g.pyeong, 0)) + '평 · 내야 ' + esc(F(g.infield, 1)) + ' + 외야 ' + esc(F(g.outfield, 1)) + '</text>';
-      svg += '<text x="12" y="45" font-size="9" font-weight="700" fill="' + sub + '">외야 펜스 좌/중/우 ' + F(g.lf, 0) + ' / ' + F(g.cf, 0) + ' / ' + F(g.rf, 0) + 'm · 내야 한 변 ' + F(g.base, 2) + 'm</text>';
+    const mL = midLR(Lp, Cp), mR = midLR(Cp, Rp);
+    svg += label(X(mL) - 6, Y(mL) + 3, '좌 ' + F(g.lf, g.lf % 1 ? 2 : 0) + 'm', 'end');
+    svg += label(X(Cp), Y(Cp) - 7, '중 ' + F(g.cf, g.cf % 1 ? 2 : 0) + 'm', 'middle');
+    svg += label(X(mR) + 6, Y(mR) + 3, '우 ' + F(g.rf, g.rf % 1 ? 2 : 0) + 'm', 'start');
+    const midD = { x: g.bases.second.x / 2, y: g.bases.second.y * 0.84 };
+    svg += label(X(midD), Y(midD) + 3, '내야 ' + F(g.base, 3) + 'm', 'middle');
+    if (!compact) {
+      svg += label(X(H0) - 8, Y(H0) + 2, '홈', 'end');
+      if (g.pitch) svg += label(X({ x: 0, y: 0 }) - 5, Y({ x: 0, y: g.pitch * 0.5 }) + 3, '투수 ' + F(g.pitch, 2) + 'm', 'end', sub);
+      if (!fairOnly && hasSite) {
+        svg += label(X({ x: 0, y: -g.back }), Y({ x: 0, y: -g.back }) + 12, '백스톱 ' + F(g.back, 2) + 'm', 'middle', sub);
+        const bl = g.siteOutline[1], midFL = midLR(g.siteOutline[0], bl);
+        const br = g.siteOutline[g.siteOutline.length - 2], midFR = midLR(g.siteOutline[g.siteOutline.length - 1], br);
+        svg += label(X(midFL) - 5, Y(midFL) + 3, '파울 ' + F(g.foul, 2) + 'm', 'end', sub);
+        svg += label(X(midFR) + 5, Y(midFR) + 3, '파울 ' + F(g.foul, 2) + 'm', 'start', sub);
+      }
+      if (g.skinArc && g.skinArc.length) {
+        const sa = g.skinArc[Math.floor(g.skinArc.length * 0.72)];
+        svg += label(X(sa) + 6, Y(sa) + 3, '스킨 ' + F(g.skinS, 1) + 'm', 'start', sub);
+      }
+    }
+    if (!compact) {
+      const area = fairOnly ? g.fairTotal : g.siteTotal, areaP = area / PYEONG;
+      const head = opts.head ? ' — ' + opts.head : '';
+      svg += '<text x="12" y="16" font-size="12" font-weight="900" fill="' + ink + '">⚾ 야구장 시공 평면도' + esc(head) + '</text>';
+      svg += '<text x="12" y="30" font-size="9.5" font-weight="700" fill="' + sub + '">' + (fairOnly ? '페어지역 ' : '전체 시공 부지 ') + esc(F(area, 1)) + '㎡ (' + esc(F(areaP, 0)) + '평) · 페어 ' + esc(F(g.fairTotal, 1)) + ' · 파울 ' + esc(F(g.foulArea, 1)) + '㎡ · 스킨 ' + esc(F(g.skinArea, 1)) + '㎡</text>';
+      svg += '<text x="12" y="42.5" font-size="9" font-weight="700" fill="' + sub + '">루간 ' + F(g.base, 3) + 'm · 펜스 ' + F(g.lf, 2) + '/' + F(g.cf, 2) + '/' + F(g.rf, 2) + 'm · 백스톱 ' + F(g.back, 2) + ' · 파울 ' + F(g.foul, 2) + ' · 스킨 ' + F(g.skinS, 1) + 'm</text>';
+      svg += '<text x="12" y="55" font-size="8.3" font-weight="700" fill="' + sub + '">▬ 굵은 실선 = 실제 시공 부지(펜스) · 안쪽 기준선 = 파울라인·마름모·스킨 호</text>';
+      svg += '<text x="12" y="67" font-size="8.1" font-weight="700" fill="' + sub + '">' + esc(String(opts.note || '').slice(0, 46)) + '</text>';
     }
     svg += '</svg>';
     return svg;
@@ -55419,37 +55663,133 @@ const FM1364 = (() => {
   function newCirc() { return { stage: 'none', c3: [], center: null, edge: null, ratio: 1 }; }
   function isBb4Mode(tab) { return tab === 'map' ? mp.mode === 'bb4' : ph.mode === 'bb4'; }
   function isCircMode(tab) { return tab === 'map' ? mp.mode === 'circle' : ph.mode === 'circle'; }
-  /* V13.86 ⚾ 야구장 규격 프리셋 — 근거는 V13.86_변경기록.md
-     · 성인(정식·사회인): 베이스 27.43m(90ft, KBO 공식야구규칙 27.431m) · 좌우 90 / 중앙 110 / 우 90m (기존 템플릿 표준)
-     · 유소년(리틀리그 U-12): 베이스 18.29m(60ft, Little League Major·Minor) · 외야 최소 200ft(60.96m) → 좌우 61 / 중앙 68.5(세계선수권 구장 225ft) / 우 61m
-     · 키즈(티볼·초등 저학년): 베이스 15m(KBSA 연식야구 U-8 15m · 티볼 14~16m) · 외야 40:48(한국티볼협회 초등 저학년 최소, 5:6) → 좌우 40 / 중앙 48 / 우 40m */
-  const BB_PRESETS = {
-    adult: { key: 'adult', name: '성인', sub: '정식·사회인', base: 27.43, lf: 90, cf: 110, rf: 90, note: '27.43m · 90/110/90m', short: '성인 27.43m' },
-    youth: { key: 'youth', name: '유소년', sub: '리틀리그 U-12', base: 18.29, lf: 61, cf: 68.5, rf: 61, note: '18.29m · 61/68.5/61m', short: '유소년 18.29m' },
-    kids: { key: 'kids', name: '키즈', sub: '티볼·초등 저학년', base: 15, lf: 40, cf: 48, rf: 40, note: '15m · 40/48/40m', short: '키즈 15m' },
+  /* V13.87 ⚾ 야구장 4단계 규격 × 국내/국제 기준 — 검증 출처는 V13.87_변경기록.md
+     · 국내 기준: KBO·KBSA 공식야구규칙 2026 (2.01~2.04 · [부기]① · [주1] · [주3 아마추어 연식야구]) + (사)한국티볼협회 경기장 규격
+     · 국제 기준: WBSC Official Baseball Rules 2.1·2.4·2.5 · WBSC Baseball World Cups Field Dimensions /
+                  Little League International 2025 Rulebook 1.04·1.05·1.07 + Field Layouts · Pitching Mound Layouts · 50/70 Conversion
+     입력칸 기본값(base·lf·cf·rf·back·foul·skin, m)과 규격 문서 값(diag·mound·plate·batter·baseSize·lineW·*Txt·src)을 한 덩어리로 둔다.
+     공식 문서에 없는 값(내야 스킨 반지름 = 잔디선)은 skinTxt 에 "공식 없음(현장 기준)"으로 밝히고 직접 수정할 수 있다. */
+  const BB_STAGE_ORDER = ['adult', 'inter', 'little', 'kids'];
+  const BB_STD_ORDER = ['kr', 'intl'];
+  const BB_STD_NAME = { kr: '국내 기준', intl: '국제 기준' };
+  const BB_STD_SHORT = { kr: '국내', intl: '국제' };
+  const BB_STAGE = {
+    adult: { key: 'adult', name: '성인', sub: '정식·사회인', short: '성인' },
+    inter: { key: 'inter', name: '인터미디어트', sub: '청소년·전환', short: '인터미디어트' },
+    little: { key: 'little', name: '리틀(유소년)', sub: '일반 리틀', short: '리틀' },
+    kids: { key: 'kids', name: '키즈', sub: '티볼·U-8 저학년', short: '키즈' },
   };
-  const BB_PRESET_ORDER = ['adult', 'youth', 'kids'];
-  const bbState = { base: '27.43', lf: '90', cf: '110', rf: '90', preset: 'adult' };
-  function bbPresetName(key) { return (BB_PRESETS[key] && BB_PRESETS[key].name) || '사용자 규격'; }
-  function bbMatchPreset() {
-    const eqN = (a, b) => Math.abs(Number(a) - Number(b)) < 0.005;
-    for (const k of BB_PRESET_ORDER) {
-      const p = BB_PRESETS[k];
-      if (eqN(bbState.base, p.base) && eqN(bbState.lf, p.lf) && eqN(bbState.cf, p.cf) && eqN(bbState.rf, p.rf)) return k;
+  const BB_SPEC = {
+    'adult|kr': { base: 27.431, pitch: 18.44, lf: 99.06, cf: 121.92, rf: 99.06, back: 18.288, foul: 18.288, skin: 32,
+      diag: 38.795, diagTxt: '127ft 3⅜in', moundH: 25.4, moundD: 5.486, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 45.72, lineW: 10.16, tag: '60·90ft', shortTag: '성인',
+      fenceTxt: '최소 250ft(76.2m) · 이상적 좌우 320ft(97.5m) / 중앙 400ft(121.9m) · 신설 325ft(99.06m) / 400ft(121.92m) · 개조 최소 91 / 105m',
+      backTxt: '60ft(18.288m) 권장 · 최대 단축 시에도 45ft(13.716m) 이상', foulTxt: '베이스 라인에서 60ft(18.288m) 이상',
+      skinTxt: '공식 없음(잔디선 임의) · 현장 기준 32m', moundTxt: '', baseSizeTxt: '45.72cm (18in · KBO)', lineTxt: '4in (10.16cm · KBO 2026)',
+      src: 'KBO·KBSA 공식야구규칙 2026 · 2.01~2.04 · [부기]① · [주1]' },
+    'adult|intl': { base: 27.431, pitch: 18.44, lf: 99.06, cf: 121.92, rf: 99.06, back: 18.29, foul: 18.29, skin: 32,
+      diag: 38.795, diagTxt: '127ft 3⅜in', moundH: 25.4, moundD: 5.486, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 38.1, lineW: 7.62, tag: '60·90ft', shortTag: '성인',
+      fenceTxt: '파울폴 최소 275ft(83.82m) · 좌우 중간 375ft(114.3m) · 중앙 400ft(121.92m) · 월드컵 U-15+ 325ft(99m) / 400ft(121.9m)',
+      backTxt: '월드컵 U-15+ 백스톱 60ft(18.29m) · OBR 권장 60ft 이상', foulTxt: '별도 규정 없음(현장 조정)',
+      skinTxt: '공식 없음(잔디선 임의) · 현장 기준 32m', moundTxt: '', baseSizeTxt: '38.1cm (15in)', lineTxt: '3in (7.62cm)',
+      src: 'WBSC Official Baseball Rules 2.1·2.4·2.5 · WBSC World Cups Field Dimensions' },
+    'inter|kr': { base: 23, pitch: 16, lf: 60, cf: 60, rf: 60, back: 18.288, foul: 18.288, skin: 27.5,
+      diag: null, diagTxt: '', moundH: 25.4, moundD: 5.486, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 38.1, lineW: 7.62, tag: 'U-15 연식', shortTag: '인터',
+      fenceTxt: '좌우 60m 이상 · 중앙 펜스는 별도 규정 없음(좌우 값 적용)',
+      backTxt: '연식 U-15 별도 없음 → KBO 2.01 60ft(18.288m) 권장 · 최소 45ft', foulTxt: '연식 U-15 별도 없음 → KBO 2.01 60ft(18.288m) 이상',
+      skinTxt: '공식 없음(현장 기준) · 홈→파울라인 27.5m', moundTxt: '연식 규격 별도 없음 · KBO 2.01 준용', baseSizeTxt: '38.1cm (15in · KBO 규칙 기본)', lineTxt: '3in (7.62cm · KBSA)',
+      src: 'KBO·KBSA 공식야구규칙 [주3 아마추어 연식야구] U-15 · 백스톱·파울·마운드는 2.01 준용' },
+    'inter|intl': { base: 21.336, pitch: 15.24, lf: 60.96, cf: 60.96, rf: 60.96, back: 13.716, foul: 13.716, skin: 28.8,
+      diag: 30.1752, diagTxt: '99ft', moundH: 20.32, moundD: 3.6576, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 38.1, lineW: 7.62, tag: '50·70ft', shortTag: '인터',
+      fenceTxt: '최소 200ft(60.96m) 이상 · 정규시즌 200~275ft(60.96~83.82m) 권장',
+      backTxt: '45ft(13.716m) 이상 권장', foulTxt: '45ft(13.716m) 이상 권장',
+      skinTxt: '전환 안내서: 투수판 뒤쪽에서 69ft(21.03m) 원호 → 홈→파울라인 28.8m', moundTxt: '', baseSizeTxt: '38.1cm (15in)', lineTxt: '3in (7.62cm)',
+      src: 'Little League 2025 Rulebook 1.04·1.07 · Intermediate(50/70) Field Layout · Mound Layout · 50/70 Conversion' },
+    'little|kr': { base: 18.19, pitch: 14, lf: 50, cf: 50, rf: 50, back: 18.288, foul: 18.288, skin: 22.7,
+      diag: null, diagTxt: '', moundH: 25.4, moundD: 5.486, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 38.1, lineW: 7.62, tag: 'U-12 연식', shortTag: '리틀',
+      fenceTxt: '좌우 50m 이상 · 중앙 펜스는 별도 규정 없음(좌우 값 적용)',
+      backTxt: '연식 U-12 별도 없음 → KBO 2.01 60ft(18.288m) 권장 · 최소 45ft', foulTxt: '연식 U-12 별도 없음 → KBO 2.01 60ft(18.288m) 이상',
+      skinTxt: '공식 없음(현장 기준) · 홈→파울라인 22.7m', moundTxt: '연식 규격 별도 없음 · KBO 2.01 준용', baseSizeTxt: '38.1cm (15in · KBO 규칙 기본)', lineTxt: '3in (7.62cm · KBSA)',
+      src: 'KBO·KBSA 공식야구규칙 [주3 아마추어 연식야구] U-12 · 백스톱·파울·마운드는 2.01 준용' },
+    'little|intl': { base: 18.288, pitch: 14.0208, lf: 60.96, cf: 60.96, rf: 60.96, back: 7.62, foul: 7.62, skin: 23.3,
+      diag: 25.8572, diagTxt: '84ft 10in', moundH: 15.24, moundD: 3.048, plateW: 0.4572, plateD: 0.1016, batterW: 0.914, batterH: 1.829, batterGap: 0.1016,
+      baseSize: 38.1, lineW: 7.62, tag: '46·60ft', shortTag: '리틀',
+      fenceTxt: '200ft(60.96m) 이상 권장 (일반 200~225ft · 세계선수권 구장 중앙 225ft=68.58m)',
+      backTxt: '25ft(7.62m) 이상 권장 (배치도 예시 백스톱 48ft=14.63m)', foulTxt: '25ft(7.62m) 이상 권장',
+      skinTxt: '배치도 기준: 마운드 중심에서 55ft(16.76m) 원호 → 홈→파울라인 23.3m', moundTxt: '', baseSizeTxt: '38.1cm (15in)', lineTxt: '3in (7.62cm)',
+      src: 'Little League 2025 Rulebook 1.04·1.05·1.07 · Major/Minor Field Layout · Pitching Mound Layout' },
+    'kids|kr': { base: 15, pitch: 10, lf: 40, cf: 48, rf: 40, back: 18.288, foul: 18.288, skin: 19,
+      diag: null, diagTxt: '', moundH: 25.4, moundD: 5.486, plateW: 0.61, plateD: 0.152, batterW: 1.219, batterH: 1.829, batterGap: 0.152,
+      baseSize: 38.1, lineW: 7.62, tag: 'U-8·티볼', shortTag: '키즈',
+      fenceTxt: '좌우 30m 이상(KBSA U-8) · 한국티볼협회 초등 저학년 40m : 48m (5:6)',
+      backTxt: '연식 U-8 별도 없음 → KBO 2.01 60ft(18.288m) 권장 · 최소 45ft', foulTxt: '연식 U-8 별도 없음 → KBO 2.01 60ft(18.288m) 이상',
+      skinTxt: '공식 없음(현장 기준) · 홈→파울라인 19m', moundTxt: '연식 U-8 별도 없음 · KBO 2.01 준용 / 티볼은 마운드 없이 티 사용(홈 뒤 50~100cm)', baseSizeTxt: '38.1cm (15in · KBO 규칙 기본)', lineTxt: '3in (7.62cm · KBSA)',
+      src: 'KBO·KBSA 공식야구규칙 [주3] U-8 · (사)한국티볼협회 경기장 규격(초등 저학년)' },
+    'kids|intl': { base: 15.24, pitch: null, lf: 60.96, cf: 60.96, rf: 60.96, back: 7.62, foul: 7.62, skin: 18.5,
+      diag: null, diagTxt: '', moundH: null, moundD: null, plateW: 0.4572, plateD: 0.1016, batterW: 0.914, batterH: 1.829, batterGap: 0.1016,
+      baseSize: 38.1, lineW: 7.62, tag: '티볼 50ft', shortTag: '키즈',
+      fenceTxt: '200ft(60.96m) 이상 권장 (Major Division and below)',
+      backTxt: '25ft(7.62m) 이상 권장', foulTxt: '25ft(7.62m) 이상 권장',
+      skinTxt: '공식 없음(현장 기준) · 홈→파울라인 18.5m', moundTxt: '티볼 · 마운드 없음(배팅 티 사용)', baseSizeTxt: '38.1cm (15in)', lineTxt: '3in (7.62cm)',
+      src: 'Little League 2025 Rulebook 1.04 · Tee Ball 50ft 다이아몬드 옵션 · Field Specifications' },
+  };
+  const bbState = { stage: 'adult', std: 'intl', mode: 'site', base: '27.431', lf: '99.06', cf: '121.92', rf: '99.06', back: '18.29', foul: '18.29', skin: '32', custom: false };
+  function bbSpecOf(stage, std) { return BB_SPEC[stage + '|' + std] || null; }
+  function bbCurSpec() { return BB_SPEC[bbState.stage + '|' + bbState.std] || BB_SPEC['adult|intl']; }
+  function bbPresetName(key) { return (BB_STAGE[key] && BB_STAGE[key].name) || '사용자 규격'; }
+  function bbShortName() { return (BB_STAGE[bbState.stage] && BB_STAGE[bbState.stage].short) || '사용자'; }
+  function bbStdName() { return BB_STD_SHORT[bbState.std] || '국제'; }
+  function bbFullLabel() { return '야구장 (' + bbShortName() + '·' + bbStdName() + ')'; }
+  function bbStageNote(key) {
+    const p = BB_SPEC[key + '|' + bbState.std]; if (!p) return '';
+    return p.tag + ' · ' + F(p.base, p.base % 1 ? 2 : 0) + 'm';
+  }
+  function bbShortChip(key) {
+    const p = BB_SPEC[key + '|' + bbState.std]; if (!p) return BB_STAGE[key].short;
+    return BB_STAGE[key].short + ' ' + F(p.base, p.base % 1 ? 2 : 0) + 'm';
+  }
+  function bbMatchSpec() {
+    const eq = (a, b) => Math.abs(Number(a) - Number(b)) < 0.035;
+    for (const st of BB_STAGE_ORDER) for (const sd of BB_STD_ORDER) {
+      const p = BB_SPEC[st + '|' + sd]; if (!p) continue;
+      if (eq(bbState.base, p.base) && eq(bbState.lf, p.lf) && eq(bbState.cf, p.cf) && eq(bbState.rf, p.rf)
+        && eq(bbState.back, p.back) && eq(bbState.foul, p.foul) && eq(bbState.skin, p.skin)) return { stage: st, std: sd };
     }
-    return 'custom';
+    return null;
   }
   function bbChipsHTML(prefix) {
     return '<div class="fm1386-bbchips" id="' + prefix + '" hidden>' +
-      '<span class="fm1386-bbchips-lab">⚾ 내야 루간</span>' +
-      BB_PRESET_ORDER.map((k) => '<button type="button" data-bbpreset="' + k + '" data-bbfor="' + (prefix === 'fm1386MapBbChips' ? 'map' : 'photo') + '">' + esc(BB_PRESETS[k].short) + '</button>').join('') +
+      '<span class="fm1386-bbchips-lab">⚾ 내야 루간 <em data-bbstdlab>국제 기준</em></span>' +
+      BB_STAGE_ORDER.map((k) => '<button type="button" data-bbpreset="' + k + '" data-bbfor="' + (prefix === 'fm1386MapBbChips' ? 'map' : 'photo') + '">' + esc(bbShortChip(k)) + '</button>').join('') +
       '</div>';
   }
   function bbPresetSegHTML() {
-    return '<div class="fm1386-bbseg" id="fm1386BbPreset" role="group" aria-label="야구장 규격 프리셋">' +
-      BB_PRESET_ORDER.map((k) => { const p = BB_PRESETS[k];
-        return '<button type="button" data-bbpreset="' + k + '" data-bbfor="baseball" class="fm1386-bbp-btn"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small><em>' + esc(p.note) + '</em></button>'; }).join('') +
+    return '<div class="fm1386-bbseg fm1387-bbseg4" id="fm1386BbPreset" role="group" aria-label="야구장 4단계 규격">' +
+      BB_STAGE_ORDER.map((k) => { const p = BB_STAGE[k];
+        return '<button type="button" data-bbpreset="' + k + '" data-bbfor="baseball" class="fm1386-bbp-btn"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small><em>' + esc(bbStageNote(k)) + '</em></button>'; }).join('') +
       '</div>';
+  }
+  function bbStdSegHTML() {
+    return '<div class="fm1387-stdseg" id="fm1387StdSeg" role="group" aria-label="국내·국제 기준">' +
+      '<span class="fm1387-seglab">기준</span>' +
+      BB_STD_ORDER.map((k) => '<button type="button" data-bbstd="' + k + '">' + esc(BB_STD_NAME[k]) + '</button>').join('') +
+      '</div>';
+  }
+  function bbModeSegHTML() {
+    return '<div class="fm1387-modeseq" id="fm1387ModeSeg" role="group" aria-label="면적 기준">' +
+      '<button type="button" data-bbmode="site">전체 부지 기준 (실제 시공)</button>' +
+      '<button type="button" data-bbmode="fair">페어라인만 보기</button></div>';
+  }
+  function bbSrcLine() {
+    const p = bbCurSpec();
+    return '<b>' + esc(BB_STAGE[bbState.stage].name) + ' · ' + esc(BB_STD_NAME[bbState.std]) + '</b> — ' + esc(p.src) + (bbState.custom ? ' <em class="fm1387-custom">입력값 직접 수정됨</em>' : '');
+  }
+  function bbInputHTML(key, label) {
+    return '<label class="v1351-f">' + esc(label) + '<input type="number" inputmode="decimal" step="any" data-bbf="' + key + '" value="' + esc(bbState[key]) + '"></label>';
   }
 
   /* ====================================================================== 진입 줄 (계산기 화면) */
@@ -55559,16 +55899,24 @@ const FM1364 = (() => {
       /* ---------- C. 야구장 템플릿 ---------- */
       '<div class="fm1384-panel" data-panel="baseball" hidden>' +
         bbPresetSegHTML() +
-        '<div class="fm1384-hint">야구장 규격을 <b>성인·유소년·키즈</b> 중에서 고르면 아래 내야 베이스·펜스 값이 자동으로 채워지고 면적·평면도가 바로 다시 계산됩니다. 표준 성인은 <b>27.43m · 90/110/90m</b>입니다.</div>' +
-        '<div class="v1351-bbgrid fm1384-bbgrid">' +
-          '<label class="v1351-f">내야 베이스(m)<input type="number" inputmode="decimal" step="any" data-bbf="base" value="27.43"></label>' +
-          '<label class="v1351-f">좌 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="lf" value="90"></label>' +
-          '<label class="v1351-f">중 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="cf" value="110"></label>' +
-          '<label class="v1351-f">우 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="rf" value="90"></label>' +
+        bbStdSegHTML() +
+        '<div class="fm1387-srcline" id="fm1387SrcLine"></div>' +
+        '<div class="fm1384-hint">⚾ <b>4단계 규격</b>을 고르면 아래 값이 자동으로 채워지고 <b>실제 시공 부지(백스톱 + 파울지역 + 외야 펜스 호)</b> 면적이 바로 다시 계산됩니다. <b>국내 기준</b> = KBO·KBSA 공식야구규칙(성인 60·90ft · 연식야구 U-15/U-12/U-8) + 한국티볼협회 · <b>국제 기준</b> = WBSC Official Baseball Rules · Little League International(성인 60·90ft · 인터미디어트 50/70 · 리틀 46/60 · 티볼). <b>바깥 진한 실선 = 실제 부지 외곽(펜스)</b>, <b>안쪽 기준 라인선 = 파울라인·내야 마름모·내야 스킨 호</b>입니다.</div>' +
+        bbModeSegHTML() +
+        '<div class="v1351-bbgrid fm1384-bbgrid fm1387-bbgrid">' +
+          bbInputHTML('base', '내야 베이스(루간 m)') +
+          bbInputHTML('lf', '좌 외야 펜스(m)') +
+          bbInputHTML('cf', '중 외야 펜스(m)') +
+          bbInputHTML('rf', '우 외야 펜스(m)') +
+          bbInputHTML('back', '백스톱 거리(홈 뒤 m)') +
+          bbInputHTML('foul', '파울지역 여유폭(1·3루 m)') +
+          bbInputHTML('skin', '내야 스킨(흙) 반지름(m)') +
         '</div>' +
-        '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="bbstd">표준값 27.43 · 90/110/90</button>' +
+        '<div class="fm1384-hint fm1387-hint2">면적 = <b>바깥 펜스 외곽(전체 시공 부지)</b> 기준 · 페어지역(파울라인 안쪽)·파울지역(부지 − 페어)·내야 스킨(흙) 면적을 함께 표시합니다. <b>내야 스킨 반지름</b>은 홈에서 파울라인을 따라 내야 흙 호가 끝나는 지점까지의 거리입니다.</div>' +
+        '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="bbstd">↺ 현재 규격 기본값으로</button>' +
         '<button type="button" class="fm1384-btn" data-act="bbtocard">↳ 운동장 모양 카드에 야구장 적용</button></div>' +
         '<div id="fm1384Res_baseball"></div>' +
+        '<div id="fm1387Dims"></div>' +
       '</div>' +
       '</div>' +
       '<div class="fm1386-applybar" id="fm1386ApplyBar">' +
@@ -55589,7 +55937,7 @@ const FM1364 = (() => {
     bindTool(host);
     /* 저장된 평면도 되살리기 */
     const rec = site && site.plan1384;
-    if (rec && rec.src === 'baseball' && rec.bb) setBaseballInputs(rec.bb.base, rec.bb.lf, rec.bb.cf, rec.bb.rf);
+    if (rec && rec.src === 'baseball' && rec.bb) setBaseballInputs(rec.bb.base, rec.bb.lf, rec.bb.cf, rec.bb.rf, rec.bb.back, rec.bb.foul, rec.bb.skin, rec.bb.stage, rec.bb.std, rec.bb.mode);
     if (rec && rec.src === 'map' && Array.isArray(rec.geo) && rec.geo.length) {
       mp.mode = 'poly'; mp.geo = rec.geo.map((p) => ({ lat: p.lat, lng: p.lng }));
     } else if (rec && rec.src === 'baseball4' && rec.via === 'map' && Array.isArray(rec.geo) && rec.geo.length === 4) {
@@ -55647,6 +55995,10 @@ const FM1364 = (() => {
       if (tb) { setTab(tb.getAttribute('data-tab')); return; }
       const bp = t.closest('[data-bbpreset]');
       if (bp) { setBbPreset(bp.getAttribute('data-bbpreset'), bp.getAttribute('data-bbfor')); return; }
+      const bs = t.closest('[data-bbstd]');
+      if (bs) { setBbStd(bs.getAttribute('data-bbstd')); return; }
+      const bmd = t.closest('[data-bbmode]');
+      if (bmd) { setBbMode(bmd.getAttribute('data-bbmode')); return; }
       const pm = t.closest('#fm1384PhotoSeg button[data-pmode]');
       if (pm) { setPMode(pm.getAttribute('data-pmode')); return; }
       const mm = t.closest('#fm1385MapMode button[data-mmode]');
@@ -55685,7 +56037,7 @@ const FM1364 = (() => {
       else if (act === 'pclear') { photoClearPts(); }
       else if (act === 'pfinish') photoMetrics(true);
       else if (act === 'applymain') applyMainFromBar();
-      else if (act === 'bbstd') { setBbPreset('adult', 'baseball'); }
+      else if (act === 'bbstd') { setBbPreset(bbState.stage, 'baseball'); }
       else if (act === 'bbtocard') { bbApplyToCard(); }
     });
     const f = host.querySelector('#fm1384File');
@@ -55699,7 +56051,8 @@ const FM1364 = (() => {
     host.addEventListener('input', (e) => {
       const t = e.target; if (!t || !t.getAttribute) return;
       const k = t.getAttribute('data-bbf'); if (!k) return;
-      bbState[k] = t.value; bbState.preset = bbMatchPreset(); syncBbPresetUI(); bbPreview();
+      bbState[k] = t.value; bbState.custom = !bbMatchSpec(); syncBbPresetUI(); bbPreview();
+      updateApplyBar();
     });
     const cv = host.querySelector('#fm1384Cv');
     if (cv) {
@@ -56607,29 +56960,57 @@ const FM1364 = (() => {
   }
 
   /* ====================================================================== 모드 C — ⚾ 야구장 템플릿 */
+  function bbOptFromState() {
+    const sp = bbCurSpec();
+    return { back: N(bbState.back), foul: N(bbState.foul), skin: N(bbState.skin), pitch: sp.pitch, moundD: sp.moundD, plateD: (sp.plateD || 0.152) };
+  }
   function baseballPlanFromState() {
-    const g = baseballGeo(bbState.base, bbState.lf, bbState.cf, bbState.rf);
+    const sp = bbCurSpec();
+    const g = baseballGeo(bbState.base, bbState.lf, bbState.cf, bbState.rf, bbOptFromState());
+    const siteOn = bbState.mode !== 'fair';
+    const area = siteOn ? g.siteTotal : g.fairTotal;
     return {
-      src: 'baseball', bb: { base: g.base, lf: g.lf, cf: g.cf, rf: g.rf, total: R2(g.total), infield: R2(g.infield), outfield: R2(g.outfield) },
-      points: [], sides: [], perimeter: R2(g.perimeter), area: R2(g.total), pyeong: g.pyeong,
-      bbox: { w: R2(g.width), h: R2(g.length) }, geo: null, _geo: g,
+      src: 'baseball',
+      bb: { base: g.base, lf: g.lf, cf: g.cf, rf: g.rf, back: g.back, foul: g.foul, skin: g.skinS,
+        stage: bbState.stage, std: bbState.std, mode: bbState.mode, custom: !!bbState.custom,
+        total: R2(g.fairTotal), siteTotal: R2(g.siteTotal), foulArea: R2(g.foulArea), infield: R2(g.infield), outfield: R2(g.outfield), skinArea: R2(g.skinArea),
+        pitch: sp.pitch, moundH: sp.moundH, moundD: sp.moundD },
+      points: [], sides: [], perimeter: R2(siteOn ? g.sitePerimeter : g.fairPerimeter),
+      area: R2(area), pyeong: area / PYEONG,
+      bbox: { w: R2(siteOn ? g.siteW : g.width), h: R2(siteOn ? g.siteL : g.length) }, geo: null, _geo: g, _spec: sp,
     };
   }
   function bbPreview() {
     const plan = baseballPlanFromState(); M.plans.baseball = plan;
     renderResultInto('baseball');
+    try { renderDims(); } catch (e) { /* ignore */ }
   }
-  function setBaseballInputs(b, lf, cf, rf) {
+  function setBaseballInputs(b, lf, cf, rf, back, foul, skin, stage, std, mode) {
     bbState.base = String(b); bbState.lf = String(lf); bbState.cf = String(cf); bbState.rf = String(rf);
-    bbState.preset = bbMatchPreset();
+    if (back !== undefined && back !== null) bbState.back = String(back);
+    if (foul !== undefined && foul !== null) bbState.foul = String(foul);
+    if (skin !== undefined && skin !== null) bbState.skin = String(skin);
+    if (stage && BB_STAGE[stage]) bbState.stage = stage;
+    if (std && BB_STD_ORDER.indexOf(std) >= 0) bbState.std = std;
+    if (mode === 'site' || mode === 'fair') bbState.mode = mode;
+    bbState.custom = !bbMatchSpec();
     const modal = document.getElementById('fm1384Modal'); if (!modal) return;
     $$('[data-bbf]', modal).forEach((el) => { el.value = bbState[el.getAttribute('data-bbf')]; });
     syncBbPresetUI();
   }
-  /* V13.86: 성인·유소년·키즈 프리셋 — 템플릿·지도 ④·사진 ④ 모두 같은 bbState 를 쓴다 */
+  /* V13.87: 4단계 규격 × 국내/국제 — 템플릿·지도 ④·사진 ④ 모두 같은 bbState 를 쓴다 */
   function syncBbPresetUI() {
     const modal = document.getElementById('fm1384Modal'); if (!modal) return;
-    $$('[data-bbpreset]', modal).forEach((b) => { const on = b.getAttribute('data-bbpreset') === bbState.preset; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('[data-bbpreset]', modal).forEach((b) => {
+      const on = b.getAttribute('data-bbpreset') === bbState.stage;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      if (b.classList.contains('fm1386-bbp-btn')) { const em = b.querySelector('em'); if (em) em.textContent = bbStageNote(b.getAttribute('data-bbpreset')); }
+      else b.textContent = bbShortChip(b.getAttribute('data-bbpreset'));
+    });
+    $$('[data-bbstd]', modal).forEach((b) => { const on = b.getAttribute('data-bbstd') === bbState.std; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('[data-bbmode]', modal).forEach((b) => { const on = b.getAttribute('data-bbmode') === bbState.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('[data-bbstdlab]', modal).forEach((el) => { el.textContent = BB_STD_NAME[bbState.std]; });
+    const sl = document.getElementById('fm1387SrcLine'); if (sl) sl.innerHTML = bbSrcLine();
   }
   function refreshBbChipVisibility() {
     const visible = M.open && !!document.getElementById('fm1384Modal');
@@ -56637,23 +57018,56 @@ const FM1364 = (() => {
     const p = document.getElementById('fm1386PhotoBbChips'); if (p) p.hidden = !(visible && ph.mode === 'bb4');
     if (visible) syncBbPresetUI();
   }
-  function setBbPreset(key, forWhere) {
-    const p = BB_PRESETS[key]; if (!p) return false;
-    bbState.preset = key;
-    bbState.base = String(p.base); bbState.lf = String(p.lf); bbState.cf = String(p.cf); bbState.rf = String(p.rf);
+  function bbApplySpec(stage, std, forWhere) {
+    const p = bbSpecOf(stage, std); if (!p) return false;
+    bbState.stage = stage; bbState.std = std;
+    ['base', 'lf', 'cf', 'rf', 'back', 'foul', 'skin'].forEach((k) => { bbState[k] = String(p[k]); });
+    bbState.custom = false;
     const modal = document.getElementById('fm1384Modal');
     if (modal) $$('[data-bbf]', modal).forEach((el) => { el.value = bbState[el.getAttribute('data-bbf')]; });
     syncBbPresetUI();
     if (forWhere === 'map') { if (mp.mode === 'bb4') { mapFinish(false); mapDraw(); } }
     else if (forWhere === 'photo') { if (ph.mode === 'bb4') { photoMetrics(); photoDraw(); } }
     else bbPreview();
+    if (M.tab !== 'baseball' && M.open) { try { renderDims(); } catch (e) { /* ignore */ } }
+    try { if (window.FM1387 && FM1387.render) FM1387.render(); } catch (e) { /* ignore */ }
+    updateApplyBar();
+    return true;
+  }
+  function setBbPreset(key, forWhere) {
+    if (!BB_STAGE[key]) return false;
+    return bbApplySpec(key, bbState.std, forWhere);
+  }
+  function setBbStd(std) {
+    if (BB_STD_ORDER.indexOf(std) < 0) return false;
+    return bbApplySpec(bbState.stage, std, 'baseball');
+  }
+  function setBbMode(mode) {
+    if (mode !== 'site' && mode !== 'fair') return false;
+    bbState.mode = mode;
+    syncBbPresetUI();
+    bbPreview();
+    try { if (window.FM1387 && FM1387.render) FM1387.render(); } catch (e) { /* ignore */ }
     updateApplyBar();
     return true;
   }
   function bbApplyToCard() {
     const plan = baseballPlanFromState(); M.plans.baseball = plan;
-    /* 야구장 템플릿 값을 계산기 카드의 야구장 모양으로 적용(확인 상자 후 반영) */
+    /* 야구장 템플릿 값을 계산기 카드의 야구장 모양으로 적용 */
     return applyPlanObj(plan, false);
+  }
+  function renderDims() {
+    const host = document.getElementById('fm1387Dims'); if (!host) return;
+    if (!window.FM1387 || !FM1387.render) return;
+    const st = { stage: bbState.stage, std: bbState.std, mode: bbState.mode, custom: !!bbState.custom,
+      base: Number(bbState.base) || 0, back: Number(bbState.back) || 0, foul: Number(bbState.foul) || 0, skin: Number(bbState.skin) || 0 };
+    const plan = M.plans.baseball || baseballPlanFromState();
+    FM1387.render(host, {
+      state: st, spec: bbCurSpec(), stageMeta: BB_STAGE[bbState.stage], stdName: BB_STD_NAME[bbState.std], stdShort: BB_STD_SHORT[bbState.std],
+      specOf: bbSpecOf, stages: BB_STAGE, stageOrder: BB_STAGE_ORDER, stdOrder: BB_STD_ORDER, stdNames: BB_STD_NAME,
+      geo: plan._geo || baseballGeo(bbState.base, bbState.lf, bbState.cf, bbState.rf, bbOptFromState()), plan: plan,
+      F: F, esc: esc, PYEONG: PYEONG, themeLight: themeLight(), label: bbFullLabel(),
+    });
   }
 
   /* ====================================================================== 결과 카드 · 저장 · 적용 · PNG */
@@ -56680,20 +57094,25 @@ const FM1364 = (() => {
     const isCirc = plan.kind === 'circle';
     const n = (isBb || !plan.points) ? 0 : plan.points.length;
     let svg;
-    if (isBb) svg = baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf));
+    if (isBb) svg = baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf), { fairOnly: plan.bb.mode === 'fair', mode: plan.bb.mode || 'site',
+      head: BB_STAGE[plan.bb.stage].name + ' · ' + BB_STD_NAME[plan.bb.std], spec: plan._spec || bbCurSpec(),
+      note: '근거: ' + (plan._spec || bbCurSpec()).src });
     else if (isBb4) svg = baseball4SVG(ensureBb4(plan));
     else if (isCirc) svg = circleSVG(plan);
     else svg = planSVG(plan);
     let stats;
     if (isBb) {
       const bb = plan.bb;
-      stats = '<div class="fm1384-stats">' +
-        '<div><small>전체 면적</small><b>' + F(plan.area, 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
-        '<div><small>내야 마름모</small><b>' + F(bb.infield, 1) + '㎡</b><i>한 변 ' + F(bb.base, 2) + 'm</i></div>' +
-        '<div><small>외야 (부채꼴)</small><b>' + F(bb.outfield, 1) + '㎡</b><i>부채꼴 − 내야</i></div>' +
-        '<div><small>둘레</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
+      const siteOn = bb.mode !== 'fair';
+      stats = '<div class="fm1384-stats fm1387-stats">' +
+        '<div class="fm1387-wide"><small>' + (siteOn ? '전체 시공 부지 면적 (바깥 펜스 외곽)' : '페어지역 면적 (페어라인 안쪽)') + '</small><b>' + F(plan.area, 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
+        '<div><small>페어지역</small><b>' + F(bb.total, 1) + '㎡</b><i>내야 ' + F(bb.infield, 1) + ' + 외야 ' + F(bb.outfield, 1) + '</i></div>' +
+        '<div><small>파울지역</small><b>' + F(bb.foulArea, 1) + '㎡</b><i>백스톱 ' + F(bb.back, 2) + ' · 좌우 ' + F(bb.foul, 2) + 'm</i></div>' +
+        '<div><small>내야 스킨(흙)</small><b>' + F(bb.skinArea, 1) + '㎡</b><i>홈→파울라인 ' + F(bb.skin, 1) + 'm</i></div>' +
+        '<div><small>내야 정사각형</small><b>' + F(bb.infield, 1) + '㎡</b><i>한 변 ' + F(bb.base, 3) + 'm</i></div>' +
+        '<div><small>둘레 (외곽)</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
         '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
-        '<div><small>펜스 좌·중·우</small><b>' + F(bb.lf, 0) + '·' + F(bb.cf, 0) + '·' + F(bb.rf, 0) + 'm</b></div>' +
+        '<div><small>펜스 좌·중·우</small><b>' + F(bb.lf, 1) + '·' + F(bb.cf, 1) + '·' + F(bb.rf, 1) + 'm</b></div>' +
         '</div>';
     } else if (isBb4) {
       const b4 = plan.bb4 || {};
@@ -56724,7 +57143,10 @@ const FM1364 = (() => {
         '</div>';
     }
     let sides = '';
-    if (isBb4) {
+    if (isBb) {
+      const bb = plan.bb;
+      sides = '<div class="fm1384-sides fm1387-sides"><b>바깥 진한 실선</b> = 실제 시공 부지 외곽(홈 뒤 백스톱 ' + F(bb.back, 2) + 'm + 좌우 파울지역 ' + F(bb.foul, 2) + 'm + 외야 펜스 호) · <b>안쪽 기준 라인선</b> = 파울라인 · 내야 마름모 · 내야 스킨(흙) 호 · 투수판·마운드<br>기준: ' + esc(BB_STAGE[bb.stage].name) + ' · ' + esc(BB_STD_NAME[bb.std]) + ' (' + esc((plan._spec || bbCurSpec()).src) + ')</div>';
+    } else if (isBb4) {
       const b4 = plan.bb4 || {};
       sides = '<div class="fm1384-sides">홈→좌 ' + F(b4.lf, 1) + 'm · 홈→중 ' + F(b4.cf, 1) + 'm · 홈→우 ' + F(b4.rf, 1) + 'm · 외야 펜스는 좌·중·우 3점을 지나는 원호(72분할)로 자동 계산 · 내야는 템플릿 베이스 ' + F(b4.base, 2) + 'm 기준</div>';
     } else if (isCirc) {
@@ -56735,7 +57157,8 @@ const FM1364 = (() => {
       sides = '<div class="fm1384-sides">변 길이: ' + plan.sides.map((s, i) => (i + 1) + '→' + ((i + 1) % n + 1) + ' ' + F(s, s < 10 ? 2 : 1) + 'm').join(' · ') + '</div>';
     }
     const title = isBb ? '⚾ 야구장 평면도' : (isBb4 ? '⚾ 야구장 4점 평면도' : (isCirc ? '◯ 원형·타원 평면도' : '📐 평면도'));
-    const sub = isBb ? '내야 마름모 + 부채꼴 외야'
+    const bbsub = isBb ? ((plan.bb.mode === 'fair' ? '페어라인만 보기' : '전체 부지(시공 외곽) + 기준 라인선') + ' · ' + BB_STAGE[plan.bb.stage].name + ' · ' + BB_STD_NAME[plan.bb.std]) : '';
+    const sub = isBb ? bbsub
       : (isBb4 ? ('홈·좌·중·우 4점 → 외야 원호 · ' + (plan.via === 'photo' ? '사진 본뜨기' : '위성지도'))
         : (isCirc ? ('원주 ' + n + '분할 · ' + (plan.via === 'photo' ? '사진 본뜨기' : '위성지도'))
           : ('꼭짓점 ' + n + '개 · ' + (plan.src === 'photo' ? '사진 본뜨기' : '위성지도'))));
@@ -56767,9 +57190,9 @@ const FM1364 = (() => {
     if (plan && plan.area) {
       ok = true;
       if (plan.src === 'baseball' && plan.bb) {
-        kind = '⚾ 야구장 (' + bbPresetName(bbState.preset) + ') · 베이스 ' + F(plan.bb.base, 2) + 'm · 펜스 ' + F(plan.bb.lf, 1) + '/' + F(plan.bb.cf, 1) + '/' + F(plan.bb.rf, 1) + 'm';
+        kind = '⚾ ' + bbFullLabel() + ' · ' + (plan.bb.mode === 'fair' ? '페어라인만' : '전체 부지') + ' · 베이스 ' + F(plan.bb.base, 3) + 'm · 펜스 ' + F(plan.bb.lf, 1) + '/' + F(plan.bb.cf, 1) + '/' + F(plan.bb.rf, 1) + 'm · 백스톱 ' + F(plan.bb.back, 2) + ' · 파울 ' + F(plan.bb.foul, 2) + 'm';
       } else if (plan.kind === 'baseball4' && plan.bb4) {
-        kind = '⚾ 야구장 4점 (' + bbPresetName(bbState.preset) + ' 규격) · 내야 베이스 ' + F(plan.bb4.base, 2) + 'm · 펜스 ' + F(plan.bb4.lf, 1) + '/' + F(plan.bb4.cf, 1) + '/' + F(plan.bb4.rf, 1) + 'm';
+        kind = '⚾ 야구장 4점 (' + BB_STAGE[bbState.stage].short + '·' + BB_STD_SHORT[bbState.std] + ' 규격) · 내야 베이스 ' + F(plan.bb4.base, 2) + 'm · 펜스 ' + F(plan.bb4.lf, 1) + '/' + F(plan.bb4.cf, 1) + '/' + F(plan.bb4.rf, 1) + 'm';
       } else if (plan.kind === 'circle' && plan.circ) {
         const ell = Math.abs(plan.circ.ry - plan.circ.rx) > 0.01 * Math.max(1e-6, plan.circ.rx);
         kind = (ell ? '◯ 타원' : '◯ 원형') + ' · 반지름 ' + F(plan.circ.rx, 1) + 'm' + (ell ? ' / 짧은 ' + F(plan.circ.ry, 1) + 'm' : '') + ' · 둘레 ' + F(plan.perimeter, 1) + 'm';
@@ -56821,20 +57244,43 @@ const FM1364 = (() => {
     if (!plan) return null;
     try {
       if (plan.src === 'baseball' && plan.bb) {
-        const g = plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf);
-        const n = normPolyUV(g.outline, true); if (!n) return null;   /* 템플릿은 y 위쪽(홈→외야) 그대로 */
-        return { ver: 1, kind: 'baseball', source: 'baseball', preset: bbState.preset || 'custom',
-          label: '야구장 (' + bbPresetName(bbState.preset) + ')', sub: '야구장 템플릿',
+        const g = plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf, bbOptFromState());
+        const fairOnly = plan.bb.mode === 'fair';
+        const outer = fairOnly ? g.outline : g.siteOutline;
+        const n = normPolyUV(outer, true); if (!n) return null;   /* 템플릿은 y 위쪽(홈→외야) 그대로 */
+        const uvAll = (arr) => (arr || []).map(n.uv);
+        const circlePts = (c, r, cnt) => { const out = []; for (let i = 0; i < cnt; i++) { const t = i / cnt * Math.PI * 2; out.push({ x: c.x + r * Math.cos(t), y: c.y + r * Math.sin(t) }); } return out; };
+        const sp = plan._spec || bbCurSpec();
+        let mound = null;
+        if (g.mound) {
+          const pl = g.mound.plate;
+          mound = { ring: uvAll(circlePts(g.mound.c, g.mound.r, 32)), r: R2(g.mound.r),
+            plate: uvAll([{ x: pl.x0, y: pl.y0 }, { x: pl.x1, y: pl.y0 }, { x: pl.x1, y: pl.y1 }, { x: pl.x0, y: pl.y1 }]) };
+        }
+        let batter = null;
+        if (sp && sp.batterW && sp.batterH && g.pitch) {
+          const hw = 0.2159 + (sp.batterGap || 0.152);
+          const x0l = -(hw + sp.batterW), x1l = -hw, x0r = hw, x1r = hw + sp.batterW;
+          const y0 = -sp.batterH / 2, y1 = sp.batterH / 2;
+          batter = [uvAll([{ x: x0l, y: y0 }, { x: x1l, y: y0 }, { x: x1l, y: y1 }, { x: x0l, y: y1 }]),
+            uvAll([{ x: x0r, y: y0 }, { x: x1r, y: y0 }, { x: x1r, y: y1 }, { x: x0r, y: y1 }])];
+        }
+        return { ver: 2, kind: 'baseball', source: 'baseball', preset: bbState.stage, std: bbState.std, mode: plan.bb.mode || 'site',
+          label: bbFullLabel(), sub: '야구장 템플릿 · ' + (fairOnly ? '페어라인만' : '전체 부지'),
           w: R2(n.LX), h: R2(n.LY), area: R2(plan.area), perimeter: R2(plan.perimeter),
-          points: n.pts, diamond: [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map(n.uv),
-          base: R2(g.base), fence: { lf: R2(g.lf), cf: R2(g.cf), rf: R2(g.rf) }, infield: R2(g.infield), outfield: R2(g.outfield) };
+          points: n.pts, fair: uvAll(g.outline), skin: g.skinZone ? uvAll(g.skinZone) : null, skinArc: g.skinArc ? uvAll(g.skinArc) : null,
+          mound, batter,
+          diamond: [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map(n.uv),
+          base: R2(g.base), fence: { lf: R2(g.lf), cf: R2(g.cf), rf: R2(g.rf) }, back: R2(g.back), foul: R2(g.foul), skinR: R2(g.skinS),
+          infield: R2(g.infield), outfield: R2(g.outfield), skinArea: R2(g.skinArea),
+          siteArea: R2(g.siteTotal), fairArea: R2(g.fairTotal), foulArea: R2(g.foulArea), pitch: sp.pitch, moundH: sp.moundH, moundD: sp.moundD };
       }
       if (plan.kind === 'baseball4') {
         const g = plan._g || (plan.points && plan.points.length === 4 ? baseball4FromRoles(plan.points, (plan.bb4 && plan.bb4.base) || bbState.base, 72) : null);
         if (!g) return null;
         const n = normPolyUV(g.outline); if (!n) return null;
-        return { ver: 1, kind: 'baseball', source: 'baseball4', via: plan.via || '', preset: bbState.preset || 'custom',
-          label: '야구장 4점 (' + bbPresetName(bbState.preset) + ')', sub: plan.via === 'map' ? '위성지도 4점' : '사진 4점',
+        return { ver: 1, kind: 'baseball', source: 'baseball4', via: plan.via || '', preset: bbState.stage,
+          label: '야구장 4점 (' + bbShortName() + '·' + bbStdName() + ')', sub: plan.via === 'map' ? '위성지도 4점' : '사진 4점',
           w: R2(n.LX), h: R2(n.LY), area: R2(plan.area), perimeter: R2(plan.perimeter),
           points: n.pts, diamond: [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map(n.uv),
           base: R2(g.base), fence: { lf: R2(g.lf), cf: R2(g.cf), rf: R2(g.rf) }, infield: R2(g.infield), outfield: R2(g.outfield) };
@@ -56902,7 +57348,7 @@ const FM1364 = (() => {
   function planApplyMessage(plan) {
     const site = curSite();
     let msg = '현재 현장 「' + (site ? site.siteName : '') + '」 계산기에 적용합니다.\n면적 ' + F(plan.area, 2) + '㎡ (' + F(plan.pyeong, 0) + '평) · 가로 ' + F(plan.bbox.w, 1) + 'm × 세로 ' + F(plan.bbox.h, 1) + 'm';
-    if (plan.src === 'baseball' && plan.bb) msg += '\n⚾ 야구장 모양: 내야 ' + F(plan.bb.base, 2) + 'm · 펜스 ' + F(plan.bb.lf, 0) + '/' + F(plan.bb.cf, 0) + '/' + F(plan.bb.rf, 0) + 'm';
+    if (plan.src === 'baseball' && plan.bb) msg += '\n⚾ 야구장 모양: ' + bbFullLabel() + ' · 내야 ' + F(plan.bb.base, 3) + 'm · 펜스 ' + F(plan.bb.lf, 1) + '/' + F(plan.bb.cf, 1) + '/' + F(plan.bb.rf, 1) + 'm · 백스톱 ' + F(plan.bb.back, 2) + 'm · 파울지역 ' + F(plan.bb.foul, 2) + 'm (' + (plan.bb.mode === 'fair' ? '페어라인만' : '전체 부지 ' + F(plan.bb.siteTotal, 1) + '㎡ / 페어 ' + F(plan.bb.total, 1) + '㎡ / 파울 ' + F(plan.bb.foulArea, 1) + '㎡') + ')';
     if (plan.kind === 'baseball4' && plan.bb4) msg += '\n⚾ 야구장 4점 외곽: 펜스 좌 ' + F(plan.bb4.lf, 1) + ' / 중 ' + F(plan.bb4.cf, 1) + ' / 우 ' + F(plan.bb4.rf, 1) + 'm · 내야 ' + F(plan.bb4.infield, 1) + '㎡ + 외야 ' + F(plan.bb4.outfield, 1) + '㎡';
     if (plan.kind === 'circle' && plan.circ) msg += '\n◯ ' + (Math.abs(plan.circ.ry - plan.circ.rx) > 0.01 * plan.circ.rx ? '타원' : '원') + ': 반지름 ' + F(plan.circ.rx, 1) + 'm' + (Math.abs(plan.circ.ry - plan.circ.rx) > 0.01 * plan.circ.rx ? ' / 짧은 ' + F(plan.circ.ry, 1) + 'm' : '') + ' (64분할)';
     msg += '\n\n① 현장 규격·면적에 면적을 직접 입력값(헤베)으로 넣습니다.\n기존 덴바·높이·물량 공식은 그대로이고, 면적으로 계산되는 ②물량·⑦견적만 새 면적을 씁니다.';
@@ -56917,6 +57363,8 @@ const FM1364 = (() => {
       if (plan.src === 'baseball' && plan.bb) {
         vals.shape = 'baseball'; vals.cornerR = '';
         vals.bbBase = String(R2(plan.bb.base)); vals.bbLF = String(R2(plan.bb.lf)); vals.bbCF = String(R2(plan.bb.cf)); vals.bbRF = String(R2(plan.bb.rf));
+        vals.bbBack = String(R2(plan.bb.back)); vals.bbFoul = String(R2(plan.bb.foul)); vals.bbSkin = String(R2(plan.bb.skin));
+        vals.bbStage = String(plan.bb.stage || ''); vals.bbStd = String(plan.bb.std || ''); vals.bbMode = String(plan.bb.mode || 'site');
       } else if (plan.kind === 'baseball4' && plan.bb4) {
         /* V13.86: 4점으로 본뜬 야구장도 모양 카드에 야구장으로 표시(⑥·⑧은 customShape 외곽이 정본) */
         vals.shape = 'baseball'; vals.cornerR = '';
@@ -56956,10 +57404,15 @@ const FM1364 = (() => {
     const plan = M.plans[tab]; if (!plan) return;
     const site = curSite(); const nm = (site && site.siteName ? site.siteName : '현장').replace(/[^0-9A-Za-z가-힣_-]+/g, '_').slice(0, 30);
     const o = { bg: '#0b1512', light: false };
-    const svg = plan.src === 'baseball' ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf), o)
-      : (plan.kind === 'baseball4' ? baseball4SVG(ensureBb4(plan), o)
-        : (plan.kind === 'circle' ? circleSVG(plan, o) : planSVG(plan, o)));
-    const W = 720, H = 580;
+    let svg;
+    if (plan.src === 'baseball') {
+      const ps = baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf, bbOptFromState()), Object.assign({ fairOnly: plan.bb.mode === 'fair', mode: plan.bb.mode || 'site',
+        head: BB_STAGE[plan.bb.stage].name + ' · ' + BB_STD_NAME[plan.bb.std], spec: plan._spec || bbCurSpec(), note: '근거: ' + (plan._spec || bbCurSpec()).src }, o));
+      svg = (window.FM1387 && FM1387.combinedSVG) ? FM1387.combinedSVG(ps, o) : ps;
+    } else if (plan.kind === 'baseball4') svg = baseball4SVG(ensureBb4(plan), o);
+    else if (plan.kind === 'circle') svg = circleSVG(plan, o);
+    else svg = planSVG(plan, o);
+    const W = 720, H = (plan.src === 'baseball' && window.FM1387 && FM1387.combinedSVG) ? Math.round(W * FM1387.combinedAspect()) : 580;
     const full = svg.replace('<svg ', '<svg width="' + W + '" height="' + H + '" ');
     const img = new Image();
     img.onload = () => {
@@ -57068,14 +57521,20 @@ const FM1364 = (() => {
       clear: () => resetPhoto(),
     },
     baseball: {
-      geo: (b, lf, cf, rf) => baseballGeo(b, lf, cf, rf),
+      geo: (b, lf, cf, rf, o) => baseballGeo(b, lf, cf, rf, o),
       set: (b, lf, cf, rf) => { setBaseballInputs(b, lf, cf, rf); bbPreview(); return M.plans.baseball; },
       state: () => Object.assign({}, bbState),
       toCard: () => bbApplyToCard(),
-      presets: () => BB_PRESET_ORDER.map((k) => Object.assign({}, BB_PRESETS[k])),
+      presets: () => BB_STAGE_ORDER.map((k) => Object.assign({ stage: k }, BB_STAGE[k], { kr: BB_SPEC[k + '|kr'], intl: BB_SPEC[k + '|intl'] })),
       preset: (k, where) => { const r = setBbPreset(k, where); return { ok: r, state: Object.assign({}, bbState) }; },
-      match: bbMatchPreset,
+      setStd: (s) => { const r = setBbStd(s); return { ok: r, state: Object.assign({}, bbState) }; },
+      setMode: (m) => { const r = setBbMode(m); return { ok: r, state: Object.assign({}, bbState) }; },
+      specOf: (stage, std) => JSON.parse(JSON.stringify(bbSpecOf(stage, std))),
+      spec: () => JSON.parse(JSON.stringify(bbCurSpec())),
+      label: () => bbFullLabel(),
+      match: bbMatchSpec,
       panel: () => { bbPreview(); return M.plans.baseball; },
+      renderDims,
     },
     applyBar: () => {
       const btn = document.getElementById('fm1386ApplyBtn'), k = document.getElementById('fm1386AbKind'), vl = document.getElementById('fm1386AbVal');
@@ -57102,7 +57561,7 @@ const FM1364 = (() => {
    · ⑧ 은 기존 페인터가 그린 직사각형 3D 를 외곽 실루엣 마스크로 잘라 내고 외곽 측벽·내야 마름모를 얹는다. */
 (function FM1386Module() {
   'use strict';
-  const VER = '13.86';
+  const VER = '13.87';
   const NS = 'http://www.w3.org/2000/svg';
   const F = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
   const themeLight = () => document.documentElement.getAttribute('data-fm-theme') === 'light';
@@ -57126,13 +57585,18 @@ const FM1364 = (() => {
   function shapeSummary(sh) {
     if (!sh) return '';
     let s = iconOf(sh) + ' ' + sh.label;
-    if (sh.kind === 'baseball' && sh.fence) s += ' · 베이스 ' + F(sh.base, 2) + 'm · 펜스 ' + F(sh.fence.lf, 1) + '/' + F(sh.fence.cf, 1) + '/' + F(sh.fence.rf, 1) + 'm';
-    else s += ' · ' + F(sh.area, 1) + '㎡ · 둘레 ' + F(sh.perimeter, 1) + 'm';
+    if (sh.kind === 'baseball' && sh.fence) {
+      s += ' · 베이스 ' + F(sh.base, 3) + 'm · 펜스 ' + F(sh.fence.lf, 2) + '/' + F(sh.fence.cf, 2) + '/' + F(sh.fence.rf, 2) + 'm';
+      if (sh.back !== undefined) s += ' · 백스톱 ' + F(sh.back, 2) + 'm · 파울 ' + F(sh.foul, 2) + 'm · 스킨 ' + F(sh.skinR, 1) + 'm';
+    } else s += ' · ' + F(sh.area, 1) + '㎡ · 둘레 ' + F(sh.perimeter, 1) + 'm';
     return s;
   }
   function shapeFootnote(sh) {
     if (!sh) return '';
-    if (sh.kind === 'baseball') return '외곽 = 야구장 부채꼴(외야 호) + 내야 마름모 ' + F(sh.base, 2) + 'm · 내야 ' + F(sh.infield, 1) + '㎡ + 외야 ' + F(sh.outfield, 1) + '㎡';
+    if (sh.kind === 'baseball') {
+      if (sh.fairArea !== undefined) return '바깥 굵은 실선 = 실제 시공 부지 ' + F(sh.siteArea, 1) + '㎡ (페어 ' + F(sh.fairArea, 1) + ' + 파울 ' + F(sh.foulArea, 1) + '㎡) · 안쪽 기준 라인선 = 파울라인·내야 마름모 ' + F(sh.base, 3) + 'm · 내야 스킨 ' + F(sh.skinArea, 1) + '㎡';
+      return '외곽 = 야구장 부채꼴(외야 호) + 내야 마름모 ' + F(sh.base, 2) + 'm · 내야 ' + F(sh.infield, 1) + '㎡ + 외야 ' + F(sh.outfield, 1) + '㎡';
+    }
     if (sh.kind === 'circle') return '원형(64분할) · 면적 ' + F(sh.area, 1) + '㎡';
     if (sh.kind === 'ellipse') return '타원(64분할) · 면적 ' + F(sh.area, 1) + '㎡';
     return (sh.source === 'map' ? '위성지도에서 탭한 외곽' : '사진을 본뜬 외곽') + ' · 꼭짓점 ' + sh.points.length + '개 · 면적 ' + F(sh.area, 1) + '㎡';
@@ -57160,10 +57624,48 @@ const FM1364 = (() => {
       if (y < 14) y = q[1] + 15; else if (y > H - 8) y = q[1] - 9;
       return '<text class="fm1386-lbl' + (cls ? ' ' + cls : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + a + '">' + text + '</text>';
     };
+    const uvP = (arr) => 'M' + (arr || []).map((p) => { const q = P(p[0], p[1]); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L');
     let s = '';
     if (o.dim !== false) s += '<path class="fm1386-dim" fill-rule="evenodd" d="M0 0 H' + W.toFixed(1) + ' V' + H.toFixed(1) + ' H0 Z ' + d + '"/>';
-    s += '<path class="fm1386-fill" d="' + d + '"/>';
-    s += '<path class="fm1386-outline" d="' + d + '"/>';
+    if (sh.kind === 'baseball' && Array.isArray(sh.fair) && sh.fair.length > 3) {
+      /* V13.87: 바깥 굵은 실선 = 실제 시공 부지(백스톱+파울지역+외야 펜스 호) · 안쪽 기준 라인선 = 파울라인·내야 마름모·내야 스킨 호·마운드 */
+      if (sh.mode !== 'fair') s += '<path class="fm1386-sitefill" d="' + d + '"/>';
+      s += '<path class="fm1386-fairfill" d="' + uvP(sh.fair) + ' Z"/>';
+      s += '<path class="fm1386-outline" d="' + d + '"/>';
+      s += '<path class="fm1386-fairline" d="' + uvP(sh.fair) + ' Z"/>';
+      if (Array.isArray(sh.skin) && sh.skin.length > 4) {
+        s += '<path class="fm1386-skinfill" d="' + uvP(sh.skin) + ' Z"/>';
+        s += '<path class="fm1386-skinline" d="' + uvP(sh.skinArc || sh.skin) + '"/>';
+      }
+      if (sh.mound && Array.isArray(sh.mound.ring) && sh.mound.ring.length > 4) {
+        s += '<path class="fm1386-mound" d="' + uvP(sh.mound.ring) + ' Z"/>';
+        if (Array.isArray(sh.mound.plate)) s += '<path class="fm1386-plate" d="' + uvP(sh.mound.plate) + ' Z"/>';
+      }
+      if (Array.isArray(sh.batter)) sh.batter.forEach((b) => { s += '<path class="fm1386-batter" d="' + uvP(b) + ' Z"/>'; });
+      if (o.labels !== false && sh.back !== undefined) {
+        const bl = sh.points[0], br = sh.points[sh.points.length - 1], ll = sh.points[1], rr = sh.points[sh.points.length - 2];
+        const bm = P((bl[0] + br[0]) / 2, (bl[1] + br[1]) / 2);
+        if (o.rot) {
+          /* 90° 회전형: 백스톱 변이 세로 → 왼쪽 여백에 세로 글씨로 (홈 라벨과 겹침 0) */
+          let bx = bm[0] + 9, by = bm[1];
+          if (bx < 14) bx = 14;
+          s += '<text class="fm1386-lbl dim" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="middle" transform="rotate(-90 ' + bx.toFixed(1) + ' ' + by.toFixed(1) + ')">백스톱 ' + F(sh.back, 2) + 'm</text>';
+        } else {
+          s += lbl('백스톱 ' + F(sh.back, 2) + 'm', P((bl[0] + br[0]) / 2, (bl[1] + br[1]) / 2), 0, 13, 'middle', 'dim');
+        }
+        if (ll && rr) {
+          s += lbl('파울 ' + F(sh.foul, 2) + 'm', P((bl[0] + ll[0]) / 2, (bl[1] + ll[1]) / 2), 8, 10, 'start', 'dim');
+          s += lbl('파울 ' + F(sh.foul, 2) + 'm', P((br[0] + rr[0]) / 2, (br[1] + rr[1]) / 2), -8, 10, 'end', 'dim');
+        }
+        if (Array.isArray(sh.skinArc) && sh.skinArc.length > 5) {
+          const sa = sh.skinArc[Math.floor(sh.skinArc.length * 0.5)];
+          s += lbl('스킨 ' + F(sh.skinR, 1) + 'm', P(sa[0], sa[1]), 10, -6, 'start', 'dim');
+        }
+      }
+    } else {
+      s += '<path class="fm1386-fill" d="' + d + '"/>';
+      s += '<path class="fm1386-outline" d="' + d + '"/>';
+    }
     if (sh.kind === 'baseball' && Array.isArray(sh.diamond) && sh.diamond.length === 4) {
       s += '<path class="fm1386-diamond" d="' + diamondPath(sh, P) + '"/>';
       sh.diamond.forEach((p, i) => {
@@ -57175,12 +57677,12 @@ const FM1364 = (() => {
           s += lbl(nm, q, dx, dy, 'middle');
         }
       });
-      const fp = fencePointsUV(sh);
+      const fp = fencePointsUV(Array.isArray(sh.fair) && sh.fair.length > 3 ? { points: sh.fair } : sh);
       if (fp && sh.fence && o.labels !== false) {
         const lf = P(fp.lf[0], fp.lf[1]), cf = P(fp.cf[0], fp.cf[1]), rf = P(fp.rf[0], fp.rf[1]);
-        s += lbl('좌 ' + F(sh.fence.lf, 1) + 'm', lf, 14, 12, 'start', 'fence');
-        s += lbl('중 ' + F(sh.fence.cf, 1) + 'm', cf, 0, 16, 'middle', 'fence');
-        s += lbl('우 ' + F(sh.fence.rf, 1) + 'm', rf, -14, 12, 'end', 'fence');
+        s += lbl('좌 ' + F(sh.fence.lf, 2) + 'm', lf, 14, 12, 'start', 'fence');
+        s += lbl('중 ' + F(sh.fence.cf, 2) + 'm', cf, 0, 16, 'middle', 'fence');
+        s += lbl('우 ' + F(sh.fence.rf, 2) + 'm', rf, -14, 12, 'end', 'fence');
       }
     } else if (sh.kind === 'circle' || sh.kind === 'ellipse') {
       const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.12;
@@ -57207,7 +57709,7 @@ const FM1364 = (() => {
     const W = fr0.width, H = lr.bottom - fr0.top;
     if (!(W > 0 && H > 0)) return;
     const g = geoNow() || {}; const rot = !!g.rot;
-    const sig = [sh.area, sh.label, sh.points.length, rot ? 1 : 0, Math.round(W), Math.round(H), rows.length, Math.round(fr0.left - ir.left), Math.round(fr0.top - ir.top)].join('|');
+    const sig = [sh.area, sh.label, sh.points.length, rot ? 1 : 0, Math.round(W), Math.round(H), rows.length, Math.round(fr0.left - ir.left), Math.round(fr0.top - ir.top), sh.mode || '', sh.fairArea || 0].join('|');
     const oldSvg = inner.querySelector('.fm1386-planov');
     host.classList.add('fm1386-shaped');
     if (oldSvg && oldSvg.getAttribute('data-sig') === sig && host.querySelector('.fm1386-shapebar')) return;
@@ -57223,7 +57725,7 @@ const FM1364 = (() => {
     svg.style.top = (fr0.top - ir.top) + 'px';
     svg.style.width = W + 'px';
     svg.style.height = H + 'px';
-    svg.innerHTML = shapeSVGInner(sh, P, W, H, { r: 4, labels: true });
+    svg.innerHTML = shapeSVGInner(sh, P, W, H, { r: 4, labels: true, rot: rot });
     inner.appendChild(svg);
     /* 상단 라벨: 기본 가로형 → 야구장 (성인) / 원형 / 타원 / 본뜬 다각형 */
     let small = null;
@@ -57256,7 +57758,7 @@ const FM1364 = (() => {
     const W = Number(rect.getAttribute('width')), H = Number(rect.getAttribute('height'));
     if (!(W > 0 && H > 0)) return;
     const g = geoNow() || {}; const rot = !!g.rot;
-    const sig = [sh.area, sh.label, rot ? 1 : 0, X0, Y0, W, H].join('|');
+    const sig = [sh.area, sh.label, rot ? 1 : 0, X0, Y0, W, H, sh.mode || '', sh.fairArea || 0].join('|');
     const old = svg.querySelector('.fm1386-cmpov');
     if (old && old.getAttribute('data-sig') === sig) return;
     svg.querySelectorAll('.fm1386-cmpov').forEach((n) => n.remove());
@@ -57266,13 +57768,18 @@ const FM1364 = (() => {
     gEl.setAttribute('data-sig', sig);
     gEl.setAttribute('pointer-events', 'none');
     const d = 'M' + sh.points.map((p) => { const q = P(p[0], p[1]); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z';
+    const uvP = (arr) => 'M' + (arr || []).map((p) => { const q = P(p[0], p[1]); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L');
     let s = '<path class="fm1386-dim" fill-rule="evenodd" d="M' + X0.toFixed(1) + ' ' + Y0.toFixed(1) + ' H' + (X0 + W).toFixed(1) + ' V' + (Y0 + H).toFixed(1) + ' H' + X0.toFixed(1) + ' Z ' + d + '"/>';
-    s += '<path class="fm1386-fill" d="' + d + '"/><path class="fm1386-outline" d="' + d + '"/>';
+    if (sh.kind === 'baseball' && Array.isArray(sh.fair) && sh.fair.length > 3) {
+      s += (sh.mode !== 'fair' ? '<path class="fm1386-sitefill" d="' + d + '"/>' : '') + '<path class="fm1386-fairfill" d="' + uvP(sh.fair) + ' Z"/><path class="fm1386-outline" d="' + d + '"/><path class="fm1386-fairline" d="' + uvP(sh.fair) + ' Z"/>';
+      if (Array.isArray(sh.skin) && sh.skin.length > 4) s += '<path class="fm1386-skinfill" d="' + uvP(sh.skin) + ' Z"/><path class="fm1386-skinline" d="' + uvP(sh.skinArc || sh.skin) + '"/>';
+      if (sh.mound && Array.isArray(sh.mound.ring) && sh.mound.ring.length > 4) s += '<path class="fm1386-mound" d="' + uvP(sh.mound.ring) + ' Z"/>';
+    } else s += '<path class="fm1386-fill" d="' + d + '"/><path class="fm1386-outline" d="' + d + '"/>';
     if (sh.kind === 'baseball' && Array.isArray(sh.diamond) && sh.diamond.length === 4) {
       s += '<path class="fm1386-diamond" d="' + diamondPath(sh, P) + '"/>';
       sh.diamond.forEach((p, i) => { const q = P(p[0], p[1]); s += '<circle class="fm1386-base' + (i === 0 ? ' home' : '') + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6"/>'; });
     }
-    gEl.innerHTML = s;
+    gEl.innerHTML = shapeSVGInner(sh, P, W, H, { dim: false, r: 2.6, labels: false, rot: rot });
     rect.parentNode.insertBefore(gEl, rect.nextSibling);
     rect.setAttribute('fill-opacity', '0.03');
     rect.setAttribute('stroke-opacity', '0.3');
@@ -57285,7 +57792,7 @@ const FM1364 = (() => {
     const sh = getShape();
     if (!sh) { svg.querySelectorAll('.fm1386-miniov').forEach((n) => n.remove()); return; }
     const g = geoNow(); if (!g || g.L === null || g.W === null) return;
-    const sig = [sh.area, sh.label, g.L, g.W].join('|');
+    const sig = [sh.area, sh.label, g.L, g.W, sh.mode || '', sh.fairArea || 0].join('|');
     const old = svg.querySelector('.fm1386-miniov');
     if (old && old.getAttribute('data-sig') === sig) return;
     svg.querySelectorAll('.fm1386-miniov').forEach((n) => n.remove());
@@ -57294,17 +57801,22 @@ const FM1364 = (() => {
     const P = (u, v) => [padL + u * bw, padT + (1 - v) * bh];
     const d = 'M' + sh.points.map((p) => { const q = P(p[0], p[1]); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z';
     let add = '<g class="fm1386-miniov" data-sig="' + sig + '">';
+    const uvPm = (arr) => 'M' + (arr || []).map((p) => { const q = P(p[0], p[1]); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L');
     add += '<path class="fm1386-dim" fill-rule="evenodd" d="M' + padL + ' ' + padT + ' H' + (padL + bw) + ' V' + (padT + bh) + ' H' + padL + ' Z ' + d + '"/>';
-    add += '<path class="fm1386-fill" d="' + d + '"/><path class="fm1386-outline" d="' + d + '"/>';
+    if (sh.kind === 'baseball' && Array.isArray(sh.fair) && sh.fair.length > 3) {
+      add += (sh.mode !== 'fair' ? '<path class="fm1386-sitefill" d="' + d + '"/>' : '') + '<path class="fm1386-fairfill" d="' + uvPm(sh.fair) + ' Z"/><path class="fm1386-outline" d="' + d + '"/><path class="fm1386-fairline" d="' + uvPm(sh.fair) + ' Z"/>';
+      if (Array.isArray(sh.skin) && sh.skin.length > 4) add += '<path class="fm1386-skinfill" d="' + uvPm(sh.skin) + ' Z"/><path class="fm1386-skinline" d="' + uvPm(sh.skinArc || sh.skin) + '"/>';
+      if (sh.mound && Array.isArray(sh.mound.ring) && sh.mound.ring.length > 4) add += '<path class="fm1386-mound" d="' + uvPm(sh.mound.ring) + ' Z"/>';
+    } else add += '<path class="fm1386-fill" d="' + d + '"/><path class="fm1386-outline" d="' + d + '"/>';
     if (sh.kind === 'baseball' && Array.isArray(sh.diamond) && sh.diamond.length === 4) add += '<path class="fm1386-diamond" d="' + diamondPath(sh, P) + '"/>';
     add += '</g>';
     svg.insertAdjacentHTML('beforeend', add);
   }
 
   function refreshDom() {
-    try { afterRenderMap(); } catch (e) { /* ignore */ }
-    try { afterCompare(); } catch (e) { /* ignore */ }
-    try { afterMini139(); } catch (e) { /* ignore */ }
+    try { afterRenderMap(); } catch (e) { window.__fm1386err1 = String((e && e.stack) || e); }
+    try { afterCompare(); } catch (e) { window.__fm1386err2 = String((e && e.stack) || e); }
+    try { afterMini139(); } catch (e) { window.__fm1386err3 = String((e && e.stack) || e); }
   }
   let scheduled = false;
   function scheduleDom() {
@@ -57349,10 +57861,10 @@ const FM1364 = (() => {
       ctx.restore();
     } catch (e) { /* ignore */ }
   }
-  function post3D() {
+  function post3D(ctxIn, cvIn) {
     const sh = getShape(); if (!sh) return;
-    const cv = document.getElementById('v135canvas'); if (!cv) return;
-    const ctx = cv.getContext('2d'); if (!ctx) return;
+    const cv = cvIn || document.getElementById('v135canvas'); if (!cv) return;
+    const ctx = ctxIn || cv.getContext('2d'); if (!ctx) return;
     if (!cv.width || !cv.height) return;
     if (hasSentinel(ctx, cv.width)) return;   /* 이번 프레임은 이미 후처리됨 */
     const g = geoNow(); if (!g || g.L === null || g.W === null) return;
@@ -57398,7 +57910,11 @@ const FM1364 = (() => {
 
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textBaseline = 'middle';
     const light = themeLight();
+    const fontFam = 'system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+    const projUV = (u, v) => { let h = surfH(u, v); if (h === null) h = 0; return projFn((u - 0.5) * L, (v - 0.5) * W, h); };
+    const pathUV = (arr, close) => { ctx.beginPath(); (arr || []).forEach((p, i) => { const q = projUV(p[0], p[1]); if (!q) return; if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); if (close) ctx.closePath(); };
 
     /* 2) 바깥을 향하는 외곽 측벽 (위 외곽 → 아래 바탕면) */
     let area2 = 0;
@@ -57427,18 +57943,36 @@ const FM1364 = (() => {
       ctx.strokeStyle = col; ctx.lineWidth = 0.6; ctx.stroke();
     });
 
-    /* 3) 상단 외곽선 */
+    /* 3) 상단 외곽선 (바깥 진한 실선 = 실제 시공 부지) */
     ctx.beginPath();
     top.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath();
-    ctx.strokeStyle = light ? 'rgba(15,70,45,0.85)' : 'rgba(236,255,246,0.9)';
-    ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = light ? 'rgba(15,70,45,0.92)' : 'rgba(236,255,246,0.95)';
+    ctx.lineWidth = 2.0; ctx.lineJoin = 'round'; ctx.stroke();
+
+    /* 3b) V13.87 기준 라인선: 페어지역(초록 옅게) + 파울라인 점선 + 내야 스킨(흙) 호 + 마운드·투수판 */
+    const hasFair = sh.kind === 'baseball' && Array.isArray(sh.fair) && sh.fair.length > 3;
+    if (hasFair) {
+      pathUV(sh.fair, true);
+      ctx.fillStyle = light ? 'rgba(34,197,94,0.10)' : 'rgba(34,197,94,0.13)'; ctx.fill();
+      ctx.setLineDash([5, 3]); ctx.strokeStyle = light ? 'rgba(10,90,50,0.95)' : 'rgba(255,255,255,0.92)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.setLineDash([]);
+      if (Array.isArray(sh.skin) && sh.skin.length > 4) {
+        pathUV(sh.skin, true); ctx.fillStyle = light ? 'rgba(180,130,60,0.22)' : 'rgba(230,180,110,0.24)'; ctx.fill();
+        pathUV(sh.skinArc || sh.skin, false); ctx.setLineDash([4, 3]); ctx.strokeStyle = light ? 'rgba(130,84,24,0.95)' : 'rgba(236,196,136,0.95)'; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (sh.mound && Array.isArray(sh.mound.ring) && sh.mound.ring.length > 4) {
+        pathUV(sh.mound.ring, true); ctx.fillStyle = light ? 'rgba(190,130,50,0.34)' : 'rgba(226,166,86,0.36)'; ctx.fill();
+        ctx.strokeStyle = light ? 'rgba(140,90,24,0.95)' : 'rgba(255,214,150,0.95)'; ctx.lineWidth = 1.2; ctx.stroke();
+        if (Array.isArray(sh.mound.plate)) { pathUV(sh.mound.plate, true); ctx.fillStyle = light ? '#ffffff' : '#fff8e6'; ctx.fill(); }
+      }
+      if (Array.isArray(sh.batter)) sh.batter.forEach((b) => { pathUV(b, true); ctx.strokeStyle = light ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1; ctx.stroke(); });
+    }
 
     /* 4) 야구장 내야 마름모 + 베이스 */
     if (sh.kind === 'baseball' && Array.isArray(sh.diamond) && sh.diamond.length === 4) {
-      const dpts = sh.diamond.map((p) => {
-        let h = surfH(p[0], p[1]); if (h === null) h = 0;
-        return projFn((p[0] - 0.5) * L, (p[1] - 0.5) * W, h);
-      });
+      const dpts = sh.diamond.map((p) => projUV(p[0], p[1]));
       if (dpts.every((q) => q)) {
         ctx.beginPath();
         dpts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath();
@@ -57451,7 +57985,7 @@ const FM1364 = (() => {
           ctx.fillStyle = i === 0 ? '#f97316' : '#fbbf24'; ctx.fill();
           ctx.strokeStyle = 'rgba(8,14,10,0.8)'; ctx.lineWidth = 0.8; ctx.stroke();
         });
-        ctx.font = '800 9.5px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
+        ctx.font = '800 9.5px ' + fontFam;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ['홈', '1루', '2루', '3루'].forEach((t, i) => {
           const q = dpts[i];
@@ -57461,31 +57995,49 @@ const FM1364 = (() => {
           ctx.fillText(t, q.x, q.y + (i === 0 ? 12 : -6));
         });
       }
+      /* 펜스 거리 라벨 (좌·중·우) — 외곽선 안쪽으로 위치 */
+      if (hasFair && sh.fence) {
+        const fp = fencePointsUV({ points: sh.fair });
+        if (fp) {
+          const put = (p, txt, dy) => { const q = projUV(p[0], p[1]); if (!q) return; const x = Math.max(42, Math.min(cssW - 42, q.x)), y = Math.max(64, Math.min(cssH - 52, q.y + dy)); ctx.font = '800 9.5px ' + fontFam; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = light ? 'rgba(255,255,255,0.9)' : 'rgba(4,14,10,0.85)'; ctx.strokeText(txt, x, y); ctx.fillStyle = light ? '#0b6b3a' : '#b9ffd6'; ctx.fillText(txt, x, y); };
+          put(fp.lf, '좌 ' + F(sh.fence.lf, 2) + 'm', 10);
+          put(fp.cf, '중 ' + F(sh.fence.cf, 2) + 'm', -10);
+          put(fp.rf, '우 ' + F(sh.fence.rf, 2) + 'm', 10);
+        }
+      }
     }
 
-    /* 5) 드래그 핸들 다시 그리기(마스크에 잘렸을 수 있어) */
+    /* 4b) V13.87: 코어 라벨(최고·최저·센터·4방향)을 마스크 바깥 상위 레이어에 다시 그린다 — 잘림 0 */
     try {
-      const st137 = __FM137.state();
-      if (cam.tg && cam.tg.layer && st137 && st137.tg && st137.tg.handles && Array.isArray(last.handles)) {
-        last.handles.forEach((hd) => {
-          ctx.beginPath();
-          if (hd.type === 'w') {
-            ctx.rect(hd.x - 4.5, hd.y - 4.5, 9, 9); ctx.fillStyle = 'rgba(255,210,31,0.95)'; ctx.fill();
-            ctx.strokeStyle = 'rgba(20,18,4,0.9)'; ctx.lineWidth = 1.2; ctx.stroke();
-          } else {
-            ctx.arc(hd.x, hd.y, 5.4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(25,169,102,0.95)'; ctx.fill();
-            ctx.strokeStyle = 'rgba(4,23,14,0.9)'; ctx.lineWidth = 1.2; ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(hd.x, hd.y); ctx.lineTo(hd.x, hd.y + 20);
-            ctx.strokeStyle = 'rgba(25,169,102,0.5)'; ctx.lineWidth = 1; ctx.stroke();
-          }
-        });
-      }
+      const list = (last && Array.isArray(last.labelList)) ? last.labelList : [];
+      const colorOf = (t) => (t.indexOf('최고') === 0 ? (light ? '#8a4b05' : '#ffd0a8') : t.indexOf('최저') === 0 ? (light ? '#1d4ed8' : '#a8d8ff') : t.indexOf('센터') === 0 ? (light ? '#b91c1c' : '#ffc9c9') : (light ? '#5a3a05' : '#ffe9a8'));
+      list.forEach((l) => {
+        if (!l || !l.text) return;
+        const fs = Math.max(9, Number(l.size) || 11);
+        ctx.font = '800 ' + fs + 'px ' + fontFam;
+        const w = ctx.measureText(l.text).width + 10;
+        const x = Math.max(w / 2 + 3, Math.min(cssW - w / 2 - 3, Number(l.x) || 0));
+        const y = Math.max(10, Math.min(cssH - 8, Number(l.y) || 0));
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        const rx = x - w / 2, ry = y - 8, rw = w, rh = 16, rr2 = 6;
+        ctx.moveTo(rx + rr2, ry); ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, rr2); ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, rr2); ctx.arcTo(rx, ry + rh, rx, ry, rr2); ctx.arcTo(rx, ry, rx + rw, ry, rr2); ctx.closePath();
+        ctx.fillStyle = light ? 'rgba(255,255,255,0.90)' : 'rgba(6,12,9,0.84)'; ctx.fill();
+        ctx.strokeStyle = light ? 'rgba(20,40,30,0.18)' : 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.8; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = colorOf(l.text);
+        ctx.fillText(l.text, x, y);
+      });
     } catch (e) { /* ignore */ }
+
+    /* 5) (V13.87) 사각형 드래그 핸들은 customShape 가 있으면 코어에서 숨긴다 — 허공에 뜬 핸들 0.
+          대신 실제 외곽 기준점(홈·1·2·3루)은 위 4)의 베이스 점이 그 역할을 한다. */
 
     /* 6) 좌상단 모양 배지 */
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.font = '800 11px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif';
-    const badge = iconOf(sh) + ' ' + sh.label + ' 외곽 3D · ' + F(sh.area, 1) + '㎡';
+    ctx.font = '800 11px ' + fontFam;
+    const areaTxt = (sh.kind === 'baseball' && sh.fairArea !== undefined) ? (sh.mode === 'fair' ? '페어 ' : '전체 부지 ') + F(sh.mode === 'fair' ? sh.fairArea : sh.siteArea, 1) + '㎡' : F(sh.area, 1) + '㎡';
+    const badge = iconOf(sh) + ' ' + sh.label + ' 외곽 3D · ' + areaTxt;
     const tw = ctx.measureText(badge).width + 14;
     ctx.fillStyle = light ? 'rgba(255,255,255,0.92)' : 'rgba(8,18,14,0.82)';
     const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
@@ -57494,6 +58046,7 @@ const FM1364 = (() => {
     ctx.fillText(badge, 13, 16.5);
     ctx.restore();
     drawSentinel(ctx, pw);
+    fm1387Stats.postOk++;
     try { cv.setAttribute('data-fm1386-shape', sh.label); } catch (e) { /* ignore */ }
   }
   function tick3D() {
@@ -57503,13 +58056,43 @@ const FM1364 = (() => {
         const cv = document.getElementById('v135canvas');
         if (sh && cv && cv.width > 0) {
           const ctx = cv.getContext('2d');
-          if (ctx && !hasSentinel(ctx, cv.width)) post3D();
+          if (ctx && !hasSentinel(ctx, cv.width)) post3D(ctx, cv);
         }
       }
     } catch (e) { /* ignore */ }
     requestAnimationFrame(tick3D);
   }
   requestAnimationFrame(tick3D);
+
+  /* ------------------------------------------------------------------ V13.87 동기 후처리(회전·드래그 중 직사각형 깜빡임 0)
+     코어 페인터 v137Paint 는 마지막에 하단 요약 `최고 …전 · 최저 …전 · … 보기` 를 fillText 로 그린다.
+     그 호출 직후 마이크로태스크(queueMicrotask)로 post3D 를 실행하면, 같은 입력 태스크가 끝나기 전(브라우저가 화면에 그리기 전)에
+     실루엣 마스킹·기준 라인·라벨이 합성된다 → 중간 직사각형 프레임이 1프레임도 노출되지 않는다. */
+  let fm1387SyncPending = false;
+  const fm1387Stats = { syncReq: 0, postOk: 0, postSkip: 0 };
+  function syncPost3DFrom(ctx) {
+    if (fm1387SyncPending) return;
+    fm1387SyncPending = true;
+    fm1387Stats.syncReq++;
+    const run = () => { fm1387SyncPending = false; try { post3D(ctx, ctx.canvas); } catch (e) { /* ignore */ } };
+    try { if (typeof queueMicrotask === 'function') queueMicrotask(run); else Promise.resolve().then(run); } catch (e) { run(); }
+  }
+  try {
+    const P = CanvasRenderingContext2D.prototype;
+    if (!P.__fm1387Sync) {
+      const origFill = P.fillText;
+      P.fillText = function (text, x, y, mw) {
+        const r = origFill.apply(this, arguments);
+        try {
+          if (this.canvas && this.canvas.id === 'v135canvas' && typeof text === 'string' && text.length > 8 && text.slice(0, 3) === '최고 ' && text.slice(-3) === ' 보기') {
+            syncPost3DFrom(this);
+          }
+        } catch (e) { /* ignore */ }
+        return r;
+      };
+      P.__fm1387Sync = true;
+    }
+  } catch (e) { /* ignore */ }
 
   /* ------------------------------------------------------------------ 기본 직사각형으로 복귀 · 가로/세로 직접 수정 감지 */
   function clearShape() {
@@ -57551,6 +58134,370 @@ const FM1364 = (() => {
     refresh: refreshDom,
     repaint3D: () => { try { post3D(); } catch (e) { /* ignore */ } },
     hasOverlay: (sel) => !!(sel && document.querySelector(sel)),
+    stats: () => Object.assign({}, fm1387Stats),
+  };
+})();
+</script>
+<script id="fm1387-script">
+/* ===================== V13.87 📋 야구장 현장 시공 상세 치수표 + 📐 내야 시공 치수도 SVG =====================
+   · fm1384.js 의 야구장 템플릿(4단계 규격 × 국내/국제 기준)이 바뀔 때마다 renderDims() → FM1387.render(host, ctx)
+   · 치수표: 내야·배터리 / 마운드·타자석·포수 / 외야·면적 — 각 항목에 국내·국제 공통 | 국내 기준 | 국제 기준 배지와 반대 기준 값 병기
+   · 비교 칩: 현재 규격 − 인접 규격(같은 기준) 증감량 (루간·투수·홈~2루·정사각형 면적·마운드 높이/직경·전체 부지)
+   · 내야 시공 치수도: 홈·1루·2루·3루·투수판·마운드·타자석·파울라인 + 치수선·라벨(겹침 없이) — 첨부 「리틀야구장 설계 규격」 도면 형식
+   · combinedSVG(): 전체 시공 평면도(baseballSVG) + 내야 시공 치수도 → PNG 한 장으로 저장
+   근거는 V13.87_변경기록.md · 별도 상태를 두지 않고 FM1384 가 넘긴 ctx(현재 규격·입력값·계산 결과)만 그린다. */
+(function FM1387Module() {
+  'use strict';
+  const VER = '13.87';
+  const PLAN_H = 420, DIMS_H = 470;
+  let lastDimsSvg = '';
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  function esc(x) { return String(x === null || x === undefined ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function num(x, d) {
+    if (x === null || x === undefined || !Number.isFinite(Number(x))) return '—';
+    return Number(x).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d });
+  }
+  const ftOf = (m) => (Math.round(m / 0.3048) + 'ft');
+  const inOf = (m) => Math.round(m / 0.0254);
+
+  /* ---------------------------------------------------------------- 치수표 */
+  function rowsFor(C) {
+    const S = C.spec, state = C.state, O = C.specOf(state.stage, state.std === 'kr' ? 'intl' : 'kr');
+    const baseNow = state.base > 0 ? state.base : S.base;
+    const baseOther = O.base;
+    const baseEdited = Math.abs(baseNow - S.base) > 0.01;
+    const diagOfficial = (S.diag && !baseEdited) ? S.diag : null;
+    const diagGeom = baseNow * Math.SQRT2;
+    const diag = diagOfficial || diagGeom;
+    const diagOther = (O.diag && Math.abs(baseNow - S.base) <= 0.01) ? O.diag : baseOther * Math.SQRT2;
+    const pitch = S.pitch, pitchO = O.pitch;
+    const sq = baseNow * baseNow, sqO = baseOther * baseOther;
+    const p2b = pitch ? Math.max(0, diag - pitch) : null;
+    const p2bO = pitchO ? Math.max(0, diagOther - pitchO) : null;
+    const p1b = pitch ? Math.hypot(baseNow / Math.SQRT2, baseNow / Math.SQRT2 - pitch) : null;
+    const p1bO = pitchO ? Math.hypot(baseOther / Math.SQRT2, baseOther / Math.SQRT2 - pitchO) : null;
+    const stdName = C.stdName, otherName = C.stdNames[state.std === 'kr' ? 'intl' : 'kr'];
+
+    const row = (label, cur, other, note) => ({ label: label, cur: cur, other: other, note: note || '', common: cur === other });
+    const groups = [];
+
+    /* A. 내야·배터리 */
+    const gA = { title: '내야 · 배터리 치수', rows: [] };
+    const ftFor = (st, sd) => (sd === 'intl' ? (st === 'adult' ? 90 : st === 'inter' ? 70 : st === 'little' ? 60 : 50) : 0);
+    const ftBase = ftFor(state.stage, state.std), ftBaseO = ftFor(state.stage, state.std === 'kr' ? 'intl' : 'kr');
+    gA.rows.push(row('루간 거리 (베이스 간)', num(baseNow, 3) + 'm' + (ftBase ? ' (' + ftBase + 'ft)' : ''),
+      num(baseOther, 3) + 'm' + (ftBaseO ? ' (' + ftBaseO + 'ft)' : ''), baseEdited ? '입력칸 값 사용 중 (규격 ' + num(S.base, 3) + 'm)' : '홈 → 각 베이스, 베이스 → 다음 베이스'));
+    gA.rows.push(row('홈~투수판 (앞변)', pitch ? num(pitch, 4) + 'm' + (pitch === 18.44 ? ' (60ft 6in)' : pitch === 15.24 ? ' (50ft)' : pitch === 14.0208 ? ' (46ft)' : '') : '— (티볼)',
+      pitchO ? num(pitchO, 4) + 'm' + (pitchO === 18.44 ? ' (60ft 6in)' : pitchO === 15.24 ? ' (50ft)' : pitchO === 14.0208 ? ' (46ft)' : '') : '— (티볼)',
+      '본루 뒤꼭짓점 → 투수판 앞쪽 가장자리'));
+    const diffMm = (diagOfficial ? (diagOfficial - diagGeom) : 0) * 1000;
+    gA.rows.push(row('홈~2루 대각선 (공식)', diagOfficial ? num(diagOfficial, 4) + 'm (' + S.diagTxt + ')' : '공식 없음 → 기하 ' + num(diagGeom, 3) + 'm',
+      O.diag ? num(O.diag, 4) + 'm (' + O.diagTxt + ')' : '공식 없음 → 기하 ' + num(baseOther * Math.SQRT2, 3) + 'm',
+      diagOfficial ? '정사각형 계산 ' + num(diagGeom, 3) + 'm · 차이 ' + (diffMm >= 0 ? '+' : '') + num(diffMm, 1) + 'mm (줄자 실측 기준: 공식값 우선)' : '공식 대각선 규정 없음 · 루간×√2 기하값'));
+    gA.rows.push(row('1루~3루 대각선', diagOfficial ? num(diagOfficial, 4) + 'm (' + S.diagTxt + ')' : num(diagGeom, 3) + 'm (기하)',
+      O.diag ? num(O.diag, 4) + 'm (' + O.diagTxt + ')' : num(baseOther * Math.SQRT2, 3) + 'm (기하)', '홈~2루와 같은 대각선(정사각형)'));
+    gA.rows.push(row('투수판~2루', p2b !== null ? num(p2b, 3) + 'm' : '— (티볼)', p2bO !== null ? num(p2bO, 3) + 'm' : '— (티볼)', '공식 대각선 − 홈~투수판'));
+    gA.rows.push(row('투수판~1루 / ~3루', p1b !== null ? num(p1b, 3) + 'm' : '— (티볼)', p1bO !== null ? num(p1bO, 3) + 'm' : '— (티볼)', '투수판 앞변 중심 → 1루·3루'));
+    gA.rows.push(row('내야 정사각형 면적 (루간²)', num(sq, 2) + '㎡ · ' + num(sq / C.PYEONG, 1) + '평', num(sqO, 2) + '㎡ · ' + num(sqO / C.PYEONG, 1) + '평', '루간 × 루간 (내야 흙·잔디 면적의 기준)'));
+    groups.push(gA);
+
+    /* B. 마운드·타자석·포수 */
+    const gB = { title: '마운드 · 타자석 · 포수', rows: [] };
+    const mh = (s) => s.moundH ? num(s.moundH, 2) + 'cm' + (Math.abs(s.moundH - 25.4) < 0.01 ? ' (10in)' : Math.abs(s.moundH - 20.32) < 0.01 ? ' (8in)' : Math.abs(s.moundH - 15.24) < 0.01 ? ' (6in)' : '') : '— (티볼 · 마운드 없음)';
+    const md = (s) => s.moundD ? num(s.moundD, 4) + 'm' + (Math.abs(s.moundD - 5.486) < 0.005 ? ' (18ft)' : Math.abs(s.moundD - 3.6576) < 0.005 ? ' (12ft)' : Math.abs(s.moundD - 3.048) < 0.005 ? ' (10ft)' : '') : '— (티볼 · 마운드 없음)';
+    gB.rows.push(row('투수판 높이 (마운드)', mh(S), mh(O), S.moundTxt || '투수판 윗면 = 홈플레이트 위 높이'));
+    gB.rows.push(row('마운드 직경', md(S), md(O), '마운드 원 지름'));
+    const plate = (s) => Math.round(s.plateW * 1000) / 10 + '×' + Math.round(s.plateD * 1000) / 10 + 'cm (' + inOf(s.plateW) + '×' + inOf(s.plateD) + 'in)';
+    gB.rows.push(row('투수판 규격 (가로×세로)', plate(S), plate(O), '흰 고무 평판'));
+    const bat = (s) => s.batterW ? num(s.batterW, 3) + '×' + num(s.batterH, 3) + 'm (' + Math.round(s.batterW / 0.3048) + '×6ft) · 홈과 ' + num(s.batterGap * 100, 1) + 'cm (' + inOf(s.batterGap) + 'in)' : '—';
+    gB.rows.push(row('타자석(배터박스) 규격', bat(S), bat(O), '홈 중앙에서 앞 3ft · 뒤 3ft'));
+    gB.rows.push(row('홈~백스톱 거리', num(S.back, 3) + 'm', num(O.back, 3) + 'm', '권장·최소: ' + S.backTxt + (Math.abs(state.back - S.back) > 0.01 ? ' · 입력칸 ' + num(state.back, 3) + 'm' : '')));
+    gB.rows.push(row('파울지역 여유폭 (1·3루)', num(S.foul, 3) + 'm', num(O.foul, 3) + 'm', S.foulTxt + (Math.abs(state.foul - S.foul) > 0.01 ? ' · 입력칸 ' + num(state.foul, 3) + 'm' : '')));
+    gB.rows.push(row('홈플레이트 폭', '43.2cm (17in)', '43.2cm (17in)', '한 변 17in 정사각형에서 두 귀퉁이를 자른 5각형 · 앞변 43.2cm'));
+    gB.rows.push(row('베이스 규격', num(S.baseSize, 1) + 'cm (' + inOf(S.baseSize) + 'in)', num(O.baseSize, 1) + 'cm (' + inOf(O.baseSize) + 'in)', '각 루 흰색 백 · ' + [S.baseSizeTxt ? S.baseSizeTxt : '', O.baseSizeTxt && O.baseSizeTxt !== S.baseSizeTxt ? otherName + ': ' + O.baseSizeTxt : ''].filter(Boolean).join(' / ')));
+    gB.rows.push(row('라인 폭', num(S.lineW, 2) + 'cm (' + inOf(S.lineW) + 'in)', num(O.lineW, 2) + 'cm (' + inOf(O.lineW) + 'in)', '파울라인·파울폴 · ' + [S.lineTxt ? S.lineTxt : '', O.lineTxt && O.lineTxt !== S.lineTxt ? otherName + ': ' + O.lineTxt : ''].filter(Boolean).join(' / ')));
+    groups.push(gB);
+
+    /* C. 외야·면적 (면적은 현재 입력값 기준 실시간) */
+    const g = C.geo;
+    const gC = { title: '외야 · 면적 (현재 입력값 기준)', rows: [] };
+    gC.rows.push(row('좌 / 우 외야 펜스', num(g.lf, 2) + ' / ' + num(g.rf, 2) + 'm', S.fenceTxt, ''));
+    gC.rows[gC.rows.length - 1].common = null;   /* 범위 문구는 배지 대신 근거로 */
+    gC.rows.push(row('중앙 외야 펜스', num(g.cf, 2) + 'm', '', S.fenceTxt));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('전체 시공 부지 면적 (바깥 펜스 외곽)', num(g.siteTotal, 1) + '㎡ · ' + num(g.siteTotal / C.PYEONG, 0) + '평', '', '백스톱 ' + num(g.back, 2) + 'm + 좌우 파울지역 ' + num(g.foul, 2) + 'm + 외야 펜스 호'));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('페어지역 면적 (파울라인 안쪽)', num(g.fairTotal, 1) + '㎡ · ' + num(g.fairTotal / C.PYEONG, 0) + '평', '', '파울라인 + 외야 펜스 호 안쪽'));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('파울지역 면적 (부지 − 페어)', num(g.foulArea, 1) + '㎡', '', '백스톱 + 좌우 파울지역 = 시공 부지 − 페어'));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('내야 스킨(흙) 면적 · 반지름', num(g.skinArea, 1) + '㎡ · 홈→파울라인 ' + num(g.skinS, 1) + 'm', '', S.skinTxt));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('내야 정사각형 / 외야 면적', num(g.infield, 1) + '㎡ / ' + num(g.outfield, 1) + '㎡', '', '내야 = 루간² · 외야 = 페어 − 내야'));
+    gC.rows[gC.rows.length - 1].common = null;
+    gC.rows.push(row('둘레 (시공 외곽)', num(g.sitePerimeter, 1) + 'm', '', '바깥 펜스 외곽선 길이'));
+    gC.rows[gC.rows.length - 1].common = null;
+    groups.push(gC);
+
+    return { groups: groups, stdName: stdName, otherName: otherName };
+  }
+
+  function badgeHTML(r, stdName, otherName) {
+    if (r.common === null) return '';
+    if (r.common) return '<em class="fm1387-badge common">국내·국제 공통</em>';
+    return '<em class="fm1387-badge std">' + esc(stdName) + '</em>' + (r.other ? '<i class="fm1387-other">' + esc(otherName) + ' ' + esc(r.other) + '</i>' : '');
+  }
+
+  function tableHTML(C, R) {
+    let h = '<div class="fm1387-table">';
+    R.groups.forEach((g) => {
+      h += '<div class="fm1387-grp"><h4>' + esc(g.title) + '</h4>';
+      g.rows.forEach((r) => {
+        const b = badgeHTML(r, R.stdName, R.otherName);
+        const isRange = r.label.indexOf('펜스') >= 0 && r.common === null;
+        h += '<div class="fm1387-row' + (r.common === true ? ' is-common' : '') + '">' +
+          '<div class="fm1387-l"><span>' + esc(r.label) + '</span>' + (r.note && !isRange ? '<small>' + esc(r.note) + '</small>' : '') + '</div>' +
+          '<div class="fm1387-v"><b>' + esc(r.cur) + '</b>' + b + (isRange && r.note ? '<small class="fm1387-range">' + esc(r.note) + '</small>' : '') + '</div>' +
+          '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------------------------------------------------------------- 비교 칩 (현재 − 인접 규격) */
+  function comparisonHTML(C) {
+    const S = C.spec, state = C.state, order = C.stageOrder;
+    const i = order.indexOf(state.stage);
+    const nk = i < order.length - 1 ? order[i + 1] : order[i - 1];
+    if (!nk) return '';
+    const N = C.specOf(nk, state.std);
+    const baseNow = state.base > 0 ? state.base : S.base;
+    const diagNow = (S.diag && Math.abs(baseNow - S.base) <= 0.01) ? S.diag : baseNow * Math.SQRT2;
+    const diagN = N.diag || N.base * Math.SQRT2;
+    const sqNow = baseNow * baseNow, sqN = N.base * N.base;
+    const sign = (d, dg, unit) => (d >= 0 ? '+' : '−') + num(Math.abs(d), dg) + unit;
+    const chip = (label, d, dg, unit, pct) => {
+      const up = d >= 0;
+      return '<span class="fm1387-delta ' + (Math.abs(d) < 1e-9 ? 'zero' : (up ? 'up' : 'down')) + '"><i>' + esc(label) + '</i><b>' + (Math.abs(d) < 1e-9 ? '±0' : (pct ? (up ? '+' : '−') + num(Math.abs(d), 1) + '%' : sign(d, dg, unit))) + '</b></span>';
+    };
+    let chips = '';
+    chips += chip('루간', baseNow - N.base, 3, 'm');
+    if (S.pitch && N.pitch) chips += chip('투수 거리', S.pitch - N.pitch, 3, 'm');
+    chips += chip('홈~2루', diagNow - diagN, 3, 'm');
+    chips += chip('정사각형 면적', (sqNow - sqN) / sqN * 100, 1, '%', true);
+    if (S.moundH && N.moundH) chips += chip('투수판 높이', S.moundH - N.moundH, 2, 'cm');
+    if (S.moundD && N.moundD) chips += chip('마운드 직경', (S.moundD - N.moundD) * 100, 2, 'cm');
+    let siteTxt = '';
+    try {
+      const gN = C.geoFn(N.base, N.lf, N.cf, N.rf, { back: N.back, foul: N.foul, skin: N.skin, pitch: N.pitch, moundD: N.moundD, plateD: N.plateD || 0.152 });
+      const pct = (C.geo.siteTotal - gN.siteTotal) / gN.siteTotal * 100;
+      siteTxt = chip('전체 부지', pct, 1, '%', true);
+    } catch (e) { /* ignore */ }
+    const nm = C.stages[nk];
+    return '<div class="fm1387-cmp">' +
+      '<div class="fm1387-cmph"><b>↔ 인접 규격 비교</b><small>' + esc(nm.name) + ' (' + esc(nm.sub) + ' · ' + esc(state.std === 'kr' ? '국내' : '국제') + ') 대비 현재 ' + (baseNow >= N.base ? '증가' : '감소') + ' — 현재 − 인접</small></div>' +
+      '<div class="fm1387-chips">' + chips + siteTxt + '</div>' +
+      '</div>';
+  }
+
+  /* ---------------------------------------------------------------- 📐 내야 시공 치수도 SVG */
+  function infieldDimSVG(C) {
+    const S = C.spec, state = C.state;
+    const W = 360, H = DIMS_H;
+    const light = C.themeLight;
+    const bg = light ? '#f7faf8' : '#0b1512';
+    const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8', halo = bg;
+    const grass = light ? '#cfe9d4' : '#1f5c3b', grassEdge = light ? '#15803d' : '#4ade80';
+    const dirt = light ? '#ecd3a6' : '#b98a55', dirtEdge = light ? '#b98a55' : '#8a6236';
+    const line = light ? '#ffffff' : '#f3fff8';
+    const blue = light ? '#2563eb' : '#60a5fa', orange = light ? '#d97706' : '#fbbf24', purple = light ? '#7c3aed' : '#c4b5fd';
+    const baseNow = state.base > 0 ? state.base : S.base;
+    const baseEdited = Math.abs(baseNow - S.base) > 0.01;
+    const pitch = S.pitch;
+    const diagOff = (S.diag && !baseEdited) ? S.diag : null;
+    const diagGeom = baseNow * Math.SQRT2, diag = diagOff || diagGeom;
+    const sq = baseNow * baseNow;
+    const p2b = pitch ? Math.max(0, diag - pitch) : null;
+    const p1b = pitch ? Math.hypot(baseNow / Math.SQRT2, baseNow / Math.SQRT2 - pitch) : null;
+
+    /* 도면 좌표: 홈 (180, 330) · 루간 = 100px */
+    const s = 100, s2 = Math.SQRT1_2, k = s / baseNow;
+    const HX = 180, HY = 330;
+    const Pt = (x, y) => ({ x: HX + x * k, y: HY - y * k });
+    const home = Pt(0, 0), first = Pt(baseNow * s2, baseNow * s2), second = Pt(0, baseNow * Math.SQRT2), third = Pt(-baseNow * s2, baseNow * s2);
+    const yPitch = pitch ? HY - pitch * k : null;
+    const moundC = pitch ? { x: HX, y: HY - (pitch - 0.4572) * k } : null;
+    const moundR = (pitch && S.moundD) ? Math.max(6.5, (S.moundD / 2) * k) : 0;
+    const fmt1 = (v, d) => num(v, d);
+
+    let g = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="내야 시공 치수도">';
+    g += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
+    /* 머리글 */
+    g += '<text x="12" y="17" font-size="12" font-weight="900" fill="' + ink + '">📐 내야 시공 치수도 — ' + esc(C.stageMeta.name) + ' · ' + esc(C.stdName) + '</text>';
+    g += '<text x="12" y="31" font-size="9" font-weight="700" fill="' + sub + '">루간 ' + fmt1(baseNow, 3) + 'm · 홈~2루 ' + fmt1(diag, 4) + 'm · 홈~투수판 ' + (pitch ? fmt1(pitch, 2) + 'm' : '—(티볼)') + ' · 마운드 ' + (S.moundD ? fmt1(S.moundD, 4) + 'm / ' + fmt1(S.moundH, 2) + 'cm' : '—') + '</text>';
+    /* 배경 구역: 파울라인 연장 */
+    const ext = 26;
+    const f1e = { x: first.x + ext * s2, y: first.y - ext * s2 }, f3e = { x: third.x - ext * s2, y: third.y - ext * s2 };
+    g += '<polygon points="' + [third.x, third.y, second.x, second.y, first.x, first.y, f1e.x, f1e.y, HX, HY, f3e.x, f3e.y].map((v, i) => (i % 2 ? v.toFixed(1) : v.toFixed(1))).join(',') + '" fill="' + grass + '" fill-opacity="0.35" stroke="none"/>';
+    /* 파울라인 */
+    g += '<line x1="' + HX + '" y1="' + HY + '" x2="' + f1e.x.toFixed(1) + '" y2="' + f1e.y.toFixed(1) + '" stroke="' + line + '" stroke-width="1.6"/>';
+    g += '<line x1="' + HX + '" y1="' + HY + '" x2="' + f3e.x.toFixed(1) + '" y2="' + f3e.y.toFixed(1) + '" stroke="' + line + '" stroke-width="1.6"/>';
+    /* 내야 마름모 */
+    g += '<polygon points="' + [home, first, second, third].map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '" fill="' + grass + '" stroke="' + grassEdge + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    /* 대각선 (홈~2루 파랑 점선 · 1~3루 주황 점선) */
+    g += '<line x1="' + HX + '" y1="' + HY + '" x2="' + second.x.toFixed(1) + '" y2="' + second.y.toFixed(1) + '" stroke="' + blue + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    g += '<line x1="' + third.x.toFixed(1) + '" y1="' + third.y.toFixed(1) + '" x2="' + first.x.toFixed(1) + '" y2="' + first.y.toFixed(1) + '" stroke="' + orange + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    /* 마운드 · 투수판 */
+    if (pitch && S.moundD) {
+      g += '<circle cx="' + moundC.x.toFixed(1) + '" cy="' + moundC.y.toFixed(1) + '" r="' + moundR.toFixed(1) + '" fill="' + dirt + '" stroke="' + dirtEdge + '" stroke-width="1.3"/>';
+      const pw = Math.max(12, S.plateW * k), ph = Math.max(3.4, S.plateD * k * 1.6);
+      const py0 = yPitch - Math.max(0, (ph - S.plateD * k) / 2);
+      g += '<rect x="' + (HX - pw / 2).toFixed(1) + '" y="' + (py0 - ph).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="' + ph.toFixed(1) + '" rx="1" fill="' + line + '" stroke="' + dirtEdge + '" stroke-width="0.7"/>';
+    }
+    /* 타자석 */
+    if (S.batterW && S.batterH) {
+      const gapPx = (0.2159 + (S.batterGap || 0.152)) * k;
+      const bw = Math.max(7, S.batterW * k), bh = Math.max(12, S.batterH * k);
+      const boxCy = HY - 0.108 * k;
+      [-1, 1].forEach((sg) => {
+        const x0 = sg > 0 ? HX + gapPx : HX - gapPx - bw;
+        g += '<rect x="' + x0.toFixed(1) + '" y="' + (boxCy - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="none" stroke="' + line + '" stroke-width="1.1" stroke-opacity="0.9"/>';
+      });
+    }
+    /* 베이스 · 홈 */
+    const bs = 5;
+    [[first, '1루'], [second, '2루'], [third, '3루']].forEach(([p, nm]) => {
+      g += '<rect x="' + (p.x - bs).toFixed(1) + '" y="' + (p.y - bs).toFixed(1) + '" width="' + (bs * 2) + '" height="' + (bs * 2) + '" transform="rotate(45 ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')" fill="' + line + '" stroke="' + grassEdge + '" stroke-width="1"/>';
+    });
+    g += '<polygon points="' + [home, { x: home.x - 4, y: home.y - 4 }, { x: home.x, y: home.y - 8 }, { x: home.x + 4, y: home.y - 4 }].map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '" fill="' + line + '" stroke="' + grassEdge + '" stroke-width="0.8"/>';
+    /* 치수선 도우미 */
+    const font = "system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif";
+    const label = (x, y, txt, anchor, col, size, weight) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-family="' + font + '" font-size="' + (size || 9) + '" font-weight="' + (weight || 800) + '" fill="' + (col || ink) + '" stroke="' + halo + '" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">' + esc(txt) + '</text>';
+    const pill = (x, y, txt, rot, fill, col, size) => {
+      const fs = size || 9, w = Math.max(24, txt.length * fs * 0.62 + 10), h = fs + 7;
+      return '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + (rot || 0) + ')">' +
+        '<rect x="' + (-w / 2).toFixed(1) + '" y="' + (-h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h + '" rx="5" fill="' + fill + '" stroke="rgba(127,127,127,0.35)" stroke-width="0.7"/>' +
+        '<text x="0" y="' + (fs * 0.36).toFixed(1) + '" text-anchor="middle" font-family="' + font + '" font-size="' + fs + '" font-weight="800" fill="' + col + '">' + esc(txt) + '</text></g>';
+    };
+    const arrow = (x, y, ang, col) => {
+      const a = 4.2; const p1 = { x: x + a * Math.cos(ang + 2.6), y: y + a * Math.sin(ang + 2.6) }, p2 = { x: x + a * Math.cos(ang - 2.6), y: y + a * Math.sin(ang - 2.6) };
+      return '<polygon points="' + x.toFixed(1) + ',' + y.toFixed(1) + ' ' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1) + '" fill="' + col + '"/>';
+    };
+    const dimLine = (x1, y1, x2, y2, col) => {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="1.1"/>' + arrow(x1, y1, ang + Math.PI, col) + arrow(x2, y2, ang, col);
+    };
+    /* 1) 네 변 루간 pills (바깥쪽으로 15px) */
+    const side = (a, b, nx, ny, txt, rot) => {
+      const mx = (a.x + b.x) / 2 + nx, my = (a.y + b.y) / 2 + ny;
+      g += pill(mx, my, txt, rot, light ? '#ffffff' : '#0f2a1e', ink, 8.6);
+    };
+    const off = 16;
+    side(home, first, off * s2, off * s2, fmt1(baseNow, 3) + 'm', -45);
+    side(home, third, -off * s2, off * s2, fmt1(baseNow, 3) + 'm', 45);
+    side(third, second, -off * s2, -off * s2, fmt1(baseNow, 3) + 'm', 45);
+    side(second, first, off * s2, -off * s2, fmt1(baseNow, 3) + 'm', -45);
+    /* 2) 오른쪽 세로 치수선: 홈~2루 */
+    const RX = 338;
+    g += '<line x1="' + second.x.toFixed(1) + '" y1="' + second.y.toFixed(1) + '" x2="' + RX + '" y2="' + second.y.toFixed(1) + '" stroke="' + sub + '" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.6"/>';
+    g += '<line x1="' + home.x.toFixed(1) + '" y1="' + home.y.toFixed(1) + '" x2="' + RX + '" y2="' + home.y.toFixed(1) + '" stroke="' + sub + '" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.6"/>';
+    g += dimLine(RX, second.y, RX, home.y, blue);
+    g += '<g transform="translate(' + (RX + 11) + ',' + ((second.y + home.y) / 2).toFixed(1) + ') rotate(-90)">' + pill(0, 0, '홈~2루 ' + fmt1(diag, 4) + 'm', 0, light ? '#eff6ff' : '#10233f', blue, 8.6) + '</g>';
+    /* 3) 1루~3루 라벨 (왼쪽 여백) */
+    g += pill(46, third.y + 13, '1~3루 ' + fmt1(diag, 4) + 'm', 0, light ? '#fff7ed' : '#3a2a10', orange, 8.2);
+    g += '<line x1="76" y1="' + (third.y + 13) + '" x2="' + (third.x - 3) + '" y2="' + (third.y + 2) + '" stroke="' + orange + '" stroke-width="0.9" stroke-opacity="0.8"/>';
+    /* 4) 중심선 라벨: 홈~투수판 · 투수판~2루 */
+    if (pitch !== null) {
+      const mid1 = (HY + yPitch) / 2;
+      g += label(HX, mid1 - 13, '홈→투수판', 'middle', blue, 7.8, 700);
+      g += pill(HX, mid1, fmt1(pitch, 2) + 'm', 0, light ? '#eff6ff' : '#10233f', blue, 8.6);
+      g += label(HX, (yPitch + second.y) / 2 - 13, '투수판→2루', 'middle', blue, 7.8, 700);
+      g += pill(HX, (yPitch + second.y) / 2, fmt1(p2b, 3) + 'm', 0, light ? '#eff6ff' : '#10233f', blue, 8.6);
+      /* 5) 투수판~1루/3루 (1~3루 선 아래쪽) */
+      const lineY = third.y + 9;
+      g += pill(140, lineY, fmt1(p1b, 3) + 'm', 0, light ? '#fff7ed' : '#3a2a10', orange, 8.2);
+      g += pill(220, lineY, fmt1(p1b, 3) + 'm', 0, light ? '#fff7ed' : '#3a2a10', orange, 8.2);
+      /* 마운드·투수판 콜아웃 */
+      g += '<line x1="' + (moundC.x + moundR).toFixed(1) + '" y1="' + moundC.y.toFixed(1) + '" x2="248" y2="291" stroke="' + dirtEdge + '" stroke-width="0.9"/>';
+      g += label(250, 290, '마운드 ⌀ ' + fmt1(S.moundD, 4) + 'm', 'start', ink, 8.2, 800);
+      g += label(250, 301, '높이 ' + fmt1(S.moundH, 2) + 'cm', 'start', sub, 7.8, 700);
+      g += label(8, HY + 30, '타자석 ' + fmt1(S.batterW, 2) + '×' + fmt1(S.batterH, 2) + 'm · 홈과 ' + fmt1(S.batterGap * 100, 1) + 'cm', 'start', sub, 7.8, 700);
+    }
+    /* 6) 베이스 라벨 · 홈 · 백스톱 화살표 */
+    g += label(second.x, second.y - 10, '2루', 'middle', ink, 9.5, 800);
+    g += label(first.x, first.y - 11, '1루', 'middle', ink, 9.5, 800);
+    g += label(third.x, third.y - 11, '3루', 'middle', ink, 9.5, 800);
+    g += label(HX, HY + 13, '홈', 'middle', ink, 9.5, 800);
+    if (S.back > 0) {
+      const by1 = HY + 18, by2 = HY + 38;
+      g += '<line x1="' + HX + '" y1="' + by1 + '" x2="' + HX + '" y2="' + by2 + '" stroke="' + sub + '" stroke-width="1.1"/>' + arrow(HX, by2, Math.PI / 2, sub);
+      g += label(HX + 8, (by1 + by2) / 2 + 3, '백스톱 ' + fmt1(S.back, 2) + 'm', 'start', sub, 8.2, 700);
+    }
+    if (pitch === null) g += label(HX, HY - 56, '티볼 · 마운드·투수판 없음 (배팅 티)', 'middle', sub, 8.2, 700);
+    /* 7) 아래 요약 띠 */
+    const bandY = 386;
+    g += '<rect x="8" y="' + bandY + '" width="' + (W - 16) + '" height="' + (H - bandY - 8) + '" rx="8" fill="' + (light ? '#ffffff' : '#0f1f18') + '" stroke="rgba(127,127,127,0.28)" stroke-width="0.8"/>';
+    const src0 = String(S.src || '');
+    const srcLines = src0.length > 52 ? [src0.slice(0, 52), src0.slice(52)] : [src0, ''];
+    const rowsB = [
+      ['루간', fmt1(baseNow, 3) + 'm' + (state.std === 'intl' ? ' (' + (state.stage === 'adult' ? '90' : state.stage === 'inter' ? '70' : state.stage === 'little' ? '60' : '50') + 'ft)' : '') + ' · 정사각형 ' + fmt1(sq, 1) + '㎡'],
+      ['투수판', (pitch ? fmt1(pitch, 2) + 'm' : '—') + ' · 마운드 ' + (S.moundD ? fmt1(S.moundD, 4) + 'm ⌀ / ' + fmt1(S.moundH, 2) + 'cm' : '—') + ' · 투수판 ' + Math.round(S.plateW * 100) + '×' + Math.round(S.plateD * 100) + 'cm'],
+      ['기타', '홈플레이트 43.2cm · 베이스 ' + fmt1(S.baseSize, 1) + 'cm · 라인 ' + fmt1(S.lineW, 1) + 'cm · 홈~백스톱 ' + fmt1(S.back, 2) + 'm · 스킨 ' + fmt1(state.skin, 1) + 'm'],
+      ['근거', srcLines[0]],
+      ['', srcLines[1]],
+    ];
+    rowsB.forEach((r, i) => {
+      g += '<text x="16" y="' + (bandY + 16 + i * 13) + '" font-family="' + font + '" font-size="8.2" font-weight="' + (i === 0 ? 800 : 700) + '" fill="' + (i >= 3 ? sub : ink) + '">' + (r[0] ? esc(r[0]) + ' ' : '') + '<tspan fill="' + sub + '">' + esc(r[1]) + '</tspan></text>';
+    });
+    g += '</svg>';
+    return g;
+  }
+
+  /* ---------------------------------------------------------------- render */
+  function render(host, C) {
+    if (!host || !C) return;
+    const R = rowsFor(C);
+    const dims = infieldDimSVG(C);
+    lastDimsSvg = dims;
+    const modeTxt = C.state.mode === 'fair' ? '페어라인만 보기' : '전체 부지 기준 (실제 시공)';
+    let h = '<div class="fm1387-card fm1387-card-table">' +
+      '<div class="fm1387-cardhead"><b>📋 현장 시공 상세 치수표</b><small>' + esc(C.stageMeta.name) + ' · ' + esc(C.stdName) + ' · ' + esc(modeTxt) + '</small></div>' +
+      '<div class="fm1387-key"><span><em class="fm1387-badge common">국내·국제 공통</em> 같은 값</span><span><em class="fm1387-badge std">' + esc(C.stdName) + '</em> 다른 값 → 반대 기준 병기</span></div>' +
+      tableHTML(C, R) + comparisonHTML(C) + '</div>' +
+      '<div class="fm1387-card fm1387-card-dim">' +
+      '<div class="fm1387-cardhead"><b>📐 내야 시공 치수도</b><small>홈·1·2·3루 · 투수판 · 마운드 · 타자석 · 파울라인</small></div>' +
+      '<div class="fm1387-dimwrap" id="fm1387DimWrap">' + dims + '</div>' +
+      '<div class="fm1387-foot">' + esc(C.label) + ' · ' + esc(C.spec.src) + (C.state.custom ? ' · 입력값 직접 수정됨' : '') + ' · 📷 PNG 저장(결과 카드)은 전체 평면도 + 이 치수도를 한 장으로 저장합니다.</div>' +
+      '</div>';
+    host.innerHTML = h;
+  }
+
+  /* ---------------------------------------------------------------- PNG 합본 (전체 평면도 + 내야 치수도) */
+  function innerOf(svg) {
+    const m = String(svg || '').match(/<svg[^>]*>([\s\S]*)<\/svg>\s*$/i);
+    return m ? m[1] : String(svg || '');
+  }
+  function combinedSVG(planSvg, o) {
+    const bg = (o && o.bg) || '#0b1512';
+    const innerP = innerOf(planSvg), innerD = innerOf(lastDimsSvg);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + Math.round(720 * combinedAspect()) + '" viewBox="0 0 360 ' + (PLAN_H + DIMS_H) + '">' +
+      '<rect width="360" height="' + (PLAN_H + DIMS_H) + '" fill="' + bg + '"/>' +
+      '<g transform="translate(0,0)">' + innerP + '</g>' +
+      '<line x1="0" y1="' + PLAN_H + '" x2="360" y2="' + PLAN_H + '" stroke="rgba(127,127,127,0.45)" stroke-width="1"/>' +
+      '<g transform="translate(0,' + PLAN_H + ')">' + innerD + '</g></svg>';
+  }
+  function combinedAspect() { return (PLAN_H + DIMS_H) / 360; }
+
+  window.FM1387 = {
+    version: VER,
+    render: render,
+    dimsSVG: () => lastDimsSvg,
+    combinedSVG: combinedSVG,
+    combinedAspect: combinedAspect,
+    rowsFor: rowsFor,
   };
 })();
 </script>
