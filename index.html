@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.83</title>
+<title>운동장 종합관리 V13.84</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9439,6 +9439,144 @@ html[data-fm-theme="darkpro"] .wd-memo-row{border-top-color:#3a3352}
 }
 
 </style>
+<style id="fm1384-style">
+/* ===== V13.84 🛰️ 위성·도면 평면도 + ⚾ 야구장(부채꼴·마름모) 템플릿 ===== */
+/* 계산기 화면 상단(역산·모양 카드 아래) 진입 줄 */
+#fm1384Entry{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 10px;padding:0 2px}
+#fm1384Entry .fm1384-openbtn{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 13px;border-radius:11px;
+  border:1px solid #2a6b4a;background:#0f2419;color:#c9f5dc;font-size:13px;font-weight:800;line-height:1.15}
+#fm1384Entry .fm1384-openbtn:active{background:#153a26}
+#fm1384Entry .fm1384-savedbtn{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 10px;border-radius:999px;
+  border:1px solid #3c5a4a;background:#101a15;color:#a9d8bd;font-size:11.5px;font-weight:750;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fm1384Entry .fm1384-sub{font-size:11px;color:#7f948a;line-height:1.35}
+html[data-fm-theme="light"] #fm1384Entry .fm1384-openbtn{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent-strong)}
+html[data-fm-theme="light"] #fm1384Entry .fm1384-savedbtn{border-color:var(--fm-accent-border);background:#ffffff;color:var(--fm-accent-strong)}
+html[data-fm-theme="light"] #fm1384Entry .fm1384-sub{color:#6b7785}
+html[data-fm-theme="darkpro"] #fm1384Entry .fm1384-openbtn{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent)}
+html[data-fm-theme="darkpro"] #fm1384Entry .fm1384-savedbtn{border-color:var(--fm-accent-border);background:#131820;color:var(--fm-accent)}
+html[data-fm-theme="darkpro"] #fm1384Entry .fm1384-sub{color:#8aa0ba}
+
+/* ---- V13.51 카드 3번(운동장 모양): 야구장 옵션 ---- */
+#app.calc .v1351-seg4>button[data-v="baseball"]{grid-column:1/-1;font-size:12px!important;min-height:36px}
+.v1351-bbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+#app.calc .v1351-bbgrid .v1351-f>input{min-height:38px;height:38px;padding:4px 8px;font-size:15px;border-radius:9px;text-align:right}
+.v1351-bbsvg{margin:2px 0 4px;border:1px solid #22302a;border-radius:11px;background:#0b1512;padding:4px;overflow:hidden}
+.v1351-bbsvg svg{display:block;width:100%;height:auto}
+html[data-fm-theme="light"] .v1351-bbsvg{border-color:#dfe6e2;background:#f7faf8}
+html[data-fm-theme="darkpro"] .v1351-bbsvg{border-color:#263549;background:#0c1320}
+
+/* ---- 전체 화면 도구 모달 ---- */
+.fm1384-modal{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;background:var(--bg,#000);color:var(--ink,#f3f6f4);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overscroll-behavior:contain}
+html[data-fm-theme="light"] .fm1384-modal{background:#F2F4F6;color:#191F28}
+html[data-fm-theme="darkpro"] .fm1384-modal{background:#0B1220;color:#E8EEF9}
+.fm1384-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border,#242c27);background:var(--card,#121614);flex:0 0 auto}
+html[data-fm-theme="light"] .fm1384-head{background:#ffffff;border-color:#e3e8ec}
+html[data-fm-theme="darkpro"] .fm1384-head{background:#111A2B;border-color:#1d2a3e}
+.fm1384-head .t{flex:1;min-width:0}
+.fm1384-head .t b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-head .t small{display:block;font-size:11px;color:var(--muted,#95a39b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-head .x{flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid var(--border,#242c27);background:transparent;font-size:17px;font-weight:800;line-height:1}
+.fm1384-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 12px 0;flex:0 0 auto}
+.fm1384-tabs button{min-height:40px;border-radius:11px;border:1px solid var(--border,#242c27);background:var(--card,#121614);color:var(--ink,#f3f6f4);
+  font-size:12px;font-weight:800;line-height:1.15;padding:4px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-tabs button.on{border-color:#22c55e;background:#143523;color:#b9ffd6}
+html[data-fm-theme="light"] .fm1384-tabs button{background:#ffffff;border-color:#dde4e8;color:#27313b}
+html[data-fm-theme="light"] .fm1384-tabs button.on{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent-strong)}
+html[data-fm-theme="darkpro"] .fm1384-tabs button{background:#111A2B;border-color:#1d2a3e;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1384-tabs button.on{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent)}
+.fm1384-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 26px;min-height:0}
+.fm1384-panel[hidden]{display:none!important}
+.fm1384-hint{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--muted,#95a39b);word-break:keep-all}
+.fm1384-hint b{color:#cfe8da;font-weight:800}
+html[data-fm-theme="light"] .fm1384-hint b{color:#1b4fc2}
+html[data-fm-theme="darkpro"] .fm1384-hint b{color:var(--fm-accent)}
+.fm1384-row{display:flex;align-items:center;gap:6px;margin:0 0 8px;min-width:0}
+.fm1384-row.wrap{flex-wrap:wrap}
+.fm1384-inp{flex:1 1 auto;min-width:0;min-height:40px;height:40px;border-radius:11px;border:1px solid var(--border,#242c27);background:var(--card2,#171c19);color:inherit;padding:4px 10px;font-size:14px}
+html[data-fm-theme="light"] .fm1384-inp{background:#ffffff;border-color:#d6dee3}
+html[data-fm-theme="darkpro"] .fm1384-inp{background:#162338;border-color:#24344c}
+.fm1384-btn{flex:0 0 auto;min-height:40px;padding:6px 12px;border-radius:11px;border:1px solid var(--border,#242c27);background:var(--card,#121614);color:inherit;
+  font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap}
+.fm1384-btn.on{border-color:#22c55e;background:#15803d;color:#ffffff}
+.fm1384-btn.pri{border-color:#22c55e;background:#15803d;color:#ffffff}
+.fm1384-btn.warn{border-color:#b45309;background:#3a2408;color:#ffe0a8}
+.fm1384-btn[disabled]{opacity:.42}
+html[data-fm-theme="light"] .fm1384-btn{background:#ffffff;border-color:#d6dee3;color:#27313b}
+html[data-fm-theme="light"] .fm1384-btn.on,html[data-fm-theme="light"] .fm1384-btn.pri{border-color:var(--fm-accent-fill);background:var(--fm-accent-fill);color:#ffffff}
+html[data-fm-theme="darkpro"] .fm1384-btn{background:#111A2B;border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1384-btn.on,html[data-fm-theme="darkpro"] .fm1384-btn.pri{border-color:var(--fm-accent);background:var(--fm-accent);color:#04121A}
+.fm1384-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.fm1384-seg button{min-height:38px;border-radius:10px;border:1px solid var(--border,#242c27);background:var(--card,#121614);color:inherit;font-size:12px;font-weight:800;line-height:1.15;padding:4px 3px}
+.fm1384-seg button.on{border-color:#22c55e;background:#15803d;color:#fff}
+html[data-fm-theme="light"] .fm1384-seg button{background:#ffffff;border-color:#d6dee3;color:#27313b}
+html[data-fm-theme="light"] .fm1384-seg button.on{border-color:var(--fm-accent-fill);background:var(--fm-accent-fill);color:#fff}
+html[data-fm-theme="darkpro"] .fm1384-seg button{background:#111A2B;border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1384-seg button.on{border-color:var(--fm-accent);background:var(--fm-accent);color:#04121A}
+.fm1384-map{position:relative;width:100%;height:44vh;min-height:270px;border-radius:14px;overflow:hidden;border:1px solid var(--border,#242c27);background:#dfe8e2;margin:0 0 8px}
+.fm1384-map .fm1384-mapload{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#20302a;text-align:center;padding:12px;line-height:1.5;background:#e8efe9;z-index:2}
+.fm1384-map .fm1384-mapload.hide{display:none}
+.fm1384-map .fm1384-mapctl{position:absolute;left:8px;top:8px;z-index:5;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+.fm1384-map .fm1384-mapctl button{min-height:32px;padding:3px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.25);background:rgba(250,252,250,.94);color:#17231d;font-size:11.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.fm1384-map .fm1384-mapctl button.on{background:#15803d;color:#fff;border-color:#15803d}
+.fm1384-vtx{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#15803d;color:#fff;font-size:11px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+.fm1384-places{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.fm1384-places button{min-height:32px;padding:3px 10px;border-radius:999px;border:1px solid var(--border,#242c27);background:var(--card,#121614);color:inherit;font-size:11.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-fm-theme="light"] .fm1384-places button{background:#ffffff;border-color:#d6dee3}
+.fm1384-photo{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--border,#242c27);background:#dfe8e2;margin:0 0 8px;touch-action:none}
+.fm1384-photo canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.fm1384-drop{display:flex;align-items:center;justify-content:center;min-height:120px;padding:14px;border:1.5px dashed var(--border,#33413a);border-radius:14px;font-size:12px;color:var(--muted,#95a39b);text-align:center;line-height:1.5;margin:0 0 8px}
+.fm1384-slider{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:750;color:var(--muted,#95a39b);margin:0 0 8px}
+.fm1384-slider input[type=range]{flex:1;min-width:0;accent-color:#22c55e}
+.fm1384-slider b{color:#cfe8da;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+html[data-fm-theme="light"] .fm1384-slider b{color:#1b4fc2}
+.fm1384-mini{font-size:11px;color:var(--muted,#95a39b);line-height:1.45;margin:4px 0 8px;word-break:keep-all}
+.fm1384-msg{font-size:11.5px;font-weight:750;color:#8ff0c0;margin:0 0 8px;line-height:1.4}
+.fm1384-msg.err{color:#ffb4b4}
+html[data-fm-theme="light"] .fm1384-msg{color:#0b6b3a}
+html[data-fm-theme="light"] .fm1384-msg.err{color:#b91c1c}
+/* 결과 카드 */
+.fm1384-rescard{border:1px solid #24402f;border-radius:14px;background:var(--card,#121614);padding:10px;margin:8px 0 0}
+html[data-fm-theme="light"] .fm1384-rescard{border-color:#cfe3d6;background:#ffffff}
+html[data-fm-theme="darkpro"] .fm1384-rescard{border-color:#1e3a44;background:#111A2B}
+.fm1384-reshead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.fm1384-reshead b{font-size:13.5px}
+.fm1384-reshead small{font-size:11px;color:var(--muted,#95a39b)}
+.fm1384-svg{border-radius:11px;overflow:hidden;border:1px solid #22302a;background:#0b1512}
+html[data-fm-theme="light"] .fm1384-svg{border-color:#dbe5df;background:#f7faf8}
+html[data-fm-theme="darkpro"] .fm1384-svg{border-color:#263549;background:#0c1320}
+.fm1384-svg svg{display:block;width:100%;height:auto}
+.fm1384-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 6px}
+.fm1384-stats>div{background:var(--card2,#171c19);border-radius:10px;padding:5px 7px;min-width:0}
+html[data-fm-theme="light"] .fm1384-stats>div{background:#f3f6f4}
+html[data-fm-theme="darkpro"] .fm1384-stats>div{background:#162338}
+.fm1384-stats small{display:block;font-size:9.5px;color:var(--muted,#95a39b);font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-stats b{display:block;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-stats i{display:block;font-style:normal;font-size:10px;color:var(--muted,#95a39b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm1384-sides{font-size:11px;line-height:1.5;color:var(--muted,#95a39b);word-break:break-word;margin:0 0 8px}
+.fm1384-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.fm1384-acts button{min-height:42px;border-radius:11px;border:1px solid var(--border,#242c27);background:var(--card,#121614);color:inherit;font-size:11.5px;font-weight:800;line-height:1.2;padding:4px 3px}
+.fm1384-acts button.pri{border-color:#22c55e;background:#15803d;color:#fff}
+html[data-fm-theme="light"] .fm1384-acts button{background:#fff;border-color:#d6dee3;color:#27313b}
+html[data-fm-theme="light"] .fm1384-acts button.pri{border-color:var(--fm-accent-fill);background:var(--fm-accent-fill);color:#fff}
+html[data-fm-theme="darkpro"] .fm1384-acts button{background:#111A2B;border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1384-acts button.pri{border-color:var(--fm-accent);background:var(--fm-accent);color:#04121A}
+/* 확인 상자 */
+.fm1384-conf{position:fixed;inset:0;z-index:265;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55)}
+.fm1384-conf .box{width:100%;max-width:420px;border-radius:16px;background:var(--card,#121614);border:1px solid var(--border,#33413a);padding:14px}
+html[data-fm-theme="light"] .fm1384-conf .box{background:#fff;border-color:#d6dee3;color:#191F28}
+html[data-fm-theme="darkpro"] .fm1384-conf .box{background:#111A2B;border-color:#24344c;color:#E8EEF9}
+.fm1384-conf h4{margin:0 0 6px;font-size:14.5px}
+.fm1384-conf p{margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--muted,#95a39b);white-space:pre-line}
+.fm1384-conf .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fm1384-conf .row button{min-height:42px;border-radius:11px;font-size:13px;font-weight:800;border:1px solid var(--border,#33413a);background:transparent;color:inherit}
+.fm1384-conf .row button.pri{border-color:#22c55e;background:#15803d;color:#fff}
+@media(max-width:380px){
+  .fm1384-tabs button{font-size:11px}
+  .fm1384-map{height:40vh}
+  .fm1384-stats b{font-size:13px}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -9449,7 +9587,7 @@ html[data-fm-theme="darkpro"] .wd-memo-row{border-top-color:#3a3352}
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.83</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.84</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -30151,7 +30289,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.83 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.84 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30184,7 +30322,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.83 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.84 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30401,7 +30539,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.83';
+var V1376_VER = '13.84';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -38676,7 +38814,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.83</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.84</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -41898,6 +42036,11 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.84', d: '2026-12-24', t: '🛰️ 위성·도면 평면도(카카오 스카이뷰 위성지도에서 외곽 찍기 · 캡처 사진 올려 🪄 자동 본뜨기·기준선 축척) · ⚾ 야구장(부채꼴·마름모) 템플릿 · 면적·가로·세로 적용 · PNG 저장',
+      li: ['**🛰️ 위성·도면 평면도** — 계산기 맨 위 `🛰️ 위성·도면 평면도` 버튼(또는 역산·모양 카드 3번)에서 카카오 스카이뷰 위성지도를 열고, 주소·장소 검색·`◎ 내 위치`·자유 이동/확대로 현장을 맞춘 뒤 외곽 꼭짓점을 순서대로 탭하세요. 꼭짓점은 끌어서 미세조정됩니다 — 실제 변 길이(m)·면적(㎡/평)·둘레·최대 가로/세로를 자동 계산합니다',
+        '**🖼 사진 올려 본뜨기 (주소가 안 맞는 현장용)** — 네이버·카카오·티맵 지도 캡처나 도면 사진을 올려 ① 기준선(사진 아래 축척바 예: 30m)을 따라 긋고 실제 길이를 넣으면 px→m 축척이 잡히고, ② `🪄 자동 본뜨기`로 운동장·야구장 안쪽을 한 번 탭하면 탭한 곳 주변 평균 색과의 허용오차(±8~60 슬라이더)로 같은 색 영역의 외곽을 자동으로 따 줍니다(빨간 손그림 낙서는 색으로 피해 감) · ③ 꼭짓점 직접 찍기·드래그 미세조정·되돌리기',
+        '**⚾ 야구장(부채꼴·마름모) 템플릿** — 운동장 모양에 `야구장(부채꼴·마름모)`를 추가했습니다. 내야 베이스 간 거리(기본 27.43m)·좌·중·우 외야 펜스(기본 90/110/90m)를 넣으면 마름모 내야 + 부채꼴 외야 평면도와 전체·내야·외야 면적을 계산하고, 기존 ①·②·⑥·⑧ 계산과 바로 연동됩니다',
+        '**결과 → 현장에 저장·적용·PNG** — 평면도는 현장별로 저장되어 동기화·백업에 실리고, `📐 면적·가로·세로 적용`(확인 후)으로 ① 현장 규격·면적에 넣으면 ② 물량·⑦ 견적이 새 면적을 씁니다. `📷 PNG 저장`으로 평면도 이미지를 내려받습니다']},
     { v: 'V13.83', d: '2026-12-24', t: '현장일지 ↔ 일반 메모 분리(현장 없이 픽업·답사·현장 파악 메모) · 일반 메모 「일반 메모」 배지 · 기본 근무일수 미포함(답사·메모) + 카드·근무일수 달력 수동 「근무로 인정」 토글 · 달력 배지 겹침 수정',
       li: ['**현장일지와 일반 메모를 탭으로 분리** — 작업일지·메모 화면 맨 위에 `현장일지` | `일반 메모` 탭이 생겼습니다. `일반 메모`는 특정 현장에 묶지 않고 **날짜와 내용만** 적어 바로 저장되며, 픽업·답사·현장 파악처럼 여러 곳을 도는 날 여러 건을 남길 수 있습니다. 현장일지와 일반 메모는 서로 다른 카드·다른 배지(`일반 메모` = 보라색)로 표시됩니다',
         '**일반 메모는 기본 근무일수 미포함(답사·메모)** — 일반 메모만 있는 날짜는 근무일수·일당에 자동으로 잡히지 않습니다. 그날 실제로 근무했다고 판단되면 일반 메모 카드나 근무일수 달력의 날짜 시트에서 **`근무로 인정`**을 한 번 누르면 1일(일당)에 합산되고, 다시 누르면 `미포함 · 메모/답사`로 돌아갑니다. 기존 근무일수 자동 연동 규칙(일지·진행중/완료 일정 1일, 현장답사·예정·보류·연기·취소 제외, 예정 일당 기본 제외)은 그대로입니다',
@@ -42393,7 +42536,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.83</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.84</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -44398,6 +44541,8 @@ window.FMUI = {
 /* V13.57: 디자인·레이아웃 모듈(FM1357)이 셸 내부 함수를 쓸 수 있게 내보낸다 */
 window.FM1357Bridge = {
   state: () => State,
+  /* V13.84: 평면도(site.plan1384) 등 계산 스냅샷 밖의 현장 필드 저장(IndexedDB → 6자리 코드 동기화·백업에 실림) */
+  saveSite: async (site) => { if (!site || !site.siteId) return false; site.updatedAt = nowISO(); try { await idbPut('sites', site); return true; } catch (e) { return false; } },
   renderHome: () => renderHome(),
   siteEffStatus: (s) => siteEffStatus(s),
   openSite: (id, screen) => openSite(id, screen),
@@ -47538,7 +47683,7 @@ const v1346 = (() => {
     : (Math.abs(x) < 1e-9 ? 0 : Number(x)).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
   const K4 = 4 - Math.PI;
   const OPEN_KEY = 'fm_v1351_card_open';
-  const SHAPES = [['rect', '직사각형'], ['rectR', '직사각형 라운드'], ['square', '정사각형'], ['squareR', '정사각형 라운드']];
+  const SHAPES = [['rect', '직사각형'], ['rectR', '직사각형 라운드'], ['square', '정사각형'], ['squareR', '정사각형 라운드'], ['baseball', '야구장(부채꼴·마름모)']];   /* V13.84 ⚾ */
   const MODES = [['trucks', '면적+높이 → 대수'], ['area', '대수+높이 → 면적'], ['height', '면적+대수 → 높이']];
   const FLAG = 'v1351';
   const VER = '13.52';
@@ -47546,6 +47691,7 @@ const v1346 = (() => {
   const D = {
     siteId: '', mode: 'trucks', h: '', slope: '', crown: true, useSlope: false,
     shape: 'rect', l: '', w: '', r: '', lAuto: false, wAuto: false,
+    bbBase: '27.43', bbLF: '90', bbCF: '110', bbRF: '90',   /* V13.84 ⚾ 야구장(부채꼴·마름모) */
     lossOn: false, loss: 8, lossCustom: '',
     load: '17', loadCustom: '', a: '', areaDirect: false,
     hBase: 'center', hi: '', tr: '', open: true, dirty: false,
@@ -47572,6 +47718,18 @@ const v1346 = (() => {
   function cornerAt(L, W) {
     if (!(L > 0 && W > 0)) return 0;
     return Math.min(cornerM2(L, W), L * W);
+  }
+  /* V13.84 ⚾ 야구장(부채꼴·마름모) 템플릿 — FM1384.baseballGeo 로 면적·박스 계산 */
+  function bbGeo() {
+    if (D.shape !== 'baseball') return null;
+    try {
+      if (window.FM1384 && FM1384.baseballGeo) return FM1384.baseballGeo(N(D.bbBase) || 27.43, N(D.bbLF) || 90, N(D.bbCF) || 110, N(D.bbRF) || 90);
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function bbPreviewSVG() {
+    try { const g = bbGeo(); if (g && window.FM1384 && FM1384.baseballSVG) return FM1384.baseballSVG(g, { compact: true }); } catch (e) { /* ignore */ }
+    return '';
   }
 
   /* 구배 기준 높이 = 센터 높이(전 = cm). 평균으로 입력 중이면 ×2 */
@@ -47710,6 +47868,8 @@ const v1346 = (() => {
     let lAuto = false, wAuto = false;
     const base0 = baseFill();          /* V13.54: 배수판 접점 기본 성토(전) */
     let crownAvg = null;
+    /* V13.84 ⚾ 야구장(부채꼴·마름모): 템플릿 면적·박스가 이 모양의 면적·가로·세로 기준 */
+    const bb = bbGeo();
 
     if (D.mode === 'area') {
       if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
@@ -47717,44 +47877,67 @@ const v1346 = (() => {
       if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
       const hTot = R2(hin.avg + base0);
       if (!(hTot > 0)) return { ok: false, why: '전체 평균 높이가 0 이하입니다. 맨바닥 깊이·최종 마감·높이를 확인하세요.' };
-      A = R2(T0 * load * shrink * 100 / hTot);
-      const rd = resolveDims(A, Lin, Win, slopeW, sq, true);
-      L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
-      if (rd.note && !note) note = rd.note;
-      H = hTot; CT = hin.ct; crownAvg = hin.avg; T = T0;
+      if (bb) {
+        A = R2(bb.total); L = R2(bb.width); W = R2(bb.length); corner = 0;
+        note = '야구장 템플릿 면적 ' + FMT(bb.total, 2) + '㎡ 기준 — 대수·높이는 참고값';
+        H = hTot; CT = hin.ct; crownAvg = hin.avg; T = T0;
+      } else {
+        A = R2(T0 * load * shrink * 100 / hTot);
+        const rd = resolveDims(A, Lin, Win, slopeW, sq, true);
+        L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+        if (rd.note && !note) note = rd.note;
+        H = hTot; CT = hin.ct; crownAvg = hin.avg; T = T0;
+      }
     } else if (D.mode === 'height') {
-      const rd = resolveDims(Adirect, Lin, Win, null, sq);
-      if (rd.error) return { ok: false, why: rd.error };
-      A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
-      if (rd.note && !note) note = rd.note;
-      if (A === null || A <= 0) return { ok: false, why: '면적(헤베 또는 가로·세로)을 입력하세요.' };
       const T0 = P(D.tr);
       if (T0 === null) return { ok: false, why: '석분 대수를 입력하세요.' };
-      T = T0;
-      const hTot = T * load * shrink * 100 / A;      /* 전체 평균(배수판 접점 포함) */
-      const crown = R2(hTot - base0);                /* 구배 상승분 평균 = 전체 − 접점 */
-      if (!(crown > 0)) return { ok: false, why: `배수판 기본 성토가 ${FMT(base0, 2)}전이라 전체 평균 ${FMT(hTot, 2)}전에서 구배 높이가 나오지 않습니다. 맨바닥 깊이·최종 마감을 확인하세요.` };
-      H = R2(hTot); CT = R2((hTot - base0) * 2); crownAvg = crown;
-      /* 센터 높이가 나왔으니 구배 폭으로 긴 변을 다시 맞춘다(면적을 직접 넣었을 때만) */
-      if (!sq && Adirect !== null) {
-        const sw2 = slopeFull(CT);
-        if (sw2 !== null) {
-          W = sw2; wAuto = false; lAuto = true;
-          L = otherSide(A, W);
-          if (L !== null) corner = cornerAt(L, W);
+      if (bb) {
+        A = R2(bb.total); L = R2(bb.width); W = R2(bb.length); corner = 0; T = T0;
+        const hTot = T * load * shrink * 100 / A;      /* 전체 평균(배수판 접점 포함) */
+        const crown = R2(hTot - base0);                /* 구배 상승분 평균 = 전체 − 접점 */
+        if (!(crown > 0)) return { ok: false, why: `배수판 기본 성토가 ${FMT(base0, 2)}전이라 전체 평균 ${FMT(hTot, 2)}전에서 구배 높이가 나오지 않습니다. 맨바닥 깊이·최종 마감을 확인하세요.` };
+        H = R2(hTot); CT = R2((hTot - base0) * 2); crownAvg = crown;
+      } else {
+        const rd = resolveDims(Adirect, Lin, Win, null, sq);
+        if (rd.error) return { ok: false, why: rd.error };
+        A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+        if (rd.note && !note) note = rd.note;
+        if (A === null || A <= 0) return { ok: false, why: '면적(헤베 또는 가로·세로)을 입력하세요.' };
+        T = T0;
+        const hTot = T * load * shrink * 100 / A;      /* 전체 평균(배수판 접점 포함) */
+        const crown = R2(hTot - base0);                /* 구배 상승분 평균 = 전체 − 접점 */
+        if (!(crown > 0)) return { ok: false, why: `배수판 기본 성토가 ${FMT(base0, 2)}전이라 전체 평균 ${FMT(hTot, 2)}전에서 구배 높이가 나오지 않습니다. 맨바닥 깊이·최종 마감을 확인하세요.` };
+        H = R2(hTot); CT = R2((hTot - base0) * 2); crownAvg = crown;
+        /* 센터 높이가 나왔으니 구배 폭으로 긴 변을 다시 맞춘다(면적을 직접 넣었을 때만) */
+        if (!sq && Adirect !== null) {
+          const sw2 = slopeFull(CT);
+          if (sw2 !== null) {
+            W = sw2; wAuto = false; lAuto = true;
+            L = otherSide(A, W);
+            if (L !== null) corner = cornerAt(L, W);
+          }
         }
       }
     } else {
-      const rd = resolveDims(Adirect, Lin, Win, slopeW, sq);
-      if (rd.error) return { ok: false, why: rd.error };
-      A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
-      if (rd.note && !note) note = rd.note;
-      if (A === null || A <= 0) return { ok: false, why: '면적(가로·세로 또는 헤베)을 입력하세요.' };
-      if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
-      H = R2(hin.avg + base0); CT = hin.ct; crownAvg = hin.avg;
-      const fin0 = A * H / 100;
-      const vin0 = shrink > 0 ? fin0 / shrink : fin0;
-      T = Math.ceil(vin0 / load - 1e-9);
+      if (bb) {
+        if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
+        A = R2(bb.total); L = R2(bb.width); W = R2(bb.length); corner = 0;
+        H = R2(hin.avg + base0); CT = hin.ct; crownAvg = hin.avg;
+        const fin0 = A * H / 100;
+        const vin0 = shrink > 0 ? fin0 / shrink : fin0;
+        T = Math.ceil(vin0 / load - 1e-9);
+      } else {
+        const rd = resolveDims(Adirect, Lin, Win, slopeW, sq);
+        if (rd.error) return { ok: false, why: rd.error };
+        A = rd.A; L = rd.L; W = rd.W; corner = rd.corner || 0; lAuto = !!rd.lAuto; wAuto = !!rd.wAuto;
+        if (rd.note && !note) note = rd.note;
+        if (A === null || A <= 0) return { ok: false, why: '면적(가로·세로 또는 헤베)을 입력하세요.' };
+        if (hin === null) return { ok: false, why: D.hBase === 'avg' ? '평균 높이(전)를 입력하세요.' : '센터 높이(전)를 입력하세요.' };
+        H = R2(hin.avg + base0); CT = hin.ct; crownAvg = hin.avg;
+        const fin0 = A * H / 100;
+        const vin0 = shrink > 0 ? fin0 / shrink : fin0;
+        T = Math.ceil(vin0 / load - 1e-9);
+      }
     }
     if (H === null || !(H > 0)) return { ok: false, why: '높이를 확인하세요.' };
     const fin = A * H / 100;
@@ -47768,8 +47951,10 @@ const v1346 = (() => {
       t15: Math.ceil(vin / 15 - 1e-9),
       tl: Math.ceil(vin / load - 1e-9),
       shapeArea: L !== null && W !== null ? Math.max(0, L * W - corner) : null,
+      bb: bb ? { base: bb.base, lf: bb.lf, cf: bb.cf, rf: bb.rf, total: bb.total, infield: bb.infield, outfield: bb.outfield } : null,
     };
   }
+
 
   /* ---------------------------------------------------------------- 상태 읽기 */
   function currentV() {
@@ -47785,13 +47970,18 @@ const v1346 = (() => {
     D.w = v.w === undefined || v.w === null ? '' : String(v.w);
     D.lAuto = P(v.l) === null;
     D.wAuto = false;
-    const known = ['rect', 'rectR', 'square', 'squareR'];
+    const known = ['rect', 'rectR', 'square', 'squareR', 'baseball'];   /* V13.84 ⚾ */
     if (known.indexOf(v.shape) >= 0) D.shape = v.shape;
     else {
       const l = N(v.l), w = N(v.w);
       D.shape = (l !== null && w !== null && Math.abs(l - w) < 0.01) ? 'square' : 'rect';
     }
     D.r = v.cornerR === undefined || v.cornerR === null ? '' : String(v.cornerR);
+    /* V13.84 ⚾ 야구장 템플릿 값 */
+    D.bbBase = (v.bbBase === undefined || v.bbBase === null || String(v.bbBase) === '') ? '27.43' : String(v.bbBase);
+    D.bbLF = (v.bbLF === undefined || v.bbLF === null || String(v.bbLF) === '') ? '90' : String(v.bbLF);
+    D.bbCF = (v.bbCF === undefined || v.bbCF === null || String(v.bbCF) === '') ? '110' : String(v.bbCF);
+    D.bbRF = (v.bbRF === undefined || v.bbRF === null || String(v.bbRF) === '') ? '90' : String(v.bbRF);
     D.slope = v.rate === undefined || v.rate === null ? '' : String(v.rate);
     D.crown = String(v.slope || 'crown') !== 'single';
     /* 센터 높이(전) = 구배 기준 높이. 저장된 center·thick 중 센터로 볼 수 있는 값을 고른다 */
@@ -47864,6 +48054,14 @@ const v1346 = (() => {
   }
 
   function shapeOut() {
+    /* V13.84 ⚾ 야구장(부채꼴·마름모) */
+    if (D.shape === 'baseball') {
+      const g = bbGeo();
+      if (g) return `내야 마름모 한 변 <b>${FMT(g.base, 2)}m</b> (${FMT(g.infield, 1)}㎡) · 외야 펜스 좌 <b>${FMT(g.lf, 0)}</b> / 중 <b>${FMT(g.cf, 0)}</b> / 우 <b>${FMT(g.rf, 0)}m</b>` +
+        ` → <b>전체 ${FMT(g.total, 2)}㎡</b> <span style="color:#7f948a">(${FMT(g.pyeong, 0)}평 · 내야 ${FMT(g.infield, 1)} + 외야 ${FMT(g.outfield, 1)})</span>` +
+        ` · 박스 <b>${FMT(g.width, 1)}×${FMT(g.length, 1)}m</b>`;
+      return '';
+    }
     const c = compute();
     const parts = [];
     if (c.ok && c.L !== null && c.W !== null) {
@@ -48013,11 +48211,20 @@ const v1346 = (() => {
           <div class="v1351-seg4">
             ${SHAPES.map((s) => `<button type="button" data-${FLAG}="shape" data-v="${s[0]}" class="${D.shape === s[0] ? 'on' : ''}" aria-pressed="${D.shape === s[0]}">${s[1]}</button>`).join('')}
           </div>
-          <div class="v1351-row ${round ? 'c3' : 'c2'}">
+          ${D.shape === 'baseball' ? `<div class="v1351-bbgrid">
+            <label class="v1351-f">내야 베이스(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="bbBase" value="${esc1(D.bbBase)}" placeholder="27.43"></label>
+            <label class="v1351-f">좌 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="bbLF" value="${esc1(D.bbLF)}" placeholder="90"></label>
+            <label class="v1351-f">중 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="bbCF" value="${esc1(D.bbCF)}" placeholder="110"></label>
+            <label class="v1351-f">우 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="bbRF" value="${esc1(D.bbRF)}" placeholder="90"></label>
+          </div>
+          <div class="v1351-bbsvg" id="v1351BbSvg">${bbPreviewSVG()}</div>
+          <div class="v1351-chiprow" style="margin:2px 0 6px"><button type="button" data-${FLAG}="bbstd">표준값 27.43 · 90/110/90</button><button type="button" data-${FLAG}="bbopen">🛰️ 위성·도면 평면도</button></div>`
+          : `<div class="v1351-row ${round ? 'c3' : 'c2'}">
             <label class="v1351-f">${sq ? '한 변(m)' : '가로(m)'}<input type="number" inputmode="decimal" step="any" data-${FLAG}f="l" ${lRo ? `readonly value="${esc1(lVal)}"` : `value="${esc1(lVal)}"`} placeholder="0"></label>
             ${sq ? '' : `<label class="v1351-f">세로(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="w" ${wRo ? `readonly value="${esc1(wVal)}"` : `value="${esc1(wVal)}"`} placeholder="0"></label>`}
             ${round ? `<label class="v1351-f">모서리 R(m)<input type="number" inputmode="decimal" step="any" data-${FLAG}f="r" value="${esc1(D.r)}" placeholder="0"></label>` : ''}
           </div>
+          <div class="v1351-chiprow" style="margin:2px 0 0"><button type="button" data-${FLAG}="bbopen">🛰️ 위성·도면 평면도로 그리기</button></div>`}
           <div class="v1351-out" id="v1351ShapeOut">${shapeOut()}</div>
         </div>
         <div class="v1351-sec">
@@ -48148,6 +48355,7 @@ const v1346 = (() => {
     const so = q1('#v1351SlopeOut'); if (so) so.innerHTML = slopeOut();
     const bo = q1('#v1351BaseOut'); if (bo) bo.innerHTML = baseOut();
     const ho = q1('#v1351ShapeOut'); if (ho) ho.innerHTML = shapeOut();
+    const bbh = q1('#v1351BbSvg'); if (bbh && D.shape === 'baseball') bbh.innerHTML = bbPreviewSVG();
     const yo = q1('#v1351HOut'); if (yo) yo.innerHTML = heightOut();
     const pv = q1('#v1351Prev'); if (pv) pv.innerHTML = prevHTML(c);
     paintBar(c);
@@ -48162,14 +48370,16 @@ const v1346 = (() => {
       return false;
     }
     const vals = {};
+    const isBb = D.shape === 'baseball' && !!c.bb;   /* V13.84 ⚾ 야구장 */
     if (c.L !== null && c.L > 0) vals.l = String(R2(c.L));
     if (c.W !== null && c.W > 0) vals.w = String(R2(c.W));
     vals.area = String(R2(c.A));
     const dimArea = c.L !== null && c.W !== null && c.L > 0 && c.W > 0 ? Math.max(0, c.L * c.W - cornerAt(c.L, c.W)) : null;
     /* 헤베가 입력(직접·역산)이고 변을 풀어낸 경우에는 헤베를 그대로 둔다(변 반올림으로 0.2㎡ 틀어지는 것 방지) */
-    vals.areaManual = (c.lAuto || c.wAuto || dimArea === null || Math.abs(dimArea - c.A) > 0.5) ? 'yes' : 'no';
+    vals.areaManual = isBb ? 'yes' : ((c.lAuto || c.wAuto || dimArea === null || Math.abs(dimArea - c.A) > 0.5) ? 'yes' : 'no');
     vals.shape = D.shape;
     vals.cornerR = isRound() ? String(cornerR()) : '';
+    if (isBb) { vals.bbBase = String(R2(c.bb.base)); vals.bbLF = String(R2(c.bb.lf)); vals.bbCF = String(R2(c.bb.cf)); vals.bbRF = String(R2(c.bb.rf)); }
     vals.dustLoss = String(lossPct());
     vals.thick = String(R2(c.H));
     vals.load = String(c.load);
@@ -48332,6 +48542,8 @@ const v1346 = (() => {
       paint();
       return;
     }
+    if (act === 'bbstd') { e.preventDefault(); D.bbBase = '27.43'; D.bbLF = '90'; D.bbCF = '110'; D.bbRF = '90'; D.dirty = true; paint(); return; }
+    if (act === 'bbopen') { e.preventDefault(); try { if (window.FM1384 && FM1384.open) FM1384.open('baseball'); } catch (err) { /* ignore */ } return; }
     if (act === 'areaAuto') { e.preventDefault(); D.areaDirect = false; D.dirty = true; paintOut(); return; }
   }, true);
 
@@ -50117,7 +50329,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.83</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.84</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -54407,6 +54619,1128 @@ const FM1364 = (() => {
   return api;
 })();
 
+</script>
+<script id="fm1384-script">
+/* ===================== V13.84 🛰️ 위성·도면 평면도 + ⚾ 야구장 템플릿 =====================
+   · 모드 A: 카카오 스카이뷰(위성지도)에서 주소/장소 검색 · ◎ 내 위치 · 자유 이동/확대로
+     외곽 꼭짓점을 찍고(끌어 미세조정) → Haversine 변 길이 · 면적(㎡/평) · 둘레 · 최대 가로/세로.
+   · 모드 B: 지도 캡처·도면 사진을 올려 ① 기준선 + 실제 길이(m) 로 px→m 축척을 잡고
+     ② 🪄 자동 본뜨기(탭한 곳 주변 평균 색과의 RGB 허용오차로 Flood-fill + 외곽 단순화) 또는
+     ③ 꼭짓점 직접 찍기 → 실제 축척 평면도.
+   · ⚾ 야구장 템플릿: 내야 마름모(베이스 간 거리) + 부채꼴 외야(좌·중·우 펜스) 면적·평면도.
+   · 결과 → 현장에 저장(site.plan1384, IndexedDB·6자리 코드 동기화·JSON 백업에 그대로 실림) ·
+     [면적·가로·세로에 적용](__FM.applyVals + applyQuant) · PNG 저장.
+   기존 계산기·현장 데이터·5종 디자인은 건드리지 않는 덧붙임 모듈이다. */
+(function FM1384Module() {
+  'use strict';
+  const VER = '13.84';
+  const KAKAO_KEY = '2a8d3d80c5cb30073fc2e6fd4a3b2658';
+  const LS_TAB = 'fm_v1384_tab';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (x) => String(x === null || x === undefined ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = (x) => { const s = String(x === null || x === undefined ? '' : x).trim(); if (!s) return null; const n = Number(s); return Number.isFinite(n) ? n : null; };
+  const R2 = (x) => Math.round(x * 100) / 100;
+  const F = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
+  const PYEONG = 3.305785;
+  const themeLight = () => document.documentElement.getAttribute('data-fm-theme') === 'light';
+
+  function toast(msg, bad) {
+    const h = document.getElementById('toastHost'); if (!h) return;
+    h.innerHTML = '<div class="toast' + (bad ? ' err' : '') + '">' + esc(msg) + '</div>';
+    clearTimeout(toast._t); toast._t = setTimeout(() => { h.innerHTML = ''; }, bad ? 4200 : 2400);
+  }
+  const bridge = () => window.FM1357Bridge || null;
+  const S = () => { try { return bridge() && bridge().state ? bridge().state() : null; } catch (e) { return null; } };
+  function curSite() { const s = S(); if (!s || !s.sites) return null; return s.sites.get(String(s.activeSiteId)) || null; }
+
+  /* ====================================================================== 기하·계산 (순수) */
+  const EARTH = 6371008.8;
+  function hav(a, b) {
+    const rad = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+    const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * EARTH * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  /* 위경도 → 평면 미터 (x=동쪽+, y=남쪽+ : 화면 좌표와 같은 방향, 북쪽이 위) */
+  function localMeters(geo) {
+    const n = geo.length; if (!n) return [];
+    let lat0 = 0, lng0 = 0; geo.forEach((p) => { lat0 += p.lat; lng0 += p.lng; }); lat0 /= n; lng0 /= n;
+    const rad = Math.PI / 180, phi = lat0 * rad;
+    const mLat = 111132.92 - 559.82 * Math.cos(2 * phi) + 1.175 * Math.cos(4 * phi);
+    const mLng = 111412.84 * Math.cos(phi) - 93.5 * Math.cos(3 * phi);
+    return geo.map((p) => ({ x: (p.lng - lng0) * mLng, y: -(p.lat - lat0) * mLat }));
+  }
+  function shoelace(pts) {
+    let s = 0; const n = pts.length;
+    for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; s += a.x * b.y - b.x * a.y; }
+    return Math.abs(s) / 2;
+  }
+  function polyMetrics(pts) {
+    const n = pts.length; const sides = []; let per = 0;
+    for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; const L = Math.hypot(b.x - a.x, b.y - a.y); sides.push(L); per += L; }
+    const area = n >= 3 ? shoelace(pts) : 0;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    pts.forEach((p) => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y; });
+    const cx = pts.reduce((s, p) => s + p.x, 0) / Math.max(1, n), cy = pts.reduce((s, p) => s + p.y, 0) / Math.max(1, n);
+    return {
+      n, sides, perimeter: per, area, pyeong: area / PYEONG,
+      bbox: { w: maxX - minX, h: maxY - minY, minX, maxX, minY, maxY },
+      centroid: { x: cx, y: cy },
+    };
+  }
+  function geoMetrics(geo) {
+    const n = geo.length; const pts = localMeters(geo); const m = polyMetrics(pts);
+    const sides = []; let per = 0;
+    for (let i = 0; i < n; i++) { const L = n > 1 ? hav(geo[i], geo[(i + 1) % n]) : 0; sides.push(L); per += L; }
+    const area = n >= 3 ? m.area : 0;
+    return { n, pts, sides, perimeter: n >= 2 ? per : 0, area, pyeong: area / PYEONG, bbox: m.bbox, centroid: m.centroid };
+  }
+
+  /* ⚾ 야구장: 내야 마름모 + 부채꼴 외야 (홈 기준 좌표: x 오른쪽+, y 외야 방향+) */
+  function baseballGeo(base, lf, cf, rf) {
+    const b = (N(base) && N(base) > 0) ? N(base) : 27.43;
+    const a = (N(lf) && N(lf) > 0) ? N(lf) : 90;
+    const c = (N(cf) && N(cf) > 0) ? N(cf) : 110;
+    const r = (N(rf) && N(rf) > 0) ? N(rf) : 90;
+    const s2 = Math.SQRT1_2;
+    const H0 = { x: 0, y: 0 };
+    const L = { x: -a * s2, y: a * s2 }, C = { x: 0, y: c }, R = { x: r * s2, y: r * s2 };
+    const d0 = 2 * (L.x * (C.y - R.y) + C.x * (R.y - L.y) + R.x * (L.y - C.y));
+    const fence = []; const NSEG = 72;
+    if (Math.abs(d0) > 1e-6) {
+      const ux = ((L.x * L.x + L.y * L.y) * (C.y - R.y) + (C.x * C.x + C.y * C.y) * (R.y - L.y) + (R.x * R.x + R.y * R.y) * (L.y - C.y)) / d0;
+      const uy = ((L.x * L.x + L.y * L.y) * (R.x - C.x) + (C.x * C.x + C.y * C.y) * (L.x - R.x) + (R.x * R.x + R.y * R.y) * (C.x - L.x)) / d0;
+      const rad = Math.hypot(L.x - ux, L.y - uy);
+      const norm = (t) => { while (t < 0) t += 2 * Math.PI; while (t >= 2 * Math.PI) t -= 2 * Math.PI; return t; };
+      const aL = Math.atan2(L.y - uy, L.x - ux), aC = Math.atan2(C.y - uy, C.x - ux), aR = Math.atan2(R.y - uy, R.x - ux);
+      const ccw = norm(aR - aL), mid = norm(aC - aL);
+      const sweep = mid <= ccw ? ccw : -(2 * Math.PI - ccw);
+      for (let i = 0; i <= NSEG; i++) { const t = aL + sweep * i / NSEG; fence.push({ x: ux + rad * Math.cos(t), y: uy + rad * Math.sin(t) }); }
+    } else {
+      const qx = 2 * C.x - (L.x + R.x) / 2, qy = 2 * C.y - (L.y + R.y) / 2;
+      for (let i = 0; i <= NSEG; i++) { const t = i / NSEG, u = 1 - t; fence.push({ x: u * u * L.x + 2 * u * t * qx + t * t * R.x, y: u * u * L.y + 2 * u * t * qy + t * t * R.y }); }
+    }
+    const outline = [H0].concat(fence);
+    const total = shoelace(outline);
+    const infield = b * b;
+    const outfield = Math.max(0, total - infield);
+    let per = 0; for (let i = 0; i < outline.length; i++) { const p = outline[i], q = outline[(i + 1) % outline.length]; per += Math.hypot(q.x - p.x, q.y - p.y); }
+    const bases = { home: H0, first: { x: b * s2, y: b * s2 }, second: { x: 0, y: b * Math.SQRT2 }, third: { x: -b * s2, y: b * s2 } };
+    let minX = Infinity, maxX = -Infinity, maxY = -Infinity;
+    outline.forEach((p) => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y > maxY) maxY = p.y; });
+    return {
+      base: b, lf: a, cf: c, rf: r, total, infield, outfield, pyeong: total / PYEONG, perimeter: per,
+      width: maxX - minX, length: maxY, outline, fence, bases,
+      bbox: { minX, maxX, minY: 0, maxY },
+    };
+  }
+
+  /* ---------- Douglas-Peucker ---------- */
+  function dp(pts, eps) {
+    if (pts.length < 3) return pts.slice();
+    const keep = new Uint8Array(pts.length); keep[0] = 1; keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const seg = stack.pop(); const a = seg[0], b = seg[1];
+      if (b <= a + 1) continue;
+      const A = pts[a], B = pts[b]; const dx = B.x - A.x, dy = B.y - A.y; const len = Math.hypot(dx, dy) || 1e-12;
+      let md = -1, mi = -1;
+      for (let i = a + 1; i < b; i++) { const P = pts[i]; const d = Math.abs((P.x - A.x) * dy - (P.y - A.y) * dx) / len; if (d > md) { md = d; mi = i; } }
+      if (md > eps) { keep[mi] = 1; stack.push([a, mi], [mi, b]); }
+    }
+    const out = []; for (let i = 0; i < pts.length; i++) if (keep[i]) out.push(pts[i]);
+    return out;
+  }
+  function simplifyClosed(ring, frac) {
+    const n = ring.length; if (n < 8) return ring.slice();
+    let per = 0; for (let i = 0; i < n; i++) { const a = ring[i], b = ring[(i + 1) % n]; per += Math.hypot(b.x - a.x, b.y - a.y); }
+    let eps = Math.max(1.0, per * (frac || 0.007));
+    let out = ring;
+    for (let t = 0; t < 6; t++) {
+      let k = 0, md = -1;
+      for (let i = 1; i < n; i++) { const d = Math.hypot(ring[i].x - ring[0].x, ring[i].y - ring[0].y); if (d > md) { md = d; k = i; } }
+      const a = ring.slice(0, k + 1), b = ring.slice(k).concat([ring[0]]);
+      out = dp(a, eps).slice(0, -1).concat(dp(b, eps).slice(0, -1));
+      if (out.length <= 22 && out.length >= 4) break;
+      eps *= 1.35;
+    }
+    const clean = []; out.forEach((p) => { const q = clean[clean.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 1e-6) clean.push(p); });
+    if (clean.length > 1) { const q = clean[clean.length - 1], p = clean[0]; if (Math.hypot(p.x - q.x, p.y - q.y) < 1e-6) clean.pop(); }
+    return clean;
+  }
+
+  /* ---------- 자동 본뜨기: 마스크 연산 ---------- */
+  function dilate1(m, w, h, r) {   /* 정사각 커널(반경 r) 팽창 — 가로/세로 분리 패스 */
+    const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const row = y * w; let cover = -1e9;
+      for (let x = 0; x < w; x++) { if (m[row + x]) cover = x + r; tmp[row + x] = x <= cover ? 1 : 0; }
+    }
+    for (let x = 0; x < w; x++) {
+      let cover = -1e9;
+      for (let y = 0; y < h; y++) { const i = y * w + x; if (tmp[i]) cover = y + r; out[i] = y <= cover ? 1 : 0; }
+    }
+    return out;
+  }
+  function erode1(m, w, h, r) {
+    const n = w * h, inv = new Uint8Array(n);
+    for (let i = 0; i < n; i++) inv[i] = m[i] ? 0 : 1;
+    const d = dilate1(inv, w, h, r);
+    for (let i = 0; i < n; i++) d[i] = d[i] ? 0 : 1;
+    return d;
+  }
+  function componentAt(mask, w, h, sx, sy) {
+    const n = w * h; let s = -1;
+    if (sx >= 0 && sy >= 0 && sx < w && sy < h && mask[sy * w + sx]) s = sy * w + sx;
+    else { /* 가장 가까운 1 픽셀 탐색 */
+      let best = 1e9;
+      for (let dy = -24; dy <= 24; dy++) for (let dx = -24; dx <= 24; dx++) {
+        const x = sx + dx, y = sy + dy; if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        if (mask[y * w + x]) { const d = dx * dx + dy * dy; if (d < best) { best = d; s = y * w + x; } }
+      }
+    }
+    if (s < 0) return null;
+    const out = new Uint8Array(n); const stack = new Int32Array(n); let sp = 0;
+    stack[sp++] = s; out[s] = 1;
+    while (sp > 0) {
+      const i = stack[--sp]; const x = i % w, y = (i / w) | 0;
+      if (x > 0 && mask[i - 1] && !out[i - 1]) { out[i - 1] = 1; stack[sp++] = i - 1; }
+      if (x < w - 1 && mask[i + 1] && !out[i + 1]) { out[i + 1] = 1; stack[sp++] = i + 1; }
+      if (y > 0 && mask[i - w] && !out[i - w]) { out[i - w] = 1; stack[sp++] = i - w; }
+      if (y < h - 1 && mask[i + w] && !out[i + w]) { out[i + w] = 1; stack[sp++] = i + w; }
+    }
+    return out;
+  }
+  function fillHoles(mask, w, h) {
+    const n = w * h; const seen = new Uint8Array(n); const stack = new Int32Array(n); let sp = 0;
+    const push = (i) => { if (!mask[i] && !seen[i]) { seen[i] = 1; stack[sp++] = i; } };
+    for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+    while (sp > 0) {
+      const i = stack[--sp]; const x = i % w, y = (i / w) | 0;
+      if (x > 0) push(i - 1); if (x < w - 1) push(i + 1); if (y > 0) push(i - w); if (y < h - 1) push(i + w);
+    }
+    for (let i = 0; i < n; i++) if (!mask[i] && !seen[i]) mask[i] = 1;
+  }
+  function traceBoundary(mask, w, h) {   /* 픽셀 테두리(크랙) 따라 닫힌 외곽선 */
+    let startCell = -1;
+    for (let i = 0; i < w * h; i++) if (mask[i]) { startCell = i; break; }
+    if (startCell < 0) return null;
+    const VW = w + 1, map = new Map();
+    const add = (ax, ay, bx, by) => { const ka = ay * VW + ax; let arr = map.get(ka); if (!arr) { arr = []; map.set(ka, arr); } arr.push(by * VW + bx); };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!mask[y * w + x]) continue;
+      if (y === 0 || !mask[(y - 1) * w + x]) add(x, y, x + 1, y);
+      if (x === w - 1 || !mask[y * w + x + 1]) add(x + 1, y, x + 1, y + 1);
+      if (y === h - 1 || !mask[(y + 1) * w + x]) add(x + 1, y + 1, x, y + 1);
+      if (x === 0 || !mask[y * w + x - 1]) add(x, y + 1, x, y);
+    }
+    const sx = startCell % w, sy = (startCell / w) | 0, startKey = sy * VW + sx;
+    let cur = startKey; const pts = []; let guard = 0;
+    do {
+      const arr = map.get(cur); if (!arr || !arr.length) break;
+      const nk = arr.pop();
+      pts.push({ x: cur % VW, y: (cur / VW) | 0 });
+      cur = nk;
+      if (++guard > w * h * 4) break;
+    } while (cur !== startKey);
+    return pts;
+  }
+  /* 탭한 지점 주변 평균 색 + 허용오차(tol)로 같은 색 영역을 따고 외곽 다각형을 돌려준다 */
+  function autoTraceData(rgba, w, h, sx, sy, tol, rc, ro) {
+    const n = w * h;
+    const seedX = Math.max(0, Math.min(w - 1, Math.round(sx))), seedY = Math.max(0, Math.min(h - 1, Math.round(sy)));
+    let sr = 0, sg = 0, sb = 0, cnt = 0;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const x = seedX + dx, y = seedY + dy; if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const i = (y * w + x) * 4; sr += rgba[i]; sg += rgba[i + 1]; sb += rgba[i + 2]; cnt++;
+    }
+    sr /= cnt; sg /= cnt; sb /= cnt;
+    const t = tol > 0 ? tol : 24, t2 = t * t;
+    let mask = new Uint8Array(n);
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      const R = rgba[p], G = rgba[p + 1], B = rgba[p + 2];
+      const dr = R - sr, dg = G - sg, db = B - sb;
+      if (dr * dr + dg * dg + db * db <= t2) { mask[i] = 1; continue; }
+      /* 빨간 손그림 낙서(진한 빨강)는 경계로 막지 않고 통과시킨다 — 얇은 낙서는 열기(open)로 지워진다 */
+      if (R > 140 && R - G > 55 && R - B > 45 && G < 150) mask[i] = 1;
+    }
+    const cr = Math.max(2, rc || 6), or = Math.max(2, ro || 6);
+    mask = erode1(dilate1(mask, w, h, cr), w, h, cr);              /* 닫기: 얇은 흰 선·낙서 틈을 이어 붙임 */
+    let comp = componentAt(mask, w, h, seedX, seedY); if (!comp) return null;
+    comp = dilate1(erode1(comp, w, h, or), w, h, or);              /* 열기: 밖으로 뻗은 얇은 낙서 꼬리 제거 */
+    fillHoles(comp, w, h);
+    comp = componentAt(comp, w, h, seedX, seedY); if (!comp) return null;
+    let ring = traceBoundary(comp, w, h); if (!ring || ring.length < 16) return null;
+    ring = simplifyClosed(ring, 0.007);
+    return { ring, seed: { r: Math.round(sr), g: Math.round(sg), b: Math.round(sb) } };
+  }
+  function autoTraceAt(img, ix, iy, tol) {
+    const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+    const sc = Math.min(1, 1000 / Math.max(w0, h0));
+    const w = Math.max(8, Math.round(w0 * sc)), h = Math.max(8, Math.round(h0 * sc));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const rc = Math.max(2, Math.round(8 * sc)), ro = Math.max(2, Math.round(8 * sc));
+    const res = autoTraceData(data, w, h, ix * sc, iy * sc, tol, rc, ro);
+    if (!res) return null;
+    const pts = res.ring.map((p) => ({ x: R2(p.x / sc), y: R2(p.y / sc) }));
+    const m = polyMetrics(pts);
+    return { pts, areaPx: m.area, bboxPx: m.bbox, seed: res.seed };
+  }
+
+  /* ====================================================================== SVG 렌더러 */
+  function niceLen(s) {
+    const cands = [1, 2, 5, 10, 20, 30, 50, 100, 200, 500]; let best = cands[0];
+    for (const c of cands) { if (c * s >= 36 && c * s <= 92) return c; if (c * s < 36) best = c; }
+    return best;
+  }
+  function planSVG(plan, opts) {
+    opts = opts || {};
+    const W = 360, H = 290;
+    const pts = plan.points.map((p) => ({ x: p.x, y: p.y })); const n = pts.length;
+    const m0 = polyMetrics(pts); const bb = plan.bbox || m0.bbox;
+    const padX = 52, padTop = 56, padBot = 38;
+    const s = Math.min((W - padX * 2) / Math.max(1e-6, bb.w), (H - padTop - padBot) / Math.max(1e-6, bb.h));
+    const cx = (bb.minX + bb.maxX) / 2, cy = (bb.minY + bb.maxY) / 2;
+    const X = (p) => W / 2 + (p.x - cx) * s, Y = (p) => padTop + (H - padTop - padBot) / 2 + (p.y - cy) * s;
+    const light = opts.light !== undefined ? opts.light : themeLight();
+    const bg = opts.bg || (light ? '#f7faf8' : '#0b1512');
+    const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8';
+    const fill = 'rgba(34,197,94,.24)', stroke = light ? '#15803d' : '#4ade80', halo = bg;
+    const P2 = pts.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const sides = plan.sides || m0.sides; const cen = plan.centroid || m0.centroid;
+    let g = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="평면도">';
+    g += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
+    g += '<polygon points="' + P2 + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>';
+    for (let i = 0; i < n && n >= 3; i++) {
+      if (!(sides[i] > 0.01)) continue;
+      const a = pts[i], b = pts[(i + 1) % n];
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      let dx = mx - cen.x, dy = my - cen.y; const dl = Math.hypot(dx, dy);
+      if (dl < 1e-6) { const ex = b.x - a.x, ey = b.y - a.y, el = Math.hypot(ex, ey) || 1; dx = -ey / el; dy = ex / el; } else { dx /= dl; dy /= dl; }
+      const lx = X({ x: mx }) + dx * 17, ly = Y({ y: my }) + dy * 16 + 3.6;
+      g += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">' + esc(F(sides[i], sides[i] < 10 ? 2 : 1)) + 'm</text>';
+    }
+    for (let i = 0; i < n; i++) {
+      const x = X(pts[i]), y = Y(pts[i]);
+      g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="' + stroke + '" stroke="' + halo + '" stroke-width="1.5"/>';
+      g += '<text x="' + x.toFixed(1) + '" y="' + (y + 3.4).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">' + (i + 1) + '</text>';
+    }
+    g += '<text x="12" y="17" font-size="12" font-weight="900" fill="' + ink + '">' + esc(opts.title || (plan.src === 'photo' ? '사진 본뜨기 평면도' : '위성지도 평면도')) + '</text>';
+    g += '<text x="12" y="31.5" font-size="10.5" font-weight="700" fill="' + sub + '">면적 ' + esc(F(plan.area, plan.area < 100 ? 2 : 1)) + '㎡ · ' + esc(F(plan.area / PYEONG, 0)) + '평 · 둘레 ' + esc(F(plan.perimeter, 1)) + 'm</text>';
+    g += '<g transform="translate(' + (W - 24) + ',20)"><path d="M0,-11 L5.5,7 L0,3.5 L-5.5,7 Z" fill="' + sub + '"/><text x="0" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="' + ink + '">N</text></g>';
+    if (plan.src === 'photo') g += '<text x="' + (W - 10) + '" y="52" text-anchor="end" font-size="8.5" fill="' + sub + '">↑ 사진 위쪽</text>';
+    const nice = niceLen(s), barW = nice * s;
+    g += '<g transform="translate(12,' + (H - 12) + ')"><line x1="0" y1="0" x2="' + barW.toFixed(1) + '" y2="0" stroke="' + ink + '" stroke-width="2.5"/><line x1="0" y1="-4" x2="0" y2="4" stroke="' + ink + '" stroke-width="2"/><line x1="' + barW.toFixed(1) + '" y1="-4" x2="' + barW.toFixed(1) + '" y2="4" stroke="' + ink + '" stroke-width="2"/><text x="' + (barW + 6).toFixed(1) + '" y="3.5" font-size="9.5" font-weight="800" fill="' + ink + '">' + nice + 'm</text></g>';
+    g += '</svg>';
+    return g;
+  }
+  function baseballSVG(g, opts) {
+    opts = opts || {};
+    if (!g) return '';
+    const W = 360, H = opts.compact ? 236 : 296;
+    const bb = g.bbox;
+    const padX = 44, padTop = opts.compact ? 22 : 54, padBot = opts.compact ? 24 : 28;
+    const s = Math.min((W - padX * 2) / Math.max(1e-6, bb.maxX - bb.minX), (H - padTop - padBot) / Math.max(1e-6, bb.maxY));
+    const cx = (bb.minX + bb.maxX) / 2;
+    const top = padTop + ((H - padTop - padBot) - bb.maxY * s) / 2;
+    const X = (p) => W / 2 + (p.x - cx) * s, Y = (p) => top + (bb.maxY - p.y) * s;
+    const light = opts.light !== undefined ? opts.light : themeLight();
+    const bg = opts.bg || (light ? '#f7faf8' : '#0b1512');
+    const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8', halo = bg;
+    const grass = light ? '#bfe3c8' : '#1f5c3b', grassEdge = light ? '#15803d' : '#4ade80';
+    const dirt = light ? '#e2c08e' : '#b98a55', line = light ? '#ffffff' : '#f3fff8';
+    const outPts = g.outline.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const dia = [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="야구장 평면도">';
+    svg += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
+    svg += '<polygon points="' + outPts + '" fill="' + grass + '" stroke="' + grassEdge + '" stroke-width="2" stroke-linejoin="round"/>';
+    svg += '<polygon points="' + dia + '" fill="' + dirt + '" stroke="' + line + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    const H0 = g.bases.home, Lp = g.fence[0], Rp = g.fence[g.fence.length - 1], Cp = g.fence[Math.floor(g.fence.length / 2)];
+    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Lp).toFixed(1) + '" y2="' + Y(Lp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
+    svg += '<line x1="' + X(H0).toFixed(1) + '" y1="' + Y(H0).toFixed(1) + '" x2="' + X(Rp).toFixed(1) + '" y2="' + Y(Rp).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
+    /* 베이스·홈 점 */
+    [['home', 3.2], ['first', 2.6], ['second', 2.6], ['third', 2.6]].forEach((b) => {
+      const p = g.bases[b[0]];
+      svg += '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="' + b[1] + '" fill="' + line + '"/>';
+    });
+    const fs = opts.compact ? 9 : 10;
+    const label = (p, dx, dy, txt, anchor) => '<text x="' + (X(p) + dx).toFixed(1) + '" y="' + (Y(p) + dy).toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs + '" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + esc(txt) + '</text>';
+    const midLR = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    svg += label(midLR(Lp, Cp), -10, 4, '좌 ' + F(g.lf, g.lf % 1 ? 1 : 0) + 'm', 'end');
+    svg += label(Cp, 0, 15, '중 ' + F(g.cf, g.cf % 1 ? 1 : 0) + 'm');
+    svg += label(midLR(Cp, Rp), 10, 4, '우 ' + F(g.rf, g.rf % 1 ? 1 : 0) + 'm', 'start');
+    const midD = { x: (g.bases.second.x) / 2, y: g.bases.second.y * 0.42 };
+    svg += label(midD, 0, 3, '내야 ' + F(g.base, 2) + 'm');
+    svg += label(H0, 0, 15, '홈');
+    if (!opts.compact) {
+      svg += '<text x="12" y="17" font-size="12" font-weight="900" fill="' + ink + '">야구장 평면도</text>';
+      svg += '<text x="12" y="32" font-size="9.5" font-weight="700" fill="' + sub + '">전체 ' + esc(F(g.total, 1)) + '㎡ · ' + esc(F(g.pyeong, 0)) + '평 · 내야 ' + esc(F(g.infield, 1)) + ' + 외야 ' + esc(F(g.outfield, 1)) + '</text>';
+      svg += '<text x="12" y="45" font-size="9" font-weight="700" fill="' + sub + '">외야 펜스 좌/중/우 ' + F(g.lf, 0) + ' / ' + F(g.cf, 0) + ' / ' + F(g.rf, 0) + 'm · 내야 한 변 ' + F(g.base, 2) + 'm</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  /* ====================================================================== 상태 */
+  const M = { open: false, tab: 'map', plans: { map: null, photo: null, baseball: null } };
+  try { const t = localStorage.getItem(LS_TAB); if (t && ['map', 'photo', 'baseball'].indexOf(t) >= 0) M.tab = t; } catch (e) { /* ignore */ }
+  const mp = { map: null, ready: false, geo: [], markers: [], labels: [], poly: null, line: null, searchMarker: null, type: 'HYBRID', searched: false, center: null };
+  const ph = { img: null, w: 0, h: 0, scale: null, base: null, baseM: 30, basePick: [], pts: [], mode: 'line', tol: 24, dragging: -1, sel: -1, big: false, disp: null };
+  const bbState = { base: '27.43', lf: '90', cf: '110', rf: '90' };
+
+  /* ====================================================================== 진입 줄 (계산기 화면) */
+  function renderEntry() {
+    const host = document.getElementById('fm1384Entry'); if (!host) return;
+    const site = curSite(); const p = site && site.plan1384;
+    let h = '<button type="button" class="fm1384-openbtn" data-fm1384="open">🛰️ 위성·도면 평면도</button>';
+    if (p && p.area) {
+      const src = p.src === 'baseball' ? '⚾' : (p.src === 'photo' ? '🖼' : '🛰️');
+      h += '<button type="button" class="fm1384-savedbtn" data-fm1384="open" data-tab="' + esc(p.src || 'map') + '" aria-label="저장된 평면도 열기">' + src + ' 저장된 평면도 · ' + F(p.area, 1) + '㎡ (' + F(p.bbox && p.bbox.w, 1) + '×' + F(p.bbox && p.bbox.h, 1) + 'm)</button>';
+    } else {
+      h += '<span class="fm1384-sub">위성지도·캡처 사진 본뜨기 · ⚾ 야구장 템플릿</span>';
+    }
+    host.innerHTML = h;
+  }
+  function mountEntry() {
+    if (document.getElementById('fm1384Entry')) return;
+    const card = document.getElementById('v1351Card'); if (!card || !card.parentNode) return;
+    const d = document.createElement('div'); d.id = 'fm1384Entry';
+    /* 역산·모양 카드 위(고정 적용 바 바로 아래)에 두어 스크롤 없이 바로 보이게 */
+    card.parentNode.insertBefore(d, card);
+    renderEntry();
+  }
+  function hookPaint() {
+    const api = window.__FM1351; if (!api || api.__fm1384Hooked) return;
+    const orig = api.paint;
+    if (typeof orig !== 'function') return;
+    api.paint = function () { const r = orig.apply(this, arguments); try { mountEntry(); renderEntry(); } catch (e) { /* ignore */ } return r; };
+    api.__fm1384Hooked = true;
+  }
+
+  /* ====================================================================== 도구 모달 */
+  function modalHTML(siteName) {
+    return '<div class="fm1384-head"><div class="t"><b>🛰️ 위성·도면 평면도</b><small>' + esc(siteName) + ' · 위성지도 · 캡처 사진 · ⚾ 야구장 템플릿</small></div>' +
+      '<button type="button" class="x" data-act="close" aria-label="닫기">✕</button></div>' +
+      '<div class="fm1384-tabs" role="tablist">' +
+      '<button type="button" role="tab" data-tab="map">🛰️ 위성지도</button>' +
+      '<button type="button" role="tab" data-tab="photo">🖼 사진 본뜨기</button>' +
+      '<button type="button" role="tab" data-tab="baseball">⚾ 야구장 템플릿</button></div>' +
+      '<div class="fm1384-body">' +
+      /* ---------- A. 위성지도 ---------- */
+      '<div class="fm1384-panel" data-panel="map">' +
+        '<div class="fm1384-row"><input class="fm1384-inp" id="fm1384Search" type="search" enterkeyhint="search" placeholder="주소·장소 검색 (예: 양평누리체육공원)" aria-label="장소·주소 검색">' +
+        '<button type="button" class="fm1384-btn pri" data-act="search">검색</button></div>' +
+        '<div class="fm1384-places" id="fm1384Places"></div>' +
+        '<div class="fm1384-map" id="fm1384Map"><div class="fm1384-mapload" id="fm1384MapLoad">지도를 불러오는 중…</div>' +
+          '<div class="fm1384-mapctl"><button type="button" data-act="geoloc">◎ 내 위치</button>' +
+          '<button type="button" data-act="maptype" data-v="HYBRID" class="on">🛰️ 스카이뷰</button>' +
+          '<button type="button" data-act="maptype" data-v="ROADMAP">🗺 일반지도</button></div></div>' +
+        '<div class="fm1384-hint">지도를 <b>끌어 이동·확대</b>해 현장을 맞춘 뒤 <b>외곽 꼭짓점을 순서대로 탭</b>하세요. 꼭짓점은 <b>끌어서 미세조정</b>됩니다. 주소가 안 맞는 현장은 지도를 직접 옮겨 찍으면 됩니다.</div>' +
+        '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="undo">↩ 되돌리기</button>' +
+        '<button type="button" class="fm1384-btn" data-act="clear">꼭짓점 비우기</button>' +
+        '<button type="button" class="fm1384-btn pri" data-act="finish">✓ 외곽 완성</button></div>' +
+        '<div class="fm1384-msg" id="fm1384MapMsg"></div>' +
+        '<div id="fm1384Res_map"></div>' +
+      '</div>' +
+      /* ---------- B. 사진 본뜨기 ---------- */
+      '<div class="fm1384-panel" data-panel="photo" hidden>' +
+        '<input type="file" id="fm1384File" accept="image/*" hidden>' +
+        '<div class="fm1384-row"><button type="button" class="fm1384-btn pri" data-act="pickphoto">📷 사진 선택</button>' +
+        '<button type="button" class="fm1384-btn" data-act="photozoom">🔍 크게/맞춤</button>' +
+        '<button type="button" class="fm1384-btn" data-act="photoclear">사진·점 비우기</button></div>' +
+        '<div class="fm1384-drop" id="fm1384Drop">위성지도·지도 앱 <b>캡처</b>나 도면 사진을 올리세요<br>(이 기기에서만 처리 · 서버로 보내지 않음)</div>' +
+        '<div class="fm1384-photo" id="fm1384PhotoHost" hidden><canvas id="fm1384Cv" aria-label="사진 위 외곽 찍기"></canvas></div>' +
+        '<div class="fm1384-mini" id="fm1384PStrip" hidden>↕ 사진을 크게 보는 중 — 사진 바깥 빈 곳을 위아래로 끌면 화면이 스크롤됩니다.</div>' +
+        '<div class="fm1384-hint">① <b>기준선 긋기</b> — 사진 아래 <b>축척바(예: 30m)</b> 또는 아는 변 1개를 따라 두 점을 누르고 실제 길이(m)를 넣으세요.<br>② <b>🪄 자동 본뜨기</b> — 운동장·야구장 안쪽을 <b>한 번 탭</b>하면 주변 평균 색과의 차이로 외곽을 자동으로 따 줍니다(빨간 손그림 낙서는 색으로 피해 감).<br>③ <b>꼭짓점 찍기</b> — 직접 찍거나 자동으로 딴 꼭짓점을 끌어 미세조정.</div>' +
+        '<div class="fm1384-seg" id="fm1384PhotoSeg">' +
+          '<button type="button" data-pmode="line" class="on">① 기준선 긋기</button>' +
+          '<button type="button" data-pmode="auto">🪄 자동 본뜨기</button>' +
+          '<button type="button" data-pmode="poly">③ 꼭짓점 찍기</button></div>' +
+        '<div class="fm1384-row"><input class="fm1384-inp" id="fm1384BaseM" type="number" inputmode="decimal" step="any" value="30" style="max-width:110px;text-align:right" aria-label="기준선 실제 길이(m)">' +
+          '<span class="fm1384-mini" style="margin:0;flex:1">← 기준선 실제 길이(m)</span>' +
+          '<button type="button" class="fm1384-btn pri" data-act="base_apply">기준선 확정</button></div>' +
+        '<div class="fm1384-slider"><span>🎨 색 허용오차</span><input type="range" id="fm1384Tol" min="8" max="60" step="2" value="24" aria-label="색 허용오차"><b id="fm1384TolVal">±24</b></div>' +
+        '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="pundo">↩ 되돌리기</button>' +
+          '<button type="button" class="fm1384-btn" data-act="pclear">꼭짓점 비우기</button>' +
+          '<button type="button" class="fm1384-btn pri" data-act="pfinish">✓ 외곽 완성</button></div>' +
+        '<div class="fm1384-msg" id="fm1384PhotoMsg"></div>' +
+        '<div id="fm1384Res_photo"></div>' +
+      '</div>' +
+      /* ---------- C. 야구장 템플릿 ---------- */
+      '<div class="fm1384-panel" data-panel="baseball" hidden>' +
+        '<div class="fm1384-hint">야구장은 <b>내야 마름모(베이스 간 거리)</b> + <b>부채꼴 외야(좌·중·우 펜스)</b>로 면적을 계산합니다. 표준 성인 <b>27.43m · 90/110/90m</b> (유소년은 베이스 18~23m 등으로 조절).</div>' +
+        '<div class="v1351-bbgrid fm1384-bbgrid">' +
+          '<label class="v1351-f">내야 베이스(m)<input type="number" inputmode="decimal" step="any" data-bbf="base" value="27.43"></label>' +
+          '<label class="v1351-f">좌 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="lf" value="90"></label>' +
+          '<label class="v1351-f">중 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="cf" value="110"></label>' +
+          '<label class="v1351-f">우 외야 펜스(m)<input type="number" inputmode="decimal" step="any" data-bbf="rf" value="90"></label>' +
+        '</div>' +
+        '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="bbstd">표준값 27.43 · 90/110/90</button>' +
+        '<button type="button" class="fm1384-btn" data-act="bbtocard">↳ 운동장 모양 카드에 야구장 적용</button></div>' +
+        '<div id="fm1384Res_baseball"></div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function openTool(tab) {
+    if (M.open) { if (tab) setTab(tab); return true; }
+    M.open = true;
+    const site = curSite();
+    const host = document.createElement('div');
+    host.className = 'fm1384-modal'; host.id = 'fm1384Modal';
+    host.setAttribute('role', 'dialog'); host.setAttribute('aria-modal', 'true'); host.setAttribute('aria-label', '위성·도면 평면도');
+    host.innerHTML = modalHTML(site ? site.siteName : '현장 없음');
+    document.body.appendChild(host);
+    bindTool(host);
+    /* 저장된 평면도 되살리기 */
+    const rec = site && site.plan1384;
+    if (rec && rec.src === 'baseball' && rec.bb) setBaseballInputs(rec.bb.base, rec.bb.lf, rec.bb.cf, rec.bb.rf);
+    if (rec && rec.src === 'map' && Array.isArray(rec.geo) && rec.geo.length) { mp.geo = rec.geo.map((p) => ({ lat: p.lat, lng: p.lng })); }
+    setTab(tab && ['map', 'photo', 'baseball'].indexOf(tab) >= 0 ? tab : M.tab);
+    return true;
+  }
+  function closeTool() {
+    M.open = false;
+    const el = document.getElementById('fm1384Modal'); if (el) el.remove();
+    try { if (mp.map) { /* 지도 객체는 컨테이너와 함께 사라짐 */ mp.map = null; mp.ready = false; mp.markers = []; mp.labels = []; mp.poly = null; mp.line = null; } } catch (e) { /* ignore */ }
+    return true;
+  }
+  function setTab(tab) {
+    if (['map', 'photo', 'baseball'].indexOf(tab) < 0) tab = 'map';
+    M.tab = tab;
+    try { localStorage.setItem(LS_TAB, tab); } catch (e) { /* ignore */ }
+    const modal = document.getElementById('fm1384Modal'); if (!modal) return;
+    $$('.fm1384-tabs button', modal).forEach((b) => { const on = b.getAttribute('data-tab') === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+    $$('.fm1384-panel', modal).forEach((p) => { p.hidden = p.getAttribute('data-panel') !== tab; });
+    if (tab === 'map') { initMap(); renderResultInto('map'); }
+    if (tab === 'photo') {
+      renderResultInto('photo');
+      const rec = curSite() && curSite().plan1384;
+      if (!ph.img && rec && rec.src === 'photo' && rec.thumb) restorePhoto(rec);
+      else if (ph.img) { requestAnimationFrame(() => { photoLayout(); photoDraw(); }); }
+    }
+    if (tab === 'baseball') { renderResultInto('baseball'); bbPreview(); }
+  }
+  function bindTool(host) {
+    host.addEventListener('click', (e) => {
+      const t = e.target; if (!t || !t.closest) return;
+      const tb = t.closest('.fm1384-tabs button[data-tab]');
+      if (tb) { setTab(tb.getAttribute('data-tab')); return; }
+      const pm = t.closest('#fm1384PhotoSeg button[data-pmode]');
+      if (pm) { setPMode(pm.getAttribute('data-pmode')); return; }
+      const res = t.closest('[data-ract]');
+      if (res) {
+        const act = res.getAttribute('data-ract'), tab = res.getAttribute('data-rtab');
+        if (act === 'save') savePlan(tab);
+        else if (act === 'apply') applyPlan(tab);
+        else if (act === 'png') exportPNG(tab);
+        return;
+      }
+      const b = t.closest('[data-act]'); if (!b) return;
+      const act = b.getAttribute('data-act');
+      if (act === 'close') closeTool();
+      else if (act === 'search') doSearch($('#fm1384Search').value);
+      else if (act === 'geoloc') doGeoLoc();
+      else if (act === 'maptype') setMapType(b.getAttribute('data-v'));
+      else if (act === 'undo') { mp.geo.pop(); mapDraw(); mapFinish(false); }
+      else if (act === 'clear') { mp.geo = []; mapDraw(); mapFinish(false); }
+      else if (act === 'finish') mapFinish(false);
+      else if (act === 'pickphoto') { const f = $('#fm1384File'); if (f) f.click(); }
+      else if (act === 'photozoom') { ph.big = !ph.big; photoLayout(); photoDraw(); }
+      else if (act === 'photoclear') { resetPhoto(); }
+      else if (act === 'base_apply') baseApply();
+      else if (act === 'pundo') { ph.pts.pop(); ph.sel = -1; photoMetrics(); photoDraw(); }
+      else if (act === 'pclear') { ph.pts = []; ph.sel = -1; photoMetrics(); photoDraw(); }
+      else if (act === 'pfinish') photoMetrics(true);
+      else if (act === 'bbstd') { setBaseballInputs(27.43, 90, 110, 90); bbPreview(); }
+      else if (act === 'bbtocard') { bbApplyToCard(); }
+    });
+    const f = host.querySelector('#fm1384File');
+    if (f) f.addEventListener('change', () => { const file = f.files && f.files[0]; if (file) readPhotoFile(file); f.value = ''; });
+    const s = host.querySelector('#fm1384Search');
+    if (s) s.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doSearch(s.value); } });
+    const tolr = host.querySelector('#fm1384Tol');
+    if (tolr) tolr.addEventListener('input', () => { ph.tol = Number(tolr.value) || 24; const v = host.querySelector('#fm1384TolVal'); if (v) v.textContent = '±' + ph.tol; });
+    const bm = host.querySelector('#fm1384BaseM');
+    if (bm) bm.addEventListener('input', () => { const m = N(bm.value); if (m && m > 0) { ph.baseM = m; if (ph.base && ph.base.length === 2) baseApply(true); } });
+    host.addEventListener('input', (e) => {
+      const t = e.target; if (!t || !t.getAttribute) return;
+      const k = t.getAttribute('data-bbf'); if (!k) return;
+      bbState[k] = t.value; bbPreview();
+    });
+    const cv = host.querySelector('#fm1384Cv');
+    if (cv) {
+      cv.addEventListener('pointerdown', photoPointerDown);
+      cv.addEventListener('pointermove', photoPointerMove);
+      cv.addEventListener('pointerup', photoPointerUp);
+      cv.addEventListener('pointercancel', photoPointerUp);
+    }
+    host.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.fm1384-conf')) closeTool(); });
+  }
+
+  /* ====================================================================== 모드 A — 카카오 스카이뷰 */
+  let kakaoNS = null;
+  function kakaoLoad() {
+    if (kakaoNS && kakaoNS.maps && kakaoNS.maps.Map) return Promise.resolve(kakaoNS);
+    if (window.__fm1384KakaoP) return window.__fm1384KakaoP;
+    window.__fm1384KakaoP = new Promise((resolve, reject) => {
+      const boot = () => {
+        try {
+          window.kakao.maps.load(() => {
+            if (window.kakao && window.kakao.maps && window.kakao.maps.Map) { kakaoNS = window.kakao; resolve(kakaoNS); }
+            else reject(new Error('지도 라이브러리를 불러오지 못했습니다.'));
+          });
+        } catch (e) { reject(e); }
+      };
+      if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === 'function') { boot(); return; }
+      const s = document.createElement('script');
+      s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_KEY + '&libraries=services&autoload=false';
+      s.async = true; s.onload = boot; s.onerror = () => reject(new Error('카카오 지도 스크립트를 불러오지 못했습니다.'));
+      document.head.appendChild(s);
+    });
+    window.__fm1384KakaoP.catch(() => { window.__fm1384KakaoP = null; });
+    return window.__fm1384KakaoP;
+  }
+  function mapMsg(txt, bad) { const el = document.getElementById('fm1384MapMsg'); if (!el) return; el.textContent = txt || ''; el.classList.toggle('err', !!bad); }
+  function initMap() {
+    const el = document.getElementById('fm1384Map'); if (!el) return;
+    if (mp.map) { try { const c = mp.map.getCenter(); mp.center = { lat: c.getLat(), lng: c.getLng() }; const lv = mp.map.getLevel(); if (lv) mp.level = lv; mp.map.relayout(); } catch (e) { /* ignore */ } return; }
+    const ld = document.getElementById('fm1384MapLoad');
+    if (ld) { ld.classList.remove('hide'); ld.textContent = '지도를 불러오는 중…'; }
+    kakaoLoad().then((k) => {
+      if (M.tab !== 'map') return;
+      const el2 = document.getElementById('fm1384Map'); if (!el2) return;
+      const c0 = mp.center ? new k.maps.LatLng(mp.center.lat, mp.center.lng) : new k.maps.LatLng(37.5665, 126.978);
+      mp.map = new k.maps.Map(el2, { center: c0, level: mp.level || 4 });
+      try { mp.map.setMapTypeId(k.maps.MapTypeId[mp.type] || k.maps.MapTypeId.HYBRID); } catch (e) { /* ignore */ }
+      k.maps.event.addListener(mp.map, 'click', (ev) => {
+        if (M.tab !== 'map' || !mp.map) return;
+        addGeoPoint(ev.latLng.getLat(), ev.latLng.getLng());
+      });
+      mp.ready = true;
+      if (ld) ld.classList.add('hide');
+      mapDraw();
+      if (mp.geo.length) mapFinish(false);
+      const site = curSite();
+      if (site && site.address && !mp.searched) { mp.searched = true; doSearch(site.address, true); }
+    }).catch((err) => {
+      if (ld) { ld.classList.remove('hide'); ld.innerHTML = '지도를 불러오지 못했습니다.<br>인터넷 연결을 확인하거나 <b>🖼 사진 본뜨기</b>를 이용하세요.<br><small>' + esc(err && err.message ? err.message : err) + '</small>'; }
+    });
+  }
+  function setMapType(v) {
+    mp.type = v === 'ROADMAP' ? 'ROADMAP' : 'HYBRID';
+    const modal = document.getElementById('fm1384Modal'); if (modal) $$('[data-act="maptype"]', modal).forEach((b) => b.classList.toggle('on', b.getAttribute('data-v') === mp.type));
+    if (mp.map && window.kakao) { try { mp.map.setMapTypeId(window.kakao.maps.MapTypeId[mp.type]); } catch (e) { /* ignore */ } }
+  }
+  function mapDraw() {
+    if (!mp.map || !window.kakao || !window.kakao.maps) return;
+    const k = window.kakao;
+    mp.markers.forEach((m) => { try { m.setMap(null); } catch (e) { /* ignore */ } });
+    mp.labels.forEach((o) => { try { o.setMap(null); } catch (e) { /* ignore */ } });
+    if (mp.poly) { try { mp.poly.setMap(null); } catch (e) { /* ignore */ } mp.poly = null; }
+    if (mp.line) { try { mp.line.setMap(null); } catch (e) { /* ignore */ } mp.line = null; }
+    mp.markers = []; mp.labels = [];
+    const geo = mp.geo;
+    const path = geo.map((g) => new k.maps.LatLng(g.lat, g.lng));
+    if (path.length >= 3) mp.poly = new k.maps.Polygon({ map: mp.map, path, strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95, strokeStyle: 'solid', fillColor: '#22c55e', fillOpacity: 0.2 });
+    else if (path.length === 2) mp.line = new k.maps.Polyline({ map: mp.map, path, strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95 });
+    geo.forEach((g, i) => {
+      const pos = new k.maps.LatLng(g.lat, g.lng);
+      const mk = new k.maps.Marker({ map: mp.map, position: pos, draggable: true });
+      k.maps.event.addListener(mk, 'drag', () => { try { const p = mk.getPosition(); geo[i] = { lat: p.getLat(), lng: p.getLng() }; mapPathUpdate(); } catch (e) { /* ignore */ } });
+      k.maps.event.addListener(mk, 'dragend', () => { try { const p = mk.getPosition(); geo[i] = { lat: p.getLat(), lng: p.getLng() }; mapDraw(); mapFinish(false); } catch (e) { /* ignore */ } });
+      mp.markers.push(mk);
+      const lb = new k.maps.CustomOverlay({ map: mp.map, position: pos, content: '<div class="fm1384-vtx">' + (i + 1) + '</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 3 });
+      mp.labels.push(lb);
+    });
+  }
+  function mapPathUpdate() {
+    const k = window.kakao; if (!k) return;
+    const path = mp.geo.map((g) => new k.maps.LatLng(g.lat, g.lng));
+    try { if (mp.poly) mp.poly.setPath(path); else if (mp.line) mp.line.setPath(path); } catch (e) { /* ignore */ }
+    mp.labels.forEach((lb, i) => { if (mp.geo[i]) { try { lb.setPosition(new k.maps.LatLng(mp.geo[i].lat, mp.geo[i].lng)); } catch (e) { /* ignore */ } } });
+  }
+  function addGeoPoint(lat, lng) {
+    mp.geo.push({ lat: +lat, lng: +lng });
+    mapDraw(); mapFinish(false);
+  }
+  function mapFinish(quiet) {
+    const n = mp.geo.length;
+    if (n < 3) {
+      M.plans.map = null; renderResultInto('map');
+      mapMsg(n === 0 ? '지도를 탭하면 외곽 꼭짓점이 찍힙니다. (3개 이상)' : '꼭짓점 ' + n + '개 — 3개 이상 찍으면 면적이 나옵니다.', false);
+      return false;
+    }
+    const g = geoMetrics(mp.geo);
+    const plan = {
+      src: 'map', points: g.pts.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: g.sides.map((s) => R2(s)),
+      perimeter: R2(g.perimeter), area: R2(g.area), pyeong: g.area / PYEONG,
+      bbox: { w: R2(g.bbox.w), h: R2(g.bbox.h), minX: g.bbox.minX, maxX: g.bbox.maxX, minY: g.bbox.minY, maxY: g.bbox.maxY },
+      centroid: g.centroid, geo: mp.geo.map((p) => ({ lat: p.lat, lng: p.lng })),
+    };
+    M.plans.map = plan; renderResultInto('map');
+    if (!quiet) mapMsg('꼭짓점 ' + n + '개 · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm');
+    return true;
+  }
+  function showPlaces(list) {
+    const host = document.getElementById('fm1384Places'); if (!host) return;
+    host.innerHTML = list.map((p, i) => '<button type="button" data-pi="' + i + '">' + esc(p.name) + (p.addr ? ' · ' + esc(p.addr) : '') + '</button>').join('');
+    host._list = list;
+    $$('button', host).forEach((b) => b.addEventListener('click', () => {
+      const p = host._list[Number(b.getAttribute('data-pi'))]; if (!p || !mp.map || !window.kakao) return;
+      const k = window.kakao; const ll = new k.maps.LatLng(p.lat, p.lng);
+      mp.map.setCenter(ll); try { mp.map.setLevel(2); } catch (e) { /* ignore */ }
+      if (mp.searchMarker) { try { mp.searchMarker.setMap(null); } catch (e) { /* ignore */ } }
+      mp.searchMarker = new k.maps.Marker({ map: mp.map, position: ll });
+      toast(p.name + ' — 지도를 옮겼습니다. 외곽을 탭해 찍으세요.');
+    }));
+  }
+  function doSearch(q, silent) {
+    const query = String(q || '').trim(); if (!query) { if (!silent) toast('검색어를 입력하세요.', true); return; }
+    kakaoLoad().then((k) => {
+      const done = (list) => {
+        if (list && list.length) { showPlaces(list.slice(0, 5)); if (!silent) toast('검색 결과 ' + Math.min(5, list.length) + '곳'); }
+        else { const h = document.getElementById('fm1384Places'); if (h) h.innerHTML = ''; if (!silent) toast('검색 결과가 없습니다. 지도를 직접 옮겨 찍어 보세요.', true); }
+      };
+      try {
+        const ps = new k.maps.services.Places();
+        ps.keywordSearch(query, (data, status) => {
+          if (status === k.maps.services.Status.OK && data && data.length) {
+            done(data.map((d) => ({ name: d.place_name, addr: d.road_address_name || d.address_name || '', lat: +d.y, lng: +d.x })));
+          } else {
+            try {
+              const gc = new k.maps.services.Geocoder();
+              gc.addressSearch(query, (res, st2) => {
+                if (st2 === k.maps.services.Status.OK && res && res.length) done(res.map((d) => ({ name: d.address_name, addr: '', lat: +d.y, lng: +d.x })));
+                else done([]);
+              });
+            } catch (e) { done([]); }
+          }
+        });
+      } catch (e) { done([]); }
+    }).catch((err) => {
+      if (!silent) toast('지도를 불러오지 못했습니다. 🖼 사진 본뜨기를 이용하세요.', true);
+      const ld = document.getElementById('fm1384MapLoad');
+      if (ld) { ld.classList.remove('hide'); ld.innerHTML = '지도를 불러오지 못했습니다.<br><b>🖼 사진 본뜨기</b>를 이용하세요.<br><small>' + esc(err && err.message ? err.message : err) + '</small>'; }
+    });
+  }
+  function doGeoLoc() {
+    if (!navigator.geolocation) { toast('이 기기에서는 위치를 쓸 수 없습니다.', true); return; }
+    toast('현재 위치를 찾는 중…');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      if (mp.map && window.kakao) { const k = window.kakao; const ll = new k.maps.LatLng(lat, lng); mp.map.setCenter(ll); try { mp.map.setLevel(2); } catch (e) { /* ignore */ } }
+      mp.center = { lat, lng };
+      toast('현재 위치로 지도를 옮겼습니다.');
+    }, () => toast('현재 위치를 가져올 수 없습니다. 위치 권한을 허용해 주세요.', true), { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 });
+  }
+
+  /* ====================================================================== 모드 B — 사진 본뜨기 */
+  function photoMsg(txt, bad) { const el = document.getElementById('fm1384PhotoMsg'); if (!el) return; el.textContent = txt || ''; el.classList.toggle('err', !!bad); }
+  function setPMode(mode) {
+    if (['line', 'auto', 'poly'].indexOf(mode) < 0) mode = 'line';
+    ph.mode = mode;
+    const modal = document.getElementById('fm1384Modal'); if (modal) $$('#fm1384PhotoSeg button[data-pmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-pmode') === mode));
+    if (mode === 'line') photoMsg('사진 아래 축척바(예: 30m) 또는 아는 변 1개를 따라 두 점을 누르세요.');
+    else if (mode === 'auto') photoMsg('운동장·야구장 안쪽을 한 번 탭하세요 — 색 허용오차 ±' + ph.tol + '로 같은 색 영역을 자동으로 땁니다.');
+    else photoMsg('꼭짓점을 순서대로 탭하세요 · 기존 꼭짓점은 끌어서 옮길 수 있습니다.');
+  }
+  function readPhotoFile(file) {
+    const rd = new FileReader();
+    rd.onload = () => { loadPhoto(String(rd.result)); };
+    rd.onerror = () => photoMsg('사진을 읽지 못했습니다.', true);
+    rd.readAsDataURL(file);
+  }
+  function resetPhoto() {
+    ph.img = null; ph.w = 0; ph.h = 0; ph.scale = null; ph.base = null; ph.basePick = []; ph.pts = []; ph.sel = -1; ph.dragging = -1;
+    M.plans.photo = null;
+    const host = document.getElementById('fm1384PhotoHost'); if (host) host.hidden = true;
+    const drop = document.getElementById('fm1384Drop'); if (drop) drop.hidden = false;
+    const st = document.getElementById('fm1384PStrip'); if (st) st.hidden = true;
+    renderResultInto('photo'); photoMsg('');
+  }
+  function loadPhoto(src, restore) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        ph.img = img;
+        if (restore && restore.w && restore.h) { ph.w = restore.w; ph.h = restore.h; } else { ph.w = img.naturalWidth || img.width; ph.h = img.naturalHeight || img.height; }
+        const host = document.getElementById('fm1384PhotoHost'); const drop = document.getElementById('fm1384Drop');
+        if (host) host.hidden = false; if (drop) drop.hidden = true;
+        photoLayout(); photoDraw();
+        if (!restore) photoMsg('사진을 불러왔습니다. ① 기준선 긋기 → ② 🪄 자동 본뜨기 순서로 따 보세요.');
+        resolve(true);
+      };
+      img.onerror = () => { photoMsg('사진을 불러오지 못했습니다.', true); resolve(false); };
+      img.src = src;
+    });
+  }
+  function restorePhoto(rec) {
+    loadPhoto(rec.thumb, { w: rec.photo.w, h: rec.photo.h }).then(() => {
+      ph.scale = rec.photo.scale || null; ph.baseM = rec.photo.baseM || 30;
+      if (rec.photo.base) ph.base = [{ x: rec.photo.base[0], y: rec.photo.base[1] }, { x: rec.photo.base[2], y: rec.photo.base[3] }];
+      if (ph.scale && Array.isArray(rec.points)) { ph.pts = rec.points.map((p) => ({ x: p.x / ph.scale, y: p.y / ph.scale })); }
+      const bm = document.getElementById('fm1384BaseM'); if (bm) bm.value = String(ph.baseM);
+      photoMetrics(); photoDraw();
+      if (M.plans.photo) photoMsg('저장된 사진 평면도를 불러왔습니다. 꼭짓점을 끌어 미세조정할 수 있습니다.');
+    });
+  }
+  function photoLayout() {
+    const host = document.getElementById('fm1384PhotoHost'); const cv = document.getElementById('fm1384Cv');
+    if (!host || !cv || !ph.img) return;
+    const hostW = host.clientWidth || (window.innerWidth - 24) || 340;
+    let cssW;
+    if (ph.big) cssW = hostW;
+    else { const maxH = Math.max(240, Math.round(window.innerHeight * 0.58)); cssW = Math.min(hostW, maxH * ph.w / ph.h); }
+    cv.style.width = Math.round(cssW) + 'px';
+    cv.style.height = Math.round(cssW * ph.h / ph.w) + 'px';
+    cv.style.margin = '0 auto';
+    host.style.textAlign = 'center';
+    const st = document.getElementById('fm1384PStrip'); if (st) st.hidden = !ph.big;
+  }
+  function photoDraw() {
+    const cv = document.getElementById('fm1384Cv'); if (!cv || !ph.img) return;
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const cssW = cv.clientWidth || 1, cssH = cv.clientHeight || Math.round(cssW * ph.h / ph.w);
+    if (!cssW) return;
+    if (cv.width !== Math.round(cssW * dpr) || cv.height !== Math.round(cssH * dpr)) { cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); }
+    ph.disp = { w: cssW, h: cssH, k: cssW / ph.w };
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cssW, cssH);
+    ctx.drawImage(ph.img, 0, 0, cssW, cssH);
+    const k = ph.disp.k;
+    const Sx = (p) => p.x * k, Sy = (p) => p.y * k;
+    /* 기준선 */
+    if (ph.basePick.length === 1) {
+      ctx.beginPath(); ctx.arc(Sx(ph.basePick[0]), Sy(ph.basePick[0]), 6, 0, 7); ctx.fillStyle = '#f97316'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    if (ph.base && ph.base.length === 2) {
+      ctx.beginPath(); ctx.moveTo(Sx(ph.base[0]), Sy(ph.base[0])); ctx.lineTo(Sx(ph.base[1]), Sy(ph.base[1]));
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 4]); ctx.stroke(); ctx.setLineDash([]);
+      [0, 1].forEach((i) => { ctx.beginPath(); ctx.arc(Sx(ph.base[i]), Sy(ph.base[i]), 6, 0, 7); ctx.fillStyle = '#f97316'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); });
+      const mx = (Sx(ph.base[0]) + Sx(ph.base[1])) / 2, my = (Sy(ph.base[0]) + Sy(ph.base[1])) / 2;
+      ctx.font = '800 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+      const txt = ph.baseM + 'm' + (ph.scale ? '' : ' (확정 전)');
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(txt, mx, my - 8); ctx.fillStyle = '#ffd9b0'; ctx.fillText(txt, mx, my - 8);
+    }
+    /* 외곽 다각형 */
+    const pts = ph.pts;
+    if (pts.length >= 2) {
+      ctx.beginPath(); pts.forEach((p, i) => { if (i === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); });
+      if (pts.length >= 3) { ctx.closePath(); ctx.fillStyle = 'rgba(34,197,94,.24)'; ctx.fill(); }
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    /* 꼭짓점 손잡이 */
+    pts.forEach((p, i) => {
+      const x = Sx(p), y = Sy(p);
+      if (i === ph.sel) { ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(x, y, 8.5, 0, 7); ctx.fillStyle = '#15803d'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 9.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, y + 3.4);
+    });
+  }
+  function photoPointerDown(e) {
+    if (!ph.img) return;
+    e.preventDefault();
+    const cv = e.currentTarget; const r = cv.getBoundingClientRect(); const k = r.width / ph.w;
+    const ix = (e.clientX - r.left) / k, iy = (e.clientY - r.top) / k;
+    if (ph.mode === 'line') {
+      ph.basePick.push({ x: ix, y: iy });
+      if (ph.basePick.length >= 2) { ph.base = [ph.basePick[0], ph.basePick[1]]; ph.basePick = []; ph.scale = null; M.plans.photo = null; renderResultInto('photo'); photoMsg('기준선을 그었습니다. 실제 길이(m)를 넣고 [기준선 확정]을 누르세요.'); }
+      else photoMsg('기준선 첫 점 — 끝점을 한 번 더 누르세요.');
+      photoDraw(); return;
+    }
+    let hit = -1; const rad = 15 / k; let best = rad;
+    ph.pts.forEach((p, i) => { const d = Math.hypot(p.x - ix, p.y - iy); if (d <= best) { best = d; hit = i; } });
+    if (hit >= 0) { ph.dragging = hit; ph.sel = hit; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
+    if (ph.mode === 'auto') { ph.sel = -1; runAutoTrace(ix, iy); return; }
+    ph.pts.push({ x: ix, y: iy }); ph.sel = ph.pts.length - 1; photoMetrics(); photoDraw();
+  }
+  function photoPointerMove(e) {
+    if (ph.dragging < 0 || !ph.img) return;
+    const cv = e.currentTarget; const r = cv.getBoundingClientRect(); const k = r.width / ph.w;
+    const ix = Math.max(0, Math.min(ph.w, (e.clientX - r.left) / k)), iy = Math.max(0, Math.min(ph.h, (e.clientY - r.top) / k));
+    ph.pts[ph.dragging] = { x: ix, y: iy }; photoDraw();
+  }
+  function photoPointerUp() {
+    if (ph.dragging >= 0) { ph.dragging = -1; photoMetrics(); photoDraw(); }
+  }
+  function baseApply(silent) {
+    if (!ph.base || ph.base.length !== 2) { if (!silent) photoMsg('사진에서 기준선 두 점을 먼저 찍으세요.', true); return false; }
+    const inp = document.getElementById('fm1384BaseM');
+    const m = N(inp ? inp.value : ph.baseM); if (!(m > 0)) { if (!silent) photoMsg('기준선 실제 길이(m)를 넣으세요.', true); return false; }
+    const len = Math.hypot(ph.base[1].x - ph.base[0].x, ph.base[1].y - ph.base[0].y);
+    if (!(len > 2)) { if (!silent) photoMsg('기준선이 너무 짧습니다. 다시 그으세요.', true); return false; }
+    ph.baseM = m; ph.scale = m / len;
+    photoMetrics(); photoDraw();
+    if (!silent) photoMsg('기준선 확정 · ' + F(len, 1) + 'px = ' + F(m, 1) + 'm → 1px = ' + ph.scale.toFixed(4) + 'm (30m = ' + F(30 / ph.scale, 0) + 'px)');
+    return true;
+  }
+  function photoMetrics() {
+    const n = ph.pts.length;
+    if (n < 3 || !ph.scale) {
+      M.plans.photo = null; renderResultInto('photo');
+      if (n === 3 || n > 3) { if (!ph.scale) photoMsg('기준선을 먼저 확정하면 실제 면적·변 길이가 계산됩니다. (지금 꼭짓점 ' + n + '개)', true); }
+      return null;
+    }
+    const ptsM = ph.pts.map((p) => ({ x: p.x * ph.scale, y: p.y * ph.scale }));
+    const m = polyMetrics(ptsM);
+    const plan = {
+      src: 'photo', points: ptsM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: m.sides.map((s) => R2(s)),
+      perimeter: R2(m.perimeter), area: R2(m.area), pyeong: m.area / PYEONG,
+      bbox: { w: R2(m.bbox.w), h: R2(m.bbox.h), minX: m.bbox.minX, maxX: m.bbox.maxX, minY: m.bbox.minY, maxY: m.bbox.maxY },
+      centroid: m.centroid,
+      photo: { w: ph.w, h: ph.h, scale: ph.scale, baseM: ph.baseM, base: ph.base ? [R2(ph.base[0].x), R2(ph.base[0].y), R2(ph.base[1].x), R2(ph.base[1].y)] : null },
+    };
+    M.plans.photo = plan; renderResultInto('photo');
+    photoMsg('꼭짓점 ' + n + '개 · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 축척 1px=' + ph.scale.toFixed(4) + 'm');
+    return plan;
+  }
+  function runAutoTrace(ix, iy) {
+    if (!ph.img) return;
+    photoMsg('🪄 자동 본뜨기 계산 중…');
+    setTimeout(() => {
+      try {
+        const t0 = performance.now();
+        const res = autoTraceAt(ph.img, ix, iy, ph.tol);
+        if (!res || res.pts.length < 3) { photoMsg('같은 색 영역을 찾지 못했습니다. 허용오차를 올리거나 안쪽을 다시 탭해 보세요.', true); return; }
+        ph.pts = res.pts.map((p) => ({ x: p.x, y: p.y })); ph.sel = -1;
+        setPMode('poly'); photoMetrics(); photoDraw();
+        photoMsg('🪄 자동 본뜨기 · 꼭짓점 ' + ph.pts.length + '개 · ' + Math.round(performance.now() - t0) + 'ms — 꼭짓점을 끌어 미세조정하세요.' + (ph.scale ? '' : ' (기준선 확정 전이라 아직 m 환산 전)'));
+      } catch (err) { photoMsg('자동 본뜨기 실패: ' + (err && err.message ? err.message : err), true); }
+    }, 40);
+  }
+  function makeThumb(img, maxW, q) {
+    try {
+      const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      const s = Math.min(1, maxW / w0); const w = Math.max(8, Math.round(w0 * s)), h = Math.max(8, Math.round(h0 * s));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      return cv.toDataURL('image/jpeg', q || 0.62);
+    } catch (e) { return ''; }
+  }
+
+  /* ====================================================================== 모드 C — ⚾ 야구장 템플릿 */
+  function baseballPlanFromState() {
+    const g = baseballGeo(bbState.base, bbState.lf, bbState.cf, bbState.rf);
+    return {
+      src: 'baseball', bb: { base: g.base, lf: g.lf, cf: g.cf, rf: g.rf, total: R2(g.total), infield: R2(g.infield), outfield: R2(g.outfield) },
+      points: [], sides: [], perimeter: R2(g.perimeter), area: R2(g.total), pyeong: g.pyeong,
+      bbox: { w: R2(g.width), h: R2(g.length) }, geo: null, _geo: g,
+    };
+  }
+  function bbPreview() {
+    const plan = baseballPlanFromState(); M.plans.baseball = plan;
+    renderResultInto('baseball');
+  }
+  function setBaseballInputs(b, lf, cf, rf) {
+    bbState.base = String(b); bbState.lf = String(lf); bbState.cf = String(cf); bbState.rf = String(rf);
+    const modal = document.getElementById('fm1384Modal'); if (!modal) return;
+    $$('[data-bbf]', modal).forEach((el) => { el.value = bbState[el.getAttribute('data-bbf')]; });
+  }
+  function bbApplyToCard() {
+    const plan = baseballPlanFromState(); M.plans.baseball = plan;
+    /* 야구장 템플릿 값을 계산기 카드의 야구장 모양으로 적용(확인 상자 후 반영) */
+    return applyPlanObj(plan, false);
+  }
+
+  /* ====================================================================== 결과 카드 · 저장 · 적용 · PNG */
+  function resultHTML(tab, plan) {
+    const isBb = plan.src === 'baseball';
+    const n = isBb ? 0 : plan.points.length;
+    const svg = isBb ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf)) : planSVG(plan);
+    let stats;
+    if (isBb) {
+      const bb = plan.bb;
+      stats = '<div class="fm1384-stats">' +
+        '<div><small>전체 면적</small><b>' + F(plan.area, 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
+        '<div><small>내야 마름모</small><b>' + F(bb.infield, 1) + '㎡</b><i>한 변 ' + F(bb.base, 2) + 'm</i></div>' +
+        '<div><small>외야 (부채꼴)</small><b>' + F(bb.outfield, 1) + '㎡</b><i>부채꼴 − 내야</i></div>' +
+        '<div><small>둘레</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
+        '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
+        '<div><small>펜스 좌·중·우</small><b>' + F(bb.lf, 0) + '·' + F(bb.cf, 0) + '·' + F(bb.rf, 0) + 'm</b></div>' +
+        '</div>';
+    } else {
+      stats = '<div class="fm1384-stats">' +
+        '<div><small>면적</small><b>' + F(plan.area, plan.area < 100 ? 2 : 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
+        '<div><small>둘레</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
+        '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
+        '</div>';
+    }
+    const sides = isBb ? '' : '<div class="fm1384-sides">변 길이: ' + plan.sides.map((s, i) => (i + 1) + '→' + ((i + 1) % n + 1) + ' ' + F(s, s < 10 ? 2 : 1) + 'm').join(' · ') + '</div>';
+    return '<div class="fm1384-rescard" data-rescard="' + tab + '">' +
+      '<div class="fm1384-reshead"><b>' + (isBb ? '⚾ 야구장 평면도' : '📐 평면도') + '</b><small>' + (isBb ? '내야 마름모 + 부채꼴 외야' : ('꼭짓점 ' + n + '개 · ' + (plan.src === 'photo' ? '사진 본뜨기' : '위성지도'))) + '</small></div>' +
+      '<div class="fm1384-svg">' + svg + '</div>' + stats + sides +
+      '<div class="fm1384-acts">' +
+        '<button type="button" class="" data-ract="save" data-rtab="' + tab + '">💾 현장에 저장</button>' +
+        '<button type="button" class="pri" data-ract="apply" data-rtab="' + tab + '">📐 면적·가로·세로 적용</button>' +
+        '<button type="button" class="" data-ract="png" data-rtab="' + tab + '">📷 PNG 저장</button>' +
+      '</div></div>';
+  }
+  function renderResultInto(tab) {
+    const host = document.getElementById('fm1384Res_' + tab); if (!host) return;
+    const plan = M.plans[tab];
+    if (!plan) { host.innerHTML = ''; return; }
+    host.innerHTML = resultHTML(tab, plan);
+  }
+  function confirmDlg(title, msg) {
+    return new Promise((resolve) => {
+      const d = document.createElement('div'); d.className = 'fm1384-conf';
+      d.innerHTML = '<div class="box" role="dialog" aria-modal="true"><h4>' + esc(title) + '</h4><p>' + esc(msg) + '</p>' +
+        '<div class="row"><button type="button" data-cv="0">취소</button><button type="button" class="pri" data-cv="1">적용</button></div></div>';
+      document.body.appendChild(d);
+      d.addEventListener('click', (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('[data-cv]') : null;
+        if (b) { d.remove(); resolve(b.getAttribute('data-cv') === '1'); }
+        else if (e.target === d) { d.remove(); resolve(false); }
+      });
+    });
+  }
+  async function savePlan(tab) {
+    const plan = M.plans[tab]; const site = curSite();
+    if (!plan) return false;
+    if (!site) { toast('현장을 먼저 선택하세요.', true); return false; }
+    const rec = {
+      v: 1, src: plan.src, at: new Date().toISOString(), area: R2(plan.area), pyeong: Math.round(plan.pyeong),
+      perimeter: R2(plan.perimeter), bbox: { w: R2(plan.bbox.w), h: R2(plan.bbox.h) },
+      sides: (plan.sides || []).map(R2), points: (plan.points || []).map((p) => ({ x: R2(p.x), y: R2(p.y) })),
+    };
+    if (plan.geo) rec.geo = plan.geo.map((g) => ({ lat: +g.lat.toFixed(7), lng: +g.lng.toFixed(7) }));
+    if (plan.src === 'baseball' && plan.bb) rec.bb = plan.bb;
+    if (plan.src === 'photo' && plan.photo && ph.img) {
+      rec.photo = plan.photo;
+      rec.thumb = makeThumb(ph.img, 480, 0.62);
+    }
+    site.plan1384 = rec;
+    let ok = false;
+    try { ok = await bridge().saveSite(site); } catch (e) { ok = false; }
+    renderEntry(); toast(ok ? '평면도를 현장에 저장했습니다. (동기화·백업 포함)' : '저장에 실패했습니다.', !ok);
+    return ok;
+  }
+  function planApplyMessage(plan) {
+    const site = curSite();
+    let msg = '현재 현장 「' + (site ? site.siteName : '') + '」 계산기에 적용합니다.\n면적 ' + F(plan.area, 2) + '㎡ (' + F(plan.pyeong, 0) + '평) · 가로 ' + F(plan.bbox.w, 1) + 'm × 세로 ' + F(plan.bbox.h, 1) + 'm';
+    if (plan.src === 'baseball' && plan.bb) msg += '\n⚾ 야구장 모양: 내야 ' + F(plan.bb.base, 2) + 'm · 펜스 ' + F(plan.bb.lf, 0) + '/' + F(plan.bb.cf, 0) + '/' + F(plan.bb.rf, 0) + 'm';
+    msg += '\n\n① 현장 규격·면적에 면적을 직접 입력값(헤베)으로 넣습니다.\n기존 덴바·높이·물량 공식은 그대로이고, 면적으로 계산되는 ②물량·⑦견적만 새 면적을 씁니다.';
+    return msg;
+  }
+  function applyPlanObj(plan, forceNoConfirm) {
+    const site = curSite(); if (!site) { toast('현장을 먼저 선택하세요.', true); return false; }
+    const run = () => {
+      const v = (window.__FM && __FM.vState) ? __FM.vState() : {};
+      const vals = { l: String(R2(plan.bbox.w)), w: String(R2(plan.bbox.h)), area: String(R2(plan.area)), areaManual: 'yes' };
+      if (plan.src === 'baseball' && plan.bb) {
+        vals.shape = 'baseball'; vals.cornerR = '';
+        vals.bbBase = String(R2(plan.bb.base)); vals.bbLF = String(R2(plan.bb.lf)); vals.bbCF = String(R2(plan.bb.cf)); vals.bbRF = String(R2(plan.bb.rf));
+      } else {
+        const s0 = String(v.shape || 'rect');
+        vals.shape = ['rect', 'rectR', 'square', 'squareR'].indexOf(s0) >= 0 ? s0 : 'rect'; vals.cornerR = '';
+      }
+      try {
+        if (!window.__FM || !__FM.applyVals) throw new Error('no api');
+        __FM.applyVals(vals);
+        __FM.applyQuant();
+        try { if (window.__FM1351 && __FM1351.reload) __FM1351.reload(); } catch (e) { /* ignore */ }
+      } catch (e) { toast('적용 중 문제가 생겼습니다. 화면을 새로고침해 주세요.', true); return false; }
+      renderEntry(); toast('적용 완료 · ' + F(plan.area, 1) + '㎡ · 가로 ' + F(plan.bbox.w, 1) + ' × 세로 ' + F(plan.bbox.h, 1) + 'm → ①·②·⑦ 반영');
+      return true;
+    };
+    if (forceNoConfirm) return run();
+    return confirmDlg('현장 면적·가로·세로에 적용', planApplyMessage(plan)).then((ok) => ok ? run() : false);
+  }
+  function applyPlan(tab) {
+    const plan = M.plans[tab]; if (!plan) return Promise.resolve(false);
+    return Promise.resolve(applyPlanObj(plan, false));
+  }
+  function exportPNG(tab) {
+    const plan = M.plans[tab]; if (!plan) return;
+    const site = curSite(); const nm = (site && site.siteName ? site.siteName : '현장').replace(/[^0-9A-Za-z가-힣_-]+/g, '_').slice(0, 30);
+    const svg = plan.src === 'baseball' ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf), { bg: '#0b1512', light: false }) : planSVG(plan, { bg: '#0b1512', light: false });
+    const W = 720, H = plan.src === 'baseball' ? 580 : 580;
+    const full = svg.replace('<svg ', '<svg width="' + W + '" height="' + H + '" ');
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d'); ctx.fillStyle = '#0b1512'; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H);
+      cv.toBlob((blob) => {
+        if (!blob) { toast('PNG 생성에 실패했습니다.', true); return; }
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = '평면도_' + nm + '_' + new Date().toISOString().slice(0, 10) + '.png';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast('평면도 PNG를 저장했습니다.');
+      }, 'image/png');
+    };
+    img.onerror = () => toast('PNG 생성에 실패했습니다.', true);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(full);
+  }
+
+  /* ====================================================================== 부팅 · 전역 이벤트 */
+  document.addEventListener('click', (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const b = t.closest('[data-fm1384]'); if (!b) return;
+    e.preventDefault();
+    openTool(b.getAttribute('data-tab') || undefined);
+  });
+  openTool.close = closeTool;
+
+  /* 계산기 화면이 열릴 때마다 진입 줄 갱신 */
+  setTimeout(() => { try { mountEntry(); hookPaint(); } catch (e) { /* ignore */ } }, 0);
+  window.addEventListener('load', () => { try { mountEntry(); hookPaint(); } catch (e) { /* ignore */ } });
+
+  /* ====================================================================== 검증용 API (앱 동작에는 쓰지 않는다) */
+  window.FM1384 = {
+    version: VER,
+    open: openTool, close: closeTool, isOpen: () => M.open, tab: () => M.tab, setTab,
+    plans: () => M.plans,
+    entryText: () => { const e = document.getElementById('fm1384Entry'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
+    geo: { hav, localMeters, polyMetrics, geoMetrics, baseballGeo, simplifyClosed, autoTraceAt, autoTraceData },
+    planSVG, baseballSVG, baseballGeo,
+    map: {
+      ready: () => mp.ready, count: () => mp.geo.length, geo: () => mp.geo.map((g) => ({ lat: g.lat, lng: g.lng })),
+      type: () => mp.type, hasMap: () => !!mp.map,
+      pick: (lat, lng) => { addGeoPoint(lat, lng); return M.plans.map ? { area: M.plans.map.area, perimeter: M.plans.map.perimeter, n: mp.geo.length } : null; },
+      setGeo: (arr) => { mp.geo = (arr || []).map((p) => ({ lat: +p[0], lng: +p[1] })); mapDraw(); mapFinish(false); return mp.geo.length; },
+      undo: () => { mp.geo.pop(); mapDraw(); mapFinish(false); },
+      clear: () => { mp.geo = []; mapDraw(); mapFinish(false); },
+      finish: () => mapFinish(false),
+      panTo: (lat, lng, level) => { try { if (mp.map && window.kakao) { mp.map.setCenter(new window.kakao.maps.LatLng(lat, lng)); if (level) mp.map.setLevel(level); } } catch (e) { /* ignore */ } },
+      mapTypeId: () => { try { return mp.map ? mp.map.getMapTypeId() : ''; } catch (e) { return ''; } },
+      center: () => { try { const c = mp.map.getCenter(); return { lat: c.getLat(), lng: c.getLng(), level: mp.map.getLevel() }; } catch (e) { return null; } },
+    },
+    photo: {
+      load: (dataUrl, restore) => loadPhoto(dataUrl, restore),
+      setMode: setPMode, mode: () => ph.mode,
+      setBase: (x1, y1, x2, y2, m) => {
+        ph.base = [{ x: x1, y: y1 }, { x: x2, y: y2 }]; const inp = document.getElementById('fm1384BaseM'); if (inp) inp.value = String(m); ph.baseM = m;
+        photoDraw(); return baseApply();
+      },
+      autoAt: (x, y) => { ph.mode = 'auto'; setPMode('auto'); runAutoTrace(x, y); },
+      setTol: (t) => { ph.tol = t; const r = document.getElementById('fm1384Tol'); if (r) r.value = String(t); const v = document.getElementById('fm1384TolVal'); if (v) v.textContent = '±' + t; },
+      tol: () => ph.tol,
+      pts: () => ph.pts.map((p) => ({ x: p.x, y: p.y })),
+      setPts: (arr) => { ph.pts = (arr || []).map((p) => ({ x: p.x, y: p.y })); photoMetrics(); photoDraw(); },
+      scale: () => ph.scale, imgSize: () => ({ w: ph.w, h: ph.h }),
+      hasImg: () => !!ph.img,
+      canvas: () => document.getElementById('fm1384Cv'),
+      layout: () => { photoLayout(); photoDraw(); return ph.disp; },
+      metrics: () => photoMetrics(),
+      finish: () => photoMetrics(),
+      undo: () => { ph.pts.pop(); photoMetrics(); photoDraw(); },
+      clear: () => resetPhoto(),
+    },
+    baseball: {
+      geo: (b, lf, cf, rf) => baseballGeo(b, lf, cf, rf),
+      set: (b, lf, cf, rf) => { setBaseballInputs(b, lf, cf, rf); bbPreview(); return M.plans.baseball; },
+      state: () => Object.assign({}, bbState),
+      toCard: () => bbApplyToCard(),
+    },
+    save: savePlan, apply: applyPlan, exportPNG, applyObj: applyPlanObj,
+    confirmDlg, renderEntry, mountEntry,
+  };
+})();
 </script>
 </body>
 </html>
