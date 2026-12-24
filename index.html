@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.84</title>
+<title>운동장 종합관리 V13.85</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9576,6 +9576,40 @@ html[data-fm-theme="darkpro"] .fm1384-conf .box{background:#111A2B;border-color:
   .fm1384-map{height:40vh}
   .fm1384-stats b{font-size:13px}
 }
+
+/* ===== V13.85: 모드 바(캔버스 바로 위) · 점만 비우기/기준선 다시 · 배지 · 교차 경고 · 원형/야구장4점 손잡이 ===== */
+.fm1385-seg5{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.fm1385-seg5 button{font-size:10.5px;padding:4px 2px;min-height:42px;line-height:1.15;white-space:normal;word-break:keep-all}
+.fm1385-seg3{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.fm1385-seg3 button{font-size:11.5px;padding:4px 2px;min-height:40px}
+.fm1385-circsub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:-2px 0 8px}
+.fm1385-circsub[hidden]{display:none!important}
+.fm1385-circsub button{min-height:34px;border-radius:9px;border:1px dashed var(--border,#33413a);background:transparent;color:inherit;font-size:11.5px;font-weight:800;padding:3px 4px}
+.fm1385-circsub button.on{border-style:solid;border-color:#22c55e;background:#143523;color:#b9ffd6}
+html[data-fm-theme="light"] .fm1385-circsub button{border-color:#c9d5dc;color:#27313b}
+html[data-fm-theme="light"] .fm1385-circsub button.on{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent-strong)}
+html[data-fm-theme="darkpro"] .fm1385-circsub button{border-color:#24344c;color:#c9d6e8}
+html[data-fm-theme="darkpro"] .fm1385-circsub button.on{border-color:var(--fm-accent);background:var(--fm-accent-tint);color:var(--fm-accent)}
+.fm1385-sortbtn.on{border-color:#22c55e;background:#143523;color:#b9ffd6}
+html[data-fm-theme="light"] .fm1385-sortbtn.on{border-color:var(--fm-accent-border);background:var(--fm-accent-tint);color:var(--fm-accent-strong)}
+html[data-fm-theme="darkpro"] .fm1385-sortbtn.on{border-color:var(--fm-accent);background:var(--fm-accent-tint);color:var(--fm-accent)}
+.fm1385-warnchip{width:100%;margin:0 0 8px;background:#3a2408!important;border-color:#f59e0b!important;color:#ffe0a8!important;font-size:12.5px}
+.fm1385-warnchip[hidden]{display:none!important}
+.fm1385-pbadge{position:absolute;left:8px;top:8px;z-index:4;pointer-events:none;padding:3px 9px;border-radius:999px;background:rgba(8,18,14,.82);color:#eafff3;
+  font-size:11px;font-weight:800;line-height:1.25;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.fm1385-pbadge[hidden]{display:none!important}
+.fm1385-mbadge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:5;pointer-events:none;padding:3px 10px;border-radius:999px;background:rgba(8,18,14,.82);color:#eafff3;
+  font-size:11px;font-weight:800;line-height:1.25;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.fm1384-vtx.fm1385-vtx4{background:#0f766e}
+.fm1385-ch{display:grid;place-items:center;min-width:26px;height:24px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:900;color:#fff;border:2px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.45);transform:translate(-50%,-50%);pointer-events:none;line-height:1;white-space:nowrap}
+.fm1385-ch-c{background:#f97316}
+.fm1385-ch-e{background:#15803d}
+.fm1385-ch-r{background:#fde047;color:#1f2937}
+@media(max-width:380px){
+  .fm1385-seg5 button{font-size:10px}
+  .fm1385-seg3 button{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -9587,7 +9621,7 @@ html[data-fm-theme="darkpro"] .fm1384-conf .box{background:#111A2B;border-color:
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.84</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.85</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -30289,7 +30323,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.84 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.85 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30322,7 +30356,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.84 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.85 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30539,7 +30573,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.84';
+var V1376_VER = '13.85';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -38814,7 +38848,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.84</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.85</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -42036,6 +42070,12 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.85', d: '2026-12-24', t: '🛰️ 위성·도면 평면도 개선 — 각도 자동 정렬(X자 꼬임 방지) · 사진 모드 바 캔버스 위 고정 · 점만 비우기·기준선 다시 · ④ 야구장 4점(외야 원호 자동) · ◯ 원형·타원(3점 원/중심→가장자리) · 자동 본뜨기 뭉침 개선(최대 16점)',
+      li: ['**X자 꼬임 자동 방지** — 위성지도·사진 본뜨기 모두 꼭짓점이 3개 이상이면 중심점 기준 각도(atan2)로 **시계방향 자동 정렬**합니다(`자동 정렬 ON` 기본, 토글 가능). 1→2→3→4를 아무 순서로 찍어도 나비넥타이처럼 꼬이지 않습니다. 정렬을 끈 상태에서 선이 겹치면 주황 경고 `⚠ 선이 겹쳐요 · 순서 정렬` 칩이 뜨고, `↻ 순서 정렬` 버튼으로 바로 고칠 수 있습니다',
+        '**사진 본뜨기 모드 바를 캔버스 바로 위로** — `① 기준선 | ② 자동 본뜨기 | ③ 꼭짓점 | ④ 야구장 4점 | ◯ 원형·타원`이 사진 바로 위에 있어 현재 모드가 한눈에 보이고, 사진 좌상단에 `① 기준선 긋는 중`·`② 안쪽을 탭하세요`·`③ 꼭짓점 찍기`·`④ 홈·좌·중·우 4점 탭` 배지가 표시됩니다. `사진·점 비우기` 옆에 **`점만 비우기`**(사진·기준선 유지, 꼭짓점만 초기화)와 **`기준선 다시`** 버튼을 분리했습니다',
+        '**④ 야구장 4점 (위성지도·사진 둘 다)** — 홈·좌펜스·중펜스·우펜스 4점만 탭하면(순서가 달라도 홈을 자동 판별) 야구장 템플릿의 원호 로직으로 둥근 외야 펜스를 그려 전체·내야·외야 면적(㎡/평)·둘레를 계산합니다. 마커를 끌어 미세조정할 수 있습니다',
+        '**◯ 원형·타원 (위성지도·사진 둘 다)** — `3점 원 맞추기`(원 위 3점 → 외접원) 또는 `중심 → 가장자리`(끌어서 반지름 m 실시간 표시, 노란 `비율` 손잡이로 타원), 중심·R 손잡이를 끌어 조절. 원주 64분할 다각형으로 면적·둘레·평면도·PNG·저장·적용까지 그대로 연결됩니다',
+        '**🪄 자동 본뜨기 뭉침 개선** — Douglas-Peucker 뒤 바운딩 박스 대각선 4% 이내로 붙은 꼭짓점을 합치고 최대 16개로 줄여, 한쪽 그림자에 점이 몰리던 현상을 없앴습니다. 결과가 들쭉날쭉하면 ④ 야구장 4점·◯ 원형·타원으로 바꾸세요']},
     { v: 'V13.84', d: '2026-12-24', t: '🛰️ 위성·도면 평면도(카카오 스카이뷰 위성지도에서 외곽 찍기 · 캡처 사진 올려 🪄 자동 본뜨기·기준선 축척) · ⚾ 야구장(부채꼴·마름모) 템플릿 · 면적·가로·세로 적용 · PNG 저장',
       li: ['**🛰️ 위성·도면 평면도** — 계산기 맨 위 `🛰️ 위성·도면 평면도` 버튼(또는 역산·모양 카드 3번)에서 카카오 스카이뷰 위성지도를 열고, 주소·장소 검색·`◎ 내 위치`·자유 이동/확대로 현장을 맞춘 뒤 외곽 꼭짓점을 순서대로 탭하세요. 꼭짓점은 끌어서 미세조정됩니다 — 실제 변 길이(m)·면적(㎡/평)·둘레·최대 가로/세로를 자동 계산합니다',
         '**🖼 사진 올려 본뜨기 (주소가 안 맞는 현장용)** — 네이버·카카오·티맵 지도 캡처나 도면 사진을 올려 ① 기준선(사진 아래 축척바 예: 30m)을 따라 긋고 실제 길이를 넣으면 px→m 축척이 잡히고, ② `🪄 자동 본뜨기`로 운동장·야구장 안쪽을 한 번 탭하면 탭한 곳 주변 평균 색과의 허용오차(±8~60 슬라이더)로 같은 색 영역의 외곽을 자동으로 따 줍니다(빨간 손그림 낙서는 색으로 피해 감) · ③ 꼭짓점 직접 찍기·드래그 미세조정·되돌리기',
@@ -42536,7 +42576,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.84</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.85</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -50329,7 +50369,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.84</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.85</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -54621,7 +54661,12 @@ const FM1364 = (() => {
 
 </script>
 <script id="fm1384-script">
-/* ===================== V13.84 🛰️ 위성·도면 평면도 + ⚾ 야구장 템플릿 =====================
+/* ===================== V13.84→V13.85 🛰️ 위성·도면 평면도 + ⚾ 야구장 템플릿 =====================
+   V13.85 덧붙임: ① 각도 자동 정렬(자가교차 X자 방지) · ↻ 순서 정렬 + 교차 경고 칩
+     ② 사진 본뜨기 모드 바를 캔버스 바로 위로 · 점만 비우기 / 기준선 다시 · 캔버스 좌상단 모드 배지
+     ③ ④ 야구장 4점(홈·좌·중·우) → 외야 원호 부채꼴 자동 (위성지도·사진 둘 다)
+     ④ 🪄 자동 본뜨기: 최소거리 병합 + 최대 16꼭짓점
+     ⑤ ◯ 원형·타원: 3점 원 맞추기 · 중심→가장자리(타원 비율 손잡이) → 64분할 다각형
    · 모드 A: 카카오 스카이뷰(위성지도)에서 주소/장소 검색 · ◎ 내 위치 · 자유 이동/확대로
      외곽 꼭짓점을 찍고(끌어 미세조정) → Haversine 변 길이 · 면적(㎡/평) · 둘레 · 최대 가로/세로.
    · 모드 B: 지도 캡처·도면 사진을 올려 ① 기준선 + 실제 길이(m) 로 px→m 축척을 잡고
@@ -54633,7 +54678,7 @@ const FM1364 = (() => {
    기존 계산기·현장 데이터·5종 디자인은 건드리지 않는 덧붙임 모듈이다. */
 (function FM1384Module() {
   'use strict';
-  const VER = '13.84';
+  const VER = '13.85';
   const KAKAO_KEY = '2a8d3d80c5cb30073fc2e6fd4a3b2658';
   const LS_TAB = 'fm_v1384_tab';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -54752,22 +54797,191 @@ const FM1364 = (() => {
     const out = []; for (let i = 0; i < pts.length; i++) if (keep[i]) out.push(pts[i]);
     return out;
   }
-  function simplifyClosed(ring, frac) {
+  function simplifyClosed(ring, frac, maxN) {
     const n = ring.length; if (n < 8) return ring.slice();
+    const cap = (maxN && maxN >= 4) ? maxN : 16;   /* V13.85: 22 → 16 (손가락으로 끌어 미세조정하기 쉽게) */
     let per = 0; for (let i = 0; i < n; i++) { const a = ring[i], b = ring[(i + 1) % n]; per += Math.hypot(b.x - a.x, b.y - a.y); }
     let eps = Math.max(1.0, per * (frac || 0.007));
     let out = ring;
-    for (let t = 0; t < 6; t++) {
+    for (let t = 0; t < 8; t++) {
       let k = 0, md = -1;
       for (let i = 1; i < n; i++) { const d = Math.hypot(ring[i].x - ring[0].x, ring[i].y - ring[0].y); if (d > md) { md = d; k = i; } }
       const a = ring.slice(0, k + 1), b = ring.slice(k).concat([ring[0]]);
       out = dp(a, eps).slice(0, -1).concat(dp(b, eps).slice(0, -1));
-      if (out.length <= 22 && out.length >= 4) break;
+      if (out.length <= cap && out.length >= 4) break;
       eps *= 1.35;
     }
     const clean = []; out.forEach((p) => { const q = clean[clean.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 1e-6) clean.push(p); });
     if (clean.length > 1) { const q = clean[clean.length - 1], p = clean[0]; if (Math.hypot(p.x - q.x, p.y - q.y) < 1e-6) clean.pop(); }
     return clean;
+  }
+
+  /* ---------- V13.85: 각도 자동 정렬 · 자가교차 판정 · 최소거리 병합 ---------- */
+  function angleOrder(pts) {   /* 중심점 기준 atan2 오름차순(화면 좌표 y 아래+ → 시계방향) */
+    const n = pts.length; if (n < 3) return pts.map((_, i) => i);
+    let cx = 0, cy = 0; for (let i = 0; i < n; i++) { cx += pts[i].x; cy += pts[i].y; } cx /= n; cy /= n;
+    const arr = pts.map((p, i) => ({ i, a: Math.atan2(p.y - cy, p.x - cx) }));
+    arr.sort((p, q) => p.a - q.a);
+    return arr.map((o) => o.i);
+  }
+  function sortedPts(pts) { return angleOrder(pts).map((i) => pts[i]); }
+  function segCross(a, b, c, d) {
+    const cr = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+    const d1 = cr(a, b, c), d2 = cr(a, b, d), d3 = cr(c, d, a), d4 = cr(c, d, b);
+    return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+  }
+  function selfIntersects(pts) {
+    const n = pts.length; if (n < 4) return false;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      for (let j = i + 2; j < n; j++) {
+        if (i === 0 && j === n - 1) continue;
+        if (segCross(a, b, pts[j], pts[(j + 1) % n])) return true;
+      }
+    }
+    return false;
+  }
+  function bboxDiag(pts) {
+    if (!pts.length) return 0;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    pts.forEach((p) => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y; });
+    return Math.hypot(maxX - minX, maxY - minY);
+  }
+  /* 바운딩 박스 대각선의 frac(기본 4%)보다 가까운 이웃 꼭짓점끼리 합친다(한쪽 그림자·틈새에 점이 몰리는 현상 방지) */
+  function pruneClose(pts, frac) {
+    const arr = pts.slice(); if (arr.length <= 4) return arr;
+    const minD = bboxDiag(arr) * (frac || 0.04);
+    for (let guard = 0; guard < 200 && arr.length > 4; guard++) {
+      const n = arr.length; let bi = -1, bd = Infinity;
+      for (let i = 0; i < n; i++) { const a = arr[i], b = arr[(i + 1) % n]; const d = Math.hypot(b.x - a.x, b.y - a.y); if (d < bd) { bd = d; bi = i; } }
+      if (bd >= minD) break;
+      const a = arr[bi], b = arr[(bi + 1) % n];
+      arr[bi] = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      arr.splice((bi + 1) % n, 1);
+    }
+    return arr;
+  }
+  /* 꼭짓점이 maxN개를 넘으면 없앴을 때 면적이 가장 적게 변하는 꼭짓점부터 뺀다 */
+  function reduceToMax(pts, maxN) {
+    const arr = pts.slice();
+    while (arr.length > maxN) {
+      const n = arr.length; let mi = 0, ma = Infinity;
+      for (let i = 0; i < n; i++) {
+        const p = arr[(i - 1 + n) % n], c = arr[i], q = arr[(i + 1) % n];
+        const a = Math.abs((c.x - p.x) * (q.y - p.y) - (c.y - p.y) * (q.x - p.x)) / 2;
+        if (a < ma) { ma = a; mi = i; }
+      }
+      arr.splice(mi, 1);
+    }
+    return arr;
+  }
+
+  /* ---------- V13.85: ⚾ 4점 야구장(홈·좌·중·우) · ◯ 원형·타원 ---------- */
+  function fenceArcPoints(L, C, R, NSEG) {   /* V13.84 야구장 템플릿의 3점 원호 로직 그대로 재사용 */
+    const seg = NSEG || 72, fence = [];
+    const d0 = 2 * (L.x * (C.y - R.y) + C.x * (R.y - L.y) + R.x * (L.y - C.y));
+    if (Math.abs(d0) > 1e-6) {
+      const ux = ((L.x * L.x + L.y * L.y) * (C.y - R.y) + (C.x * C.x + C.y * C.y) * (R.y - L.y) + (R.x * R.x + R.y * R.y) * (L.y - C.y)) / d0;
+      const uy = ((L.x * L.x + L.y * L.y) * (R.x - C.x) + (C.x * C.x + C.y * C.y) * (L.x - R.x) + (R.x * R.x + R.y * R.y) * (C.x - L.x)) / d0;
+      const rad = Math.hypot(L.x - ux, L.y - uy);
+      const norm = (t) => { while (t < 0) t += 2 * Math.PI; while (t >= 2 * Math.PI) t -= 2 * Math.PI; return t; };
+      const aL = Math.atan2(L.y - uy, L.x - ux), aC = Math.atan2(C.y - uy, C.x - ux), aR = Math.atan2(R.y - uy, R.x - ux);
+      const ccw = norm(aR - aL), mid = norm(aC - aL);
+      const sweep = mid <= ccw ? ccw : -(2 * Math.PI - ccw);
+      for (let i = 0; i <= seg; i++) { const t = aL + sweep * i / seg; fence.push({ x: ux + rad * Math.cos(t), y: uy + rad * Math.sin(t) }); }
+      return { fence, sweep, center: { x: ux, y: uy }, radius: rad };
+    }
+    const qx = 2 * C.x - (L.x + R.x) / 2, qy = 2 * C.y - (L.y + R.y) / 2;
+    for (let i = 0; i <= seg; i++) { const t = i / seg, u = 1 - t; fence.push({ x: u * u * L.x + 2 * u * t * qx + t * t * R.x, y: u * u * L.y + 2 * u * t * qy + t * t * R.y }); }
+    return { fence, sweep: 0, center: null, radius: 0 };
+  }
+  function circumcircle3(a, b, c) {
+    const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+    if (Math.abs(d) < 1e-9) return null;
+    const ux = ((a.x * a.x + a.y * a.y) * (b.y - c.y) + (b.x * b.x + b.y * b.y) * (c.y - a.y) + (c.x * c.x + c.y * c.y) * (a.y - b.y)) / d;
+    const uy = ((a.x * a.x + a.y * a.y) * (c.x - b.x) + (b.x * b.x + b.y * b.y) * (a.x - c.x) + (c.x * c.x + c.y * c.y) * (b.x - a.x)) / d;
+    const r = Math.hypot(a.x - ux, a.y - uy);
+    return { x: ux, y: uy, r };
+  }
+  function circlePoly(cx, cy, rx, ry, rot, n) {
+    const seg = n || 64, pts = [], co = Math.cos(rot || 0), si = Math.sin(rot || 0);
+    for (let i = 0; i < seg; i++) {
+      const t = 2 * Math.PI * i / seg, u = rx * Math.cos(t), v = ry * Math.sin(t);
+      pts.push({ x: cx + u * co - v * si, y: cy + u * si + v * co });
+    }
+    return pts;
+  }
+  function localFrame(lat0, lng0) {
+    const rad = Math.PI / 180, phi = lat0 * rad;
+    const mLat = 111132.92 - 559.82 * Math.cos(2 * phi) + 1.175 * Math.cos(4 * phi);
+    const mLng = 111412.84 * Math.cos(phi) - 93.5 * Math.cos(3 * phi);
+    return {
+      mLat, mLng,
+      toXY: (p) => ({ x: (p.lng - lng0) * mLng, y: -(p.lat - lat0) * mLat }),
+      fromXY: (q) => ({ lat: lat0 - q.y / mLat, lng: lng0 + q.x / mLng }),
+    };
+  }
+  function _crv(ax, ay, bx, by) { return ax * by - ay * bx; }
+  /* 4점(아무 순서)에서 홈·좌·중·우 판별 — 반환 {h,l,c,r} 인덱스 또는 null */
+  function detectBaseball4(pts) {
+    if (!pts || pts.length !== 4) return null;
+    let best = null;
+    for (let h = 0; h < 4; h++) {
+      const rest = [0, 1, 2, 3].filter((i) => i !== h);
+      /* 외야 3점 중 가운데(C) = 가장 긴 변의 반대쪽 꼭짓점 (펜스 호가 180° 미만일 때 성립) */
+      let mi = -1, longest = -1, ends = null;
+      for (let k = 0; k < 3; k++) {
+        const c = rest[k], a = rest[(k + 1) % 3], b = rest[(k + 2) % 3];
+        const L = Math.hypot(pts[b].x - pts[a].x, pts[b].y - pts[a].y);
+        if (L > longest) { longest = L; mi = c; ends = [a, b]; }
+      }
+      const e0 = ends[0], e1 = ends[1];
+      const sM = _crv(pts[e1].x - pts[e0].x, pts[e1].y - pts[e0].y, pts[mi].x - pts[e0].x, pts[mi].y - pts[e0].y);
+      const sH = _crv(pts[e1].x - pts[e0].x, pts[e1].y - pts[e0].y, pts[h].x - pts[e0].x, pts[h].y - pts[e0].y);
+      if (!(sM * sH < 0)) continue;   /* 홈과 중간 펜스는 좌-우 현(弦)의 반대쪽 */
+      const cc = circumcircle3(pts[e0], pts[mi], pts[e1]);
+      if (cc && Math.hypot(pts[h].x - cc.x, pts[h].y - cc.y) >= cc.r) continue;   /* 홈은 세 펜스를 지나는 원 안쪽 */
+      const arc = fenceArcPoints(pts[e0], pts[mi], pts[e1], 72);
+      if (arc.sweep && Math.abs(arc.sweep) >= Math.PI * 0.97) continue;   /* 외야 펜스 호는 180° 미만(여유 175°) */
+      const cdx = pts[mi].x - pts[h].x, cdy = pts[mi].y - pts[h].y;
+      const s0 = _crv(cdx, cdy, pts[e0].x - pts[h].x, pts[e0].y - pts[h].y);
+      const l = s0 < 0 ? e0 : e1, r = s0 < 0 ? e1 : e0;   /* 화면 좌표(y 아래+) 기준 왼쪽 = cross < 0 */
+      if (!best || longest > best.score) best = { h, l, c: mi, r, score: longest };
+    }
+    return best;
+  }
+  /* 4점을 홈·좌·중·우 순서로. 판별 실패 시 찍은 순서 그대로 둔다 */
+  function orderB4Idx(pts4) {
+    const d = detectBaseball4(pts4);
+    if (!d) return { ord: [0, 1, 2, 3], auto: false };
+    return { ord: [d.h, d.l, d.c, d.r], auto: true };
+  }
+  function orderB4(pts4) {
+    const o = orderB4Idx(pts4);
+    return { pts: o.ord.map((i) => pts4[i]), auto: o.auto };
+  }
+  /* pts4 = [홈, 좌펜스, 중펜스, 우펜스] — 단위는 입력과 같은 단위(px 또는 m) */
+  function baseball4FromRoles(pts4, baseIn, nseg) {
+    if (!pts4 || pts4.length !== 4) return null;
+    const H = pts4[0], L = pts4[1], C = pts4[2], R = pts4[3];
+    const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+    const lf = dist(H, L), cf = dist(H, C), rf = dist(H, R);
+    if (!(lf > 1e-6 && cf > 1e-6 && rf > 1e-6)) return null;
+    const arc = fenceArcPoints(L, C, R, nseg || 72);
+    const outline = [H].concat(arc.fence);
+    const total = shoelace(outline);
+    let per = 0; for (let i = 0; i < outline.length; i++) { const p = outline[i], q = outline[(i + 1) % outline.length]; per += dist(p, q); }
+    let b = (N(baseIn) && N(baseIn) > 0) ? N(baseIn) : 27.43;
+    b = Math.min(b, 0.95 * Math.min(lf, rf));
+    const uL = { x: (L.x - H.x) / lf, y: (L.y - H.y) / lf }, uR = { x: (R.x - H.x) / rf, y: (R.y - H.y) / rf };
+    const third = { x: H.x + b * uL.x, y: H.y + b * uL.y }, first = { x: H.x + b * uR.x, y: H.y + b * uR.y };
+    const second = { x: third.x + first.x - H.x, y: third.y + first.y - H.y };
+    const infield = shoelace([H, first, second, third]);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    outline.forEach((p) => { if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y; });
+    return { home: H, L, C, R, fence: arc.fence, outline, lf, cf, rf, base: b, infield, outfield: Math.max(0, total - infield),
+      total, pyeong: total / PYEONG, perimeter: per, width: maxX - minX, height: maxY - minY,
+      bbox: { minX, maxX, minY, maxY }, bases: { home: H, first, second, third } };
   }
 
   /* ---------- 자동 본뜨기: 마스크 연산 ---------- */
@@ -54873,7 +55087,9 @@ const FM1364 = (() => {
     fillHoles(comp, w, h);
     comp = componentAt(comp, w, h, seedX, seedY); if (!comp) return null;
     let ring = traceBoundary(comp, w, h); if (!ring || ring.length < 16) return null;
-    ring = simplifyClosed(ring, 0.007);
+    ring = simplifyClosed(ring, 0.007, 16);
+    ring = pruneClose(ring, 0.04);   /* V13.85: 대각선 4% 이내 이웃 꼭짓점 병합 — 한쪽 그림자에 점이 몰리던 현상 방지 */
+    ring = reduceToMax(ring, 16);
     return { ring, seed: { r: Math.round(sr), g: Math.round(sg), b: Math.round(sb) } };
   }
   function autoTraceAt(img, ix, iy, tol) {
@@ -54986,11 +55202,111 @@ const FM1364 = (() => {
     return svg;
   }
 
+  /* ---------- V13.85: ⚾ 4점 야구장 평면도 SVG (입력한 홈·좌·중·우 실제 좌표 + 원호) ---------- */
+  function baseball4SVG(g, opts) {
+    opts = opts || {};
+    if (!g) return '';
+    const W = 360, H = opts.compact ? 240 : 300;
+    const bb = g.bbox;
+    const padX = 42, padTop = opts.compact ? 20 : 76, padBot = opts.compact ? 22 : 30;
+    const s = Math.min((W - padX * 2) / Math.max(1e-6, bb.maxX - bb.minX), (H - padTop - padBot) / Math.max(1e-6, bb.maxY - bb.minY));
+    const cx = (bb.minX + bb.maxX) / 2;
+    const top = padTop + ((H - padTop - padBot) - (bb.maxY - bb.minY) * s) / 2;
+    const X = (p) => W / 2 + (p.x - cx) * s, Y = (p) => top + (p.y - bb.minY) * s;
+    const light = opts.light !== undefined ? opts.light : themeLight();
+    const bg = opts.bg || (light ? '#f7faf8' : '#0b1512');
+    const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8', halo = bg;
+    const grass = light ? '#bfe3c8' : '#1f5c3b', grassEdge = light ? '#15803d' : '#4ade80';
+    const dirt = light ? '#e2c08e' : '#b98a55', line = light ? '#ffffff' : '#f3fff8';
+    const outPts = g.outline.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const dia = [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="야구장 4점 평면도">';
+    svg += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
+    svg += '<polygon points="' + outPts + '" fill="' + grass + '" stroke="' + grassEdge + '" stroke-width="2" stroke-linejoin="round"/>';
+    svg += '<polygon points="' + dia + '" fill="' + dirt + '" stroke="' + line + '" stroke-width="1.5" stroke-linejoin="round"/>';
+    svg += '<line x1="' + X(g.home).toFixed(1) + '" y1="' + Y(g.home).toFixed(1) + '" x2="' + X(g.L).toFixed(1) + '" y2="' + Y(g.L).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
+    svg += '<line x1="' + X(g.home).toFixed(1) + '" y1="' + Y(g.home).toFixed(1) + '" x2="' + X(g.R).toFixed(1) + '" y2="' + Y(g.R).toFixed(1) + '" stroke="' + line + '" stroke-width="1.4"/>';
+    [['home', 3.4, '홈'], ['L', 3.0, '좌'], ['C', 3.0, '중'], ['R', 3.0, '우']].forEach((b) => {
+      const p = b[0] === 'home' ? g.home : g[b[0]];
+      svg += '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="' + b[1] + '" fill="' + line + '" stroke="' + grassEdge + '" stroke-width="1.2"/>';
+    });
+    const cen = { x: 0, y: 0 }; g.outline.forEach((p) => { cen.x += p.x; cen.y += p.y; }); cen.x /= g.outline.length; cen.y /= g.outline.length;
+    const fs = opts.compact ? 9 : 10;
+    const lab = (p, txt, extra) => {
+      let dx = p.x - cen.x, dy = p.y - cen.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+      const lx = X(p) + dx * ((extra && extra.dx) || 18), ly = Y(p) + dy * ((extra && extra.dy) || 14) + 3.4;
+      return '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + esc(txt) + '</text>';
+    };
+    svg += lab(g.L, '좌 ' + F(g.lf, g.lf % 1 ? 1 : 0) + 'm');
+    svg += lab(g.C, '중 ' + F(g.cf, g.cf % 1 ? 1 : 0) + 'm', { dx: 0, dy: 15 });
+    svg += lab(g.R, '우 ' + F(g.rf, g.rf % 1 ? 1 : 0) + 'm');
+    svg += lab(g.home, '홈', { dx: 0, dy: 24 });
+    const dcen = { x: (g.bases.home.x + g.bases.first.x + g.bases.second.x + g.bases.third.x) / 4, y: (g.bases.home.y + g.bases.first.y + g.bases.second.y + g.bases.third.y) / 4 };
+    svg += '<text x="' + X(dcen).toFixed(1) + '" y="' + (Y(dcen) + 3.4).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">내야 ' + esc(F(g.base, 2)) + 'm</text>';
+    if (!opts.compact) {
+      svg += '<text x="12" y="16" font-size="12" font-weight="900" fill="' + ink + '">야구장 4점 평면도</text>';
+      svg += '<text x="12" y="30" font-size="9" font-weight="700" fill="' + sub + '">전체 ' + esc(F(g.total, 1)) + '㎡(' + esc(F(g.pyeong, 0)) + '평) · 내야 ' + esc(F(g.infield, 1)) + ' + 외야 ' + esc(F(g.outfield, 1)) + '</text>';
+      svg += '<text x="12" y="42.5" font-size="9" font-weight="700" fill="' + sub + '">펜스 좌/중/우 ' + F(g.lf, 0) + ' / ' + F(g.cf, 0) + ' / ' + F(g.rf, 0) + 'm · 둘레 ' + F(g.perimeter, 1) + 'm (외야 원호 자동)</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+  /* ---------- V13.85: ◯ 원형·타원 평면도 SVG (64분할 다각형, 꼭짓점 번호 없음) ---------- */
+  function circleSVG(plan, opts) {
+    opts = opts || {};
+    const W = 360, H = 290;
+    const pts = plan.points || []; const n = pts.length;
+    const m0 = polyMetrics(pts); const bb = plan.bbox || m0.bbox;
+    const padX = 46, padTop = 58, padBot = 38;
+    const s = Math.min((W - padX * 2) / Math.max(1e-6, bb.w), (H - padTop - padBot) / Math.max(1e-6, bb.h));
+    const cx = (bb.minX + bb.maxX) / 2, cy = (bb.minY + bb.maxY) / 2;
+    const X = (p) => W / 2 + (p.x - cx) * s, Y = (p) => padTop + (H - padTop - padBot) / 2 + (p.y - cy) * s;
+    const light = opts.light !== undefined ? opts.light : themeLight();
+    const bg = opts.bg || (light ? '#f7faf8' : '#0b1512');
+    const ink = light ? '#17251e' : '#eafff3', sub = light ? '#4b5c53' : '#9fd8b8', halo = bg;
+    const fill = 'rgba(34,197,94,.24)', stroke = light ? '#15803d' : '#4ade80';
+    const P2 = pts.map((p) => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join(' ');
+    const ci = plan.circ || null;
+    let g = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="원형 평면도">';
+    g += '<rect width="' + W + '" height="' + H + '" fill="' + bg + '"/>';
+    g += '<polygon points="' + P2 + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (ci) {
+      const co = Math.cos(ci.rot || 0), si = Math.sin(ci.rot || 0);
+      const axA = { x: ci.cx - ci.rx * co, y: ci.cy - ci.rx * si }, axB = { x: ci.cx + ci.rx * co, y: ci.cy + ci.rx * si };
+      const ayA = { x: ci.cx + ci.ry * si, y: ci.cy - ci.ry * co }, ayB = { x: ci.cx - ci.ry * si, y: ci.cy + ci.ry * co };
+      g += '<line x1="' + X(axA).toFixed(1) + '" y1="' + Y(axA).toFixed(1) + '" x2="' + X(axB).toFixed(1) + '" y2="' + Y(axB).toFixed(1) + '" stroke="' + sub + '" stroke-width="1.3" stroke-dasharray="5 4"/>';
+      const ell = Math.abs(ci.ry - ci.rx) / Math.max(1e-6, ci.rx) > 0.01;
+      if (ell) g += '<line x1="' + X(ayA).toFixed(1) + '" y1="' + Y(ayA).toFixed(1) + '" x2="' + X(ayB).toFixed(1) + '" y2="' + Y(ayB).toFixed(1) + '" stroke="' + sub + '" stroke-width="1.3" stroke-dasharray="5 4"/>';
+      const ccp = { x: ci.cx, y: ci.cy };
+      g += '<circle cx="' + X(ccp).toFixed(1) + '" cy="' + Y(ccp).toFixed(1) + '" r="2.6" fill="' + stroke + '"/>';
+      const lx = (X(axB) + X(ccp)) / 2, ly = (Y(axB) + Y(ccp)) / 2 - 5;
+      g += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + (ell ? '긴 반지름 ' + esc(F(ci.rx, 1)) + 'm' : '반지름 ' + esc(F(ci.rx, 1)) + 'm') + '</text>';
+      if (ell) {
+        const mx = (X(ayA) + X(ccp)) / 2, my = (Y(ayA) + Y(ccp)) / 2;
+        g += '<text x="' + mx.toFixed(1) + '" y="' + my.toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + ink + '" stroke="' + halo + '" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">짧은 ' + esc(F(ci.ry, 1)) + 'm</text>';
+      }
+    }
+    g += '<text x="12" y="17" font-size="12" font-weight="900" fill="' + ink + '">' + esc(opts.title || (ci && Math.abs(ci.ry - ci.rx) / Math.max(1e-6, ci.rx) > 0.01 ? '원형·타원 평면도 (타원)' : '원형 평면도')) + '</text>';
+    g += '<text x="12" y="31.5" font-size="10.5" font-weight="700" fill="' + sub + '">면적 ' + esc(F(plan.area, plan.area < 100 ? 2 : 1)) + '㎡ · ' + esc(F(plan.area / PYEONG, 0)) + '평 · 둘레 ' + esc(F(plan.perimeter, 1)) + 'm</text>';
+    g += '<text x="12" y="44" font-size="8.5" font-weight="700" fill="' + sub + '">원주 ' + (n || 64) + '분할 · ' + (plan.via === 'photo' ? '사진 본뜨기' : '위성지도') + '</text>';
+    g += '<g transform="translate(' + (W - 24) + ',20)"><path d="M0,-11 L5.5,7 L0,3.5 L-5.5,7 Z" fill="' + sub + '"/><text x="0" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="' + ink + '">N</text></g>';
+    const nice = niceLen(s), barW = nice * s;
+    g += '<g transform="translate(12,' + (H - 12) + ')"><line x1="0" y1="0" x2="' + barW.toFixed(1) + '" y2="0" stroke="' + ink + '" stroke-width="2.5"/><line x1="0" y1="-4" x2="0" y2="4" stroke="' + ink + '" stroke-width="2"/><line x1="' + barW.toFixed(1) + '" y1="-4" x2="' + barW.toFixed(1) + '" y2="4" stroke="' + ink + '" stroke-width="2"/><text x="' + (barW + 6).toFixed(1) + '" y="3.5" font-size="9.5" font-weight="800" fill="' + ink + '">' + nice + 'm</text></g>';
+    g += '</svg>';
+    return g;
+  }
+
   /* ====================================================================== 상태 */
   const M = { open: false, tab: 'map', plans: { map: null, photo: null, baseball: null } };
   try { const t = localStorage.getItem(LS_TAB); if (t && ['map', 'photo', 'baseball'].indexOf(t) >= 0) M.tab = t; } catch (e) { /* ignore */ }
-  const mp = { map: null, ready: false, geo: [], markers: [], labels: [], poly: null, line: null, searchMarker: null, type: 'HYBRID', searched: false, center: null };
-  const ph = { img: null, w: 0, h: 0, scale: null, base: null, baseM: 30, basePick: [], pts: [], mode: 'line', tol: 24, dragging: -1, sel: -1, big: false, disp: null };
+  const mp = { map: null, ready: false, geo: [], markers: [], labels: [], poly: null, line: null, searchMarker: null, type: 'HYBRID', searched: false, center: null,
+    mode: 'poly', b4: [], b4Ordered: false, circ: newCirc(), csub: '3pt', circMarkers: [], circLabels: [] };
+  const ph = { img: null, w: 0, h: 0, scale: null, base: null, baseM: 30, basePick: [], pts: [], mode: 'line', tol: 24, dragging: -1, sel: -1, big: false, disp: null,
+    b4: [], b4Ordered: false, circ: newCirc(), csub: '3pt', circDrag: '' };
+  const SORT = { map: true, photo: true };   /* V13.85: 각도 자동 정렬 ON 기본 활성 */
+  function newCirc() { return { stage: 'none', c3: [], center: null, edge: null, ratio: 1 }; }
+  function isBb4Mode(tab) { return tab === 'map' ? mp.mode === 'bb4' : ph.mode === 'bb4'; }
+  function isCircMode(tab) { return tab === 'map' ? mp.mode === 'circle' : ph.mode === 'circle'; }
   const bbState = { base: '27.43', lf: '90', cf: '110', rf: '90' };
 
   /* ====================================================================== 진입 줄 (계산기 화면) */
@@ -54999,7 +55315,7 @@ const FM1364 = (() => {
     const site = curSite(); const p = site && site.plan1384;
     let h = '<button type="button" class="fm1384-openbtn" data-fm1384="open">🛰️ 위성·도면 평면도</button>';
     if (p && p.area) {
-      const src = p.src === 'baseball' ? '⚾' : (p.src === 'photo' ? '🖼' : '🛰️');
+      const src = (p.src === 'baseball' || p.src === 'baseball4') ? '⚾' : (p.src === 'circle' ? '◯' : (p.src === 'photo' ? '🖼' : '🛰️'));
       h += '<button type="button" class="fm1384-savedbtn" data-fm1384="open" data-tab="' + esc(p.src || 'map') + '" aria-label="저장된 평면도 열기">' + src + ' 저장된 평면도 · ' + F(p.area, 1) + '㎡ (' + F(p.bbox && p.bbox.w, 1) + '×' + F(p.bbox && p.bbox.h, 1) + 'm)</button>';
     } else {
       h += '<span class="fm1384-sub">위성지도·캡처 사진 본뜨기 · ⚾ 야구장 템플릿</span>';
@@ -55036,11 +55352,23 @@ const FM1364 = (() => {
         '<div class="fm1384-row"><input class="fm1384-inp" id="fm1384Search" type="search" enterkeyhint="search" placeholder="주소·장소 검색 (예: 양평누리체육공원)" aria-label="장소·주소 검색">' +
         '<button type="button" class="fm1384-btn pri" data-act="search">검색</button></div>' +
         '<div class="fm1384-places" id="fm1384Places"></div>' +
+        '<div class="fm1384-seg fm1385-seg3" id="fm1385MapMode">' +
+          '<button type="button" data-mmode="poly" class="on">① 외곽 꼭짓점</button>' +
+          '<button type="button" data-mmode="bb4">④ 야구장 4점</button>' +
+          '<button type="button" data-mmode="circle">◯ 원형·타원</button></div>' +
+        '<div class="fm1385-circsub" id="fm1385MapCircSub" hidden>' +
+          '<button type="button" data-mcmode="3pt" class="on">3점 원 맞추기</button>' +
+          '<button type="button" data-mcmode="center">중심 → 가장자리(타원)</button></div>' +
         '<div class="fm1384-map" id="fm1384Map"><div class="fm1384-mapload" id="fm1384MapLoad">지도를 불러오는 중…</div>' +
           '<div class="fm1384-mapctl"><button type="button" data-act="geoloc">◎ 내 위치</button>' +
           '<button type="button" data-act="maptype" data-v="HYBRID" class="on">🛰️ 스카이뷰</button>' +
-          '<button type="button" data-act="maptype" data-v="ROADMAP">🗺 일반지도</button></div></div>' +
-        '<div class="fm1384-hint">지도를 <b>끌어 이동·확대</b>해 현장을 맞춘 뒤 <b>외곽 꼭짓점을 순서대로 탭</b>하세요. 꼭짓점은 <b>끌어서 미세조정</b>됩니다. 주소가 안 맞는 현장은 지도를 직접 옮겨 찍으면 됩니다.</div>' +
+          '<button type="button" data-act="maptype" data-v="ROADMAP">🗺 일반지도</button></div>' +
+          '<div class="fm1385-mbadge" id="fm1385MBadge">① 외곽 꼭짓점을 탭하세요</div></div>' +
+        '<div class="fm1384-row wrap fm1385-sortrow">' +
+          '<button type="button" class="fm1384-btn fm1385-sortbtn on" data-act="sorttoggle" data-for="map" aria-pressed="true">자동 정렬 ON</button>' +
+          '<button type="button" class="fm1384-btn" data-act="mapsort">↻ 순서 정렬</button>' +
+          '<button type="button" class="fm1384-btn warn fm1385-warnchip" id="fm1385MapWarn" data-act="mapsort" hidden>⚠ 선이 겹쳐요 · 순서 정렬</button></div>' +
+        '<div class="fm1384-hint">지도를 <b>끌어 이동·확대</b>해 현장을 맞춘 뒤 <b>외곽 꼭짓점을 탭</b>하세요. 꼭짓점은 <b>끌어서 미세조정</b>됩니다. 아무 순서로 찍어도 <b>각도 자동 정렬</b>로 X자로 꼬이지 않습니다. 야구장은 <b>④ 야구장 4점</b>(홈·좌·중·우), 둥근 운동장은 <b>◯ 원형·타원</b>이 더 정확합니다.</div>' +
         '<div class="fm1384-row wrap"><button type="button" class="fm1384-btn" data-act="undo">↩ 되돌리기</button>' +
         '<button type="button" class="fm1384-btn" data-act="clear">꼭짓점 비우기</button>' +
         '<button type="button" class="fm1384-btn pri" data-act="finish">✓ 외곽 완성</button></div>' +
@@ -55053,14 +55381,26 @@ const FM1364 = (() => {
         '<div class="fm1384-row"><button type="button" class="fm1384-btn pri" data-act="pickphoto">📷 사진 선택</button>' +
         '<button type="button" class="fm1384-btn" data-act="photozoom">🔍 크게/맞춤</button>' +
         '<button type="button" class="fm1384-btn" data-act="photoclear">사진·점 비우기</button></div>' +
+        '<div class="fm1384-row wrap">' +
+          '<button type="button" class="fm1384-btn" data-act="pclearrows">점만 비우기</button>' +
+          '<button type="button" class="fm1384-btn" data-act="baseline">기준선 다시</button>' +
+          '<button type="button" class="fm1384-btn fm1385-sortbtn on" data-act="sorttoggle" data-for="photo" aria-pressed="true">자동 정렬 ON</button>' +
+          '<button type="button" class="fm1384-btn" data-act="psort">↻ 순서 정렬</button></div>' +
         '<div class="fm1384-drop" id="fm1384Drop">위성지도·지도 앱 <b>캡처</b>나 도면 사진을 올리세요<br>(이 기기에서만 처리 · 서버로 보내지 않음)</div>' +
-        '<div class="fm1384-photo" id="fm1384PhotoHost" hidden><canvas id="fm1384Cv" aria-label="사진 위 외곽 찍기"></canvas></div>' +
+        '<div class="fm1384-seg fm1385-seg5" id="fm1384PhotoSeg">' +
+          '<button type="button" data-pmode="line" class="on">① 기준선</button>' +
+          '<button type="button" data-pmode="auto">② 자동 본뜨기</button>' +
+          '<button type="button" data-pmode="poly">③ 꼭짓점</button>' +
+          '<button type="button" data-pmode="bb4">④ 야구장 4점</button>' +
+          '<button type="button" data-pmode="circle">◯ 원형·타원</button></div>' +
+        '<div class="fm1385-circsub" id="fm1385PhotoCircSub" hidden>' +
+          '<button type="button" data-pcmode="3pt" class="on">3점 원 맞추기</button>' +
+          '<button type="button" data-pcmode="center">중심 → 가장자리(타원)</button></div>' +
+        '<button type="button" class="fm1384-btn warn fm1385-warnchip" id="fm1385PhotoWarn" data-act="psort" hidden>⚠ 선이 겹쳐요 · 순서 정렬</button>' +
+        '<div class="fm1384-photo" id="fm1384PhotoHost" hidden><canvas id="fm1384Cv" aria-label="사진 위 외곽 찍기"></canvas>' +
+          '<div class="fm1385-pbadge" id="fm1385PBadge">① 기준선 긋는 중</div></div>' +
         '<div class="fm1384-mini" id="fm1384PStrip" hidden>↕ 사진을 크게 보는 중 — 사진 바깥 빈 곳을 위아래로 끌면 화면이 스크롤됩니다.</div>' +
-        '<div class="fm1384-hint">① <b>기준선 긋기</b> — 사진 아래 <b>축척바(예: 30m)</b> 또는 아는 변 1개를 따라 두 점을 누르고 실제 길이(m)를 넣으세요.<br>② <b>🪄 자동 본뜨기</b> — 운동장·야구장 안쪽을 <b>한 번 탭</b>하면 주변 평균 색과의 차이로 외곽을 자동으로 따 줍니다(빨간 손그림 낙서는 색으로 피해 감).<br>③ <b>꼭짓점 찍기</b> — 직접 찍거나 자동으로 딴 꼭짓점을 끌어 미세조정.</div>' +
-        '<div class="fm1384-seg" id="fm1384PhotoSeg">' +
-          '<button type="button" data-pmode="line" class="on">① 기준선 긋기</button>' +
-          '<button type="button" data-pmode="auto">🪄 자동 본뜨기</button>' +
-          '<button type="button" data-pmode="poly">③ 꼭짓점 찍기</button></div>' +
+        '<div class="fm1384-hint">① <b>기준선 긋기</b> — 사진 아래 <b>축척바(예: 30m)</b> 또는 아는 변 1개를 따라 두 점을 누르고 실제 길이(m)를 넣으세요.<br>② <b>🪄 자동 본뜨기</b> — 운동장·야구장 안쪽을 <b>한 번 탭</b>하면 주변 평균 색과의 차이로 외곽을 자동으로 따 줍니다(빨간 손그림 낙서는 색으로 피해 감).<br>③ <b>꼭짓점 찍기</b> — 직접 찍거나 자동으로 딴 꼭짓점을 끌어 미세조정.<br>④ <b>야구장 4점</b> — 홈·좌펜스·중펜스·우펜스 4점만 탭하면 외야 원호를 자동으로 그립니다. ◯ <b>원형·타원</b> — 3점 원 맞추기 또는 중심→가장자리로 동그란 외곽을 정확히. 자동 본뜨기 결과가 들쭉날쭉하면 <b>④ 야구장 4점·◯ 원형·타원</b>으로 바꿔 보세요.</div>' +
         '<div class="fm1384-row"><input class="fm1384-inp" id="fm1384BaseM" type="number" inputmode="decimal" step="any" value="30" style="max-width:110px;text-align:right" aria-label="기준선 실제 길이(m)">' +
           '<span class="fm1384-mini" style="margin:0;flex:1">← 기준선 실제 길이(m)</span>' +
           '<button type="button" class="fm1384-btn pri" data-act="base_apply">기준선 확정</button></div>' +
@@ -55100,7 +55440,14 @@ const FM1364 = (() => {
     /* 저장된 평면도 되살리기 */
     const rec = site && site.plan1384;
     if (rec && rec.src === 'baseball' && rec.bb) setBaseballInputs(rec.bb.base, rec.bb.lf, rec.bb.cf, rec.bb.rf);
-    if (rec && rec.src === 'map' && Array.isArray(rec.geo) && rec.geo.length) { mp.geo = rec.geo.map((p) => ({ lat: p.lat, lng: p.lng })); }
+    if (rec && rec.src === 'map' && Array.isArray(rec.geo) && rec.geo.length) {
+      mp.mode = 'poly'; mp.geo = rec.geo.map((p) => ({ lat: p.lat, lng: p.lng }));
+    } else if (rec && rec.src === 'baseball4' && rec.via === 'map' && Array.isArray(rec.geo) && rec.geo.length === 4) {
+      mp.mode = 'bb4'; mp.b4 = rec.geo.map((p) => ({ lat: p.lat, lng: p.lng })); mp.b4Ordered = true;
+    } else if (rec && rec.src === 'circle' && rec.via === 'map' && rec.circleGeo && rec.circleGeo.c && rec.circleGeo.e) {
+      mp.mode = 'circle'; mp.csub = rec.csub || 'center';
+      mp.circ = { stage: 'done', c3: [], center: { lat: rec.circleGeo.c.lat, lng: rec.circleGeo.c.lng }, edge: { lat: rec.circleGeo.e.lat, lng: rec.circleGeo.e.lng }, ratio: rec.circleGeo.ratio || 1 };
+    } else if (rec) { mp.mode = 'poly'; }
     setTab(tab && ['map', 'photo', 'baseball'].indexOf(tab) >= 0 ? tab : M.tab);
     return true;
   }
@@ -55117,14 +55464,23 @@ const FM1364 = (() => {
     const modal = document.getElementById('fm1384Modal'); if (!modal) return;
     $$('.fm1384-tabs button', modal).forEach((b) => { const on = b.getAttribute('data-tab') === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     $$('.fm1384-panel', modal).forEach((p) => { p.hidden = p.getAttribute('data-panel') !== tab; });
-    if (tab === 'map') { initMap(); renderResultInto('map'); }
+    if (tab === 'map') { initMap(); updateMapModeUI(); renderResultInto('map'); if (mp.ready) { mapDraw(); mapFinish(true); } }
     if (tab === 'photo') {
       renderResultInto('photo');
       const rec = curSite() && curSite().plan1384;
-      if (!ph.img && rec && rec.src === 'photo' && rec.thumb) restorePhoto(rec);
+      const viaPhoto = rec && rec.src !== 'map' && rec.src !== 'baseball' && (rec.via === 'photo' || rec.src === 'photo');
+      if (!ph.img && viaPhoto && rec.thumb) restorePhoto(rec);
       else if (ph.img) { requestAnimationFrame(() => { photoLayout(); photoDraw(); }); }
+      updatePhotoBadge();
     }
     if (tab === 'baseball') { renderResultInto('baseball'); bbPreview(); }
+  }
+  function updateMapModeUI() {
+    const modal = document.getElementById('fm1384Modal'); if (!modal) return;
+    $$('#fm1385MapMode button[data-mmode]', modal).forEach((b) => b.classList.toggle('on', b.getAttribute('data-mmode') === mp.mode));
+    $$('#fm1385MapCircSub button[data-mcmode]', modal).forEach((b) => b.classList.toggle('on', b.getAttribute('data-mcmode') === mp.csub));
+    const sub = document.getElementById('fm1385MapCircSub'); if (sub) sub.hidden = mp.mode !== 'circle';
+    updateMapBadge(); updateMapWarn();
   }
   function bindTool(host) {
     host.addEventListener('click', (e) => {
@@ -55133,6 +55489,12 @@ const FM1364 = (() => {
       if (tb) { setTab(tb.getAttribute('data-tab')); return; }
       const pm = t.closest('#fm1384PhotoSeg button[data-pmode]');
       if (pm) { setPMode(pm.getAttribute('data-pmode')); return; }
+      const mm = t.closest('#fm1385MapMode button[data-mmode]');
+      if (mm) { setMapMode(mm.getAttribute('data-mmode')); return; }
+      const pcs = t.closest('#fm1385PhotoCircSub button[data-pcmode]');
+      if (pcs) { setCircSub('photo', pcs.getAttribute('data-pcmode')); return; }
+      const mcs = t.closest('#fm1385MapCircSub button[data-mcmode]');
+      if (mcs) { setCircSub('map', mcs.getAttribute('data-mcmode')); return; }
       const res = t.closest('[data-ract]');
       if (res) {
         const act = res.getAttribute('data-ract'), tab = res.getAttribute('data-rtab');
@@ -55147,15 +55509,20 @@ const FM1364 = (() => {
       else if (act === 'search') doSearch($('#fm1384Search').value);
       else if (act === 'geoloc') doGeoLoc();
       else if (act === 'maptype') setMapType(b.getAttribute('data-v'));
-      else if (act === 'undo') { mp.geo.pop(); mapDraw(); mapFinish(false); }
-      else if (act === 'clear') { mp.geo = []; mapDraw(); mapFinish(false); }
+      else if (act === 'undo') { mapUndo(); }
+      else if (act === 'clear') { mapClear(); }
       else if (act === 'finish') mapFinish(false);
       else if (act === 'pickphoto') { const f = $('#fm1384File'); if (f) f.click(); }
       else if (act === 'photozoom') { ph.big = !ph.big; photoLayout(); photoDraw(); }
       else if (act === 'photoclear') { resetPhoto(); }
+      else if (act === 'pclearrows') { photoClearPtsOnly(); }
+      else if (act === 'baseline') { photoBaseAgain(); }
+      else if (act === 'sorttoggle') { toggleSort(b.getAttribute('data-for')); }
+      else if (act === 'mapsort') { mapSortNow(); }
+      else if (act === 'psort') { photoSortNow(); }
       else if (act === 'base_apply') baseApply();
-      else if (act === 'pundo') { ph.pts.pop(); ph.sel = -1; photoMetrics(); photoDraw(); }
-      else if (act === 'pclear') { ph.pts = []; ph.sel = -1; photoMetrics(); photoDraw(); }
+      else if (act === 'pundo') { photoUndo(); }
+      else if (act === 'pclear') { photoClearPts(); }
       else if (act === 'pfinish') photoMetrics(true);
       else if (act === 'bbstd') { setBaseballInputs(27.43, 90, 110, 90); bbPreview(); }
       else if (act === 'bbtocard') { bbApplyToCard(); }
@@ -55224,8 +55591,7 @@ const FM1364 = (() => {
       });
       mp.ready = true;
       if (ld) ld.classList.add('hide');
-      mapDraw();
-      if (mp.geo.length) mapFinish(false);
+      mapDraw(); mapFinish(true); updateMapModeUI();
       const site = curSite();
       if (site && site.address && !mp.searched) { mp.searched = true; doSearch(site.address, true); }
     }).catch((err) => {
@@ -55237,16 +55603,50 @@ const FM1364 = (() => {
     const modal = document.getElementById('fm1384Modal'); if (modal) $$('[data-act="maptype"]', modal).forEach((b) => b.classList.toggle('on', b.getAttribute('data-v') === mp.type));
     if (mp.map && window.kakao) { try { mp.map.setMapTypeId(window.kakao.maps.MapTypeId[mp.type]); } catch (e) { /* ignore */ } }
   }
+  /* ---------- V13.85: 지도 모드(① 외곽 / ④ 야구장 4점 / ◯ 원형·타원) ---------- */
+  function angleOrderGeo(geo) { return angleOrder(localMeters(geo)); }
+  function localMetersFrame(geo) {
+    const n = geo.length; if (!n) return { pts: [], frame: localFrame(0, 0) };
+    let lat0 = 0, lng0 = 0; geo.forEach((p) => { lat0 += p.lat; lng0 += p.lng; }); lat0 /= n; lng0 /= n;
+    const fr = localFrame(lat0, lng0);
+    return { pts: geo.map(fr.toXY), frame: fr };
+  }
+  function updateMapBadge() {
+    const el = document.getElementById('fm1385MBadge'); if (!el) return;
+    let t = '① 외곽 꼭짓점을 탭하세요';
+    if (mp.mode === 'bb4') t = '④ 홈·좌·중·우 4점 탭 (' + mp.b4.length + '/4)';
+    else if (mp.mode === 'circle') {
+      const g = mapCircGeom();
+      if (g) t = '◯ 반지름 ' + F(g.a, 1) + 'm' + (Math.abs(g.ratio - 1) > 0.01 ? ' / 짧은 ' + F(g.b, 1) + 'm' : '') + ' · 손잡이를 끌어 조절';
+      else if (mp.circ.stage === 'center' && mp.circ.center) t = '◯ 가장자리를 탭하거나 가장자리 손잡이를 끌어 반지름 조절';
+      else t = mp.csub === '3pt' ? '◯ 원 위의 점 3곳을 탭 (3점 원 맞추기)' : '◯ 중심을 탭 → 가장자리 탭';
+    }
+    el.textContent = t;
+  }
+  function updateMapWarn() {
+    const el = document.getElementById('fm1385MapWarn'); if (!el) return;
+    el.hidden = !(mp.mode === 'poly' && !SORT.map && mp.geo.length >= 4 && selfIntersects(localMeters(mp.geo)));
+  }
+  function mapCircGeom() {
+    const c = mp.circ; if (!c || !c.center || !c.edge) return null;
+    const fr = localFrame(c.center.lat, c.center.lng);
+    const e = fr.toXY(c.edge); const a = Math.hypot(e.x, e.y); if (!(a > 0.5)) return null;
+    const rot = Math.atan2(e.y, e.x), ratio = Math.max(0.2, Math.min(5, c.ratio || 1)), b = a * ratio;
+    const ptsM = circlePoly(0, 0, a, b, rot, 64);
+    return { ptsM, geo: ptsM.map((q) => fr.fromXY(q)), a, b, rx: a, ry: b, rot, ratio, local: fr };
+  }
   function mapDraw() {
     if (!mp.map || !window.kakao || !window.kakao.maps) return;
     const k = window.kakao;
-    mp.markers.forEach((m) => { try { m.setMap(null); } catch (e) { /* ignore */ } });
-    mp.labels.forEach((o) => { try { o.setMap(null); } catch (e) { /* ignore */ } });
-    if (mp.poly) { try { mp.poly.setMap(null); } catch (e) { /* ignore */ } mp.poly = null; }
-    if (mp.line) { try { mp.line.setMap(null); } catch (e) { /* ignore */ } mp.line = null; }
-    mp.markers = []; mp.labels = [];
+    const off = (x) => { try { x.setMap(null); } catch (e) { /* ignore */ } };
+    mp.markers.forEach(off); mp.labels.forEach(off); mp.circMarkers.forEach(off); mp.circLabels.forEach(off);
+    if (mp.poly) off(mp.poly); if (mp.line) off(mp.line);
+    mp.markers = []; mp.labels = []; mp.circMarkers = []; mp.circLabels = []; mp.poly = null; mp.line = null; mp.circRefs = null;
+    if (mp.mode === 'bb4') { mapDrawB4(); return; }
+    if (mp.mode === 'circle') { mapDrawCircle(); return; }
     const geo = mp.geo;
-    const path = geo.map((g) => new k.maps.LatLng(g.lat, g.lng));
+    const ord = SORT.map ? angleOrderGeo(geo) : geo.map((_, i) => i);
+    const path = ord.map((i) => new k.maps.LatLng(geo[i].lat, geo[i].lng));
     if (path.length >= 3) mp.poly = new k.maps.Polygon({ map: mp.map, path, strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95, strokeStyle: 'solid', fillColor: '#22c55e', fillOpacity: 0.2 });
     else if (path.length === 2) mp.line = new k.maps.Polyline({ map: mp.map, path, strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95 });
     geo.forEach((g, i) => {
@@ -55258,33 +55658,240 @@ const FM1364 = (() => {
       const lb = new k.maps.CustomOverlay({ map: mp.map, position: pos, content: '<div class="fm1384-vtx">' + (i + 1) + '</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 3 });
       mp.labels.push(lb);
     });
+    updateMapBadge(); updateMapWarn();
   }
   function mapPathUpdate() {
     const k = window.kakao; if (!k) return;
-    const path = mp.geo.map((g) => new k.maps.LatLng(g.lat, g.lng));
+    if (mp.mode === 'bb4') { mapDrawB4Update(); return; }
+    if (mp.mode === 'circle') { mapDrawCircleUpdate(); return; }
+    const ord = SORT.map ? angleOrderGeo(mp.geo) : mp.geo.map((_, i) => i);
+    const path = ord.map((i) => new k.maps.LatLng(mp.geo[i].lat, mp.geo[i].lng));
     try { if (mp.poly) mp.poly.setPath(path); else if (mp.line) mp.line.setPath(path); } catch (e) { /* ignore */ }
     mp.labels.forEach((lb, i) => { if (mp.geo[i]) { try { lb.setPosition(new k.maps.LatLng(mp.geo[i].lat, mp.geo[i].lng)); } catch (e) { /* ignore */ } } });
   }
+  function mapDrawB4() {
+    const k = window.kakao;
+    const geo = mp.b4;
+    if (geo.length === 4) {
+      const lf = localMetersFrame(geo);
+      const g = baseball4FromRoles(lf.pts, bbState.base, 72);
+      if (g) {
+        const path = g.outline.map((p) => { const q = lf.frame.fromXY(p); return new k.maps.LatLng(q.lat, q.lng); });
+        mp.poly = new k.maps.Polygon({ map: mp.map, path, strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95, strokeStyle: 'solid', fillColor: '#22c55e', fillOpacity: 0.2 });
+        /* 내야 마름모 — 별도 선 */
+        const dia = [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map((p) => { const q = lf.frame.fromXY(p); return new k.maps.LatLng(q.lat, q.lng); });
+        dia.push(dia[0]);
+        const diaLine = new k.maps.Polyline({ map: mp.map, path: dia, strokeWeight: 2, strokeColor: '#fbbf24', strokeOpacity: 0.95, strokeStyle: 'dashed' });
+        mp.line = diaLine;
+      }
+    }
+    const labels = mp.b4Ordered ? ['홈', '좌', '중', '우'] : ['1', '2', '3', '4'];
+    geo.forEach((g0, i) => {
+      const pos = new k.maps.LatLng(g0.lat, g0.lng);
+      const mk = new k.maps.Marker({ map: mp.map, position: pos, draggable: true });
+      k.maps.event.addListener(mk, 'drag', () => { try { const p = mk.getPosition(); mp.b4[i] = { lat: p.getLat(), lng: p.getLng() }; mapDrawB4Update(); } catch (e) { /* ignore */ } });
+      k.maps.event.addListener(mk, 'dragend', () => { try { const p = mk.getPosition(); mp.b4[i] = { lat: p.getLat(), lng: p.getLng() }; mapDraw(); mapFinish(false); } catch (e) { /* ignore */ } });
+      mp.markers.push(mk);
+      const lb = new k.maps.CustomOverlay({ map: mp.map, position: pos, content: '<div class="fm1384-vtx fm1385-vtx4">' + labels[i] + '</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 3 });
+      mp.labels.push(lb);
+    });
+    updateMapBadge(); updateMapWarn();
+  }
+  function mapDrawB4Update() {
+    const k = window.kakao; if (!k) return;
+    if (mp.b4.length === 4 && mp.poly) {
+      const lf = localMetersFrame(mp.b4);
+      const g = baseball4FromRoles(lf.pts, bbState.base, 72);
+      if (g) { try { mp.poly.setPath(g.outline.map((p) => { const q = lf.frame.fromXY(p); return new k.maps.LatLng(q.lat, q.lng); })); } catch (e) { /* ignore */ }
+        if (mp.line) { const dia = [g.bases.home, g.bases.first, g.bases.second, g.bases.third].map((p) => { const q = lf.frame.fromXY(p); return new k.maps.LatLng(q.lat, q.lng); }); dia.push(dia[0]); try { mp.line.setPath(dia); } catch (e) { /* ignore */ } }
+      }
+    }
+    mp.labels.forEach((lb, i) => { if (mp.b4[i]) { try { lb.setPosition(new k.maps.LatLng(mp.b4[i].lat, mp.b4[i].lng)); } catch (e) { /* ignore */ } } });
+  }
+  function mapDrawCircle() {
+    const k = window.kakao; const c = mp.circ;
+    const g = mapCircGeom();
+    if (g) {
+      mp.poly = new k.maps.Polygon({ map: mp.map, path: g.geo.map((p) => new k.maps.LatLng(p.lat, p.lng)), strokeWeight: 3, strokeColor: '#22c55e', strokeOpacity: 0.95, strokeStyle: 'solid', fillColor: '#22c55e', fillOpacity: 0.2 });
+    }
+    if (mp.circ.c3 && mp.circ.c3.length) {
+      mp.circ.c3.forEach((p) => {
+        const mk = new k.maps.Marker({ map: mp.map, position: new k.maps.LatLng(p.lat, p.lng) });
+        mp.circMarkers.push(mk);
+      });
+    }
+    if (!c.center) { updateMapBadge(); return; }
+    const refs = {};
+    const mkC = new k.maps.Marker({ map: mp.map, position: new k.maps.LatLng(c.center.lat, c.center.lng), draggable: true });
+    k.maps.event.addListener(mkC, 'drag', () => { try { const p = mkC.getPosition(); const dlat = p.getLat() - c.center.lat, dlng = p.getLng() - c.center.lng; c.center = { lat: p.getLat(), lng: p.getLng() }; if (c.edge) c.edge = { lat: c.edge.lat + dlat, lng: c.edge.lng + dlng }; mapDrawCircleUpdate(); } catch (e) { /* ignore */ } });
+    k.maps.event.addListener(mkC, 'dragend', () => { try { mapDraw(); mapFinish(false); } catch (e) { /* ignore */ } });
+    mp.circMarkers.push(mkC); refs.mkC = mkC;
+    const lbC = new k.maps.CustomOverlay({ map: mp.map, position: new k.maps.LatLng(c.center.lat, c.center.lng), content: '<div class="fm1385-ch fm1385-ch-c">중심</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 4 });
+    mp.circLabels.push(lbC); refs.lbC = lbC;
+    if (c.edge) {
+      const fr = localFrame(c.center.lat, c.center.lng);
+      const eM = fr.toXY(c.edge); const a = Math.hypot(eM.x, eM.y) || 1; const rot = Math.atan2(eM.y, eM.x);
+      const ratio = Math.max(0.2, Math.min(5, c.ratio || 1));
+      const mkE = new k.maps.Marker({ map: mp.map, position: new k.maps.LatLng(c.edge.lat, c.edge.lng), draggable: true });
+      k.maps.event.addListener(mkE, 'drag', () => { try { const p = mkE.getPosition(); c.edge = { lat: p.getLat(), lng: p.getLng() }; mapDrawCircleUpdate(); } catch (e) { /* ignore */ } });
+      k.maps.event.addListener(mkE, 'dragend', () => { try { mapDraw(); mapFinish(false); } catch (e) { /* ignore */ } });
+      mp.circMarkers.push(mkE); refs.mkE = mkE;
+      const lbE = new k.maps.CustomOverlay({ map: mp.map, position: new k.maps.LatLng(c.edge.lat, c.edge.lng), content: '<div class="fm1385-ch fm1385-ch-e">R ' + F(a, 1) + 'm</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 4 });
+      mp.circLabels.push(lbE); refs.lbE = lbE;
+      const PM = { x: -Math.sin(rot) * a * ratio, y: Math.cos(rot) * a * ratio };
+      const PG = fr.fromXY(PM);
+      const mkR = new k.maps.Marker({ map: mp.map, position: new k.maps.LatLng(PG.lat, PG.lng), draggable: true });
+      k.maps.event.addListener(mkR, 'drag', () => { try { const p = mkR.getPosition(); const q = fr.toXY({ lat: p.getLat(), lng: p.getLng() }); const d = (-Math.sin(rot)) * q.x + Math.cos(rot) * q.y; c.ratio = Math.max(0.2, Math.min(5, d / a)); mapDrawCircleUpdate(); } catch (e) { /* ignore */ } });
+      k.maps.event.addListener(mkR, 'dragend', () => { try { const p = mkR.getPosition(); const q = fr.toXY({ lat: p.getLat(), lng: p.getLng() }); const d = (-Math.sin(rot)) * q.x + Math.cos(rot) * q.y; c.ratio = Math.max(0.2, Math.min(5, d / a)); mapDraw(); mapFinish(false); } catch (e) { /* ignore */ } });
+      mp.circMarkers.push(mkR); refs.mkR = mkR;
+      const lbR = new k.maps.CustomOverlay({ map: mp.map, position: new k.maps.LatLng(PG.lat, PG.lng), content: '<div class="fm1385-ch fm1385-ch-r">비율 ' + F(ratio, 2) + '</div>', xAnchor: 0.5, yAnchor: 0.5, zIndex: 4 });
+      mp.circLabels.push(lbR); refs.lbR = lbR;
+    }
+    mp.circRefs = refs;
+    updateMapBadge(); updateMapWarn();
+  }
+  function mapDrawCircleUpdate() {
+    const k = window.kakao, c = mp.circ; if (!k || !c || !c.center) return;
+    const g = mapCircGeom();
+    if (g && mp.poly) { try { mp.poly.setPath(g.geo.map((p) => new k.maps.LatLng(p.lat, p.lng))); } catch (e) { /* ignore */ } }
+    const fr = localFrame(c.center.lat, c.center.lng);
+    const refs = mp.circRefs || {};
+    try { if (refs.lbC) refs.lbC.setPosition(new k.maps.LatLng(c.center.lat, c.center.lng)); } catch (e) { /* ignore */ }
+    if (c.edge && g) {
+      const a = g.a, rot = g.rot, ratio = g.ratio;
+      const PM = { x: -Math.sin(rot) * a * ratio, y: Math.cos(rot) * a * ratio };
+      const PG = fr.fromXY(PM);
+      const pLL = new k.maps.LatLng(PG.lat, PG.lng);
+      try { if (refs.mkR) refs.mkR.setPosition(pLL); } catch (e) { /* ignore */ }
+      try { if (refs.lbR) { refs.lbR.setPosition(pLL); refs.lbR.setContent('<div class="fm1385-ch fm1385-ch-r">비율 ' + F(ratio, 2) + '</div>'); } } catch (e) { /* ignore */ }
+      try { if (refs.lbE) { refs.lbE.setPosition(new k.maps.LatLng(c.edge.lat, c.edge.lng)); refs.lbE.setContent('<div class="fm1385-ch fm1385-ch-e">R ' + F(a, 1) + 'm</div>'); } } catch (e) { /* ignore */ }
+    }
+    updateMapBadge(); updateMapWarn();
+  }
   function addGeoPoint(lat, lng) {
-    mp.geo.push({ lat: +lat, lng: +lng });
+    lat = +lat; lng = +lng;
+    if (mp.mode === 'bb4') {
+      if (mp.b4.length >= 4) { mapMsg('4점을 다 찍었습니다 — 옮기려면 마커를 끄세요. 다시 찍으려면 [꼭짓점 비우기].', false); return; }
+      mp.b4.push({ lat, lng });
+      if (mp.b4.length === 4) mp.b4Ordered = false;
+      mapDraw(); mapFinish(false);
+      return;
+    }
+    if (mp.mode === 'circle') {
+      const c = mp.circ;
+      if (c.stage === 'done') { mapMsg('원이 완성되었습니다 — 손잡이를 끌어 조절하거나, 다시 잡으려면 [꼭짓점 비우기].', false); return; }
+      if (mp.csub === '3pt') {
+        c.c3.push({ lat, lng });
+        if (c.c3.length >= 3) {
+          const fr = localFrame(c.c3.reduce((s, p) => s + p.lat, 0) / 3, c.c3.reduce((s, p) => s + p.lng, 0) / 3);
+          const m = c.c3.map(fr.toXY);
+          const cc = circumcircle3(m[0], m[1], m[2]);
+          if (!cc || !(cc.r > 0.5)) { c.c3.pop(); mapMsg('세 점이 거의 한 직선입니다. 다른 곳을 탭하세요.', true); mapDraw(); return; }
+          const cg = fr.fromXY(cc), eg = fr.fromXY({ x: cc.x + cc.r, y: cc.y });
+          mp.circ = { stage: 'done', c3: [], center: { lat: cg.lat, lng: cg.lng }, edge: { lat: eg.lat, lng: eg.lng }, ratio: 1 };
+        }
+        mapDraw(); mapFinish(false);
+        return;
+      }
+      if (c.stage === 'none' || !c.center) {
+        mp.circ = { stage: 'center', c3: [], center: { lat, lng }, edge: null, ratio: 1 };
+      } else {
+        c.edge = { lat, lng }; c.stage = 'done';
+      }
+      mapDraw(); mapFinish(false);
+      return;
+    }
+    mp.geo.push({ lat, lng });
     mapDraw(); mapFinish(false);
   }
+  function mapUndo() {
+    if (mp.mode === 'bb4') { mp.b4.pop(); mp.b4Ordered = false; }
+    else if (mp.mode === 'circle') {
+      const c = mp.circ;
+      if (c.stage === 'done') mp.circ = newCirc();
+      else if (c.c3 && c.c3.length) c.c3.pop();
+      else mp.circ = newCirc();
+    } else mp.geo.pop();
+    mapDraw(); mapFinish(false);
+  }
+  function mapClear() {
+    mp.geo = []; mp.b4 = []; mp.b4Ordered = false; mp.circ = newCirc();
+    mapDraw(); mapFinish(false);
+  }
+  function mapSortNow() {
+    if (mp.mode === 'poly' && mp.geo.length >= 3) {
+      const ord = angleOrderGeo(mp.geo); mp.geo = ord.map((i) => mp.geo[i]);
+      mapDraw(); mapFinish(true);
+      mapMsg('↻ 각도 순서로 정렬했습니다 — 시계방향(1→' + mp.geo.length + ') · 면적 ' + F(M.plans.map ? M.plans.map.area : 0, 1) + '㎡', false);
+    } else if (mp.mode === 'bb4' && mp.b4.length === 4) {
+      mp.b4Ordered = false; mapDraw(); mapFinish(false);
+    }
+  }
   function mapFinish(quiet) {
+    if (mp.mode === 'bb4') return mapFinishB4(quiet);
+    if (mp.mode === 'circle') return mapFinishCircle(quiet);
     const n = mp.geo.length;
     if (n < 3) {
-      M.plans.map = null; renderResultInto('map');
-      mapMsg(n === 0 ? '지도를 탭하면 외곽 꼭짓점이 찍힙니다. (3개 이상)' : '꼭짓점 ' + n + '개 — 3개 이상 찍으면 면적이 나옵니다.', false);
+      M.plans.map = null; renderResultInto('map'); updateMapWarn();
+      if (!quiet) mapMsg(n === 0 ? '지도를 탭하면 외곽 꼭짓점이 찍힙니다. (3개 이상)' : '꼭짓점 ' + n + '개 — 3개 이상 찍으면 면적이 나옵니다.', false);
       return false;
     }
-    const g = geoMetrics(mp.geo);
+    const ord = SORT.map ? angleOrderGeo(mp.geo) : mp.geo.map((_, i) => i);
+    const g = geoMetrics(ord.map((i) => mp.geo[i]));
     const plan = {
-      src: 'map', points: g.pts.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: g.sides.map((s) => R2(s)),
+      src: 'map', via: 'map', kind: 'poly',
+      points: g.pts.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: g.sides.map((s) => R2(s)),
       perimeter: R2(g.perimeter), area: R2(g.area), pyeong: g.area / PYEONG,
       bbox: { w: R2(g.bbox.w), h: R2(g.bbox.h), minX: g.bbox.minX, maxX: g.bbox.maxX, minY: g.bbox.minY, maxY: g.bbox.maxY },
-      centroid: g.centroid, geo: mp.geo.map((p) => ({ lat: p.lat, lng: p.lng })),
+      centroid: g.centroid, geo: ord.map((i) => ({ lat: mp.geo[i].lat, lng: mp.geo[i].lng })),
     };
-    M.plans.map = plan; renderResultInto('map');
-    if (!quiet) mapMsg('꼭짓점 ' + n + '개 · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm');
+    M.plans.map = plan; renderResultInto('map'); updateMapWarn();
+    if (!quiet) mapMsg('꼭짓점 ' + n + '개' + (SORT.map ? ' · 자동 정렬' : '') + ' · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm' + (SORT.map ? '' : ' ⚠ 선이 겹쳐요 — [순서 정렬]'), false);
+    return true;
+  }
+  function mapFinishB4(quiet) {
+    const n = mp.b4.length;
+    if (n < 4) {
+      M.plans.map = null; renderResultInto('map'); updateMapWarn(); updateMapBadge();
+      if (!quiet && n > 0) mapMsg('④ 야구장 4점 — ' + n + '/4 · 다음: ' + ['홈', '좌펜스', '중펜스', '우펜스'][n] + '를 탭하세요.', false);
+      return false;
+    }
+    if (!mp.b4Ordered) {
+      const m = localMeters(mp.b4);
+      const o = orderB4Idx(m);
+      if (o.auto) mp.b4 = o.ord.map((i) => mp.b4[i]);
+      mp.b4Auto = o.auto; mp.b4Ordered = true; mapDraw();
+    }
+    const lf = localMetersFrame(mp.b4);
+    const g = baseball4FromRoles(lf.pts, bbState.base, 72);
+    if (!g) { M.plans.map = null; renderResultInto('map'); return false; }
+    const plan = bb4Plan(g, 'map', lf.pts);
+    plan.geo = mp.b4.map((p) => ({ lat: +p.lat.toFixed(7), lng: +p.lng.toFixed(7) }));
+    M.plans.map = plan; renderResultInto('map'); updateMapWarn(); updateMapBadge();
+    if (!quiet) mapMsg('④ 야구장 4점 · ' + (mp.b4Auto === false ? '찍은 순서 기준' : '홈 자동 판별') + ' · 전체 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 좌/중/우 ' + F(g.lf, 1) + '/' + F(g.cf, 1) + '/' + F(g.rf, 1) + 'm', false);
+    return true;
+  }
+  function mapFinishCircle(quiet) {
+    const g = mapCircGeom();
+    updateMapBadge();
+    if (!g) {
+      M.plans.map = null; renderResultInto('map'); updateMapWarn();
+      if (!quiet) mapMsg(mp.circ.stage === 'center' && mp.circ.center ? '◯ 가장자리를 탭하거나 가장자리 손잡이를 끌어 반지름을 정하세요.' : (mp.csub === '3pt' ? '◯ 원 위의 점 3곳을 탭하세요 (3점 원 맞추기).' : '◯ 중심을 탭한 뒤 가장자리를 탭하세요.'), false);
+      return false;
+    }
+    const pm = polyMetrics(g.ptsM);
+    const plan = {
+      src: 'circle', via: 'map', kind: 'circle',
+      points: g.ptsM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: [],
+      perimeter: R2(pm.perimeter), area: R2(pm.area), pyeong: pm.area / PYEONG,
+      bbox: { w: R2(pm.bbox.w), h: R2(pm.bbox.h), minX: pm.bbox.minX, maxX: pm.bbox.maxX, minY: pm.bbox.minY, maxY: pm.bbox.maxY },
+      centroid: pm.centroid, geo: g.geo.map((p) => ({ lat: +p.lat.toFixed(7), lng: +p.lng.toFixed(7) })),
+      circ: { cx: 0, cy: 0, rx: R2(g.a), ry: R2(g.b), rot: g.rot, ratio: R2(g.ratio) },
+      circleGeo: { c: { lat: +mp.circ.center.lat.toFixed(7), lng: +mp.circ.center.lng.toFixed(7) }, e: { lat: +mp.circ.edge.lat.toFixed(7), lng: +mp.circ.edge.lng.toFixed(7) }, ratio: R2(g.ratio) },
+    };
+    M.plans.map = plan; renderResultInto('map'); updateMapWarn();
+    const ell = Math.abs(g.ratio - 1) > 0.01;
+    if (!quiet) mapMsg('◯ ' + (ell ? '타원' : '원') + ' · 반지름 ' + F(g.a, 1) + 'm' + (ell ? ' / 짧은 ' + F(g.b, 1) + 'm (비율 ' + F(g.ratio, 2) + ')' : ' (지름 ' + F(g.a * 2, 1) + 'm)') + ' · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 64분할', false);
     return true;
   }
   function showPlaces(list) {
@@ -55343,12 +55950,55 @@ const FM1364 = (() => {
   /* ====================================================================== 모드 B — 사진 본뜨기 */
   function photoMsg(txt, bad) { const el = document.getElementById('fm1384PhotoMsg'); if (!el) return; el.textContent = txt || ''; el.classList.toggle('err', !!bad); }
   function setPMode(mode) {
-    if (['line', 'auto', 'poly'].indexOf(mode) < 0) mode = 'line';
+    if (['line', 'auto', 'poly', 'bb4', 'circle'].indexOf(mode) < 0) mode = 'line';
     ph.mode = mode;
-    const modal = document.getElementById('fm1384Modal'); if (modal) $$('#fm1384PhotoSeg button[data-pmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-pmode') === mode));
+    const modal = document.getElementById('fm1384Modal');
+    if (modal) $$('#fm1384PhotoSeg button[data-pmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-pmode') === mode));
+    const sub = document.getElementById('fm1385PhotoCircSub'); if (sub) sub.hidden = mode !== 'circle';
+    updatePhotoBadge(); updatePhotoWarn();
+    photoMetrics(); photoDraw();
     if (mode === 'line') photoMsg('사진 아래 축척바(예: 30m) 또는 아는 변 1개를 따라 두 점을 누르세요.');
     else if (mode === 'auto') photoMsg('운동장·야구장 안쪽을 한 번 탭하세요 — 색 허용오차 ±' + ph.tol + '로 같은 색 영역을 자동으로 땁니다.');
-    else photoMsg('꼭짓점을 순서대로 탭하세요 · 기존 꼭짓점은 끌어서 옮길 수 있습니다.');
+    else if (mode === 'poly') photoMsg('꼭짓점을 순서대로 탭하세요 · 기존 꼭짓점은 끌어서 옮길 수 있습니다.');
+    else if (mode === 'bb4') photoMsg('④ 야구장 4점 — 홈 → 좌펜스 → 중펜스 → 우펜스 4점을 탭하세요 (순서가 달라도 홈을 자동으로 찾습니다).');
+    else photoMsg(ph.csub === '3pt' ? '◯ 3점 원 맞추기 — 원 둘레 위의 점 3곳을 탭하세요.' : '◯ 중심→가장자리 — 중심을 탭한 채 가장자리까지 끌고, 손잡이로 반지름·타원 비율을 조절하세요.');
+  }
+  function setCircSub(tab, sub) {
+    sub = sub === 'center' ? 'center' : '3pt';
+    const modal = document.getElementById('fm1384Modal');
+    if (tab === 'map') {
+      mp.csub = sub; mp.circ = newCirc();
+      if (modal) $$('#fm1385MapCircSub button[data-mcmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-mcmode') === sub));
+      updateMapBadge(); mapDraw(); mapFinish(false);
+    } else {
+      ph.csub = sub; ph.circ = newCirc(); ph.circDrag = '';
+      if (modal) $$('#fm1385PhotoCircSub button[data-pcmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-pcmode') === sub));
+      updatePhotoBadge(); photoDraw(); photoMetrics();
+      photoMsg(sub === '3pt' ? '◯ 3점 원 맞추기 — 원 둘레 위의 점 3곳을 탭하세요.' : '◯ 중심→가장자리 — 중심을 탭한 채 가장자리까지 끌거나, 중심 → 가장자리 두 번 탭하세요.');
+    }
+  }
+  function setMapMode(mode) {
+    if (['poly', 'bb4', 'circle'].indexOf(mode) < 0) mode = 'poly';
+    mp.mode = mode;
+    const modal = document.getElementById('fm1384Modal');
+    if (modal) $$('#fm1385MapMode button[data-mmode]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-mmode') === mode));
+    const sub = document.getElementById('fm1385MapCircSub'); if (sub) sub.hidden = mode !== 'circle';
+    if (mode === 'poly') mapMsg('지도를 탭하면 외곽 꼭짓점이 찍힙니다. 아무 순서로 찍어도 각도 자동 정렬로 X자로 꼬이지 않습니다.', false);
+    else if (mode === 'bb4') mapMsg('④ 야구장 4점 — 홈 → 좌펜스 → 중펜스 → 우펜스 순서로 탭하세요 (순서가 달라도 홈을 자동으로 찾습니다).', false);
+    else mapMsg(mp.csub === '3pt' ? '◯ 3점 원 맞추기 — 원 둘레 위의 점 3곳을 탭하세요.' : '◯ 중심→가장자리 — 중심을 탭한 뒤 가장자리를 탭하거나 가장자리 손잡이를 끌어 반지름을 정하세요.', false);
+    updateMapBadge(); updateMapWarn();
+    mapDraw(); mapFinish(true);
+  }
+  function toggleSort(forTab) {
+    const tab = forTab === 'map' ? 'map' : 'photo';
+    SORT[tab] = !SORT[tab];
+    const modal = document.getElementById('fm1384Modal');
+    if (modal) $$('[data-act="sorttoggle"][data-for="' + tab + '"]', modal).forEach((b) => {
+      b.classList.toggle('on', SORT[tab]); b.setAttribute('aria-pressed', String(SORT[tab]));
+      b.textContent = SORT[tab] ? '자동 정렬 ON' : '자동 정렬 OFF';
+    });
+    if (tab === 'map') { mapDraw(); mapFinish(false); }
+    else { photoDraw(); photoMetrics(); }
   }
   function readPhotoFile(file) {
     const rd = new FileReader();
@@ -55358,11 +56008,12 @@ const FM1364 = (() => {
   }
   function resetPhoto() {
     ph.img = null; ph.w = 0; ph.h = 0; ph.scale = null; ph.base = null; ph.basePick = []; ph.pts = []; ph.sel = -1; ph.dragging = -1;
+    ph.b4 = []; ph.b4Ordered = false; ph.circ = newCirc(); ph.circDrag = '';
     M.plans.photo = null;
     const host = document.getElementById('fm1384PhotoHost'); if (host) host.hidden = true;
     const drop = document.getElementById('fm1384Drop'); if (drop) drop.hidden = false;
     const st = document.getElementById('fm1384PStrip'); if (st) st.hidden = true;
-    renderResultInto('photo'); photoMsg('');
+    renderResultInto('photo'); photoMsg(''); updatePhotoWarn();
   }
   function loadPhoto(src, restore) {
     return new Promise((resolve) => {
@@ -55372,7 +56023,7 @@ const FM1364 = (() => {
         if (restore && restore.w && restore.h) { ph.w = restore.w; ph.h = restore.h; } else { ph.w = img.naturalWidth || img.width; ph.h = img.naturalHeight || img.height; }
         const host = document.getElementById('fm1384PhotoHost'); const drop = document.getElementById('fm1384Drop');
         if (host) host.hidden = false; if (drop) drop.hidden = true;
-        photoLayout(); photoDraw();
+        photoLayout(); photoDraw(); updatePhotoBadge();
         if (!restore) photoMsg('사진을 불러왔습니다. ① 기준선 긋기 → ② 🪄 자동 본뜨기 순서로 따 보세요.');
         resolve(true);
       };
@@ -55384,8 +56035,21 @@ const FM1364 = (() => {
     loadPhoto(rec.thumb, { w: rec.photo.w, h: rec.photo.h }).then(() => {
       ph.scale = rec.photo.scale || null; ph.baseM = rec.photo.baseM || 30;
       if (rec.photo.base) ph.base = [{ x: rec.photo.base[0], y: rec.photo.base[1] }, { x: rec.photo.base[2], y: rec.photo.base[3] }];
-      if (ph.scale && Array.isArray(rec.points)) { ph.pts = rec.points.map((p) => ({ x: p.x / ph.scale, y: p.y / ph.scale })); }
+      const sc = ph.scale || 1;
+      ph.pts = []; ph.b4 = []; ph.b4Ordered = false; ph.circ = newCirc(); ph.circDrag = '';
+      if (rec.src === 'baseball4' && Array.isArray(rec.points) && rec.points.length === 4) {
+        ph.mode = 'bb4'; ph.b4 = rec.points.map((p) => ({ x: p.x / sc, y: p.y / sc })); ph.b4Ordered = true; ph.b4Auto = true;
+      } else if (rec.src === 'circle' && rec.circ) {
+        const cc = rec.circ; ph.mode = 'circle';
+        ph.circ = { stage: 'done', c3: [], center: { x: cc.cx / sc, y: cc.cy / sc },
+          edge: { x: (cc.cx + cc.rx * Math.cos(cc.rot || 0)) / sc, y: (cc.cy + cc.rx * Math.sin(cc.rot || 0)) / sc }, ratio: cc.ry / cc.rx || 1 };
+      } else if (ph.scale && Array.isArray(rec.points)) {
+        ph.mode = 'poly'; ph.pts = rec.points.map((p) => ({ x: p.x / ph.scale, y: p.y / ph.scale }));
+      }
       const bm = document.getElementById('fm1384BaseM'); if (bm) bm.value = String(ph.baseM);
+      const modal = document.getElementById('fm1384Modal');
+      if (modal) { $$('#fm1384PhotoSeg button[data-pmode]', modal).forEach((b) => b.classList.toggle('on', b.getAttribute('data-pmode') === ph.mode)); const sub = document.getElementById('fm1385PhotoCircSub'); if (sub) sub.hidden = ph.mode !== 'circle'; }
+      updatePhotoBadge();
       photoMetrics(); photoDraw();
       if (M.plans.photo) photoMsg('저장된 사진 평면도를 불러왔습니다. 꼭짓점을 끌어 미세조정할 수 있습니다.');
     });
@@ -55402,6 +56066,43 @@ const FM1364 = (() => {
     cv.style.margin = '0 auto';
     host.style.textAlign = 'center';
     const st = document.getElementById('fm1384PStrip'); if (st) st.hidden = !ph.big;
+  }
+  /* ---------- V13.85: 사진 모드 배지 · 원형/야구장4점 그림·입력 ---------- */
+  function updatePhotoBadge() {
+    const el = document.getElementById('fm1385PBadge'); if (!el) return;
+    let t = '① 기준선 긋는 중';
+    if (ph.mode === 'auto') t = '② 안쪽을 탭하세요';
+    else if (ph.mode === 'poly') t = '③ 꼭짓점 찍기';
+    else if (ph.mode === 'bb4') t = '④ 홈·좌·중·우 4점 탭' + (ph.b4.length ? ' (' + ph.b4.length + '/4)' : '');
+    else if (ph.mode === 'circle') {
+      if (ph.circ.stage === 'done') { const g = photoCircGeom(); t = '◯ 반지름 ' + (g ? (ph.scale ? F(g.a * ph.scale, 1) + 'm' : Math.round(g.a) + 'px') : '—') + (g && Math.abs(g.ratio - 1) > 0.01 ? (' / 짧은 ' + (ph.scale ? F(g.b * ph.scale, 1) + 'm' : Math.round(g.b) + 'px')) : '') + ' · 손잡이를 끌어 조절'; }
+      else if (ph.circ.stage === 'center') t = '◯ 가장자리로 드래그(또는 가장자리 탭)';
+      else t = ph.csub === '3pt' ? '◯ 원 위의 점 3곳을 탭' : '◯ 중심을 탭 → 가장자리로 드래그';
+    }
+    el.textContent = t;
+    el.hidden = !ph.img;
+  }
+  function updatePhotoWarn() {
+    const el = document.getElementById('fm1385PhotoWarn'); if (!el) return;
+    el.hidden = !(ph.mode === 'poly' && !SORT.photo && ph.pts.length >= 4 && selfIntersects(ph.pts));
+  }
+  function photoCircGeom() {
+    const c = ph.circ; if (!c || !c.center || !c.edge) return null;
+    const dx = c.edge.x - c.center.x, dy = c.edge.y - c.center.y;
+    const a = Math.hypot(dx, dy); if (!(a > 1)) return null;
+    const rot = Math.atan2(dy, dx), ratio = Math.max(0.2, Math.min(5, c.ratio || 1)), b = a * ratio;
+    const pts = circlePoly(c.center.x, c.center.y, a, b, rot, 64);
+    return { pts, a, b, rx: a, ry: b, rot, ratio };
+  }
+  function photoHandlePos() {
+    const c = ph.circ; if (!c || !c.center) return null;
+    const g = photoCircGeom();
+    if (!g) return { center: c.center, edge: null, ratioH: null };
+    const px = -Math.sin(g.rot), py = Math.cos(g.rot);
+    return { center: c.center, edge: c.edge, ratioH: { x: c.center.x + px * g.b, y: c.center.y + py * g.b } };
+  }
+  function photoMeta() {
+    return { w: ph.w, h: ph.h, scale: ph.scale, baseM: ph.baseM, base: ph.base ? [R2(ph.base[0].x), R2(ph.base[0].y), R2(ph.base[1].x), R2(ph.base[1].y)] : null };
   }
   function photoDraw() {
     const cv = document.getElementById('fm1384Cv'); if (!cv || !ph.img) return;
@@ -55427,20 +56128,117 @@ const FM1364 = (() => {
       const txt = ph.baseM + 'm' + (ph.scale ? '' : ' (확정 전)');
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(txt, mx, my - 8); ctx.fillStyle = '#ffd9b0'; ctx.fillText(txt, mx, my - 8);
     }
-    /* 외곽 다각형 */
+    /* 모드 배지: 캔버스 좌상단에 붙임 */
+    const bd = document.getElementById('fm1385PBadge');
+    if (bd) bd.style.left = ((cv.offsetLeft || 0) + 8) + 'px';
+    if (ph.mode === 'bb4') { photoDrawB4(ctx, k, Sx, Sy); return; }
+    if (ph.mode === 'circle') { photoDrawCircle(ctx, k, Sx, Sy); return; }
+    /* 외곽 다각형 (자동 정렬 ON이면 각도순으로 그림 — X자 꼬임 방지) */
     const pts = ph.pts;
+    const ord = SORT.photo ? angleOrder(pts) : pts.map((_, i) => i);
     if (pts.length >= 2) {
-      ctx.beginPath(); pts.forEach((p, i) => { if (i === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); });
+      ctx.beginPath(); ord.forEach((idx, j) => { const p = pts[idx]; if (j === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); });
       if (pts.length >= 3) { ctx.closePath(); ctx.fillStyle = 'rgba(34,197,94,.24)'; ctx.fill(); }
       ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke();
     }
-    /* 꼭짓점 손잡이 */
+    /* 꼭짓점 손잡이 (번호는 찍은 순서) */
     pts.forEach((p, i) => {
       const x = Sx(p), y = Sy(p);
       if (i === ph.sel) { ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.stroke(); }
       ctx.beginPath(); ctx.arc(x, y, 8.5, 0, 7); ctx.fillStyle = '#15803d'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.font = '900 9.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, y + 3.4);
     });
+  }
+  function photoDrawB4(ctx, k, Sx, Sy) {
+    const pts = ph.b4;
+    if (pts.length === 4) {
+      const g = baseball4FromRoles(pts, bbState.base, 48);
+      if (g) {
+        ctx.beginPath(); g.outline.forEach((p, j) => { if (j === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); });
+        ctx.closePath(); ctx.fillStyle = 'rgba(34,197,94,.24)'; ctx.fill();
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke();
+        const bs = [g.bases.home, g.bases.first, g.bases.second, g.bases.third];
+        ctx.beginPath(); bs.forEach((p, j) => { if (j === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); }); ctx.closePath();
+        ctx.fillStyle = 'rgba(245,158,11,.20)'; ctx.fill(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    }
+    const labels = ph.b4Ordered ? ['홈', '좌', '중', '우'] : ['1', '2', '3', '4'];
+    pts.forEach((p, i) => {
+      const x = Sx(p), y = Sy(p);
+      if (i === ph.sel) { ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fillStyle = (i === 0 && ph.b4Ordered) ? '#f97316' : '#15803d'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 10px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(labels[i], x, y + 3.4);
+    });
+  }
+  function photoDrawCircle(ctx, k, Sx, Sy) {
+    const c = ph.circ;
+    if (c.c3 && c.c3.length) c.c3.forEach((p) => { ctx.beginPath(); ctx.arc(Sx(p), Sy(p), 7, 0, 7); ctx.fillStyle = '#f97316'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); });
+    const g = photoCircGeom();
+    if (g && c.center) {
+      ctx.beginPath(); g.pts.forEach((p, j) => { if (j === 0) ctx.moveTo(Sx(p), Sy(p)); else ctx.lineTo(Sx(p), Sy(p)); });
+      ctx.closePath(); ctx.fillStyle = 'rgba(34,197,94,.24)'; ctx.fill();
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.stroke();
+      const cx = Sx(c.center), cy = Sy(c.center);
+      const co = Math.cos(g.rot), si = Math.sin(g.rot), aPx = g.a * k, bPx = g.b * k;
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(cx - aPx * co, cy - aPx * si); ctx.lineTo(cx + aPx * co, cy + aPx * si); ctx.stroke();
+      const ell = Math.abs(g.ratio - 1) > 0.01;
+      if (ell) { ctx.beginPath(); ctx.moveTo(cx + bPx * si, cy - bPx * co); ctx.lineTo(cx - bPx * si, cy + bPx * co); ctx.stroke(); }
+      ctx.setLineDash([]);
+      /* 반지름 실시간 표시 */
+      const rm = ph.scale ? F(g.a * ph.scale, 1) + 'm' : Math.round(g.a) + 'px';
+      const txt = ell ? ('긴 R ' + rm + ' · 짧은 ' + (ph.scale ? F(g.b * ph.scale, 1) + 'm' : Math.round(g.b) + 'px')) : ('R ' + rm);
+      ctx.font = '800 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+      const mx = (cx + Sx(c.edge)) / 2, my = (cy + Sy(c.edge)) / 2;
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(txt, mx, my - 8); ctx.fillStyle = '#ffd9b0'; ctx.fillText(txt, mx, my - 8);
+    }
+    const hp = photoHandlePos();
+    if (hp && c.center) {
+      ctx.beginPath(); ctx.arc(Sx(c.center), Sy(c.center), 6, 0, 7); ctx.fillStyle = '#f97316'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 9px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText('중심', Sx(c.center), Sy(c.center) + 18); ctx.fillText('중심', Sx(c.center), Sy(c.center) + 18);
+      if (hp.edge) {
+        ctx.beginPath(); ctx.arc(Sx(hp.edge), Sy(hp.edge), 9, 0, 7); ctx.fillStyle = '#15803d'; ctx.fill(); ctx.strokeStyle = '#ffd9b0'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 8.5px system-ui,sans-serif'; ctx.fillText('R', Sx(hp.edge), Sy(hp.edge) + 3);
+      }
+      if (hp.ratioH) {
+        ctx.beginPath(); ctx.arc(Sx(hp.ratioH), Sy(hp.ratioH), 10, 0, 7); ctx.fillStyle = '#fde047'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#1f2937'; ctx.font = '900 7.5px system-ui,sans-serif'; ctx.fillText('비율', Sx(hp.ratioH), Sy(hp.ratioH) + 2.6);
+      }
+    }
+  }
+  function photoCircleDown(cv, e, ix, iy, k) {
+    const c = ph.circ;
+    const hp = photoHandlePos();
+    const rad = 16 / k;
+    if (hp && c.center) {
+      if (hp.edge && Math.hypot(hp.edge.x - ix, hp.edge.y - iy) <= rad) { ph.circDrag = 'edge'; ph.sel = -1; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
+      if (hp.ratioH && Math.hypot(hp.ratioH.x - ix, hp.ratioH.y - iy) <= rad) { ph.circDrag = 'ratio'; ph.sel = -1; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
+      if (Math.hypot(hp.center.x - ix, hp.center.y - iy) <= rad) { ph.circDrag = 'center'; ph.sel = -1; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
+    }
+    if (c.stage === 'done') { photoMsg('원이 완성되었습니다 — 손잡이를 끌어 조절하거나, 다시 잡으려면 [점만 비우기].', false); return; }
+    if (ph.csub === '3pt') {
+      c.c3.push({ x: ix, y: iy });
+      if (c.c3.length >= 3) {
+        const cc = circumcircle3(c.c3[0], c.c3[1], c.c3[2]);
+        if (!cc || !(cc.r > 2)) { c.c3.pop(); photoMsg('세 점이 거의 한 직선입니다. 다른 곳을 탭하세요.', true); photoDraw(); return; }
+        ph.circ = { stage: 'done', c3: [], center: { x: cc.x, y: cc.y }, edge: { x: cc.x + cc.r, y: cc.y }, ratio: 1 };
+        photoMetrics(); photoDraw(); return;
+      }
+      photoDraw(); updatePhotoBadge();
+      photoMsg('◯ 원 둘레 위의 점 ' + c.c3.length + '/3 — ' + (c.c3.length === 1 ? '두 곳 더' : '한 곳 더') + ' 탭하세요.');
+      return;
+    }
+    /* 중심 → 가장자리 */
+    if (c.stage === 'none' || !c.center) {
+      ph.circ = { stage: 'center', c3: [], center: { x: ix, y: iy }, edge: null, ratio: 1 };
+      ph.circDrag = 'edge';   /* 중심을 누른 채 끌면 가장자리까지 실시간 반지름 */
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      updatePhotoBadge(); photoDraw(); return;
+    }
+    c.edge = { x: ix, y: iy }; c.stage = 'done'; ph.circDrag = 'edge';
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    photoMetrics(); photoDraw();
   }
   function photoPointerDown(e) {
     if (!ph.img) return;
@@ -55453,6 +56251,23 @@ const FM1364 = (() => {
       else photoMsg('기준선 첫 점 — 끝점을 한 번 더 누르세요.');
       photoDraw(); return;
     }
+    if (ph.mode === 'bb4') {
+      let hit = -1; const rad = 16 / k; let best = rad;
+      ph.b4.forEach((p, i) => { const d = Math.hypot(p.x - ix, p.y - iy); if (d <= best) { best = d; hit = i; } });
+      if (hit >= 0) { ph.dragging = hit; ph.sel = hit; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
+      if (ph.b4.length >= 4) { photoMsg('4점을 다 찍었습니다 — 옮기려면 점을 끌고, 다시 찍으려면 [점만 비우기].', false); return; }
+      ph.b4.push({ x: ix, y: iy }); ph.sel = -1;
+      if (ph.b4.length === 4) {
+        const o = orderB4Idx(ph.b4);
+        if (o.auto) ph.b4 = o.ord.map((i) => ph.b4[i]);
+        ph.b4Auto = o.auto; ph.b4Ordered = true; ph.dragging = -1;
+        photoMetrics(); photoDraw(); return;
+      }
+      ph.dragging = ph.b4.length - 1;
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      photoMetrics(); photoDraw(); return;
+    }
+    if (ph.mode === 'circle') { photoCircleDown(cv, e, ix, iy, k); return; }
     let hit = -1; const rad = 15 / k; let best = rad;
     ph.pts.forEach((p, i) => { const d = Math.hypot(p.x - ix, p.y - iy); if (d <= best) { best = d; hit = i; } });
     if (hit >= 0) { ph.dragging = hit; ph.sel = hit; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } photoDraw(); return; }
@@ -55460,13 +56275,66 @@ const FM1364 = (() => {
     ph.pts.push({ x: ix, y: iy }); ph.sel = ph.pts.length - 1; photoMetrics(); photoDraw();
   }
   function photoPointerMove(e) {
-    if (ph.dragging < 0 || !ph.img) return;
+    if (!ph.img) return;
     const cv = e.currentTarget; const r = cv.getBoundingClientRect(); const k = r.width / ph.w;
     const ix = Math.max(0, Math.min(ph.w, (e.clientX - r.left) / k)), iy = Math.max(0, Math.min(ph.h, (e.clientY - r.top) / k));
+    if (ph.mode === 'circle' && ph.circDrag) {
+      const c = ph.circ;
+      if (ph.circDrag === 'edge') { c.edge = { x: ix, y: iy }; if (c.stage === 'center') c.stage = 'done'; updatePhotoBadge(); photoDraw(); }
+      else if (ph.circDrag === 'center') { const dx = ix - c.center.x, dy = iy - c.center.y; c.center = { x: ix, y: iy }; if (c.edge) c.edge = { x: c.edge.x + dx, y: c.edge.y + dy }; photoDraw(); }
+      else if (ph.circDrag === 'ratio') { const g = photoCircGeom(); if (g) { const dx = ix - c.center.x, dy = iy - c.center.y; const d = -Math.sin(g.rot) * dx + Math.cos(g.rot) * dy; c.ratio = Math.max(0.2, Math.min(5, d / g.a)); } updatePhotoBadge(); photoDraw(); }
+      return;
+    }
+    if (ph.dragging < 0) return;
+    if (ph.mode === 'bb4') { ph.b4[ph.dragging] = { x: ix, y: iy }; photoDraw(); return; }
     ph.pts[ph.dragging] = { x: ix, y: iy }; photoDraw();
   }
   function photoPointerUp() {
+    if (ph.mode === 'circle' && ph.circDrag) {
+      const c = ph.circ;
+      if (ph.circDrag === 'edge' && c.edge && c.center) {
+        const d = Math.hypot(c.edge.x - c.center.x, c.edge.y - c.center.y);
+        if (d < 8) { c.edge = null; c.stage = 'center'; } else c.stage = 'done';
+      }
+      ph.circDrag = '';
+      photoMetrics(); photoDraw(); updatePhotoBadge();
+      return;
+    }
     if (ph.dragging >= 0) { ph.dragging = -1; photoMetrics(); photoDraw(); }
+  }
+  function photoUndo() {
+    if (ph.mode === 'bb4') { ph.b4.pop(); ph.b4Ordered = false; ph.sel = -1; }
+    else if (ph.mode === 'circle') {
+      const c = ph.circ;
+      if (c.stage === 'done') ph.circ = newCirc();
+      else if (c.c3 && c.c3.length) c.c3.pop();
+      else ph.circ = newCirc();
+    } else { ph.pts.pop(); }
+    ph.sel = -1; photoMetrics(); photoDraw(); updatePhotoBadge();
+  }
+  function photoClearPts() {
+    ph.pts = []; ph.b4 = []; ph.b4Ordered = false; ph.circ = newCirc(); ph.sel = -1; ph.dragging = -1; ph.circDrag = '';
+    M.plans.photo = null; photoMetrics(); photoDraw(); updatePhotoBadge(); updatePhotoWarn();
+  }
+  function photoClearPtsOnly() {
+    if (!ph.img) { photoMsg('사진이 없습니다. 먼저 📷 사진 선택으로 사진을 올리세요.', true); return; }
+    ph.pts = []; ph.b4 = []; ph.b4Ordered = false; ph.circ = newCirc(); ph.sel = -1; ph.dragging = -1; ph.circDrag = '';
+    M.plans.photo = null; photoMetrics(); photoDraw(); updatePhotoBadge(); updatePhotoWarn();
+    photoMsg('꼭짓점만 비웠습니다 — 사진·기준선은 그대로' + (ph.scale ? ' (1px=' + ph.scale.toFixed(4) + 'm)' : '') + '.');
+  }
+  function photoBaseAgain() {
+    if (!ph.img) { photoMsg('사진이 없습니다. 먼저 📷 사진 선택으로 사진을 올리세요.', true); return; }
+    ph.base = null; ph.basePick = []; ph.scale = null;
+    setPMode('line');
+    photoMsg('기준선을 다시 긋습니다 — 사진 아래 축척바(예: 30m) 두 끝을 탭하세요. (꼭짓점은 유지)');
+    photoDraw();
+  }
+  function photoSortNow() {
+    if (ph.mode === 'poly' && ph.pts.length >= 3) {
+      const ord = angleOrder(ph.pts); ph.pts = ord.map((i) => ph.pts[i]); ph.sel = -1;
+    } else if (ph.mode === 'bb4' && ph.b4.length === 4) { ph.b4Ordered = false; }
+    photoDraw(); photoMetrics();
+    photoMsg('↻ 각도 순서로 정렬했습니다 — ' + (ph.mode === 'bb4' ? '홈·좌·중·우 재판별' : '시계방향(1→' + ph.pts.length + ')'));
   }
   function baseApply(silent) {
     if (!ph.base || ph.base.length !== 2) { if (!silent) photoMsg('사진에서 기준선 두 점을 먼저 찍으세요.', true); return false; }
@@ -55475,28 +56343,80 @@ const FM1364 = (() => {
     const len = Math.hypot(ph.base[1].x - ph.base[0].x, ph.base[1].y - ph.base[0].y);
     if (!(len > 2)) { if (!silent) photoMsg('기준선이 너무 짧습니다. 다시 그으세요.', true); return false; }
     ph.baseM = m; ph.scale = m / len;
-    photoMetrics(); photoDraw();
+    photoMetrics(); photoDraw(); updatePhotoBadge();
     if (!silent) photoMsg('기준선 확정 · ' + F(len, 1) + 'px = ' + F(m, 1) + 'm → 1px = ' + ph.scale.toFixed(4) + 'm (30m = ' + F(30 / ph.scale, 0) + 'px)');
     return true;
   }
   function photoMetrics() {
+    if (ph.mode === 'bb4') return photoMetricsB4();
+    if (ph.mode === 'circle') return photoMetricsCircle();
     const n = ph.pts.length;
     if (n < 3 || !ph.scale) {
-      M.plans.photo = null; renderResultInto('photo');
-      if (n === 3 || n > 3) { if (!ph.scale) photoMsg('기준선을 먼저 확정하면 실제 면적·변 길이가 계산됩니다. (지금 꼭짓점 ' + n + '개)', true); }
+      M.plans.photo = null; renderResultInto('photo'); updatePhotoWarn();
+      if (n >= 3) { if (!ph.scale) photoMsg('기준선을 먼저 확정하면 실제 면적·변 길이가 계산됩니다. (지금 꼭짓점 ' + n + '개)', true); }
       return null;
     }
-    const ptsM = ph.pts.map((p) => ({ x: p.x * ph.scale, y: p.y * ph.scale }));
+    const ord = SORT.photo ? angleOrder(ph.pts) : ph.pts.map((_, i) => i);
+    const ptsM = ord.map((i) => ({ x: ph.pts[i].x * ph.scale, y: ph.pts[i].y * ph.scale }));
     const m = polyMetrics(ptsM);
     const plan = {
-      src: 'photo', points: ptsM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: m.sides.map((s) => R2(s)),
+      src: 'photo', via: 'photo', kind: 'poly',
+      points: ptsM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: m.sides.map((s) => R2(s)),
       perimeter: R2(m.perimeter), area: R2(m.area), pyeong: m.area / PYEONG,
       bbox: { w: R2(m.bbox.w), h: R2(m.bbox.h), minX: m.bbox.minX, maxX: m.bbox.maxX, minY: m.bbox.minY, maxY: m.bbox.maxY },
-      centroid: m.centroid,
-      photo: { w: ph.w, h: ph.h, scale: ph.scale, baseM: ph.baseM, base: ph.base ? [R2(ph.base[0].x), R2(ph.base[0].y), R2(ph.base[1].x), R2(ph.base[1].y)] : null },
+      centroid: m.centroid, photo: photoMeta(),
+    };
+    M.plans.photo = plan; renderResultInto('photo'); updatePhotoWarn();
+    photoMsg('꼭짓점 ' + n + '개' + (SORT.photo ? ' · 자동 정렬' : '') + ' · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 축척 1px=' + ph.scale.toFixed(4) + 'm');
+    return plan;
+  }
+  function photoMetricsB4() {
+    const n = ph.b4.length;
+    updatePhotoBadge();
+    if (n < 4) {
+      M.plans.photo = null; renderResultInto('photo'); updatePhotoWarn();
+      if (n > 0) photoMsg('④ 야구장 4점 — ' + n + '/4 · 다음: ' + ['홈', '좌펜스', '중펜스', '우펜스'][n] + '를 탭하세요.');
+      return null;
+    }
+    if (!ph.b4Ordered) {
+      const o = orderB4Idx(ph.b4);
+      if (o.auto) ph.b4 = o.ord.map((i) => ph.b4[i]);
+      ph.b4Auto = o.auto; ph.b4Ordered = true;
+    }
+    if (!ph.scale) {
+      M.plans.photo = null; renderResultInto('photo'); updatePhotoWarn(); photoDraw();
+      photoMsg('④ 야구장 4점 외곽을 잡았습니다 — 기준선을 확정하면 면적·둘레가 계산됩니다.', true);
+      return null;
+    }
+    const ptsM = ph.b4.map((p) => ({ x: p.x * ph.scale, y: p.y * ph.scale }));
+    const g = baseball4FromRoles(ptsM, bbState.base, 72);
+    if (!g) { M.plans.photo = null; renderResultInto('photo'); return null; }
+    const plan = bb4Plan(g, 'photo', ptsM);
+    plan.photo = photoMeta();
+    M.plans.photo = plan; renderResultInto('photo'); updatePhotoWarn();
+    photoMsg('④ 야구장 4점 · ' + (ph.b4Auto === false ? '찍은 순서 기준' : '홈 자동 판별') + ' · 전체 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 좌/중/우 ' + F(g.lf, 1) + '/' + F(g.cf, 1) + '/' + F(g.rf, 1) + 'm');
+    return plan;
+  }
+  function photoMetricsCircle() {
+    const g = photoCircGeom();
+    updatePhotoBadge(); updatePhotoWarn();
+    if (!g) { M.plans.photo = null; renderResultInto('photo'); return null; }
+    if (!ph.scale) { M.plans.photo = null; renderResultInto('photo'); photoMsg('◯ 원·타원을 잡았습니다 — 기준선을 확정하면 반지름(m)·면적이 계산됩니다.', true); return null; }
+    const ptsM = g.pts.map((p) => ({ x: p.x * ph.scale, y: p.y * ph.scale }));
+    const pm = polyMetrics(ptsM);
+    const c = ph.circ;
+    const plan = {
+      src: 'circle', via: 'photo', kind: 'circle',
+      points: ptsM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: [],
+      perimeter: R2(pm.perimeter), area: R2(pm.area), pyeong: pm.area / PYEONG,
+      bbox: { w: R2(pm.bbox.w), h: R2(pm.bbox.h), minX: pm.bbox.minX, maxX: pm.bbox.maxX, minY: pm.bbox.minY, maxY: pm.bbox.maxY },
+      centroid: pm.centroid,
+      circ: { cx: R2(c.center.x * ph.scale), cy: R2(c.center.y * ph.scale), rx: R2(g.a * ph.scale), ry: R2(g.b * ph.scale), rot: g.rot, ratio: R2(g.ratio) },
+      photo: photoMeta(),
     };
     M.plans.photo = plan; renderResultInto('photo');
-    photoMsg('꼭짓점 ' + n + '개 · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 축척 1px=' + ph.scale.toFixed(4) + 'm');
+    const ell = Math.abs(g.ratio - 1) > 0.01;
+    photoMsg('◯ ' + (ell ? '타원' : '원') + ' · 반지름 ' + F(g.a * ph.scale, 1) + 'm' + (ell ? ' / 짧은 ' + F(g.b * ph.scale, 1) + 'm (비율 ' + F(g.ratio, 2) + ')' : ' (지름 ' + F(2 * g.a * ph.scale, 1) + 'm)') + ' · 면적 ' + F(plan.area, 1) + '㎡ (' + F(plan.pyeong, 0) + '평) · 둘레 ' + F(plan.perimeter, 1) + 'm · 64분할');
     return plan;
   }
   function runAutoTrace(ix, iy) {
@@ -55509,7 +56429,7 @@ const FM1364 = (() => {
         if (!res || res.pts.length < 3) { photoMsg('같은 색 영역을 찾지 못했습니다. 허용오차를 올리거나 안쪽을 다시 탭해 보세요.', true); return; }
         ph.pts = res.pts.map((p) => ({ x: p.x, y: p.y })); ph.sel = -1;
         setPMode('poly'); photoMetrics(); photoDraw();
-        photoMsg('🪄 자동 본뜨기 · 꼭짓점 ' + ph.pts.length + '개 · ' + Math.round(performance.now() - t0) + 'ms — 꼭짓점을 끌어 미세조정하세요.' + (ph.scale ? '' : ' (기준선 확정 전이라 아직 m 환산 전)'));
+        photoMsg('🪄 자동 본뜨기 · 꼭짓점 ' + ph.pts.length + '개 · ' + Math.round(performance.now() - t0) + 'ms — 끌어 미세조정하세요. 들쭉날쭉하면 [④ 야구장 4점]·[◯ 원형·타원]으로.' + (ph.scale ? '' : ' (기준선 확정 전이라 아직 m 환산 전)'));
       } catch (err) { photoMsg('자동 본뜨기 실패: ' + (err && err.message ? err.message : err), true); }
     }, 40);
   }
@@ -55548,10 +56468,33 @@ const FM1364 = (() => {
   }
 
   /* ====================================================================== 결과 카드 · 저장 · 적용 · PNG */
+  function bb4Plan(g, via, controlM) {
+    const m = polyMetrics(g.outline);
+    return {
+      src: 'baseball4', via: via, kind: 'baseball4', points: controlM.map((p) => ({ x: R2(p.x), y: R2(p.y) })), sides: [],
+      perimeter: R2(g.perimeter), area: R2(g.total), pyeong: g.total / PYEONG,
+      bbox: { w: R2(g.width), h: R2(g.height), minX: g.bbox.minX, maxX: g.bbox.maxX, minY: g.bbox.minY, maxY: g.bbox.maxY },
+      centroid: m.centroid,
+      bb4: { base: R2(g.base), lf: R2(g.lf), cf: R2(g.cf), rf: R2(g.rf), infield: R2(g.infield), outfield: R2(g.outfield), total: R2(g.total) },
+      _g: g,
+    };
+  }
+  function ensureBb4(plan) {
+    if (plan.kind === 'baseball4' && !plan._g && plan.points && plan.points.length === 4) {
+      plan._g = baseball4FromRoles(plan.points, plan.bb4 ? plan.bb4.base : bbState.base, 72);
+    }
+    return plan._g;
+  }
   function resultHTML(tab, plan) {
     const isBb = plan.src === 'baseball';
-    const n = isBb ? 0 : plan.points.length;
-    const svg = isBb ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf)) : planSVG(plan);
+    const isBb4 = plan.kind === 'baseball4';
+    const isCirc = plan.kind === 'circle';
+    const n = (isBb || !plan.points) ? 0 : plan.points.length;
+    let svg;
+    if (isBb) svg = baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf));
+    else if (isBb4) svg = baseball4SVG(ensureBb4(plan));
+    else if (isCirc) svg = circleSVG(plan);
+    else svg = planSVG(plan);
     let stats;
     if (isBb) {
       const bb = plan.bb;
@@ -55563,6 +56506,27 @@ const FM1364 = (() => {
         '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
         '<div><small>펜스 좌·중·우</small><b>' + F(bb.lf, 0) + '·' + F(bb.cf, 0) + '·' + F(bb.rf, 0) + 'm</b></div>' +
         '</div>';
+    } else if (isBb4) {
+      const b4 = plan.bb4 || {};
+      stats = '<div class="fm1384-stats">' +
+        '<div><small>전체 면적</small><b>' + F(plan.area, 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
+        '<div><small>내야 마름모</small><b>' + F(b4.infield, 1) + '㎡</b><i>한 변 ' + F(b4.base, 2) + 'm</i></div>' +
+        '<div><small>외야 (원호)</small><b>' + F(b4.outfield, 1) + '㎡</b><i>부채꼴 − 내야</i></div>' +
+        '<div><small>둘레</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
+        '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
+        '<div><small>펜스 좌·중·우</small><b>' + F(b4.lf, 1) + '·' + F(b4.cf, 1) + '·' + F(b4.rf, 1) + 'm</b></div>' +
+        '</div>';
+    } else if (isCirc) {
+      const ci = plan.circ || { rx: 0, ry: 0 };
+      const ell = Math.abs(ci.ry - ci.rx) / Math.max(1e-6, ci.rx) > 0.01;
+      stats = '<div class="fm1384-stats">' +
+        '<div><small>면적</small><b>' + F(plan.area, plan.area < 100 ? 2 : 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
+        '<div><small>둘레</small><b>' + F(plan.perimeter, 1) + 'm</b></div>' +
+        '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
+        '<div><small>' + (ell ? '긴 반지름' : '반지름') + '</small><b>' + F(ci.rx, 1) + 'm</b><i>지름 ' + F(ci.rx * 2, 1) + 'm</i></div>' +
+        '<div><small>짧은 반지름</small><b>' + F(ci.ry, 1) + 'm</b><i>' + (ell ? '비율 ' + F(ci.ry / ci.rx, 2) : '원 (비율 1.00)') + '</i></div>' +
+        '<div><small>분할</small><b>' + n + '각</b><i>원주 다각형</i></div>' +
+        '</div>';
     } else {
       stats = '<div class="fm1384-stats">' +
         '<div><small>면적</small><b>' + F(plan.area, plan.area < 100 ? 2 : 1) + '㎡</b><i>' + F(plan.pyeong, 0) + '평</i></div>' +
@@ -55570,9 +56534,24 @@ const FM1364 = (() => {
         '<div><small>최대 가로 × 세로</small><b>' + F(plan.bbox.w, 1) + '×' + F(plan.bbox.h, 1) + 'm</b></div>' +
         '</div>';
     }
-    const sides = isBb ? '' : '<div class="fm1384-sides">변 길이: ' + plan.sides.map((s, i) => (i + 1) + '→' + ((i + 1) % n + 1) + ' ' + F(s, s < 10 ? 2 : 1) + 'm').join(' · ') + '</div>';
+    let sides = '';
+    if (isBb4) {
+      const b4 = plan.bb4 || {};
+      sides = '<div class="fm1384-sides">홈→좌 ' + F(b4.lf, 1) + 'm · 홈→중 ' + F(b4.cf, 1) + 'm · 홈→우 ' + F(b4.rf, 1) + 'm · 외야 펜스는 좌·중·우 3점을 지나는 원호(72분할)로 자동 계산 · 내야는 템플릿 베이스 ' + F(b4.base, 2) + 'm 기준</div>';
+    } else if (isCirc) {
+      const ci = plan.circ || { rx: 0, ry: 0 };
+      const ell = Math.abs(ci.ry - ci.rx) / Math.max(1e-6, ci.rx) > 0.01;
+      sides = '<div class="fm1384-sides">' + (ell ? '타원 — 긴 지름 ' + F(ci.rx * 2, 1) + 'm · 짧은 지름 ' + F(ci.ry * 2, 1) + 'm (짧은/긴 비율 ' + F(ci.ry / ci.rx, 2) + ')' : '원 — 지름 ' + F(ci.rx * 2, 1) + 'm (반지름 ' + F(ci.rx, 1) + 'm)') + ' · 원주 64분할 다각형으로 면적·둘레 계산</div>';
+    } else if (!isBb) {
+      sides = '<div class="fm1384-sides">변 길이: ' + plan.sides.map((s, i) => (i + 1) + '→' + ((i + 1) % n + 1) + ' ' + F(s, s < 10 ? 2 : 1) + 'm').join(' · ') + '</div>';
+    }
+    const title = isBb ? '⚾ 야구장 평면도' : (isBb4 ? '⚾ 야구장 4점 평면도' : (isCirc ? '◯ 원형·타원 평면도' : '📐 평면도'));
+    const sub = isBb ? '내야 마름모 + 부채꼴 외야'
+      : (isBb4 ? ('홈·좌·중·우 4점 → 외야 원호 · ' + (plan.via === 'photo' ? '사진 본뜨기' : '위성지도'))
+        : (isCirc ? ('원주 ' + n + '분할 · ' + (plan.via === 'photo' ? '사진 본뜨기' : '위성지도'))
+          : ('꼭짓점 ' + n + '개 · ' + (plan.src === 'photo' ? '사진 본뜨기' : '위성지도'))));
     return '<div class="fm1384-rescard" data-rescard="' + tab + '">' +
-      '<div class="fm1384-reshead"><b>' + (isBb ? '⚾ 야구장 평면도' : '📐 평면도') + '</b><small>' + (isBb ? '내야 마름모 + 부채꼴 외야' : ('꼭짓점 ' + n + '개 · ' + (plan.src === 'photo' ? '사진 본뜨기' : '위성지도'))) + '</small></div>' +
+      '<div class="fm1384-reshead"><b>' + title + '</b><small>' + sub + '</small></div>' +
       '<div class="fm1384-svg">' + svg + '</div>' + stats + sides +
       '<div class="fm1384-acts">' +
         '<button type="button" class="" data-ract="save" data-rtab="' + tab + '">💾 현장에 저장</button>' +
@@ -55604,13 +56583,20 @@ const FM1364 = (() => {
     if (!plan) return false;
     if (!site) { toast('현장을 먼저 선택하세요.', true); return false; }
     const rec = {
-      v: 1, src: plan.src, at: new Date().toISOString(), area: R2(plan.area), pyeong: Math.round(plan.pyeong),
+      v: 1, src: plan.src, via: plan.via || tab, kind: plan.kind || 'poly', at: new Date().toISOString(),
+      area: R2(plan.area), pyeong: Math.round(plan.pyeong),
       perimeter: R2(plan.perimeter), bbox: { w: R2(plan.bbox.w), h: R2(plan.bbox.h) },
       sides: (plan.sides || []).map(R2), points: (plan.points || []).map((p) => ({ x: R2(p.x), y: R2(p.y) })),
     };
     if (plan.geo) rec.geo = plan.geo.map((g) => ({ lat: +g.lat.toFixed(7), lng: +g.lng.toFixed(7) }));
     if (plan.src === 'baseball' && plan.bb) rec.bb = plan.bb;
-    if (plan.src === 'photo' && plan.photo && ph.img) {
+    if (plan.kind === 'baseball4' && plan.bb4) rec.bb4 = plan.bb4;
+    if (plan.kind === 'circle') {
+      if (plan.circ) rec.circ = plan.circ;
+      if (plan.circleGeo) rec.circleGeo = plan.circleGeo;
+      if (plan.via === 'map') rec.csub = mp.csub;
+    }
+    if ((plan.src === 'photo' || plan.via === 'photo') && plan.photo && ph.img) {
       rec.photo = plan.photo;
       rec.thumb = makeThumb(ph.img, 480, 0.62);
     }
@@ -55624,6 +56610,8 @@ const FM1364 = (() => {
     const site = curSite();
     let msg = '현재 현장 「' + (site ? site.siteName : '') + '」 계산기에 적용합니다.\n면적 ' + F(plan.area, 2) + '㎡ (' + F(plan.pyeong, 0) + '평) · 가로 ' + F(plan.bbox.w, 1) + 'm × 세로 ' + F(plan.bbox.h, 1) + 'm';
     if (plan.src === 'baseball' && plan.bb) msg += '\n⚾ 야구장 모양: 내야 ' + F(plan.bb.base, 2) + 'm · 펜스 ' + F(plan.bb.lf, 0) + '/' + F(plan.bb.cf, 0) + '/' + F(plan.bb.rf, 0) + 'm';
+    if (plan.kind === 'baseball4' && plan.bb4) msg += '\n⚾ 야구장 4점 외곽: 펜스 좌 ' + F(plan.bb4.lf, 1) + ' / 중 ' + F(plan.bb4.cf, 1) + ' / 우 ' + F(plan.bb4.rf, 1) + 'm · 내야 ' + F(plan.bb4.infield, 1) + '㎡ + 외야 ' + F(plan.bb4.outfield, 1) + '㎡';
+    if (plan.kind === 'circle' && plan.circ) msg += '\n◯ ' + (Math.abs(plan.circ.ry - plan.circ.rx) > 0.01 * plan.circ.rx ? '타원' : '원') + ': 반지름 ' + F(plan.circ.rx, 1) + 'm' + (Math.abs(plan.circ.ry - plan.circ.rx) > 0.01 * plan.circ.rx ? ' / 짧은 ' + F(plan.circ.ry, 1) + 'm' : '') + ' (64분할)';
     msg += '\n\n① 현장 규격·면적에 면적을 직접 입력값(헤베)으로 넣습니다.\n기존 덴바·높이·물량 공식은 그대로이고, 면적으로 계산되는 ②물량·⑦견적만 새 면적을 씁니다.';
     return msg;
   }
@@ -55658,8 +56646,11 @@ const FM1364 = (() => {
   function exportPNG(tab) {
     const plan = M.plans[tab]; if (!plan) return;
     const site = curSite(); const nm = (site && site.siteName ? site.siteName : '현장').replace(/[^0-9A-Za-z가-힣_-]+/g, '_').slice(0, 30);
-    const svg = plan.src === 'baseball' ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf), { bg: '#0b1512', light: false }) : planSVG(plan, { bg: '#0b1512', light: false });
-    const W = 720, H = plan.src === 'baseball' ? 580 : 580;
+    const o = { bg: '#0b1512', light: false };
+    const svg = plan.src === 'baseball' ? baseballSVG(plan._geo || baseballGeo(plan.bb.base, plan.bb.lf, plan.bb.cf, plan.bb.rf), o)
+      : (plan.kind === 'baseball4' ? baseball4SVG(ensureBb4(plan), o)
+        : (plan.kind === 'circle' ? circleSVG(plan, o) : planSVG(plan, o)));
+    const W = 720, H = 580;
     const full = svg.replace('<svg ', '<svg width="' + W + '" height="' + H + '" ');
     const img = new Image();
     img.onload = () => {
@@ -55696,16 +56687,40 @@ const FM1364 = (() => {
     open: openTool, close: closeTool, isOpen: () => M.open, tab: () => M.tab, setTab,
     plans: () => M.plans,
     entryText: () => { const e = document.getElementById('fm1384Entry'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; },
-    geo: { hav, localMeters, polyMetrics, geoMetrics, baseballGeo, simplifyClosed, autoTraceAt, autoTraceData },
-    planSVG, baseballSVG, baseballGeo,
+    geo: { hav, localMeters, localFrame, polyMetrics, geoMetrics, baseballGeo, simplifyClosed, autoTraceAt, autoTraceData,
+      angleOrder, sortedPts, selfIntersects, bboxDiag, pruneClose, reduceToMax, fenceArcPoints, circumcircle3, circlePoly,
+      detectBaseball4, orderB4Idx, orderB4, baseball4FromRoles },
+    planSVG, baseballSVG, baseball4SVG, circleSVG, baseballGeo, bb4Plan,
+    sort: {
+      get: () => Object.assign({}, SORT),
+      set: (tab, v) => {
+        const t = tab === 'map' ? 'map' : 'photo'; SORT[t] = !!v;
+        const modal = document.getElementById('fm1384Modal');
+        if (modal) $$('[data-act="sorttoggle"][data-for="' + t + '"]', modal).forEach((b) => { b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', String(!!v)); b.textContent = v ? '자동 정렬 ON' : '자동 정렬 OFF'; });
+        if (t === 'map') { mapDraw(); mapFinish(true); } else { photoDraw(); photoMetrics(); }
+      },
+    },
     map: {
-      ready: () => mp.ready, count: () => mp.geo.length, geo: () => mp.geo.map((g) => ({ lat: g.lat, lng: g.lng })),
+      ready: () => mp.ready,
+      count: () => (mp.mode === 'bb4' ? mp.b4.length : (mp.mode === 'circle' ? (mp.circ.stage === 'none' ? 0 : 1) : mp.geo.length)),
+      geo: () => mp.geo.map((g) => ({ lat: g.lat, lng: g.lng })),
       type: () => mp.type, hasMap: () => !!mp.map,
-      pick: (lat, lng) => { addGeoPoint(lat, lng); return M.plans.map ? { area: M.plans.map.area, perimeter: M.plans.map.perimeter, n: mp.geo.length } : null; },
-      setGeo: (arr) => { mp.geo = (arr || []).map((p) => ({ lat: +p[0], lng: +p[1] })); mapDraw(); mapFinish(false); return mp.geo.length; },
-      undo: () => { mp.geo.pop(); mapDraw(); mapFinish(false); },
-      clear: () => { mp.geo = []; mapDraw(); mapFinish(false); },
+      mode: () => mp.mode, setMode: (m) => { setMapMode(m); return mp.mode; },
+      b4: () => mp.b4.map((p) => ({ lat: p.lat, lng: p.lng })),
+      b4Ordered: () => !!mp.b4Ordered, b4Auto: () => mp.b4Auto,
+      circ: () => ({ stage: mp.circ.stage, center: mp.circ.center, edge: mp.circ.edge, ratio: mp.circ.ratio, c3: mp.circ.c3.length, csub: mp.csub }),
+      setSub: (s) => { setCircSub('map', s); return mp.csub; },
+      pick: (lat, lng) => { addGeoPoint(lat, lng); const p = M.plans.map; return p ? { kind: p.kind, area: p.area, perimeter: p.perimeter, n: (mp.mode === 'bb4' ? mp.b4.length : (mp.mode === 'circle' ? 1 : mp.geo.length)) } : null; },
+      setGeo: (arr) => { mp.mode = 'poly'; mp.geo = (arr || []).map((p) => ({ lat: +p[0], lng: +p[1] })); updateMapModeUI(); mapDraw(); mapFinish(false); return mp.geo.length; },
+      setB4: (arr) => { mp.mode = 'bb4'; mp.b4Ordered = false; mp.b4 = (arr || []).map((p) => ({ lat: +p[0], lng: +p[1] })); updateMapModeUI(); mapDraw(); mapFinish(false); const p = M.plans.map; return p ? { kind: p.kind, area: p.area, perimeter: p.perimeter, bb4: p.bb4, auto: mp.b4Auto } : null; },
+      setCircle: (cLat, cLng, eLat, eLng, ratio) => { mp.mode = 'circle'; mp.circ = { stage: 'done', c3: [], center: { lat: +cLat, lng: +cLng }, edge: { lat: +eLat, lng: +eLng }, ratio: ratio || 1 }; updateMapModeUI(); mapDraw(); mapFinish(false); const p = M.plans.map; return p ? { kind: p.kind, area: p.area, perimeter: p.perimeter, circ: p.circ, bbox: p.bbox } : null; },
+      undo: () => { mapUndo(); return mp.geo.length; },
+      clear: () => { mapClear(); },
+      sortNow: () => { mapSortNow(); },
       finish: () => mapFinish(false),
+      warn: () => { const e = document.getElementById('fm1385MapWarn'); return !!(e && !e.hidden); },
+      badge: () => { const e = document.getElementById('fm1385MBadge'); return e ? e.textContent : ''; },
+      msg: () => { const e = document.getElementById('fm1384MapMsg'); return e ? e.textContent : ''; },
       panTo: (lat, lng, level) => { try { if (mp.map && window.kakao) { mp.map.setCenter(new window.kakao.maps.LatLng(lat, lng)); if (level) mp.map.setLevel(level); } } catch (e) { /* ignore */ } },
       mapTypeId: () => { try { return mp.map ? mp.map.getMapTypeId() : ''; } catch (e) { return ''; } },
       center: () => { try { const c = mp.map.getCenter(); return { lat: c.getLat(), lng: c.getLng(), level: mp.map.getLevel() }; } catch (e) { return null; } },
@@ -55715,20 +56730,32 @@ const FM1364 = (() => {
       setMode: setPMode, mode: () => ph.mode,
       setBase: (x1, y1, x2, y2, m) => {
         ph.base = [{ x: x1, y: y1 }, { x: x2, y: y2 }]; const inp = document.getElementById('fm1384BaseM'); if (inp) inp.value = String(m); ph.baseM = m;
-        photoDraw(); return baseApply();
+        return baseApply();
       },
       autoAt: (x, y) => { ph.mode = 'auto'; setPMode('auto'); runAutoTrace(x, y); },
       setTol: (t) => { ph.tol = t; const r = document.getElementById('fm1384Tol'); if (r) r.value = String(t); const v = document.getElementById('fm1384TolVal'); if (v) v.textContent = '±' + t; },
       tol: () => ph.tol,
       pts: () => ph.pts.map((p) => ({ x: p.x, y: p.y })),
       setPts: (arr) => { ph.pts = (arr || []).map((p) => ({ x: p.x, y: p.y })); photoMetrics(); photoDraw(); },
+      b4: () => ph.b4.map((p) => ({ x: p.x, y: p.y })), b4Ordered: () => !!ph.b4Ordered, b4Auto: () => ph.b4Auto,
+      setB4: (arr) => { ph.mode = 'bb4'; ph.b4Ordered = false; ph.b4 = (arr || []).map((p) => ({ x: p.x, y: p.y })); setPMode('bb4'); const p = M.plans.photo; return p ? { kind: p.kind, area: p.area, perimeter: p.perimeter, bb4: p.bb4, auto: ph.b4Auto } : null; },
+      circ: () => ({ stage: ph.circ.stage, center: ph.circ.center, edge: ph.circ.edge, ratio: ph.circ.ratio, c3: ph.circ.c3.length, csub: ph.csub }),
+      setCirc: (cx, cy, ex, ey, ratio) => { ph.mode = 'circle'; ph.circ = { stage: 'done', c3: [], center: { x: cx, y: cy }, edge: { x: ex, y: ey }, ratio: ratio || 1 }; setPMode('circle'); const p = M.plans.photo; return p ? { kind: p.kind, area: p.area, perimeter: p.perimeter, circ: p.circ, bbox: p.bbox } : null; },
+      setSub: (s) => { setCircSub('photo', s); return ph.csub; },
+      clearPtsOnly: photoClearPtsOnly, baseAgain: photoBaseAgain,
+      sortNow: photoSortNow, toggleSort: () => toggleSort('photo'),
+      intersects: () => selfIntersects(SORT.photo ? sortedPts(ph.pts) : ph.pts),
+      intersectsRaw: () => selfIntersects(ph.pts),
+      warn: () => { const e = document.getElementById('fm1385PhotoWarn'); return !!(e && !e.hidden); },
+      badge: () => { const e = document.getElementById('fm1385PBadge'); return e ? e.textContent : ''; },
+      msg: () => { const e = document.getElementById('fm1384PhotoMsg'); return e ? e.textContent : ''; },
       scale: () => ph.scale, imgSize: () => ({ w: ph.w, h: ph.h }),
       hasImg: () => !!ph.img,
       canvas: () => document.getElementById('fm1384Cv'),
       layout: () => { photoLayout(); photoDraw(); return ph.disp; },
       metrics: () => photoMetrics(),
       finish: () => photoMetrics(),
-      undo: () => { ph.pts.pop(); photoMetrics(); photoDraw(); },
+      undo: () => { photoUndo(); },
       clear: () => resetPhoto(),
     },
     baseball: {
