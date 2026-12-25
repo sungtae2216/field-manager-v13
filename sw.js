@@ -1,6 +1,6 @@
-/* 운동장 종합관리 V13.88 — 오프라인 우선 서비스 워커
+/* 운동장 종합관리 V13.89 — 오프라인 우선 서비스 워커
    앱 셸과 로컬 리소스만 캐시합니다. IndexedDB(현장 데이터)는 건드리지 않습니다. */
-const CACHE = 'field-manager-v13-v98';
+const CACHE = 'field-manager-v13-v99';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-store' })))).then(() => self.skipWaiting())
   );
 });
 
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});

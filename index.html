@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="운동장관리">
-<title>운동장 종합관리 V13.88</title>
+<title>운동장 종합관리 V13.89</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
@@ -9914,7 +9914,7 @@ html[data-fm-theme="darkpro"] .v1361-sh-skin,html[data-fm-theme="darkpro"] .v136
       <div class="brand">
         <span style="color:#19a966;display:block;width:38px;height:38px"><svg viewBox="0 0 48 48" fill="none" stroke="#19a966" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 18.6V30"/><path d="M8 30h32"/><path d="M14.5 30v3.2M33.5 30v3.2"/></svg></span>
         <div>
-          <h1>운동장 종합관리<span class="badge">V13.88</span></h1>
+          <h1>운동장 종합관리<span class="badge">V13.89</span></h1>
           <div class="sub"><small id="homeSiteCount">등록된 현장 없음</small><button class="v1366-owner-chip" type="button" id="v1366OwnerBtn" data-v1366-owner="mode" aria-label="대표 모드 전환" aria-pressed="false" hidden>👔 대표 모드</button></div>
         </div>
       </div>
@@ -30616,7 +30616,7 @@ function v1374Render(c, g0) {
 
   /* 머리 */
   v1374Box(ctx, 34, 30, 10, 82, 5, V1374_K.green, null);
-  v1374Tx(ctx, '운동장 종합관리 V13.88 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.89 · 계산 코어 V12.17', 60, 64, 27, 700, V1374_K.dim);
   v1374Tx(ctx, '이상적 시공 곡선 도면', 60, 128, 48, 900, V1374_K.ink);
   L.push('이상적 시공 곡선 도면');
   const on = v1373On();
@@ -30649,7 +30649,7 @@ function v1374Render(c, g0) {
   let fy2 = fy + 6 + v1374Row(ctx, sum, 34, fy + 6, W - 68, V1374_K.ink, 29);
   L.push(sum);
   fy2 += 8 + v1374Row(ctx, '배수판 0전 기준 · 최외곽 철근은 센터의 2/3 높이 · 철근 앞뒤에서 둥글게 꺾어 센터는 뾰족하지 않게', 34, fy2 + 8, W - 68, V1374_K.mut, 26);
-  v1374Tx(ctx, '운동장 종합관리 V13.88 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
+  v1374Tx(ctx, '운동장 종합관리 V13.89 · 계산 코어 V12.17 · ' + site, 34, fy2 + 36, 24, 700, V1374_K.dim);
 
   return {
     url: cv.toDataURL('image/png'),
@@ -30866,7 +30866,7 @@ window.__FM1374 = {
    · 구역 칠하기(마킹): 🪨 딱딱한 곳(절삭률 25%) · 🕳️ 깊은 패임(초기 높이 −4전) + 보충 패스(크게 돌아 주변에서 끌어와 채움)
    · 회차별 성적(roundLog): 회전 횟수 후보(1~6회)를 한 번의 주행으로 함께 비교한다.
    원본 현장 데이터는 읽기만 한다. 격자 1칸 = res(m) × res(m), 높이 단위는 기존 앱과 같은 '전'(cm). */
-var V1376_VER = '13.88';
+var V1376_VER = '13.89';
 var V1377_VER = '13.79';
 var V1376_EQ = {
   beam: {
@@ -39172,7 +39172,7 @@ function openSettings(section) {
 
       <div class="fmset-page" data-fmset-page="update">
         <h3 style="margin:2px 0 6px">버전 · 업데이트</h3>
-        <div class="fmset-ver"><span>현재 버전 <b>V13.88</b></span><span class="muted">계산 코어 V12.17</span></div>
+        <div class="fmset-ver"><span>현재 버전 <b>V13.89</b></span><span class="muted">계산 코어 V12.17</span></div>
         <p class="muted" style="margin:0 0 8px">홈 화면 앱이 예전 화면을 계속 보여 줄 때 눌러 주세요. 서버에서 새 버전을 확인한 뒤 앱을 다시 엽니다. 저장된 현장·측정값·일지는 그대로 남습니다.</p>
         <button class="btn block" type="button" id="btnUpdateCheck2">새 버전 확인·적용</button>
         <h3 style="margin:16px 0 6px" id="updateLogSection">업데이트 내역 / 공지</h3>
@@ -42394,6 +42394,10 @@ const FM1315 = (() => {
 
   /* ---------------------------------------------------------------- 업데이트 내역 / 공지 */
   const UPDATE_LOG = [
+    { v: 'V13.89', d: '2026-12-25', t: '🚨 긴급 수정 — 아이폰에서 앱이 터치·입력·스크롤에 먹통이 되던 무한 루프 수정(기능·수치·저장 데이터 그대로)',
+      li: ['**아이폰 사파리·홈 화면 앱 먹통(클릭·입력·스크롤 안 됨) 긴급 수정** — V13.88 에서 야구장 기준 높이·거리 카드가 애니메이션 프레임마다 제자리에서 지워졌다 다시 만들어지며 화면 갱신이 끝없이 반복됐습니다(초당 60번). 그 사이 전체 글자를 다시 훑는 작업까지 겹쳐 아이폰에서 손가락 터치·입력·스크롤이 먹통이 됐습니다',
+        '**카드·토글은 내용이 바뀔 때만 다시 그립니다** — 같은 내용이면 화면을 건드리지 않아 반복 갱신이 완전히 멈추고, 바꿀 글자가 없으면 문구 전환도 바로 건너뜁니다. V13.88 의 전체 연동·인터미디어트 수정·②⑨ 도형·석분|마사토·야구장 기준 높이 카드는 모두 그대로입니다',
+        '**업데이트가 바로 잡히도록** — 앱을 완전히 종료한 뒤 다시 열면 새 버전(v99)이 서비스워커 캐시를 갈아끼웁니다']},
     { v: 'V13.88', d: '2026-12-25', t: '🔗 전체 앱 단일 기준 연동(적용 → 상단 요약·저장된 평면도·①②⑥⑧⑨) · ⚾ 인터미디어트·국제 27.43m 오염 버그 수정 · ② 표면도·⑨ 트랙터 도형 연동 · 석분|마사토 전환 · 야구장 기준 높이·거리 카드',
       li: ['**인터미디어트·국제가 27.43m 로 보이던 버그 수정** — 저장된 옛 평면도(V13.86)를 불러올 때 앞서 고른 규격의 백스톱·파울·스킨 값이 남아 라벨(`인터미디어트 · 국제 기준`)과 입력칸(`27.43m · 90/110/90`)이 어긋나던 문제를 고쳤습니다. 이제 모달을 열면 선택된 규격과 입력칸이 100% 맞고, 규격 기본값과 다르면 `입력값 직접 수정됨` 배지를 붙입니다',
         '**✅ 계산기에 적용 = 전체 앱 단일 기준** — 적용하면 외곽 모양(customShape)·면적·가로×세로가 **상단 요약 바 · 저장된 평면도 칩 · ① 현장 규격 · ② 물량·차량 표면도 · ⑥ 덴바·평면도 · ⑧ 입체면도 · ⑨ 트랙터 시뮬레이션**에 한 번에 같은 값으로 반영되고 저장돼 새로고침 후에도 유지됩니다. 상단 요약 바가 야구장 페어 면적(2,918.4㎡)으로 어긋나던 것도 실제 시공 부지(4,746.4㎡ · 105.61×74.68m)로 맞췄습니다',
@@ -42916,7 +42920,7 @@ const FM1315 = (() => {
       <ul>${u.li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </details>`).join('');
     return `<div class="v1315-logs" data-updatelog="1">${rows}
-      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.88</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
+      <p class="muted" style="margin:8px 0 0">현재 버전 <b>V13.89</b> · 계산 코어 V12.17. 새 버전은 위 <b>새 버전 확인·적용</b> 버튼으로 불러옵니다.</p></div>`;
   }
 
   /* ---------------------------------------------------------------- 확인용 API */
@@ -50741,7 +50745,7 @@ const FM1357 = (() => {
     const workLine2 = wi.none ? '근무일수 달력에서 기록하세요'
       : (daily ? (wi.wm.includePlan ? '예상 실수령 ' : '실수령 ') + fN(wi.all.net, 0) + '원 · 세전 ' + fN(wi.all.gross, 0) + '원' : '일당을 넣으면 실수령이 계산됩니다');
     return `<div class="fmd fmd-naver">
-      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.88</span></div>
+      <div class="fmd-nv-head"><span class="fmd-nv-logo">N</span><b>운동장 종합관리</b><span class="ver">V13.89</span></div>
       <button type="button" class="fmd-nv-site" data-fm-go="list"><span style="font-size:16px">🏗️</span><span class="nm">${esc0(s.none ? '현장을 선택해 주세요' : s.name)}</span>${s.none ? '' : `<span class="st">${esc0(s.status || '상태')}</span>`}<span class="dim">▾</span></button>
       <div class="fmd-nv-wx"><span class="ic">${w ? w.icon : '🌡️'}</span><span class="t">${w ? fN(w.temp, 1) : '—'}<em>℃</em></span>
         <span class="d">${w ? esc0(w.text + (w.pop !== null ? ' · 강수 ' + Math.round(w.pop) + '%' : '')) : '날씨를 확인하는 중입니다'}<br>오늘도 안전하게 작업하세요!</span></div>
@@ -55056,7 +55060,7 @@ const FM1364 = (() => {
    기존 계산기·현장 데이터·5종 디자인은 건드리지 않는 덧붙임 모듈이다. */
 (function FM1384Module() {
   'use strict';
-  const VER = '13.88';
+  const VER = '13.89';
   const KAKAO_KEY = '2a8d3d80c5cb30073fc2e6fd4a3b2658';
   const LS_TAB = 'fm_v1384_tab';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -57743,7 +57747,7 @@ const FM1364 = (() => {
    · ⑧ 은 기존 페인터가 그린 직사각형 3D 를 외곽 실루엣 마스크로 잘라 내고 외곽 측벽·내야 마름모를 얹는다. */
 (function FM1386Module() {
   'use strict';
-  const VER = '13.88';
+  const VER = '13.89';
   const NS = 'http://www.w3.org/2000/svg';
   const F = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
   const themeLight = () => document.documentElement.getAttribute('data-fm-theme') === 'light';
@@ -58330,7 +58334,7 @@ const FM1364 = (() => {
    근거는 V13.87_변경기록.md · 별도 상태를 두지 않고 FM1384 가 넘긴 ctx(현재 규격·입력값·계산 결과)만 그린다. */
 (function FM1387Module() {
   'use strict';
-  const VER = '13.88';
+  const VER = '13.89';
   const PLAN_H = 420, DIMS_H = 470;
   let lastDimsSvg = '';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -58683,8 +58687,12 @@ const FM1364 = (() => {
   };
 })();
 </script>
-<script id="fm1388-script">
-/* ===================== V13.88 전체 연동 · 석분|마사토 · 야구장 기준 높이·거리 · ②⑨ 도형 연동 =====================
+<script id="fm1389-script">
+/* ===================== V13.89 (V13.88 모듈 + 먹통 긴급 수정) 전체 연동 · 석분|마사토 · 야구장 기준 높이·거리 · ②⑨ 도형 연동 =====================
+   V13.89 긴급 수정: V13.88 에서 mountHeightCard() 가 tick 마다 카드를 지우고 다시 넣어 MutationObserver→tick→재삽입
+   무한 루프(rAF 60번/초)를 만들고, 그 안에서 applyLabels() 가 매번 전체 글자 노드(1,500여 개)를 훑어
+   아이폰 사파리·홈 화면 앱에서 터치·입력·스크롤이 먹통이 됐다. → 카드·토글은 내용이 바뀔 때만 DOM 을 만지고,
+   바꿀 글자가 없으면 applyLabels 는 즉시 돌아온다. (기능·수치·API·DOM id 는 V13.88 그대로) =====
    사용자 요청(2026-12-25 06:42): "저장된 평면도 헤베가 다르게 나오고 … 적용해도 평면도가 그대로 안 바뀌어
    그리고 물량 차량 평면도도 바뀌어야 하고 … 석분도 있지만 마사로 마감하는 것도 있어 그러니 두 가지 변경 가능하게 …
    내가 야구장 규격 기준 맞추면 그에 맞게 운동장 높이 규격도 맞게끔 변경해 줘 그리고 규격 기준에 맞게 타자 투수간 거리,
@@ -58700,7 +58708,7 @@ const FM1364 = (() => {
    ※ 코어는 IIFE 라서 공개 API(window.__FM · __FM1312 · __FM1332 · __FM1361 · v1376)와 DOM·소스 훅(window.__FM1388)만 쓴다. */
 (function FM1388Module() {
   'use strict';
-  const VER = '13.88';
+  const VER = '13.89';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const F = (x, d) => (x === null || x === undefined || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString('ko-KR', { maximumFractionDigits: d === undefined ? 2 : d }));
@@ -58748,44 +58756,62 @@ const FM1364 = (() => {
 
   const MAT_TEXT = new WeakMap();   /* 글자 노드 → 원래 글자(석분) */
   const MAT_ATTR = new WeakMap();   /* 요소 → { attr: 원래 값 } */
+  const MAT_NODES = new Set();      /* V13.89: 바꿔 둔 글자 노드(되돌리기·연결 끊김 정리용) */
+  const MAT_ELS = new Set();        /* V13.89: 바꿔 둔 속성 요소 */
   function applyLabels() {
+    /* V13.89: 바꿔 둔 글자·속성이 없으면(석분 모드 기본) 전체 DOM 을 걸어 다니지 않고 바로 돌아온다.
+       V13.88 은 MutationObserver→tick 마다 1,500여 글자 노드를 훑어 아이폰에서 먹통을 만들었다. */
+    for (const n of MAT_NODES) { if (!n.isConnected) { MAT_NODES.delete(n); MAT_TEXT.delete(n); } }
+    for (const el of MAT_ELS) { if (!el.isConnected) { MAT_ELS.delete(el); MAT_ATTR.delete(el); } }
     const masa = material() === 'masa';
+    if (!masa && MAT_NODES.size === 0 && MAT_ELS.size === 0) return;
     const root = document.getElementById('app') || document.body; if (!root) return;
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    const list = []; while (w.nextNode()) list.push(w.currentNode);
-    for (const n of list) {
-      const p = n.parentElement; if (!p) continue;
-      const tag = p.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
-      if (p.closest && p.closest('[data-fm1388-keep], .fm1388-matseg, #fm1388HCard .fm1388-keepmat')) continue;
-      const cur = n.nodeValue || '';
-      if (masa) {
+    if (masa) {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const list = []; while (w.nextNode()) list.push(w.currentNode);
+      for (const n of list) {
+        const p = n.parentElement; if (!p) continue;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+        if (p.closest && p.closest('[data-fm1388-keep], .fm1388-matseg, #fm1388HCard .fm1388-keepmat')) continue;
+        const cur = n.nodeValue || '';
         const orig = MAT_TEXT.has(n) ? MAT_TEXT.get(n) : cur;
         if (orig.indexOf('석분') < 0) continue;
-        if (!MAT_TEXT.has(n)) MAT_TEXT.set(n, orig);
+        if (!MAT_TEXT.has(n)) { MAT_TEXT.set(n, orig); MAT_NODES.add(n); }
         const next = orig.split('석분').join('마사토');
         if (cur !== next) n.nodeValue = next;
-      } else if (MAT_TEXT.has(n)) {
-        const o = MAT_TEXT.get(n); if (cur !== o) n.nodeValue = o; MAT_TEXT.delete(n);
       }
-    }
-    /* placeholder·aria-label·title */
-    const els = $$('[placeholder],[aria-label],[title]', root);
-    for (const el of els) {
-      if (el.closest && el.closest('[data-fm1388-keep]')) continue;
-      let bag = MAT_ATTR.get(el);
-      for (const a of ['placeholder', 'aria-label', 'title']) {
-        const val = el.getAttribute(a); if (val === null) continue;
-        if (masa) {
-          if (!bag) { bag = {}; MAT_ATTR.set(el, bag); }
+      /* placeholder·aria-label·title */
+      const els = $$('[placeholder],[aria-label],[title]', root);
+      for (const el of els) {
+        if (el.closest && el.closest('[data-fm1388-keep]')) continue;
+        let bag = MAT_ATTR.get(el);
+        for (const a of ['placeholder', 'aria-label', 'title']) {
+          const val = el.getAttribute(a); if (val === null) continue;
+          if (!bag) { bag = {}; MAT_ATTR.set(el, bag); MAT_ELS.add(el); }
           if (!(a in bag)) bag[a] = val;
           const orig = bag[a]; if (orig.indexOf('석분') < 0) continue;
           const next = orig.split('석분').join('마사토');
           if (val !== next) el.setAttribute(a, next);
-        } else if (bag && (a in bag)) {
-          if (val !== bag[a]) el.setAttribute(a, bag[a]);
         }
       }
+    } else {
+      /* 석분으로 되돌리기 — 바꿔 두었던 노드·속성만 골라 되돌린다 */
+      for (const n of MAT_NODES) {
+        const o = MAT_TEXT.get(n); if (o === undefined) continue;
+        if ((n.nodeValue || '') !== o) n.nodeValue = o;
+        MAT_TEXT.delete(n);
+      }
+      MAT_NODES.clear();
+      for (const el of MAT_ELS) {
+        const bag = MAT_ATTR.get(el); if (!bag) continue;
+        for (const a of ['placeholder', 'aria-label', 'title']) {
+          if (!(a in bag)) continue;
+          if (el.getAttribute(a) !== bag[a]) el.setAttribute(a, bag[a]);
+        }
+        MAT_ATTR.delete(el);
+      }
+      MAT_ELS.clear();
     }
   }
   let labSched = false;
@@ -58929,11 +58955,7 @@ const FM1364 = (() => {
       '<button type="button" class="fm1388-hbtn" data-fm1388-mound="' + (i.moundOn ? '0' : '1') + '">' + (i.moundOn ? '✓ 마운드 기준 해제' : '⚾ 마운드 기준 높이 적용(목표값)') + '</button></div>';
     return h;
   }
-  function mountHeightCard() {
-    const info = heightInfo();
-    $$('.fm1388-hcard').forEach((n) => { if (n.parentNode) n.parentNode.removeChild(n); });
-    if (!info) return;
-    const html = hcardHTML(info);
+  function heightCardHost() {
     const tab = curTab();
     const main = document.getElementById('main');
     let host = null, anchor = null;
@@ -58945,9 +58967,27 @@ const FM1364 = (() => {
     if (!host) {
       try { if (window.FM1384 && FM1384.isOpen && FM1384.isOpen()) { const dims = document.getElementById('fm1387Dims'); if (dims && dims.parentNode) { host = dims.parentNode; anchor = dims; } } } catch (e) { host = null; }
     }
-    if (!host) return;
-    const el = document.createElement('div'); el.className = 'fm1388-hcard'; el.id = 'fm1388HCard'; el.innerHTML = html;
-    try { host.insertBefore(el, anchor || null); } catch (e) { /* ignore */ }
+    return { host: host, anchor: anchor || null };
+  }
+  function mountHeightCard() {
+    const info = heightInfo();
+    const html = info ? hcardHTML(info) : '';
+    const cur = document.getElementById('fm1388HCard');
+    if (!html) { if (cur && cur.parentNode) cur.parentNode.removeChild(cur); return; }
+    const hp = heightCardHost();
+    if (!hp.host) { if (cur && cur.parentNode) cur.parentNode.removeChild(cur); return; }
+    const host = hp.host, anchor = hp.anchor;
+    /* V13.89 핵심 수정: 내용·호스트·자리가 그대로면 DOM 을 건드리지 않는다.
+       V13.88 은 매 tick(애니메이션 프레임)마다 카드를 지우고 다시 넣어 → MutationObserver → tick → 다시 삽입 … 무한 루프를
+       만들었고, 그 안에서 applyLabels() 전체 DOM 순회 + 카드 레이아웃이 반복돼 아이폰 터치·입력·스크롤이 먹통이 됐다. */
+    if (cur && cur.parentNode === host && (cur.nextSibling === anchor || anchor === cur) && cur.getAttribute('data-html') === html) return;
+    let el = cur;
+    if (!el) { el = document.createElement('div'); el.className = 'fm1388-hcard'; el.id = 'fm1388HCard'; }
+    if (el.getAttribute('data-html') !== html) el.innerHTML = html;
+    el.setAttribute('data-html', html);
+    if (el.parentNode !== host || (el.nextSibling !== anchor && anchor !== el)) {
+      try { host.insertBefore(el, anchor); } catch (e) { /* ignore */ }
+    }
   }
   function toggleMound(on) {
     try { __FM.applyVals({ fm1388MoundOn: on ? '1' : '' }); __FM.applyQuant(); } catch (e) { /* ignore */ }
@@ -59158,27 +59198,34 @@ const FM1364 = (() => {
     try { const pr = FM1357Bridge.saveSite(site); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* ignore */ }
     try { if (window.FM1384 && FM1384.refreshEntry) FM1384.refreshEntry(); } catch (e) { /* ignore */ }
   }
-  let mobSched = false, lastMapSig = '';
+  let mobSched = false, lastMapSig = '', ticking = false;
   function scheduleTick() { if (mobSched) return; mobSched = true; requestAnimationFrame(() => { mobSched = false; try { tick(); } catch (e) { /* ignore */ } }); }
   function tick() {
-    try { healPlan(); } catch (e) { /* ignore */ }
-    try { mountMatRow(); } catch (e) { /* ignore */ }
-    try { mountHeightCard(); } catch (e) { /* ignore */ }
-    applyLabels();
-    /* ② 표면도 — 도형이 바뀌면 다시 그린다(칸 마스킹·외곽선) */
+    if (ticking) return; ticking = true;
     try {
-      const sig = shapeSig() || 'none';
-      const hasMap = !!document.querySelector('[data-v1361]');
-      if (hasMap) { if (sig !== lastMapSig) { lastMapSig = sig; if (window.__FM1361 && __FM1361.refreshNow) __FM1361.refreshNow(); } }
-      else lastMapSig = '';
-    } catch (e) { /* ignore */ }
+      try { healPlan(); } catch (e) { /* ignore */ }
+      try { mountMatRow(); } catch (e) { /* ignore */ }
+      try { mountHeightCard(); } catch (e) { /* ignore */ }
+      try { applyLabels(); } catch (e) { /* ignore */ }
+      /* ② 표면도 — 도형이 바뀌면 다시 그린다(칸 마스킹·외곽선) */
+      try {
+        const sig = shapeSig() || 'none';
+        const hasMap = !!document.querySelector('[data-v1361]');
+        if (hasMap) { if (sig !== lastMapSig) { lastMapSig = sig; if (window.__FM1361 && __FM1361.refreshNow) __FM1361.refreshNow(); } }
+        else lastMapSig = '';
+      } catch (e) { /* ignore */ }
+    } finally { ticking = false; }
   }
   try {
     const mo = new MutationObserver((muts) => {
       for (let i = 0; i < muts.length; i++) {
         const t = muts[i].target; if (!t) continue;
         const el = t.nodeType === 1 ? t : t.parentElement; if (!el || !el.closest) continue;
-        if (el.closest('#app')) { scheduleTick(); return; }
+        /* V13.89: 이 모듈이 스스로 넣은 카드·마감재 토글 안의 변이는 무시한다(자기 변이로 다시 tick 이 돌지 않게) */
+        if (el.closest('#fm1388HCard, #fm1388MatRow')) continue;
+        /* V13.89: 🛰️ 위성·도면 평면도 모달(#fm1384Modal)은 body 바로 아래라 #app 밖이다 —
+           모달 안에서 규격을 고르면 기준 높이 카드(템플릿 미리보기)도 함께 갱신되게 모달 변이도 본다. */
+        if (el.closest('#app') || el.closest('#fm1384Modal')) { scheduleTick(); return; }
       }
     });
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
